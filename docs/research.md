@@ -5,6 +5,10 @@ Read each report's observed result and limitations; “next” in an old report 
 not today's backlog. [Current findings](../CURRENT-FINDINGS.md) and dated
 acceptance reports take precedence.
 
+The [Intel i960 document library](reference/intel-i960/README.md) contains verified
+downloaded manuals and their hashes. [Source acquisition and toolchain assessment](research/I960-SOURCE-ACQUISITION-20261129.md)
+records what was obtained and what remains unproven.
+
 ## i960 toolchain, CPU identity and source research (2026-11-29)
 
 - [GCC i960 condition-code bug: reproduction, patch and affected Doom functions](research/gcc-i960-cc-clobber/README.md): stock GCC 3.3.6 reproduces the `R_PointOnSide` hardware failure offline; a 13-line `i960.md` patch fixes it and five more miscompiled Doom functions. Not yet built into the toolchain or run on a card.

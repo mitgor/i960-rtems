@@ -18,8 +18,9 @@ reference because the two chips share most of the register layout.
 
 The evidence that it is an 80960RS:
 
-1. **Package marking.** A photo of the board shows the processor marked
-   **960RS100**. This was reported by the user and the photo is not archived here.
+1. **Package marking.** The user reports a photo of the board showing the processor
+   marked **960RS100**. The photo is not archived here and has not been independently
+   reviewed in this research branch.
 2. **PCI identity.** The bridge function `37:09.0` reads `8086:2962`. pci.ids lists the
    80303 bridge as `8086:0309`, and `2962` is not listed at all.
 3. **Vendor documentation.** Linux README.DAC960 and the Broadcom/LSI AcceleRAID
