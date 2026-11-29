@@ -49,7 +49,16 @@ enum wad1_word {
  * The card never reuses that frame before the exact ACK. */
 #define ENG1_BASE_WORD 192u
 #define ENG1_MAGIC 0x31474e45u /* ENG1 */
+#ifdef DOOM_SELECT_FRAME_FNV
+#define ENG1_VERSION 2u
+/* The host requests an interval before RUN. The card echoes its latched value
+ * before READY. Word indices are relative to the ENG1 control block. */
+#define ENG1_W_FNV_REQUEST 28u
+#define ENG1_W_FNV_INTERVAL 29u
+#define ENG1_FNV_PERIOD 32u
+#else
 #define ENG1_VERSION 1u
+#endif
 #define ENG1_READY 1u
 #define ENG1_RUNNING 2u
 #define ENG1_FRAME 3u

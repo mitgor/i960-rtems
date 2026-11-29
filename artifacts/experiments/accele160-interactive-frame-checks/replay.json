@@ -1,0 +1,51 @@
+{
+  "rc1": {
+    "frames": 256,
+    "checked": 256,
+    "interval": 1,
+    "staged_stream_sha256": "f6dd0dbd840b526e193e36a7b4cfcc38e73d6ddcb95341802168f48444f55b8e",
+    "counts": [
+      {
+        "path": "checked",
+        "instructions": 327780,
+        "occurrences": 256
+      }
+    ]
+  },
+  "benchmark": {
+    "frames": 256,
+    "checked": 256,
+    "interval": 1,
+    "staged_stream_sha256": "f6dd0dbd840b526e193e36a7b4cfcc38e73d6ddcb95341802168f48444f55b8e",
+    "counts": [
+      {
+        "path": "checked",
+        "instructions": 295035,
+        "occurrences": 256
+      }
+    ]
+  },
+  "interactive": {
+    "frames": 256,
+    "checked": 9,
+    "interval": 32,
+    "staged_stream_sha256": "f6dd0dbd840b526e193e36a7b4cfcc38e73d6ddcb95341802168f48444f55b8e",
+    "counts": [
+      {
+        "path": "checked",
+        "instructions": 295036,
+        "occurrences": 1
+      },
+      {
+        "path": "checked",
+        "instructions": 295038,
+        "occurrences": 8
+      },
+      {
+        "path": "unchecked",
+        "instructions": 65677,
+        "occurrences": 247
+      }
+    ]
+  }
+}

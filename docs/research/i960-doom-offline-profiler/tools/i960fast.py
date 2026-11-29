@@ -346,8 +346,8 @@ class CPU:
                         if o == 0x74b: r[d] = q & M32
                         elif o == 0x748: r[d] = (a - q * b) & M32
                         else: r[d] = (a % b) & M32
-                    elif o == 0x66d or o == 0x66c:
-                        pass                                      # flushreg / syncf
+                    elif o == 0x66d or o == 0x66c or o == 0x66f:
+                        pass                                      # flushreg / fmark / syncf (synchronous memory model)
                     elif o == 0x654 and s1 == 0:                 # modtc with zero mask only reads TC
                         r[d] = self.trace_controls
                     elif o == 0x65c:                              # dcctl: report a 4 KB direct-mapped cache, enabled

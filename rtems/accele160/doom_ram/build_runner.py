@@ -28,7 +28,11 @@ def main():
                         help="place relocated engine at c0810000 inside cached upper bank")
     parser.add_argument("--hoist-frame-fnv", action="store_true",
                         help="load frame FNV constants once before staging")
+    parser.add_argument("--select-frame-fnv", action="store_true",
+                        help="ENG1 v2 continuous runner with host-selected frame checks")
     args = parser.parse_args()
+    if args.select_frame_fnv and not (args.continuous and args.cache_upper):
+        parser.error("--select-frame-fnv requires --continuous and --cache-upper")
     if args.cache_upper and args.lower_app_pages:
         raise ValueError("choose cache-upper or lower-app-pages, not both")
     if args.engine_cached and not args.cache_upper:
@@ -79,7 +83,8 @@ def main():
                          ("heap", ROOT / "game/doom/runtime/heap.c"),
                          ("engine_blob", out / "engine_blob.S")):
         run(tool / "i960-coff-gcc", "-mrp", "-Os", "-fno-builtin", "-ffreestanding",
-            *(["-DDOOM_HOIST_FRAME_FNV"] if args.hoist_frame_fnv else []),
+            *(["-DDOOM_HOIST_FRAME_FNV"] if args.hoist_frame_fnv or args.select_frame_fnv else []),
+            *(["-DDOOM_SELECT_FRAME_FNV"] if args.select_frame_fnv else []),
             *(["-DDOOM_CONTINUOUS"] if args.continuous else []),
             *(["-DDOOM_CACHE_UPPER"] if args.cache_upper else []),
             *(["-DDOOM_LOWER_APP_PAGES"] if args.lower_app_pages else []),
@@ -103,7 +108,8 @@ def main():
     (out / "runner-page.bin").write_bytes(image)
     (out / "runner-manifest.json").write_text(json.dumps(describe(image, 0), indent=2) + "\n")
     (out / "runner-mode.json").write_text(json.dumps({"continuous": args.continuous,
-        **({"hoist_frame_fnv": True} if args.hoist_frame_fnv else {}),
+        **({"hoist_frame_fnv": True} if args.hoist_frame_fnv or args.select_frame_fnv else {}),
+        **({"eng1_version": 2} if args.select_frame_fnv else {}),
         "cache_upper": args.cache_upper,
         "engine_cached": args.engine_cached,
         "lower_app_pages": args.lower_app_pages or args.cache_upper,

@@ -118,7 +118,35 @@ def make_handler(shared):
     return Handler
 
 
-def drive(link, wad, epoch, shared, start, frame_digest, stop_after_frames):
+FNV_PERIOD = 32
+FNV_REQUEST = 28
+FNV_INTERVAL = 29
+
+
+def checksum_interval(version, stop_after_frames):
+    if version == VERSION:
+        return 1
+    if version == 2:
+        return 1 if stop_after_frames else FNV_PERIOD
+    raise ValueError("unsupported ENG1 checksum protocol")
+
+
+def verify_frame(frame, current, expected, interval, frame_digest):
+    checked = current == 1 or current % interval == 0
+    if checked:
+        actual = frame_digest(frame)
+        if actual != expected:
+            raise RuntimeError("frame staging checksum changed")
+        if current % 256 == 0 and actual != fnv32(frame):
+            raise RuntimeError("native and Python frame FNV disagree")
+    elif expected != 0:
+        raise RuntimeError("unexpected checksum on unscheduled frame")
+    return checked
+
+
+def drive(link, wad, epoch, shared, start, frame_digest, stop_after_frames, version=VERSION):
+    interval = checksum_interval(version, stop_after_frames)
+    checked_frames = 0
     last_frame = 0
     key_seq = 0
     card_times = []
@@ -148,7 +176,8 @@ def drive(link, wad, epoch, shared, start, frame_digest, stop_after_frames):
         if current != last_frame:
             state = word(link, 3)
             if current != last_frame + 1 or state != FRAME or (
-                    word(link, 0) != MAGIC or word(link, 1) != VERSION or
+                    word(link, 0) != MAGIC or word(link, 1) != version or
+                    (version == 2 and word(link, FNV_INTERVAL) != interval) or
                     word(link, 2) != epoch or word(link, 7) != last_frame or
                     word(link, 8) != STAGE_ADDRESS):
                 raise RuntimeError("frame sequence or identity mismatch")
@@ -157,12 +186,10 @@ def drive(link, wad, epoch, shared, start, frame_digest, stop_after_frames):
             read_end = time.monotonic()
             digest = word(link, 9)
             hash_start = time.monotonic()
-            actual = frame_digest(frame)
+            checked_frames += verify_frame(frame, current, digest, interval, frame_digest)
             hash_end = time.monotonic()
-            if actual != digest or word(link, 6) != current:
-                raise RuntimeError("frame staging checksum changed")
-            if current % 256 == 0 and actual != fnv32(frame):
-                raise RuntimeError("native and Python frame FNV disagree")
+            if word(link, 6) != current:
+                raise RuntimeError("frame sequence changed during capture")
             shared["capture_ms"] = round((hash_end - capture_start) * 1000, 2)
             shared["stage_read_ms"] = round((read_end - capture_start) * 1000, 2)
             shared["control_ms"] = round((hash_start - read_end) * 1000, 2)
@@ -215,7 +242,8 @@ def drive(link, wad, epoch, shared, start, frame_digest, stop_after_frames):
             if returned is not None:
                 if returned != RUN_OK or word(link, 3) != FINISHED:
                     raise RuntimeError(f"Doom RAM1 returned {returned:08x}")
-                result = {"frames": last_frame, "wad_reads": word(link, 11),
+                result = {"frames": last_frame, "checksum_interval": interval,
+                          "checked_frames": checked_frames, "wad_reads": word(link, 11),
                         "return_word": f"0x{returned:08x}",
                         "engine_return": f"0x{word(link, 10):08x}",
                         "fps_last_32_host": shared["fps"],
@@ -262,13 +290,16 @@ def main():
     manifest = json.loads(args.manifest.read_text())
     if manifest != describe(image, manifest["entry_offset"]):
         raise ValueError("RAM1 image/manifest mismatch")
+    version = VERSION
     if args.cache_upper or args.lower_app_pages:
         mode = json.loads((args.image.parent / "runner-mode.json").read_text())
+        version = mode.get("eng1_version", VERSION)
         if (mode.get("cache_upper") is not args.cache_upper or
                 mode.get("engine_cached", False) is not args.engine_cached or
                 mode.get("lower_app_pages") is not True or
                 mode.get("continuous") is not True):
             raise ValueError("cache build mode record mismatch")
+    interval = checksum_interval(version, args.stop_after_frames)
     frame_digest = load_native(args.frame_fnv_lib, fnv32) if args.frame_fnv_lib else fnv32
     token = secrets.token_hex(24)
     html = args.html.read_text().replace("__TOKEN__", token).encode()
@@ -331,12 +362,15 @@ def main():
                     app_link.write_word(160 + index, 0)
                 for index in range(3):
                     app_link.write_word(224 + index, 0)
+                if version == 2:
+                    write(app_link, FNV_INTERVAL, 0)
+                    write(app_link, FNV_REQUEST, interval)
                 write(app_link, 2, epoch)
                 run_sequence = link.start_run()
                 start = time.monotonic()
                 with StopOnFailure(app_link), Wad1(app_link, args.wad, epoch) as wad:
                     result = drive(app_link, wad, epoch, shared, start, frame_digest,
-                                   args.stop_after_frames)
+                                   args.stop_after_frames, version)
                 shared["message"] = f"Doom 2 stopped after {result['frames']} frames"
                 result.update(card=card, epoch=f"0x{epoch:08x}",
                               run_sequence=run_sequence,

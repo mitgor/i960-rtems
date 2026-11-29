@@ -37,6 +37,10 @@ static struct doom_heap heap;
 static struct doom_runtime_checkpoint api;
 static unsigned int epoch, wad_seq, running, frames, key_seen;
 
+#ifdef DOOM_SELECT_FRAME_FNV
+static unsigned int frame_fnv_interval;
+#endif
+
 static void sync(void) { __asm__ volatile("syncf" ::: "memory"); }
 static void invalidate(void) {
 #if !defined(DOOM_CACHE_UPPER) && !defined(DOOM_LOWER_APP_PAGES)
@@ -176,6 +180,10 @@ static int mark(unsigned int stage, unsigned int x, unsigned int y, unsigned int
         return -1;
     }
     frames = z;
+#ifdef DOOM_SELECT_FRAME_FNV
+    unsigned int checked = frame_fnv_interval == 1u || z == 1u || !(z % ENG1_FNV_PERIOD);
+    if (!checked) frame_hash = 0u;
+#endif
 #ifdef DOOM_HOIST_FRAME_FNV
     unsigned int prime = 16777619u, byte_mask = 255u;
     /* GCC 3.3.6 otherwise materializes both constants on every word.
@@ -191,6 +199,12 @@ static int mark(unsigned int stage, unsigned int x, unsigned int y, unsigned int
         volatile unsigned int *to =
             (volatile unsigned int *)(ENG1_STAGE_ADDRESS + i * ENG1_STAGE_STRIDE);
         const volatile unsigned int *from = (const volatile unsigned int *)(x + i * 4096u);
+#ifdef DOOM_SELECT_FRAME_FNV
+        if (!checked) {
+            for (j = 0u; j < 1024u; ++j) to[j] = from[j];
+            continue;
+        }
+#endif
         for (j = 0u; j < 1024u; ++j) {
             unsigned int value = from[j];
             to[j] = value;
@@ -273,6 +287,11 @@ unsigned int accele160_doom2_main(void) {
     __asm__ volatile("mov sp,%0" : "=r"(sp));
     eng[ENG1_W_STACK_SP] = sp;
     eng[ENG1_W_ENGINE_RESULT_ADDRESS] = ENGINE_RESULT;
+#ifdef DOOM_SELECT_FRAME_FNV
+    frame_fnv_interval = eng[ENG1_W_FNV_REQUEST];
+    if (frame_fnv_interval != 1u && frame_fnv_interval != ENG1_FNV_PERIOD) return RUN_FAIL;
+    eng[ENG1_W_FNV_INTERVAL] = frame_fnv_interval;
+#endif
     eng[ENG1_W_VERSION] = ENG1_VERSION;
     eng[ENG1_W_STATE] = ENG1_READY;
     sync(); eng[ENG1_W_MAGIC] = ENG1_MAGIC; sync();
