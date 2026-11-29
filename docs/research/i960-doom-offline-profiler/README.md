@@ -44,9 +44,9 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
-   With every prototype and flag together (v35, section 6.11) a frame has 49% fewer
-   stores, 45% fewer calls, 18% fewer instructions and 17% fewer loads, with frames
-   identical to host-native on all three walks. The model gives 32.9–37.7 ms against
+   With every prototype and flag together (v37, section 6.11) a frame has 49% fewer
+   stores, 45% fewer calls, 23% fewer instructions and 17% fewer loads, with frames
+   identical to host-native on all three walks. The model gives 32.4–37.3 ms against
    40.1–49.5 ms. Read misses fall only 4%, and they are the largest single cost.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
@@ -150,7 +150,7 @@ Options are environment variables read by `game/doom/build.py`:
 | --- | --- |
 | `DOOM_BASE_OPT`, `DOOM_HOT_OPT`, `DOOM_PS_OPT`, `DOOM_MFLAGS`, `DOOM_DEFS` | Optimization level for the engine, for the hot files, for `r_point_side.c`; extra `-m` flags; extra `-D` flags. |
 | `DOOM_DEFS=-DDOOM_COLUMN_PAIR` | Paired 16-bit column stores (section 6.6). |
-| `DOOM_DEFS=-DDOOM_SPAN_ALIGN` | Span alignment (section 6.11). |
+| `DOOM_DEFS=-DDOOM_SPAN_ALIGN -DDOOM_SPAN_LOWLOOP` | Span alignment and the dedicated low-detail span loop (section 6.11). |
 | `DOOM_COLUMN_REGARGS=1` with `-DDOOM_COLUMN_REGARGS` | Column arguments in registers (section 6.7). |
 | `DOOM_SEGLOOP_LOCALS=1` | Wall-loop locals (section 6.7). |
 | `DOOM_DIRECT_ARGS=1` (needs the two above) | Wall and span parameters as arguments (section 6.11). |
@@ -246,7 +246,7 @@ automap. The host-native run produces 1,249 distinct frames
 | --- | ---: |
 | Stock compiler | 634 |
 | Patched compiler, current flags | 2,000 |
-| Patched compiler, all prototypes and the `bal` rewrite (v33 and v35) | 2,000 |
+| Patched compiler, all prototypes and the `bal` rewrite (v33, v35 and v37) | 2,000 |
 
 ### 3.3 High detail
 
@@ -714,7 +714,7 @@ the compiler document.
 
 ### 6.11 More store and call reductions
 
-Six further prototypes, each with identical frames on the walks
+Seven further prototypes, each with identical frames on the walks
 ([`results/store-and-call-reduction.json`](results/store-and-call-reduction.json)):
 
 **Span alignment** ([`tools/span-align.patch`](tools/span-align.patch)). In low detail a
@@ -754,23 +754,31 @@ prototype calls direct-argument versions instead; every other column and span fu
 keeps the global protocol. This removes 6,700 loads, 7,100 stores and 1,600 read
 misses per frame.
 
-**Everything together** (v35): the compiler with all three fixes, unrolling, `-O2`
-everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
-register-passed column arguments, wall-loop locals, direct wall and span arguments,
-inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
-[`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable image.
+**Dedicated low-detail span loop** (`-DDOOM_SPAN_LOWLOOP`, in
+[`tools/span-align.patch`](tools/span-align.patch)). The compiled span loop tests the
+detail mode and the destination alignment for every pixel pair and packs the two
+pixels with six instructions. A separate loop for the aligned low-detail case drops
+both tests and packs with four. `doom_span` falls from about 194,000 to 157,000
+instructions per frame. It passes `render/test_span.c` under sanitizers.
 
-| Per frame (walk) | Baseline (v1) | Everything (v35) | Change |
+**Everything together** (v37): the compiler with all three fixes, unrolling, `-O2`
+everywhere, fast memory, paired column stores, span alignment and the low-detail span
+loop, aligned visplanes, register-passed column arguments, wall-loop locals, direct
+wall and span arguments, inline `FixedMul`, the status-bar change, and the `bal`
+rewrite applied by [`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable
+image.
+
+| Per frame (walk) | Baseline (v1) | Everything (v37) | Change |
 | --- | ---: | ---: | ---: |
-| Instructions | 848,277 | 693,391 | −18% |
+| Instructions | 848,277 | 656,723 | −23% |
 | Loads | 170,844 | 141,806 | −17% |
 | Stores | 94,209 | 48,455 | −49% |
 | Byte and 16-bit stores | 56,061 | 18,520 | −67% |
 | Calls | 11,478 | 6,368 | −45% |
 | Taken branches | 76,589 | 46,133 | −40% |
-| Read misses | 46,495 | 44,417 | −4% |
-| Model, walk | 40.1–49.5 ms | 32.9–37.7 ms | −18% to −24% |
-| Model, static start view | 50.3–62.2 ms | 41.1–47.0 ms | −18% to −24% |
+| Read misses | 46,495 | 44,642 | −4% |
+| Model, walk | 40.1–49.5 ms | 32.4–37.3 ms | −19% to −25% |
+| Model, static start view | 50.3–62.2 ms | 40.7–46.6 ms | −19% to −25% |
 
 - Frames are identical to host-native on all three walks (168, 400 and 2,000 frames).
 - The host-native engine built with the same source prototypes also renders the same

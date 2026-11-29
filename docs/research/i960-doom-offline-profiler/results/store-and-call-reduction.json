@@ -118,13 +118,42 @@
     32.9,
     37.7
    ]
+  },
+  {
+   "variant": "v36-all-lowloop",
+   "insns": 657313,
+   "loads": 141806,
+   "stores": 48455,
+   "sub_word_stores": 18520,
+   "calls": 6958,
+   "taken_branches": 46133,
+   "read_misses": 44642,
+   "est_ms": [
+    32.4,
+    37.3
+   ]
+  },
+  {
+   "variant": "v37-all-lowloop-bal",
+   "insns": 656723,
+   "loads": 141806,
+   "stores": 48455,
+   "sub_word_stores": 18520,
+   "calls": 6368,
+   "taken_branches": 46133,
+   "read_misses": 44642,
+   "est_ms": [
+    32.4,
+    37.3
+   ]
   }
  ],
  "walk2_identical_to_host": {
   "v33-all-bal": 400,
   "v31-stnum-skip": 400,
   "v30-all-bal": 400,
-  "v35-all-args-bal": 400
+  "v35-all-args-bal": 400,
+  "v37-all-lowloop-bal": 400
  },
  "static_view": {
   "static-v1": {
@@ -198,10 +227,35 @@
      6.3
     ]
    }
+  },
+  "static-v37": {
+   "est_ms": [
+    40.6880595,
+    46.6275945
+   ],
+   "phases": {
+    "other": [
+     4.8,
+     5.7
+    ],
+    "bsp_walls": [
+     18.5,
+     21.9
+    ],
+    "planes": [
+     11.8,
+     12.8
+    ],
+    "masked": [
+     5.6,
+     6.3
+    ]
+   }
   }
  },
  "walk3_identical_to_host": {
   "v33-all-bal": 2000,
-  "v35-all-args-bal": 2000
+  "v35-all-args-bal": 2000,
+  "v37-all-lowloop-bal": 2000
  }
 }
