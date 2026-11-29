@@ -1,0 +1,28 @@
+--- a/toolchain.sh
++++ b/toolchain-patched.sh
+@@ -3,12 +3,18 @@
+ # binutils 2.27 (last gas with i960, ELF only) + gcc 3.3.6 (last gcc with i960, COFF target
+ # driven through the ELF as/ld). Use: i960-coff-gcc -mrp -O2 ...; i960-elf-{as,ld,objcopy,objdump}.
+ set -e
+-P=$HOME/i960/tools; S=$HOME/i960/src
++# Patched build: installs beside the accepted toolchain instead of replacing it.
++P=${I960_PREFIX:-$HOME/i960/tools-patched}; S=${I960_SRC:-$HOME/i960/src-patched}
++REPO=$(cd "$(dirname "$0")" && pwd)
+ sudo apt-get install -y build-essential bison flex texinfo wget pciutils
+ mkdir -p $S && cd $S
+ wget -nc https://ftp.gnu.org/gnu/binutils/binutils-2.27.tar.bz2
+ wget -nc https://ftp.gnu.org/gnu/gcc/gcc-3.3.6/gcc-core-3.3.6.tar.bz2
+ tar xjf binutils-2.27.tar.bz2; tar xjf gcc-core-3.3.6.tar.bz2
++# i960 backend fixes; see docs/research/gcc-i960-cc-clobber/README.md
++for p in cc-clobber host64-literal leafproc-return; do
++  patch -d gcc-3.3.6 -p1 < $REPO/docs/research/gcc-i960-cc-clobber/gcc-3.3.6-i960-$p.patch
++done
+ 
+ rm -rf b-bu && mkdir b-bu && cd b-bu
+ ../binutils-2.27/configure --target=i960-elf --prefix=$P --enable-obsolete \
+@@ -26,4 +32,4 @@
+   --enable-languages=c --disable-nls --without-headers --with-newlib \
+   --disable-shared --disable-threads --enable-obsolete
+ make -j$(nproc) MAKEINFO=true all-gcc && make MAKEINFO=true install-gcc
+-grep -q i960/tools/bin ~/.bashrc || echo 'export PATH=$HOME/i960/tools/bin:$PATH' >> ~/.bashrc
++echo "Patched toolchain installed in $P; pass --cross $P/bin/i960-coff- to the builders."

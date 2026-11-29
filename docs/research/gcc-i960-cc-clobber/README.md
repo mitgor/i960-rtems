@@ -47,6 +47,11 @@ a leaf procedure is reachable.
   464 pass before the fix, 629 after.
 - Doom built with it renders the same frames as host-native on both walks, with and
   without a load-time `callx`-to-`bal` rewrite.
+- The three patches apply in order (condition code, 64-bit literal, leaf return) to a
+  pristine GCC 3.3.6 and give exactly the tested sources.
+  [`toolchain-patched.sh.diff`](toolchain-patched.sh.diff) is a proposed variant of
+  `toolchain.sh` that applies them and installs into a separate prefix; it has not
+  been run end to end, and `toolchain.sh` is unchanged.
 - Six recommended flag sets show no new failure; see
   [`results/torture-leaf-fix-and-flags.json`](results/torture-leaf-fix-and-flags.json).
 
