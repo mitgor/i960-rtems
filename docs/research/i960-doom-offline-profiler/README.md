@@ -99,6 +99,7 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/i960fast.py`](tools/i960fast.py) | i960 interpreter tuned for PyPy (about 20 million instructions per second). Per-address execution counters, data-cache and instruction-cache models, register-cache model, call watchpoints. Same instruction semantics as `i960mini.py`. |
 | [`tools/doomrun.py`](tools/doomrun.py) | Loads the image, provides the runtime API, runs the key script, and writes a JSON profile: per function, per render phase, per data symbol. |
 | [`tools/variant.sh`](tools/variant.sh) | Builds one engine and platform variant and profiles it. |
+| [`tools/all-prototypes.patch`](tools/all-prototypes.patch) | All builder and source prototypes in one patch (section 2.4). |
 | [`tools/build-flag-overrides.patch`](tools/build-flag-overrides.patch) | Makes the two builders read optimization flags from environment variables. Applied only to a scratch copy. |
 | [`tools/compare.py`](tools/compare.py) | Compares variants against a reference: frame equality and per-frame metrics. |
 | [`tools/native_dump.py`](tools/native_dump.py) | Runs the host32 build of the same engine with the same key script and dumps its frames. Derived from `play/test_native.py`. |
@@ -136,7 +137,31 @@ python3 compare.py var/v1-patched2.json var/v*.json
 Both builders call `i960-elf-size` from a fixed path or from the toolchain's `bin`
 directory. A symlink to the binutils `size` is enough.
 
-### 2.4 Validation
+### 2.4 Applying the prototypes
+
+[`tools/all-prototypes.patch`](tools/all-prototypes.patch) is every source and builder
+change in one patch against `game/doom` (seven files, 201 lines). It applies to a clean
+checkout with `patch -p1`. With no option set, the patched builders produce
+byte-identical `.text` and `.data` to the unmodified builders, so it is opt-in.
+Options are environment variables read by `game/doom/build.py`:
+
+| Variable | Effect |
+| --- | --- |
+| `DOOM_BASE_OPT`, `DOOM_HOT_OPT`, `DOOM_PS_OPT`, `DOOM_MFLAGS`, `DOOM_DEFS` | Optimization level for the engine, for the hot files, for `r_point_side.c`; extra `-m` flags; extra `-D` flags. |
+| `DOOM_DEFS=-DDOOM_COLUMN_PAIR` | Paired 16-bit column stores (section 6.6). |
+| `DOOM_DEFS=-DDOOM_SPAN_ALIGN` | Span alignment (section 6.11). |
+| `DOOM_COLUMN_REGARGS=1` with `-DDOOM_COLUMN_REGARGS` | Column arguments in registers (section 6.7). |
+| `DOOM_SEGLOOP_LOCALS=1` | Wall-loop locals (section 6.7). |
+| `DOOM_INLINE_FIXEDMUL=1` | Inline `FixedMul` (section 6.11). |
+| `DOOM_VISPLANE_ALIGN=1` | Word-aligned visplane arrays (section 6.11). |
+| `DOOM_STNUM_SKIP=1` | Status-bar numbers redrawn only on change (section 6.11). |
+| `DOOM_PGO=gen` / `use` | Profile-guided two-pass build (section 6.8). |
+| `PLAT_OPT` (platform builder) | Optimization level for the platform and private newlib. |
+
+The patch is a research vehicle. A real integration would turn these into builder
+options and add them to the build record and admission hashes.
+
+### 2.5 Validation
 
 - The interpreter's instruction semantics passed 629 of 694 GCC torture tests earlier.
 - The rendered frame is a correct Freedoom E1M1 view
@@ -207,7 +232,20 @@ So three objects matter, and they are the ones the static scan flagged:
 Consequence: a card built with the stock compiler cannot be expected to track a native
 reference once gameplay involves collisions and line-of-sight tests.
 
-### 3.2 High detail
+### 3.2 A 2,000-frame random play-through
+
+[`tools/keys3.txt`](tools/keys3.txt) is a seeded random script of 596 key events:
+moving, turning, strafing, firing, using doors, changing weapons and toggling the
+automap. The host-native run produces 1,249 distinct frames
+([`results/walk3-results.json`](results/walk3-results.json)).
+
+| Build | Frames identical to host-native (of 2,000) |
+| --- | ---: |
+| Stock compiler | 634 |
+| Patched compiler, current flags | 2,000 |
+| Patched compiler, all prototypes and the `bal` rewrite (v33) | 2,000 |
+
+### 3.3 High detail
 
 The same comparison with the platform built without `--low-detail`
 ([`results/high-detail.json`](results/high-detail.json)), 168 frames of the first walk:
@@ -813,8 +851,8 @@ cache and from search results for the instruction cache.
   ([`results/cache-model-sensitivity.json`](results/cache-model-sensitivity.json)).
 - **The WAD is not the pinned file.** Absolute counts will differ slightly with the
   pinned WAD.
-- **Two workloads, one level.** A 160-frame walk for the counts and a 400-frame walk with
-  firing for frame equality, both in E1M1. Identical frames across variants do not prove
+- **Three workloads, one level.** A 160-frame walk for the counts, and a 400-frame walk
+  with firing and a 2,000-frame random play-through for frame equality, all in E1M1. Identical frames across variants do not prove
   the variants are correct elsewhere.
 - **The interpreter keeps register frames in a host list**, so `longjmp` across frames
   would fail. The run stops before the engine exits, so this path is not exercised.
