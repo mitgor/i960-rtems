@@ -24,6 +24,12 @@ p.add_argument('--bal-rewrite', action='store_true', help='rewrite callx to leaf
 p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
 p.add_argument('--multi-valid', action='store_true', help='ldl/ldt/ldq validate all the words they read in the data cache')
+p.add_argument('--jx', action='store_true', help='data cache as the Jx manual describes it: ldl/ldt/ldq validate every word, word stores allocate (write-allocate)')
+p.add_argument('--sdram', action='store_true', help='count SDRAM page misses: one open 1 KiB page per 4 MiB leaf (RM/RN/RS memory controller, 32-bit data bus)')
+p.add_argument('--sdram-offset', type=lambda x: int(x, 0), default=0x100000, help='address that maps to the start of a leaf')
+p.add_argument('--sdram-leaf', type=int, default=22)
+p.add_argument('--sdram-layout', default='', help='leaf per category instead of by address, e.g. code=0,static=0,stack=0,heap=0,screen=1,slot=1 (set at the first frame)')
+p.add_argument('--poke', default='', help='preset 32-bit words before the run, ADDR=VALUE,... (to stand in for device registers)')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
 p.add_argument('--phase-functions', action='store_true', help='attribute instruction and miss counts to functions separately per render phase (slower)')
 p.add_argument('--trailers', default=None, help='write the 512-byte frame trailer (offset 65024) of every frame to this JSON file')
@@ -33,7 +39,7 @@ p.add_argument('--pin', default=None, help='file listing data symbols modelled a
 p.add_argument('--dcache-lines', type=int, default=256); p.add_argument('--icache-sets', type=int, default=512)
 a = p.parse_args()
 
-TEXT = 0x100000; MEM = 48 << 20; HEAP = 0x1000000; STACK = 0x0f00000
+VBSYM = '_I_VideoBuffer'; TEXT = 0x100000; MEM = 48 << 20; HEAP = 0x1000000; STACK = 0x0f00000
 elf = a.out + '.elf'
 subprocess.run([a.ld, '-Ttext=0x%x' % TEXT, '-e', '_doom_engine_entry', '-o', elf, a.image], check=True)
 d = open(elf, 'rb').read()
@@ -80,7 +86,7 @@ def h_one(c): ret(c, 1)
 def h_zero(c): ret(c, 0)
 def h_wait(c): state['ms'] += c.r[16]; ret(c, 0)
 def snapshot(c):
-    return dict(stores_sub=c.stores_sub, stores_far=c.stores_far, taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
+    return dict(pg_rd=c.pg_rd, pg_wr=c.pg_wr, pg_if=c.pg_if, bus_rd=c.bus_rd, bus_wr=c.bus_wr, bus_if=c.bus_if, stores_sub=c.stores_sub, stores_far=c.stores_far, taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
                 dmiss_wr=c.dmiss_wr, rc_spill=c.rc_spill, rc_fill=c.rc_fill)
 def h_mark(c):
     stage = c.r[16]
@@ -91,6 +97,24 @@ def h_mark(c):
         return
     if stage == 100:
         state['frames'] += 1; f = state['frames']; frame = c.r[17]
+        if a.sdram_layout.startswith('card') and f == 1:
+            # AcceleRAID arena packing: image at c0810000, the engine's allocations after a 900,000-byte engine block, stack in the kernel's leaf
+            for q in range(TEXT >> 10, HEAP >> 10): c.sd_tab[q] = (0xc0810000 + (q << 10) - TEXT) >> 22
+            for q in range((STACK - (1 << 20)) >> 10, HEAP >> 10): c.sd_tab[q] = 0xc0700000 >> 22
+            for q in range(HEAP >> 10, MEM >> 10): c.sd_tab[q] = (0xc08ec000 + (q << 10) - HEAP) >> 22
+            vb = c.rd32(sym[VBSYM]); state['layout_note'] = dict(screen_card_addr=hex(0xc08ec000 + vb - HEAP), slot_card_addr=hex(0xc08ec000 + frame - HEAP))
+            if a.sdram_layout == 'card-screen':
+                other = 0xc0c00000 >> 22 if c.sd_tab[vb >> 10] == 0xc0800000 >> 22 else 0xc0800000 >> 22
+                for q in range(vb >> 10, (vb + 64000 + 1023) >> 10): c.sd_tab[q] = other
+            c.sd_open.clear()
+        elif a.sdram_layout and '=' in a.sdram_layout and f <= 2:
+            lay = dict((k, int(v)) for k, v in (x.split('=') for x in a.sdram_layout.split(',')))
+            def setp(lo, hi, leaf):
+                for q in range(lo >> 10, (hi + 1023) >> 10): c.sd_tab[q] = leaf
+            if f == 1:
+                setp(TEXT, tend, lay['code']); setp(tend, STACK - (1 << 20), lay['static']); setp(STACK - (1 << 20), HEAP, lay['stack']); setp(HEAP, MEM, lay['heap'])
+                vb = c.rd32(sym[VBSYM]); setp(vb & ~1023, vb + 64000, lay['screen']); c.sd_open.clear()
+            setp(frame & ~1023, frame + 65536, lay['slot'])
         h = hashlib.sha256(bytes(c.mem[frame:frame + 64000])).hexdigest()[:16]
         state['per_frame'].append(dict(frame=f, steps=c.steps - state['last_steps'], hash=h)); state['last_steps'] = c.steps
         if a.trailers: state.setdefault('trailers', []).append([cpu.rd32(frame + 65024 + 4 * q) for q in range(24)])
@@ -107,7 +131,7 @@ def h_mark(c):
 
 PH = ['other', 'bsp_walls', 'planes', 'masked']
 phase = dict(cur=0, last=None, acc=[dict() for _ in PH])
-def pstate(c): return dict(sub=c.stores_sub, far=c.stores_far, steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
+def pstate(c): return dict(pg_rd=c.pg_rd, pg_wr=c.pg_wr, pg_if=c.pg_if, sub=c.stores_sub, far=c.stores_far, steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
 def switch(c, new):
     now = pstate(c)
     if a.phase_functions and state['base'] is not None:
@@ -155,8 +179,10 @@ owned = [0x3252444f, 0x00020001, 144, 15, H(4), H(5), H(6), 0]
 chk = [H(7), 0, 0, 0]
 for i, v in enumerate(io + owned + chk): cpu.wr32(API + 4 * i, v)
 cpu.dc_lines = a.dcache_lines; cpu.ic_sets = a.icache_sets
-cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid; cpu.multi_valid = a.multi_valid
+cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid; cpu.multi_valid = a.multi_valid or a.jx; cpu.store_alloc = a.jx; cpu.sdram = a.sdram; cpu.sd_tab = [max(0, (i << 10) - a.sdram_offset) >> a.sdram_leaf for i in range(MEM >> 10)]
 cpu.mmio = lambda addr: 0
+for item in filter(None, a.poke.split(',')):
+    pa, pv = (int(x, 0) for x in item.split('=')); cpu.mem[pa:pa + 4] = pv.to_bytes(4, 'little')
 if a.warm == 0:
     state['base'] = snapshot(cpu); state['base_depth'] = 0; cpu.cache = a.cache; phase['last'] = pstate(cpu)
 cpu.r[16] = API; cpu.r[1] = STACK; cpu.r[31] = STACK - 64
@@ -240,8 +266,8 @@ nfr = max(1, state['frames'] - a.warm)
 out = dict(status=status, frames=state['frames'], warm=a.warm, window_frames=nfr, total_steps=cpu.steps, window=win,
            per_frame_window={k: v / nfr for k, v in win.items()}, max_depth=cpu.maxdepth,
            startup_steps=state['per_frame'][0]['steps'] if state['per_frame'] else None,
-           wad_reads=state['reads'], wad_bytes=state['read_bytes'], guest_heap=state['heap'] - HEAP, allocs=len(state['allocs']),
-           cache_model=dict(enabled=a.cache, line_fill=a.line_fill, store_valid=a.store_valid, multi_valid=a.multi_valid, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
+           layout_note=state.get('layout_note'), wad_reads=state['reads'], wad_bytes=state['read_bytes'], guest_heap=state['heap'] - HEAP, allocs=len(state['allocs']),
+           cache_model=dict(enabled=a.cache, line_fill=a.line_fill, store_valid=a.store_valid, multi_valid=a.multi_valid or a.jx, store_alloc=a.jx, sdram=a.sdram, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
            per_frame=state['per_frame'], functions=res[:120], host_seconds=time.time() - state['t0'],
            image_sha256=hashlib.sha256(open(a.image, 'rb').read()).hexdigest(), wad_sha256=hashlib.sha256(wad).hexdigest())
 # attribute data-cache read misses to data symbols and regions

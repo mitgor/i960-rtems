@@ -1,0 +1,228 @@
+{
+ "model": "Jx data cache per manual 272483-002 section 4.5 (natural fill, per-word valid, multi-word loads validate all words, word stores allocate); SDRAM rows of 1 KiB, one open per leaf (273158 section 13.3.4, 32-bit data bus)",
+ "walk": "168 frames, pinned WAD",
+ "layouts": {
+  "v1": {
+   "L1": {
+    "layout": "everything in one leaf",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 36548,
+    "row_change_writes": 41279,
+    "row_change_fetches": 3231,
+    "row_changes": 81058,
+    "note": null
+   },
+   "L2": {
+    "layout": "image and stack in one leaf, all heap in another",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 34945,
+    "row_change_writes": 40283,
+    "row_change_fetches": 2606,
+    "row_changes": 77835,
+    "note": null
+   },
+   "L3": {
+    "layout": "screen buffer and frame slots in their own leaf",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 28212,
+    "row_change_writes": 31391,
+    "row_change_fetches": 3009,
+    "row_changes": 62613,
+    "note": null
+   },
+   "L4": {
+    "layout": "code | static+stack+screen+slots (heap with code)",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 27178,
+    "row_change_writes": 31164,
+    "row_change_fetches": 1876,
+    "row_changes": 60218,
+    "note": null
+   },
+   "L5": {
+    "layout": "four leaves: code | static+stack | heap | screen+slots",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 25760,
+    "row_change_writes": 30412,
+    "row_change_fetches": 1396,
+    "row_changes": 57568,
+    "note": null
+   },
+   "L6": {
+    "layout": "code+screen+slots | static+stack+heap",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 27548,
+    "row_change_writes": 31615,
+    "row_change_fetches": 1660,
+    "row_changes": 60823,
+    "note": null
+   },
+   "card": {
+    "layout": "card-like packing (image at c0810000, allocations after a 900,000-byte engine block, leaves of 4 MiB)",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 25861,
+    "row_change_writes": 29421,
+    "row_change_fetches": 2802,
+    "row_changes": 58084,
+    "note": {
+     "screen_card_addr": "0xc0d060a0",
+     "slot_card_addr": "0xbfa94080"
+    }
+   },
+   "cards": {
+    "layout": "card-like packing with the screen buffer moved to the other leaf",
+    "bus_reads": 45065,
+    "bus_writes": 94209,
+    "bus_fetches": 6562,
+    "row_change_reads": 28929,
+    "row_change_writes": 34348,
+    "row_change_fetches": 2998,
+    "row_changes": 66274,
+    "note": {
+     "screen_card_addr": "0xc0d060a0",
+     "slot_card_addr": "0xbfa94080"
+    }
+   }
+  },
+  "v40": {
+   "L1": {
+    "layout": "everything in one leaf",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 32315,
+    "row_change_writes": 27439,
+    "row_change_fetches": 1966,
+    "row_changes": 61720,
+    "note": null
+   },
+   "L2": {
+    "layout": "image and stack in one leaf, all heap in another",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 30824,
+    "row_change_writes": 26349,
+    "row_change_fetches": 1755,
+    "row_changes": 58928,
+    "note": null
+   },
+   "L3": {
+    "layout": "screen buffer and frame slots in their own leaf",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 25325,
+    "row_change_writes": 17939,
+    "row_change_fetches": 1925,
+    "row_changes": 45189,
+    "note": null
+   },
+   "L4": {
+    "layout": "code | static+stack+screen+slots (heap with code)",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 24317,
+    "row_change_writes": 17725,
+    "row_change_fetches": 1260,
+    "row_changes": 43302,
+    "note": null
+   },
+   "L5": {
+    "layout": "four leaves: code | static+stack | heap | screen+slots",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 23265,
+    "row_change_writes": 16838,
+    "row_change_fetches": 993,
+    "row_changes": 41096,
+    "note": null
+   },
+   "L6": {
+    "layout": "code+screen+slots | static+stack+heap",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 24945,
+    "row_change_writes": 18058,
+    "row_change_fetches": 1048,
+    "row_changes": 44051,
+    "note": null
+   },
+   "card": {
+    "layout": "card-like packing (image at c0810000, allocations after a 900,000-byte engine block, leaves of 4 MiB)",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 26560,
+    "row_change_writes": 20020,
+    "row_change_fetches": 1894,
+    "row_changes": 48475,
+    "note": {
+     "screen_card_addr": "0xc0d060a0",
+     "slot_card_addr": "0xbfa98950"
+    }
+   },
+   "cards": {
+    "layout": "card-like packing with the screen buffer moved to the other leaf",
+    "bus_reads": 40829,
+    "bus_writes": 44455,
+    "bus_fetches": 3172,
+    "row_change_reads": 24826,
+    "row_change_writes": 20117,
+    "row_change_fetches": 1905,
+    "row_changes": 46847,
+    "note": {
+     "screen_card_addr": "0xc0d060a0",
+     "slot_card_addr": "0xbfa98950"
+    }
+   }
+  }
+ },
+ "cache_per_manual": {
+  "v1": {
+   "read_miss": 45065,
+   "loads": 170844,
+   "stores": 94209,
+   "sub_word_stores": 56061,
+   "instr": 848277
+  },
+  "v37": {
+   "read_miss": 45045,
+   "loads": 141806,
+   "stores": 48455,
+   "sub_word_stores": 18520,
+   "instr": 656723
+  },
+  "v40": {
+   "read_miss": 40829,
+   "loads": 137806,
+   "stores": 44455,
+   "sub_word_stores": 18520,
+   "instr": 648720
+  },
+  "v40 + column prefetch": {
+   "read_miss": 37434,
+   "loads": 139464,
+   "stores": 44455,
+   "sub_word_stores": 18520,
+   "instr": 660302
+  }
+ }
+}

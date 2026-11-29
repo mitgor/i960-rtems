@@ -51,6 +51,9 @@ class CPU:
         self.loads = 0
         self.stores_far = 0
         self.stores_sub = 0
+        self.store_alloc = False           # Jx write-allocate: a word or multi-word store that misses takes the line
+        self.sdram = False; self.sd_tab = None; self.sd_open = {}   # sd_tab: leaf id per 1 KiB page (1 KiB pages: 32-bit data bus)
+        self.pg_rd = 0; self.pg_wr = 0; self.pg_if = 0; self.bus_rd = 0; self.bus_wr = 0; self.bus_if = 0
         self.last_store_line = 0
         self.taken = 0
         self.nottaken = 0
@@ -85,7 +88,7 @@ class CPU:
         cc = self.cc; ip = entry; steps = self.steps; limit = steps + max_steps
         cache = self.cache; dtag = self.dtag; dmask = self.dc_lines - 1; dmiss = self.dmiss
         itag0 = self.itag0; itag1 = self.itag1; ilru = self.ilru; imask = self.ic_sets - 1; lastiline = -1
-        rc_n = self.rc_n; dval = self.dval; word_valid = self.word_valid; store_valid = self.store_valid; multi_valid = self.multi_valid; watch = self.watch; dline = self.dline; pinned = self.pinned
+        rc_n = self.rc_n; dval = self.dval; word_valid = self.word_valid; store_valid = self.store_valid; multi_valid = self.multi_valid; store_alloc = self.store_alloc; sdram = self.sdram; sd_tab = self.sd_tab; sd_open = self.sd_open; watch = self.watch; dline = self.dline; pinned = self.pinned
         try:
             while True:
                 if ip >= hook_base:
@@ -116,6 +119,9 @@ class CPU:
                         elif itag1[s] == il: ilru[s] = 0
                         else:
                             self.imiss += 1
+                            if sdram:
+                                self.bus_if += 1; pg = ip >> 10; lf = sd_tab[pg]
+                                if sd_open.get(lf) != pg: sd_open[lf] = pg; self.pg_if += 1
                             if ilru[s]: itag1[s] = il; ilru[s] = 0
                             else: itag0[s] = il; ilru[s] = 1
                 op = w >> 24
@@ -183,15 +189,28 @@ class CPU:
                                 else: self.loads += 1; self.pin_loads += 1
                             elif op & 2:
                                 self.stores += 1
-                                if dtag[s] != dl: self.dmiss_wr += 1
+                                if sdram:
+                                    self.bus_wr += 1; pg = addr >> 10; lf = sd_tab[pg]
+                                    if sd_open.get(lf) != pg: sd_open[lf] = pg; self.pg_wr += 1
+                                if store_alloc and (op == 0x92 or op >= 0x98):
+                                    if op != 0x92: wb = (3 if op == 0x9a else (7 if op == 0xa2 else 15)) << ((addr >> 2) & 3) & 15
+                                    if dtag[s] != dl: self.dmiss_wr += 1; dtag[s] = dl; dval[s] = wb
+                                    else: dval[s] |= wb
+                                elif dtag[s] != dl: self.dmiss_wr += 1
                                 elif store_valid: dval[s] |= wb
                             else:
                                 self.loads += 1
                                 if multi_valid and op >= 0x98: wb = (3 if op == 0x98 else (7 if op == 0xa0 else 15)) << ((addr >> 2) & 3) & 15
                                 if dtag[s] != dl:
                                     self.dmiss_line += 1; self.dmiss_rd += 1; dtag[s] = dl; dval[s] = wb if word_valid else 15; dmiss[ci] += 1; dline[dl] += 1
+                                    if sdram:
+                                        self.bus_rd += 1; pg = addr >> 10; lf = sd_tab[pg]
+                                        if sd_open.get(lf) != pg: sd_open[lf] = pg; self.pg_rd += 1
                                 elif dval[s] & wb != wb:
                                     self.dmiss_rd += 1; dval[s] |= wb; dmiss[ci] += 1; dline[dl] += 1
+                                    if sdram:
+                                        self.bus_rd += 1; pg = addr >> 10; lf = sd_tab[pg]
+                                        if sd_open.get(lf) != pg: sd_open[lf] = pg; self.pg_rd += 1
                         if op == 0x90:
                             r[reg] = mem[addr] | (mem[addr + 1] << 8) | (mem[addr + 2] << 16) | (mem[addr + 3] << 24)
                         elif op == 0x92:

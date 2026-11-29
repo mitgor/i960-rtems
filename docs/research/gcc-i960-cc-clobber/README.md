@@ -49,7 +49,7 @@ a leaf procedure is reachable.
   without a load-time `callx`-to-`bal` rewrite.
 - The three patches apply in order (condition code, 64-bit literal, leaf return) to a
   pristine GCC 3.3.6 and give exactly the tested sources.
-  [`toolchain-patched.sh.diff`](toolchain-patched.sh.diff) is a proposed variant of
+  [`toolchain-patched.sh.diff`](toolchain-patched.sh.diff) (later run end to end offline: download, three patches, build and install, exit 0; see the profiler's `results/card-session-images.json`) is a proposed variant of
   `toolchain.sh` that applies them and installs into a separate prefix; it has not
   been run end to end, and `toolchain.sh` is unchanged.
 - Six recommended flag sets show no new failure; see

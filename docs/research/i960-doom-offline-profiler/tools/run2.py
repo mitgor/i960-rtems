@@ -7,7 +7,7 @@ elf, nm = sys.argv[2], sys.argv[3]
 d = open(elf, 'rb').read(); phoff, = struct.unpack_from('<I', d, 28); phentsize, phnum = struct.unpack_from('<HH', d, 42)
 sym = {l.split()[2]: int(l.split()[0], 16) for l in subprocess.check_output([nm, elf], universal_newlines=True).splitlines() if len(l.split()) == 3}
 rows = []
-for kind in range(31):
+for kind in range(34):
     c = CPU(4 << 20, 0x100000, 0x2000)
     for i in range(phnum):
         t, off, va, pa, fsz, msz = struct.unpack_from('<6I', d, phoff + i * phentsize)

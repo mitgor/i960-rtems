@@ -17,6 +17,7 @@
  * aligned address, so `buf` must be 16-byte aligned.
  * Cases 26-28 show whether ldq/ldl validate all their words in the data cache (if so, one
  * ldq can stand in for four word misses). Cases 29-30 time a four-word against a one-word copy.
+ * Cases 31-33 measure the cost of changing SDRAM row (page) within one leaf.
  * Expected instruction counts per case are in calib2-counts.json (from the interpreter).
  */
 #ifndef I960_CALIB2_H
@@ -25,7 +26,7 @@
 #define C2_STEPS 1048576u   /* iterations per case; use 4194304u on a card with a 10 ms clock */
 #endif
 #define C2_BYTES 131072u
-#define C2_CASES 31u
+#define C2_CASES 34u
 #ifdef __i960__
 #define C2_LOOP(body) __asm__ volatile( \
     "mov 0,r4\n mov %1,r5\n mov 0,r6\n mov 0,r7\n mov %2,r14\n lda 255,r12\n lda 65535,r13\n" \
@@ -71,6 +72,14 @@ static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps)
     /* 29-30: copy from the lower to the upper 64 KiB with four-word and with single-word accesses. */
     case 29: C2_LOOP("ldq (r5)[r6*1],r8\n lda 0x10000(r5),r10\n stq r8,(r10)[r6*1]\n lda 16(r6),r6\n and r6,r13,r6"); break;
     case 30: C2_LOOP("ld (r5)[r6*1],r8\n lda 0x10000(r5),r10\n st r8,(r10)[r6*1]\n lda 4(r6),r6\n and r6,r13,r6"); break;
+    /* 31-33: SDRAM page switching. The memory controller keeps one row (1 KiB with a 32-bit data bus) open
+     * per 4 MiB leaf; an access to another row of the same leaf pays precharge and row activate.
+     * 31: two word loads per iteration, 64 KiB apart (every bus read changes row). Compare with twice case 20.
+     * 32: two word stores per iteration, 64 KiB apart. Compare with twice case 22.
+     * 33: word loads at a 1,028-byte stride (new row every load, no second stream). Compare with case 20. */
+    case 31: C2_LOOP("ld (r5)[r6*1],r9\n addo r7,r9,r7\n lda 0x10000(r5),r10\n ld (r10)[r6*1],r9\n addo r7,r9,r7\n lda 4(r6),r6\n and r6,r13,r6"); break;
+    case 32: C2_LOOP("st r4,(r5)[r6*1]\n lda 0x10000(r5),r10\n st r4,(r10)[r6*1]\n lda 4(r6),r6\n and r6,r13,r6"); break;
+    case 33: C2_LOOP("ld (r5)[r6*1],r9\n addo r7,r9,r7\n lda 1028(r6),r6\n and r6,r13,r6"); break;
     }
     return h;
 }
