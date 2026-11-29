@@ -961,6 +961,20 @@ copy, runs 45 of the 74 million start-up instructions at six per word (section 6
 Source: [`results/multiword.json`](results/multiword.json). The interpreter option
 `--multi-valid` selects the four-word assumption.
 
+### 6.15 Assembly rewrite study, and a stack-load problem in the wall-loop prototype
+
+Full text: [ASM-REWRITE-STUDY.md](ASM-REWRITE-STUDY.md).
+
+- The span and column pixel loops compiled from the prototype C are already at the
+  hand-written instruction minimum (10.25 and 8.75 instructions per sample). Assembly
+  gains nothing there.
+- Assembly is worth about 1.0 ms in the wall loop and 1.3 ms in the plane-span chain
+  (modelled), by keeping per-column and per-span values in registers across calls.
+- `DOOM_SEGLOOP_LOCALS` (section 6.7) doubles stack loads to 10,316 per frame. The task
+  stack is uncached on the card, so that is about 2.8 ms. `DOOM_SEGLOOP_KEEP=` reads the
+  invariants from globals instead: 279 stack loads, frames identical on all three walks.
+  Use it, or the arena-stack kernel experiment, whenever `DOOM_SEGLOOP_LOCALS` is on.
+
 ## 7. Applying the handbook ideas to this card
 
 The January 1995 handbook *i960 Processors and Related Products* (order 272084) is

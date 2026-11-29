@@ -16,9 +16,9 @@ counts for twelve hot functions, four build variants).
   registers and reloads the same values for every column or span. Ranked by modelled gain:
   1. the wall-column loop `R_RenderSegLoop`, about 1.0 ms per frame;
   2. the plane-span chain `R_MakeSpans` → `R_MapPlane` → `R_PlaneSpanLow` → span set-up,
-     about 1.4 ms per frame;
-  3. the masked-column path, about 0.3 ms.
-- Together that is about 2.7 ms of a modelled 31–35 ms frame, or 8%. Roughly half of it
+     about 1.3 ms per frame;
+  3. the masked-column path, about 0.2 ms.
+- Together that is about 2.5 ms of a modelled 31–35 ms frame, or 8%. Roughly half of it
   can also be had in C.
 - **A larger gain turned up on the way and needs no assembly.** The wall-loop prototype
   (`DOOM_SEGLOOP_LOCALS`) makes GCC keep 15 values per column on the stack, and the task
@@ -77,7 +77,7 @@ times per frame and uses 41 instructions:
 
 - Every step is needed for the packed-coordinate format Doom uses. A hand version has the
   same count.
-- 56% of the texture loads miss the cache (7,582 of 13,652 per frame). That is 2.7 ms of
+- 57% of the texture loads miss the cache (8,192 of 14,484 per frame). That is 2.9 ms of
   the loop's 6.8 ms and no instruction choice changes it.
 
 ### 3.2 Column loop (low detail, 16-bit paired store)
@@ -129,7 +129,7 @@ Estimates only; none is prototyped.
   flag packing and loop split (C) give perhaps half.
 - Smaller items in the same chain, all possible in C:
   - `R_WallColumnLow` loads `columnofs[2x]` and `columnofs[2x+1]` for each column and both
-    miss 96% of the time (652 misses per frame). The table holds `viewwindowx + i`;
+    miss 96% of the time (651 misses per frame, plus 217 in the plane path). The table holds `viewwindowx + i`;
     computing it saves about 0.2 ms.
   - `ylookup[y]` is `screen + (y + viewwindowy) * 320`; 661 misses per frame in the wall
     and plane paths together. A multiply instead of the load saves about 0.2 ms.
@@ -149,7 +149,7 @@ Per span (566 per frame):
 The span loop itself averages 250 instructions per span, so the set-up is almost as
 large as the work.
 
-- 16 of the 22 loads are scalar globals that never change within a visplane: `viewwidth`,
+- 12 of the 22 loads are scalar globals that never change within a visplane: `viewwidth`,
   `viewheight`, `planeheight`, `basexscale`, `baseyscale`, `viewangle`, `viewx`, `viewy`,
   `fixedcolormap`, `planezlight`, `spanfunc`, `ds_source`, the `finecosine` pointer.
 - The same range checks run three times (in `R_MapPlane`, `R_PlaneSpanLow`, and again as
@@ -162,7 +162,7 @@ large as the work.
 - An assembly routine that draws one whole visplane, with the globals loaded once into
   registers and the three functions merged, would need about 90 instructions and 6 loads
   per span.
-- Estimate: 60,000 instructions and 9,000 loads per frame: **about 1.4 ms**.
+- Estimate: 60,000 instructions and 6,800 loads per frame: **about 1.3 ms**.
 - It is also the largest piece of work: `R_DrawPlanes`' column loop, `R_MakeSpans`,
   `R_MapPlane` and the span set-up, about 250 lines of assembly, and it must keep the
   flat-planes option working.
@@ -176,10 +176,10 @@ large as the work.
 
 ### 4.3 Masked columns and sprites: third
 
-- `R_DrawMaskedColumn` runs 141 times per frame, 110 instructions and 35 loads each, 24 of
+- `R_DrawMaskedColumn` runs 141 times per frame, 110 instructions and 35 loads each, 18 of
   them scalar globals (`dc_*`, `sprtopscreen`, `spryscale`, `mfloorclip`, `mceilingclip`).
 - Passing these as arguments (as `DOOM_DIRECT_ARGS` did for walls and planes) or writing
-  the post loop in assembly saves about 3,000 loads per frame: **about 0.3 ms**.
+  the post loop in assembly saves about 2,500 loads per frame: **about 0.2 ms**.
 
 ### 4.4 Not worth assembly
 
@@ -226,12 +226,12 @@ separately (`--pin-stack`) gives:
 | 2 | `columnofs`, `ylookup` computed; sine/cosine and plane-cache records merged | C, data layout | about 0.8 ms | Small |
 | 3 | Wall loop: flags in one word, one-sided and two-sided loops | C | about 0.5 ms | Medium |
 | 4 | Wall loop in assembly with a private convention for the column kernel | Assembly | about 0.5 ms more | Medium |
-| 5 | Whole-visplane routine in assembly | Assembly | about 1.4 ms | Large |
-| 6 | Masked column arguments | C or assembly | about 0.3 ms | Small |
+| 5 | Whole-visplane routine in assembly | Assembly | about 1.3 ms | Large |
+| 6 | Masked column arguments | C or assembly | about 0.2 ms | Small |
 | 7 | 16-bit colour maps, top-bit column position | Data layout | 0.5–0.8 ms, uncertain | Medium; cache risk |
 
 - Steps 1–3 and 6 need no assembly and give about 4 ms.
-- Steps 4 and 5 are the real assembly work and give about 1.9 ms (5–6% of the frame).
+- Steps 4 and 5 are the real assembly work and give about 1.8 ms (5–6% of the frame).
 - Run calibration (card session 2) before step 4. If a cached load costs 3 cycles
   instead of 8, steps 3–6 are worth about 40% of the figures above and step 5 is
   probably not worth 250 lines of assembly.

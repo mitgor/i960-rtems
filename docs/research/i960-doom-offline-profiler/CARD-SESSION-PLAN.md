@@ -102,6 +102,7 @@ order, most certain first:
 | 1 | `-DDOOM_COLUMN_PAIR -DDOOM_SPAN_ALIGN -DDOOM_SPAN_LOWLOOP` | Stores −15% and −8%; the low-detail span loop removes 4% of instructions. |
 | 2 | `DOOM_VISPLANE_ALIGN=1 DOOM_STNUM_SKIP=1` | Stores −8% and −4%, instructions −5% and −4%. |
 | 3 | `DOOM_COLUMN_REGARGS=1 DOOM_DIRECT_ARGS=1 DOOM_SEGLOOP_LOCALS=1 DOOM_INLINE_FIXEDMUL=1` | Loads about −10% together, stores about −12%, calls −33% (inline `FixedMul`). |
+| 3a | Add `DOOM_SEGLOOP_KEEP=` to step 3 | Stack loads 10,316 → 279. Without it step 3 puts 15 loads per wall column on the uncached task stack (modelled 2.8 ms). A/B it against step 3 alone, and against step 3 with the arena-stack kernel. See [ASM-REWRITE-STUDY.md](ASM-REWRITE-STUDY.md). |
 | 4 | Leaf-return patch and `tools/bal_rewrite.py` | Calls −38% alone, −8% after step 3. |
 | 5 | `-DDOOM_SCREEN_QUAD` | Screen copy 3.0 → about 1.6 ms. Needs both buffers 16-byte aligned; otherwise it falls back. |
 | All | v37 plus step 5 | Model 40.1–49.5 → 30.7–35.1 ms. |
