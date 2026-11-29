@@ -78,3 +78,15 @@ On the 168-frame walk, the Jx cache model counted about 5 stack read misses per 
 | Optimized quad-copy | (10,316 − 310) × 0.27 µs ≈ 2.70 ms |
 
 At an illustrative starting rate of 18 card FPS, those savings would give 18.5 and 18.9 FPS respectively if other frame costs stay fixed. Cache evictions from relocating the stack can change the net gain. The earlier stationary-scene forecast of 22.6–26.5 card FPS already assumes a cached stack.
+
+### Wall loop and table layouts at c4216bc4
+
+Using the pinned WAD, patched GCC, Jx model and stack counters, v43 matched the local v40 pixel hashes on all three walks (168, 400 and 2,000 frames). v41 also matched v40 on the short walk. For frames 9–168 the local results were:
+
+| Image | Instructions/frame | Stack loads/frame | Data read misses/frame | Modeled ms/frame with uncached stack |
+| --- | ---: | ---: | ---: | ---: |
+| v40 | 648,720 | 10,316.5 | 40,021 | 33.36–37.81 |
+| v41 | 646,347 | 278.9 | 40,449 | 30.56–34.76 |
+| v43 | 646,734 | 343.5 | 37,077 | 29.42–33.63 |
+
+The instruction and stack counts reproduce Claude's results to the precision reported. Cache misses differ slightly (Claude recorded 36,791 for v43). Matching the store-cost assumptions gives a modeled v43 saving of 3.94–4.18 ms/frame against v40. These comparisons use local emulator frames as the reference. The individual table switches and physical card performance were outside this replay. Full profiles are in the local reproduction workspace under `asm43.5Cy1AN/`.
