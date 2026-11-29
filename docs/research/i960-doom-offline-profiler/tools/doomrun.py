@@ -24,6 +24,8 @@ p.add_argument('--bal-rewrite', action='store_true', help='rewrite callx to leaf
 p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
+p.add_argument('--phase-functions', action='store_true', help='attribute instruction and miss counts to functions separately per render phase (slower)')
+p.add_argument('--callers', default='', help='comma list of functions whose callers (and first three arguments) are tallied')
 p.add_argument('--insn-profile', default='', help='comma list of functions whose per-instruction counts and read misses are written to the result')
 p.add_argument('--pin', default=None, help='file listing data symbols modelled as on-chip data RAM')
 p.add_argument('--dcache-lines', type=int, default=256); p.add_argument('--icache-sets', type=int, default=512)
@@ -105,6 +107,15 @@ phase = dict(cur=0, last=None, acc=[dict() for _ in PH])
 def pstate(c): return dict(sub=c.stores_sub, far=c.stores_far, steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
 def switch(c, new):
     now = pstate(c)
+    if a.phase_functions and state['base'] is not None:
+        pc = phase.setdefault('pc', [[0] * len(c.cnt) for _ in PH]); pm = phase.setdefault('pm', [[0] * len(c.cnt) for _ in PH])
+        lc = phase.get('lc'); lm = phase.get('lm')
+        if lc is not None:
+            tc = pc[phase['cur']]; tm = pm[phase['cur']]; cn = c.cnt; dmm = c.dmiss
+            for i in range(len(cn)):
+                dlt = cn[i] - lc[i]
+                if dlt: tc[i] += dlt; tm[i] += dmm[i] - lm[i]
+        phase['lc'] = c.cnt[:]; phase['lm'] = c.dmiss[:]
     if phase['last'] is not None and state['base'] is not None:
         acc = phase['acc'][phase['cur']]
         for k in now: acc[k] = acc.get(k, 0) + now[k] - phase['last'][k]
@@ -116,6 +127,22 @@ def w_net(c):
     if phase['cur'] == 3: switch(c, 0)
 for n, fn in (('_R_RenderPlayerView', w_view), ('_R_DrawPlanes', w_planes), ('_R_DrawMasked', w_masked), ('_NetUpdate', w_net)):
     if n in sym: cpu.watch[sym[n]] = fn
+import bisect as _bis
+_fa = None
+callers = {}
+def mk_caller(nm):
+    def w(c):
+        global _fa
+        if state['base'] is None: return
+        if _fa is None:
+            _fa = sorted((v, n) for v, t, n in syms if t in 'tT' and not n.endswith('.lf') and not n.startswith(('L', '.')) and 'nlL' not in n)
+        rip = c.frames[-1][2] if c.frames else 0
+        fn = _fa[_bis.bisect_right([v for v, n in _fa], rip) - 1][1] if rip else '?'
+        d = callers.setdefault(nm, {}).setdefault(fn, [0, 0])
+        d[0] += 1; d[1] += c.r[18]
+    return w
+for nm in filter(None, a.callers.split(',')):
+    if nm in sym and sym[nm] not in cpu.watch: cpu.watch[sym[nm]] = mk_caller(nm)
 hooks = [h_alloc, h_release, h_ticks, h_read, h_one, h_wait, h_zero, h_mark]
 for i, fn in enumerate(hooks): cpu.hooks[MEM + 16 * i] = fn
 H = lambda i: MEM + 16 * i
@@ -255,6 +282,24 @@ for i, nme in enumerate(PH):
     lo = other * 1.25 + (acc['loads'] - acc['miss']) * 8 + acc['miss'] * 35 + acc['stores'] * 7
     hi = lo + acc['stores'] * 10
     ph[nme] = dict({k: v / nfr for k, v in acc.items()}, est_ms_lo=lo / nfr / 1e5, est_ms_hi=hi / nfr / 1e5)
+if a.phase_functions and 'pc' in phase:
+    pf = {}
+    for pi, nme in enumerate(PH):
+        rows = []
+        for i, (v, n) in enumerate(funcs):
+            e = funcs[i + 1][0] if i + 1 < len(funcs) else tend
+            lo = (v - TEXT) >> 2; hi = (e - TEXT) >> 2
+            ins = sum(phase['pc'][pi][lo:hi])
+            if ins:
+                k = dict(reg=0, branch=0, lda=0, load=0, store=0, call=0)
+                for q in range(lo, hi):
+                    if phase['pc'][pi][q]: k[klass(cpu.rd32(TEXT + 4 * q))] += phase['pc'][pi][q]
+                ms = sum(phase['pm'][pi][lo:hi])
+                rows.append(dict(name=n, insns=ins / nfr, loads=k['load'] / nfr, stores=k['store'] / nfr, miss=ms / nfr,
+                                 est_ms_lo=cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], ms, False) / nfr / 1e5))
+        pf[nme] = sorted(rows, key=lambda r: -r['est_ms_lo'])[:40]
+    out['phase_functions'] = pf
+out['callers'] = {k: sorted(([fn, v[0] / nfr, v[1] / nfr] for fn, v in d.items()), key=lambda z: -z[2]) for k, d in callers.items()}
 out['phases_per_frame'] = ph; out['cost_model'] = COST
 out['est_ms_per_frame'] = [sum(x['cycles_lo'] for x in res) / nfr / 1e5, sum(x['cycles_hi'] for x in res) / nfr / 1e5]
 json.dump(out, open(a.out, 'w'), indent=1)

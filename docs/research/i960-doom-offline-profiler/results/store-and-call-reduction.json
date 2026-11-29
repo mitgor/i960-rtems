@@ -53,36 +53,49 @@
    ]
   },
   {
-   "variant": "v29-all",
-   "insns": 731040,
-   "loads": 154182,
-   "stores": 59211,
-   "sub_word_stores": 22155,
-   "calls": 7193,
-   "taken_branches": 50044,
+   "variant": "v31-stnum-skip",
+   "insns": 812350,
+   "loads": 165152,
+   "stores": 90564,
+   "sub_word_stores": 52426,
+   "calls": 11286,
+   "taken_branches": 72619,
    "est_ms": [
-    35.6,
-    41.6
+    38.9,
+    47.9
    ]
   },
   {
-   "variant": "v30-all-bal",
-   "insns": 730385,
-   "loads": 154182,
-   "stores": 59211,
-   "sub_word_stores": 22155,
-   "calls": 6539,
-   "taken_branches": 50044,
+   "variant": "v32-all",
+   "insns": 697232,
+   "loads": 148543,
+   "stores": 55566,
+   "sub_word_stores": 18520,
+   "calls": 6958,
+   "taken_branches": 45940,
    "est_ms": [
-    35.6,
-    41.5
+    34.2,
+    39.8
+   ]
+  },
+  {
+   "variant": "v33-all-bal",
+   "insns": 696641,
+   "loads": 148543,
+   "stores": 55566,
+   "sub_word_stores": 18520,
+   "calls": 6368,
+   "taken_branches": 45940,
+   "est_ms": [
+    34.2,
+    39.8
    ]
   }
  ],
  "walk2_identical_to_host": {
-  "v30-all-bal": 400,
-  "v27-all-spanalign-bal": 400,
-  "v23-all-patched3": 400
+  "v33-all-bal": 400,
+  "v31-stnum-skip": 400,
+  "v30-all-bal": 400
  },
  "static_view": {
   "static-v1": {
@@ -109,19 +122,19 @@
     ]
    }
   },
-  "static-v30": {
+  "static-v33": {
    "est_ms": [
-    44.148036,
-    51.25997099999999
+    42.6603695,
+    49.407804500000005
    ],
    "phases": {
     "other": [
-     6.1,
-     7.4
+     4.8,
+     5.7
     ],
     "bsp_walls": [
-     19.3,
-     22.8
+     19.1,
+     22.6
     ],
     "planes": [
      13.2,

@@ -43,9 +43,10 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
-   With every prototype and flag together (v30, section 6.11) a frame has 37% fewer
-   stores, 43% fewer calls, 14% fewer instructions and 10% fewer loads, with identical
-   frames on both walks. The model gives 35.6–41.5 ms against 40.1–49.5 ms.
+   With every prototype and flag together (v33, section 6.11) a frame has 41% fewer
+   stores, 45% fewer calls, 18% fewer instructions and 13% fewer loads, with identical
+   frames on both walks. The model gives 34.2–39.8 ms against 40.1–49.5 ms. Read misses
+   do not change, and they are the largest single cost.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
      per-pixel helper). Builds without `--fast-columns` make a real call per pixel.
@@ -653,7 +654,7 @@ the compiler document.
 
 ### 6.11 More store and call reductions
 
-Four further prototypes, each with identical frames on both walks
+Five further prototypes, each with identical frames on both walks
 ([`results/store-and-call-reduction.json`](results/store-and-call-reduction.json)):
 
 **Span alignment** ([`tools/span-align.patch`](tools/span-align.patch)). In low detail a
@@ -675,22 +676,33 @@ destinations, so even with `--fast-memory` these are 9,000 byte stores per frame
 Three padding bytes in front of the array make them word stores: `memset` falls from
 36,729 to 6,787 instructions and from 9,146 to 2,442 stores per frame.
 
-**Everything together** (v30): the compiler with all three fixes, unrolling, `-O2`
-everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
-register-passed column arguments, wall-loop locals, inline `FixedMul`, and the `bal`
-rewrite applied by [`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable
-image.
+**Status-bar numbers only when changed** (`DOOM_STNUM_SKIP=1`). Outside the renderer,
+the frame spends about 6.3 ms by the model
+([`results/phase-functions-and-callers.json`](results/phase-functions-and-callers.json)):
+screen copy 3.5 ms, then `memcpy` 0.7 ms and `V_DrawPatch` 0.5 ms. Both of the latter
+come from the status bar: every number widget is erased with `V_CopyRect` (97 small
+copies per frame) and redrawn (21 patches) whether or not its value changed.
+Redrawing only on a change, a refresh request, or after the widget was off removes
+36,000 instructions, 5,700 loads and 3,600 stores per frame. It relies on the
+persistent `I_VideoBuffer` the project already keeps.
 
-| Per frame (walk) | Baseline (v1) | Everything (v30) | Change |
+**Everything together** (v33): the compiler with all three fixes, unrolling, `-O2`
+everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
+register-passed column arguments, wall-loop locals, inline `FixedMul`, the status-bar
+change, and the `bal` rewrite applied by [`tools/bal_rewrite.py`](tools/bal_rewrite.py)
+to the relocatable image.
+
+| Per frame (walk) | Baseline (v1) | Everything (v33) | Change |
 | --- | ---: | ---: | ---: |
-| Instructions | 848,277 | 730,385 | −14% |
-| Loads | 170,844 | 154,182 | −10% |
-| Stores | 94,209 | 59,211 | −37% |
-| Byte and 16-bit stores | 56,061 | 22,155 | −60% |
-| Calls | 11,478 | 6,539 | −43% |
-| Taken branches | 76,589 | 50,044 | −35% |
-| Model, walk | 40.1–49.5 ms | 35.6–41.5 ms | −11% to −16% |
-| Model, static start view | 50.3–62.2 ms | 44.1–51.3 ms | −12% to −18% |
+| Instructions | 848,277 | 696,641 | −18% |
+| Loads | 170,844 | 148,543 | −13% |
+| Stores | 94,209 | 55,566 | −41% |
+| Byte and 16-bit stores | 56,061 | 18,520 | −67% |
+| Calls | 11,478 | 6,368 | −45% |
+| Taken branches | 76,589 | 45,940 | −40% |
+| Read misses | 46,495 | 46,065 | −1% |
+| Model, walk | 40.1–49.5 ms | 34.2–39.8 ms | −15% to −20% |
+| Model, static start view | 50.3–62.2 ms | 42.7–49.4 ms | −15% to −21% |
 
 - Frames are identical to host-native on both walks.
 - The span and column prototypes also pass the project's `render/test_span.c` and a new

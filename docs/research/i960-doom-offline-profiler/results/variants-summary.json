@@ -463,5 +463,50 @@
   "calls": 6539,
   "est_ms_lo": 35.62,
   "est_ms_hi": 41.54
+ },
+ {
+  "variant": "v31-stnum-skip",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 812350,
+  "loads": 165152,
+  "stores": 90564,
+  "dmiss": 45891,
+  "imiss": 6975,
+  "calls": 11286,
+  "est_ms_lo": 38.88,
+  "est_ms_hi": 47.93
+ },
+ {
+  "variant": "v32-all",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 697232,
+  "loads": 148543,
+  "stores": 55566,
+  "dmiss": 46065,
+  "imiss": 3645,
+  "calls": 6958,
+  "est_ms_lo": 34.24,
+  "est_ms_hi": 39.79
+ },
+ {
+  "variant": "v33-all-bal",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 696641,
+  "loads": 148543,
+  "stores": 55566,
+  "dmiss": 46065,
+  "imiss": 3637,
+  "calls": 6368,
+  "est_ms_lo": 34.23,
+  "est_ms_hi": 39.78
  }
 ]
