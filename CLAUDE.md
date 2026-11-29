@@ -6,6 +6,8 @@ Read `docs/research/gcc-i960-cc-clobber/README.md` before more compiler or rende
 - **Patch:** `docs/research/gcc-i960-cc-clobber/gcc-3.3.6-i960-cc-clobber.patch` (13 added lines). Patched code passes 200,009 vectors in an interpreter. **It is not in `toolchain.sh` and nothing built with it has run on a card.**
 - **More miscompiled Doom functions, still built at `-Os` today:** `R_PointOnSegSide`, `P_PointOnLineSide`, `P_PointOnDivlineSide`, `P_DivlineSide`, `WI_updateShowNextLoc`. `R_PointOnSegSide` is an untested candidate for the four native/card pixel differences.
 - **Clean:** the 38 archived i960 binaries in `artifacts/` and newlib 1.11.0.
+- **Second bug, 64-bit build hosts:** `i960.h` truncates the literal constraint to 32 bits, so a 64-bit constant with low word 0–31 loses its high word (`0x100000000LL` becomes `0`). One-line patch: `gcc-3.3.6-i960-host64-literal.patch`. It changes libgcc double multiply/divide/unpack and newlib `strtoll`, but no Doom function. Check the real toolchain with `tools/host64_constants.c`.
+- **GCC execution tests in the interpreter:** no regressions from either patch at `-O0` to `-O3`; 611 → 629 of 694 pass at `-Os` with both.
 - **Tool:** `docs/research/gcc-i960-cc-clobber/tools/cc_hazard_scan.py` finds the bad pattern in any object or ELF. Constant tables in `.text` give false hits; compare stock against patched output.
 
 ## PROCESSOR IDENTITY CORRECTION — 2026-11-29

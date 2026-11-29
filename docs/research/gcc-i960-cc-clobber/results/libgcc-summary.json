@@ -1,0 +1,73 @@
+{
+ "stock_dir": "work/libgcc-stock",
+ "patched_dir": "work/libgcc-patched",
+ "objects": 99,
+ "stock_hazards": 0,
+ "patched_hazards": 0,
+ "objects_with_different_text": [
+  "_cmpdi2.o",
+  "_ffsdi2.o",
+  "_ucmpdi2.o",
+  "unwind-dw2-fde.o",
+  "unwind-sjlj.o"
+ ],
+ "total_text_stock": 26336,
+ "total_text_patched": 26352,
+ "rows": [
+  {
+   "object": "_cmpdi2.o",
+   "stock_hazards": 0,
+   "patched_hazards": 0,
+   "stock_functions": [],
+   "text_bytes_stock": 64,
+   "text_bytes_patched": 64,
+   "text_differs": true,
+   "stock_hits": [],
+   "patched_hits": []
+  },
+  {
+   "object": "_ffsdi2.o",
+   "stock_hazards": 0,
+   "patched_hazards": 0,
+   "stock_functions": [],
+   "text_bytes_stock": 144,
+   "text_bytes_patched": 160,
+   "text_differs": true,
+   "stock_hits": [],
+   "patched_hits": []
+  },
+  {
+   "object": "_ucmpdi2.o",
+   "stock_hazards": 0,
+   "patched_hazards": 0,
+   "stock_functions": [],
+   "text_bytes_stock": 64,
+   "text_bytes_patched": 64,
+   "text_differs": true,
+   "stock_hits": [],
+   "patched_hits": []
+  },
+  {
+   "object": "unwind-dw2-fde.o",
+   "stock_hazards": 0,
+   "patched_hazards": 0,
+   "stock_functions": [],
+   "text_bytes_stock": 4880,
+   "text_bytes_patched": 4880,
+   "text_differs": true,
+   "stock_hits": [],
+   "patched_hits": []
+  },
+  {
+   "object": "unwind-sjlj.o",
+   "stock_hazards": 0,
+   "patched_hazards": 0,
+   "stock_functions": [],
+   "text_bytes_stock": 1472,
+   "text_bytes_patched": 1472,
+   "text_differs": true,
+   "stock_hits": [],
+   "patched_hits": []
+  }
+ ]
+}
