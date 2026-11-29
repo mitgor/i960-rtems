@@ -57,6 +57,13 @@ Status key:
 | Jx core MMRs (`0xff008xxx`), timers (`0xff0003xx`), caches, no snooping of external writes, `sysctl`/software-interrupt behaviour | 80303 §4.3.5/§4.4.6 and the Jx manuals | Core property, shared by every JT-core part. Cross-checked against `i960JX_RP_common.h` and the Jx manual. |
 | Errata | 80303 spec update 273355 | **Wrong document.** Use 273164 (RM/RN/RS). |
 
+Additional firmware observations (2026-11-29, offline):
+
+- Stock firmware uses the application-accelerator registers at local `0x1800`, `0x1804`
+  and `0x180c`, so this 80960RS has an accelerator unit in use by stock.
+- Stock writes EBCR at runtime `c004e8f4` and `c0052df4` and in the boot block at
+  `feff0200` and `feff0628`.
+
 ## Adding other processors later (80303, 80960RM/RN, ...)
 
 Future card profiles may cover other members of the family, including real 80303 cards.

@@ -1,0 +1,97 @@
+[
+ {
+  "function": "_P_PointOnLineSide",
+  "object": "p_maputl.o",
+  "vectors": 60000,
+  "stock_Os_mismatches": 7544,
+  "patched_Os_mismatches": 0,
+  "first_stock_mismatch": {
+   "vector": [
+    -197132288,
+    108172135,
+    -197132288,
+    -18743296,
+    0,
+    93061120
+   ],
+   "stock_Os": 0,
+   "O0": 1
+  }
+ },
+ {
+  "function": "_P_PointOnDivlineSide",
+  "object": "p_maputl.o",
+  "vectors": 60000,
+  "stock_Os_mismatches": 7544,
+  "patched_Os_mismatches": 0,
+  "first_stock_mismatch": {
+   "vector": [
+    -197132288,
+    108172135,
+    -197132288,
+    -18743296,
+    0,
+    93061120
+   ],
+   "stock_Os": 0,
+   "O0": 1
+  }
+ },
+ {
+  "function": "_P_DivlineSide",
+  "object": "p_sight.o",
+  "vectors": 60000,
+  "stock_Os_mismatches": 2812,
+  "patched_Os_mismatches": 0,
+  "first_stock_mismatch": {
+   "vector": [
+    -58589185,
+    -60193982,
+    -58589184,
+    -172818432,
+    0,
+    -117178368
+   ],
+   "stock_Os": 1,
+   "O0": 0
+  }
+ },
+ {
+  "function": "_R_PointOnSegSide",
+  "object": "r_main.o",
+  "vectors": 60000,
+  "stock_Os_mismatches": 7544,
+  "patched_Os_mismatches": 0,
+  "first_stock_mismatch": {
+   "vector": [
+    -197132288,
+    108172135,
+    -197132288,
+    -18743296,
+    0,
+    93061120
+   ],
+   "stock_Os": 0,
+   "O0": 1
+  }
+ },
+ {
+  "function": "_R_PointOnSide",
+  "object": "r_main.o",
+  "vectors": 60000,
+  "stock_Os_mismatches": 7544,
+  "patched_Os_mismatches": 0,
+  "first_stock_mismatch": {
+   "vector": [
+    -197132288,
+    108172135,
+    -197132288,
+    -18743296,
+    0,
+    93061120
+   ],
+   "stock_Os": 0,
+   "O0": 1
+  }
+ }
+]

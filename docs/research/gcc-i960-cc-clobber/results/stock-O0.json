@@ -1,0 +1,12 @@
+{
+ "tag": "stock-O0",
+ "compiler": "SCRATCH/tc/stock/bin/i960-coff-",
+ "extra_flags": [
+  "-O0"
+ ],
+ "text_bytes": 448,
+ "vectors": 200009,
+ "first9_fail": [],
+ "failures": 0,
+ "sample": []
+}

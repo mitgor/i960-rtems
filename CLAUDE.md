@@ -1,3 +1,13 @@
+## GCC i960 CONDITION-CODE BUG: ROOT CAUSE AND PATCH — 2026-11-29 (offline only)
+
+Read `docs/research/gcc-i960-cc-clobber/README.md` before more compiler or renderer work.
+- **Cause:** GCC's `i960.md` does not mark `cmpib*`/`cmpob*`/`bbs`/`bbc` as overwriting the condition code. All GNU releases through 3.4.6 have this.
+- **Reproduced offline:** a stock GCC 3.3.6 built from the `toolchain.sh` recipe gives the recorded hardware result for `R_PointOnSide` (2/9 fail, 1/9 without scheduling, 0/9 at `-O0`).
+- **Patch:** `docs/research/gcc-i960-cc-clobber/gcc-3.3.6-i960-cc-clobber.patch` (13 added lines). Patched code passes 200,009 vectors in an interpreter. **It is not in `toolchain.sh` and nothing built with it has run on a card.**
+- **More miscompiled Doom functions, still built at `-Os` today:** `R_PointOnSegSide`, `P_PointOnLineSide`, `P_PointOnDivlineSide`, `P_DivlineSide`, `WI_updateShowNextLoc`. `R_PointOnSegSide` is an untested candidate for the four native/card pixel differences.
+- **Clean:** the 38 archived i960 binaries in `artifacts/` and newlib 1.11.0.
+- **Tool:** `docs/research/gcc-i960-cc-clobber/tools/cc_hazard_scan.py` finds the bad pattern in any object or ELF. Constant tables in `.text` give false hits; compare stock against patched output.
+
 ## PROCESSOR IDENTITY CORRECTION — 2026-11-29
 
 The AcceleRAID 160 uses an Intel **80960RS** (GC80960RS100, JT core at 100 MHz), **not an 80303**.

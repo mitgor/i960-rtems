@@ -7,6 +7,7 @@ acceptance reports take precedence.
 
 ## i960 toolchain, CPU identity and source research (2026-11-29)
 
+- [GCC i960 condition-code bug: reproduction, patch and affected Doom functions](research/gcc-i960-cc-clobber/README.md): stock GCC 3.3.6 reproduces the `R_PointOnSide` hardware failure offline; a 13-line `i960.md` patch fixes it and five more miscompiled Doom functions. Not yet built into the toolchain or run on a card.
 - [Complete i960/AcceleRAID research report](research/I960-RESEARCH-20261129.md): the AcceleRAID 160 is an 80960RS (package marked 960RS100; firmware register format agrees), not an 80303; the GCC i960.md missing condition-code clobbers behind the `R_PointOnSide` miscompile; toolchain, RTEMS and document sources with links. Offline firmware tools: [i960-cpu-type-tools](research/i960-cpu-type-tools/). Per-card identity and register provenance: [PROCESSOR-IDENTITY](hardware/PROCESSOR-IDENTITY.md). Search-only claims are marked; no hardware was accessed.
 
 ## Stock firmware and our code together

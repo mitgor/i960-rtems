@@ -1,0 +1,57 @@
+
+SCRATCH/repro/work/stock.o:     file format elf32-i960
+
+
+Disassembly of section .text:
+
+00000000 <_R_PointOnSide>:
+   0:	08 a0 a4 90 	ld	0x8(g2),g4
+   4:	12 16 28 5c 	mov	g2,r5
+   8:	10 16 98 5c 	mov	g0,g3
+   c:	1c 20 05 35 	cmpobne	0,g4,28 <L2>
+  10:	0c a0 a4 90 	ld	0xc(g2),g4
+  14:	00 90 ac 90 	ld	(g2),g5
+  18:	1f 0c b5 59 	shro	31,g4,g6
+  1c:	94 30 00 5a 	cmpi	g4,0
+  20:	78 00 ac 3c 	cmpibl	g5,g0,98 <L1>
+  24:	24 00 00 08 	b	48 <L9>
+
+00000028 <L2>:
+  28:	04 a0 bc 90 	ld	0x4(g2),g7
+  2c:	0c a0 ac 90 	ld	0xc(g2),g5
+  30:	1f 0c b5 59 	shro	31,g4,g6
+  34:	15 03 95 58 	xor	g5,g4,g2
+  38:	17 41 34 59 	subo	g7,g1,r6
+  3c:	14 60 05 35 	cmpobne	0,g5,50 <L4>
+  40:	94 30 00 5a 	cmpi	g4,0
+  44:	54 40 bc 3b 	cmpibge	g7,g1,98 <L1>
+
+00000048 <L9>:
+  48:	00 00 b0 21 	testg	g6
+  4c:	4c 00 00 08 	b	98 <L1>
+
+00000050 <L4>:
+  50:	00 50 a1 90 	ld	(r5),g4
+  54:	90 4d 85 59 	shri	16,g5,g0
+  58:	14 c1 a4 59 	subo	g4,g3,g4
+  5c:	15 03 ad 58 	xor	g5,g4,g5
+  60:	14 16 88 5c 	mov	g4,g1
+  64:	12 03 a5 58 	xor	g2,g4,g4
+  68:	1f 4c b5 59 	shro	31,g5,g6
+  6c:	14 83 a1 58 	xor	g4,r6,g4
+  70:	28 20 05 39 	cmpibg	0,g4,98 <L1>
+  74:	00 30 00 86 	callx	0 <_R_PointOnSide>
+  78:	00 00 00 00 
+  7c:	10 16 20 5c 	mov	g0,r4
+  80:	0a 60 89 c8 	ldis	0xa(r5),g1
+  84:	06 16 80 5c 	mov	r6,g0
+  88:	00 30 00 86 	callx	0 <_R_PointOnSide>
+  8c:	00 00 00 00 
+  90:	90 20 01 5a 	cmpi	g0,r4
+  94:	00 00 b0 23 	testge	g6
+
+00000098 <L1>:
+  98:	16 16 80 5c 	mov	g6,g0
+
+0000009c <Li960R1>:
+  9c:	00 00 00 0a 	ret
