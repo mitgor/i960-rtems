@@ -9,8 +9,12 @@ Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optim
 - **Larger candidates (modelled, untested on card):** 44 scalar globals (256 bytes) take 28% of loads and 17% of stores; one 16-bit store per low-detail wall pixel pair removes 15% of stores (prototype patch, frames identical); link order alone changes instruction-cache misses from about 2,200 to 6,600 per frame and the current order is the worst of five. All source prototypes and flags together (v19) model at 8–10% of frame time with identical frames on both walks.
 - **Real PGO works but gains little:** `-fprofile-arcs` counters are read from interpreter memory and written as GCC `.da` files; `-fbranch-probabilities` then cuts taken branches 10–29% with identical frames and unchanged instruction counts.
 - **Toolchain facts:** with `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` unless it is `always_inline`; in the ELF toolchain leaf procedures are never entered with `bal`. **Their `bal` entries are also broken** (131 of 173 in Doom would return to the caller's caller), so use `-mno-leaf-procedures` and never rewrite `callx` into `bal`.
+- **Leaf fix and `bal` rewrite:** `gcc-3.3.6-i960-leafproc-return.patch` makes `bal` entries return correctly (forced-`bal` test suite 464 → 629 passing). With it, a load-time `callx`-to-`bal` rewrite removes 38% of call/return pairs per frame with identical frames. No post-link tool exists yet.
+- **Model independently validated:** for the static start view it predicts cached walls/planes/masked 23–30/14–17/6.5–7.8 ms (card 27.5/14.5/6.0) and uncached 46–52/25–28/14.6–15.9 ms (card 52/25/14.5). Strided wall stores appear to cost about twice sequential ones.
+- **Start-up:** 74.1 M instructions and 5,045 WAD reads before the first frame; 55% of modelled time is the WAD cache word copy.
+- **GCC 3.3 generic quirk:** a cast of an unsigned bit-field to `unsigned` is dropped (`bitfld-1`), so such expressions evaluate as signed on the card but unsigned on a modern host.
 - **Stock firmware uses the on-chip data RAM** (`0x000–0x3ff`), for example an interrupt-nesting counter at `0x30`. Do not use that RAM without a read-only snapshot first.
-- **Next card measurement:** `tools/calib2.h` (20 fixed loops) would replace the model's guesses with measured costs. It is not wired into any builder.
+- **Next card measurement:** `tools/calib2.h` (24 fixed loops) would replace the model's guesses with measured costs. It is not wired into any builder.
 
 ## GCC i960 CONDITION-CODE BUG: ROOT CAUSE AND PATCH — 2026-11-29 (offline only)
 

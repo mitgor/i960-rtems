@@ -1,7 +1,7 @@
 [
  {
   "case": 0,
-  "insns": 3145744,
+  "insns": 3145745,
   "per_iteration": 3.0,
   "loads": 1,
   "stores": 0,
@@ -11,7 +11,7 @@
  },
  {
   "case": 1,
-  "insns": 6291472,
+  "insns": 6291473,
   "per_iteration": 6.0,
   "loads": 1,
   "stores": 0,
@@ -21,7 +21,7 @@
  },
  {
   "case": 2,
-  "insns": 4194320,
+  "insns": 4194321,
   "per_iteration": 4.0,
   "loads": 1048577,
   "stores": 0,
@@ -31,7 +31,7 @@
  },
  {
   "case": 3,
-  "insns": 4194320,
+  "insns": 4194321,
   "per_iteration": 4.0,
   "loads": 1048577,
   "stores": 0,
@@ -41,7 +41,7 @@
  },
  {
   "case": 4,
-  "insns": 5242896,
+  "insns": 5242897,
   "per_iteration": 5.0,
   "loads": 1048577,
   "stores": 0,
@@ -51,7 +51,7 @@
  },
  {
   "case": 5,
-  "insns": 7340048,
+  "insns": 7340049,
   "per_iteration": 7.0,
   "loads": 1048577,
   "stores": 0,
@@ -61,7 +61,7 @@
  },
  {
   "case": 6,
-  "insns": 4194320,
+  "insns": 4194321,
   "per_iteration": 4.0,
   "loads": 1048577,
   "stores": 0,
@@ -71,7 +71,7 @@
  },
  {
   "case": 7,
-  "insns": 3145744,
+  "insns": 3145745,
   "per_iteration": 3.0,
   "loads": 1,
   "stores": 1048576,
@@ -81,7 +81,7 @@
  },
  {
   "case": 8,
-  "insns": 3145744,
+  "insns": 3145745,
   "per_iteration": 3.0,
   "loads": 1,
   "stores": 1048576,
@@ -91,7 +91,7 @@
  },
  {
   "case": 9,
-  "insns": 3145744,
+  "insns": 3145745,
   "per_iteration": 3.0,
   "loads": 1,
   "stores": 1048576,
@@ -101,8 +101,8 @@
  },
  {
   "case": 10,
-  "insns": 8388624,
-  "per_iteration": 8.0,
+  "insns": 5242897,
+  "per_iteration": 5.0,
   "loads": 1,
   "stores": 1048576,
   "read_miss_words": 1,
@@ -111,8 +111,8 @@
  },
  {
   "case": 11,
-  "insns": 9437200,
-  "per_iteration": 9.0,
+  "insns": 6291473,
+  "per_iteration": 6.0,
   "loads": 1,
   "stores": 2097152,
   "read_miss_words": 1,
@@ -121,8 +121,8 @@
  },
  {
   "case": 12,
-  "insns": 8388624,
-  "per_iteration": 8.0,
+  "insns": 5242897,
+  "per_iteration": 5.0,
   "loads": 1,
   "stores": 1048576,
   "read_miss_words": 1,
@@ -131,7 +131,7 @@
  },
  {
   "case": 13,
-  "insns": 5242896,
+  "insns": 5242897,
   "per_iteration": 5.0,
   "loads": 1048577,
   "stores": 0,
@@ -141,7 +141,7 @@
  },
  {
   "case": 14,
-  "insns": 4194320,
+  "insns": 4194321,
   "per_iteration": 4.0,
   "loads": 1,
   "stores": 0,
@@ -151,7 +151,7 @@
  },
  {
   "case": 15,
-  "insns": 5242896,
+  "insns": 5242897,
   "per_iteration": 5.0,
   "loads": 1,
   "stores": 0,
@@ -161,7 +161,7 @@
  },
  {
   "case": 16,
-  "insns": 4194320,
+  "insns": 4194321,
   "per_iteration": 4.0,
   "loads": 1,
   "stores": 0,
@@ -171,7 +171,7 @@
  },
  {
   "case": 17,
-  "insns": 4194320,
+  "insns": 4194321,
   "per_iteration": 4.0,
   "loads": 1,
   "stores": 0,
@@ -181,7 +181,7 @@
  },
  {
   "case": 18,
-  "insns": 5242896,
+  "insns": 5242897,
   "per_iteration": 5.0,
   "loads": 1,
   "stores": 0,
@@ -191,12 +191,52 @@
  },
  {
   "case": 19,
-  "insns": 4718608,
+  "insns": 4718609,
   "per_iteration": 4.5,
   "loads": 1,
   "stores": 0,
   "read_miss_words": 1,
   "calls": 1,
   "result": 4294443008
+ },
+ {
+  "case": 20,
+  "insns": 6291473,
+  "per_iteration": 6.0,
+  "loads": 1048577,
+  "stores": 0,
+  "read_miss_words": 1048577,
+  "calls": 1,
+  "result": 0
+ },
+ {
+  "case": 21,
+  "insns": 6291473,
+  "per_iteration": 6.0,
+  "loads": 1048577,
+  "stores": 0,
+  "read_miss_words": 1048577,
+  "calls": 1,
+  "result": 0
+ },
+ {
+  "case": 22,
+  "insns": 5242897,
+  "per_iteration": 5.0,
+  "loads": 1,
+  "stores": 1048576,
+  "read_miss_words": 1,
+  "calls": 1,
+  "result": 0
+ },
+ {
+  "case": 23,
+  "insns": 5242897,
+  "per_iteration": 5.0,
+  "loads": 1,
+  "stores": 1048576,
+  "read_miss_words": 1,
+  "calls": 1,
+  "result": 0
  }
 ]

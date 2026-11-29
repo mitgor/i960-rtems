@@ -27,9 +27,10 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
 3. **Frame time is dominated by memory access, not by instruction count.** A cost model
    fitted to the card's own `cache_bench` timings puts a plain instruction at about 1.2
    cycles, a cached load at about 8, an uncached load at about 35 and a store at 7 to 17
-   (10 ns cycles). Applied to the interpreter's counts it predicts 40–50 ms per frame;
-   the card measures about 48 ms for the renderer. Under this model roughly 80% of the
-   frame is load and store cost.
+   (10 ns cycles). For the view the card was timed on it predicts walls 23–30 ms,
+   planes 14–17 ms and masked 6.5–7.8 ms; the card measures 27.5, 14.5 and 6.0. It also
+   reproduces the uncached-map timings (52, 25 and 14.5 ms). Under this model roughly
+   80% of the frame is load and store cost.
 4. **Compiler optimization level barely matters.** `-Os`, `-O2` and `-O3` are within 2%
    of each other in instructions per frame. `-funroll-loops` on the hot files saves 5%.
    The best flag-only combination saves 7% of instructions, which the model turns into
@@ -61,6 +62,15 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    interpreter collects GCC's arc counters and writes its `.da` files; a second build
    with `-fbranch-probabilities` renders identical frames. Instructions are unchanged
    and taken branches fall by 10–29%.
+
+9. **The leaf-procedure bug has a fix, and with it a new optimization.** A 21-line patch
+   to `i960.c` makes leaf procedures return correctly through their `bal` entry (test
+   suite with forced `bal` entry: 464 → 629 passing). A post-link rewrite of `callx`
+   into `bal` then removes 38% of call/return pairs per frame, with identical frames.
+10. **The recommended flags are clean in GCC's execution tests.** Six flag sets
+    including `-funroll-loops` and `-mno-leaf-procedures` show no new failure. With libc
+    headers available 646 of 694 tests pass; the rest are harness limits, 80-bit long
+    double, or generic GCC 3.3 behaviour.
 
 Nothing above has been measured on a card. Section 8 lists what the model cannot tell.
 
@@ -256,20 +266,38 @@ What follows from this, taking one cycle as 10 ns:
 - **A store costs about 7 cycles** when stores are sequential (case 6) and about 17 when
   they alternate with uncached reads elsewhere (case 5).
 
-Applied to the Doom counts:
+Applied to the Doom counts for the same view the card was timed on (static start
+view, frames 12–31; [`results/static-view-textured.json`](results/static-view-textured.json),
+[`results/model-validation.json`](results/model-validation.json)). "Uncached" is the
+card's earlier stock memory map, where the Doom arena was not covered by the data
+cache; the model treats every load as a miss there.
 
-| Phase | Model | Card measurement |
-| --- | ---: | ---: |
-| Planes | 12.7–15.0 ms | 14.5 ms |
-| Screen copy | 3.5–4.3 ms | 3.0 ms |
-| BSP and walls | 17.2–22.2 ms | 27.5 ms |
-| Masked | 3.7–4.5 ms | 6.0 ms |
-| Whole frame | 40.1–49.5 ms | about 57 ms at 17.6 FPS |
+| Phase | Model, store = 7 | Model, store = 17 | Card |
+| --- | ---: | ---: | ---: |
+| Cached: BSP and walls | 23.3 ms | 29.8 ms | 27.5 ms |
+| Cached: planes | 14.2 ms | 17.0 ms | 14.5 ms |
+| Cached: masked | 6.5 ms | 7.8 ms | 6.0 ms |
+| Uncached: BSP and walls | 45.9 ms | 52.4 ms | 52.0 ms |
+| Uncached: planes | 25.2 ms | 28.1 ms | 25.0 ms |
+| Uncached: masked | 14.6 ms | 15.9 ms | 14.5 ms |
+| Cached: planes in flat mode | 4.0 ms | 4.9 ms | 2.4 ms |
 
-The card figures come from `CLAUDE.md` (cached map, 20-frame steady window at the start
-view). The interpreter run is a walk, so the scenes differ. Planes and the screen copy
-agree. Walls and masked drawing are underestimated, which suggests column stores at a
-320-byte stride cost more than the model's highest store figure.
+- The model was fitted only to the seven `cache_bench` loops. These seven phase times
+  were not used in the fit, so this is an independent check in two cache regimes.
+- Planes and masked drawing agree with the low store cost within 0.5 ms, which is the
+  resolution of the card's figures.
+- Walls need a store cost of about 13 cycles to match in both regimes. Wall columns
+  store at a 320-byte stride and spans store sequentially, so strided stores appear to
+  cost about twice as much as sequential ones.
+- Flat planes are overestimated by about 2 ms.
+- The card figures are from `CLAUDE.md` and the clip-copy and flat-plane evidence
+  (10 ms clock, averaged). The WAD here is Ubuntu's build, not the pinned file.
+- An unconstrained least-squares refit on these seven rows is ill-conditioned (it
+  gives negative costs), so the `cache_bench` values are kept.
+
+For the 160-frame walk used in the rest of this document the model gives 40.1–49.5 ms
+per frame: BSP and walls 17.2–22.2, planes 12.7–15.0, masked 3.7–4.5, the rest
+6.5–7.8 (screen copy 3.5–4.3; card 3.0).
 
 Under the model the frame splits roughly as follows: non-memory instructions 16–20%,
 cached loads about 20%, uncached loads 30–37%, stores 15–30%.
@@ -392,6 +420,25 @@ frame and control returns to the caller's caller.
   matter with a COFF or b.out toolchain and `-mlink-relax`.
 
 `-mno-leaf-procedures` removes the dead entry code and this hazard.
+
+**Fix and rewrite.** [`gcc-3.3.6-i960-leafproc-return.patch`](../gcc-i960-cc-clobber/gcc-3.3.6-i960-leafproc-return.patch)
+emits the missing `bx (gN)` when the end of a leaf procedure is reachable.
+
+| GCC execution tests, 694 total | `-Os` | `-O2` |
+| --- | ---: | ---: |
+| Previous patched compiler, normal calls | 629 pass | 629 pass |
+| With the fix, normal calls | 629 pass | 629 pass |
+| Previous patched compiler, every leaf call forced through `bal` | 464 pass | 467 pass |
+| With the fix, every leaf call forced through `bal` | 629 pass | 629 pass |
+
+With the fix, `doomrun.py --bal-rewrite` does at load time what a relaxing linker would:
+each `callx` to a leaf procedure becomes `bal` to its second entry plus a no-op.
+On the Doom image this rewrites 515 call sites to 186 leaf entries. Calls per frame
+fall from 11,478 to 7,148; instructions, loads and stores are unchanged; frames are
+identical on both walks ([`results/bal-rewrite.json`](results/bal-rewrite.json)).
+The gain depends on what `call` plus `ret` cost against `bal` plus `bx` on this core,
+which calibration cases 14 and 15 would measure. A real implementation would be a
+small post-link tool over the relocatable image; it does not exist yet.
 
 ### 6.3 The register cache is not a bottleneck
 
@@ -537,7 +584,7 @@ counted transitions). Source: [`results/pgo-results.json`](results/pgo-results.j
   At one extra cycle it is under 0.2 ms per frame.
 - The profile here comes from the same walk it is measured on.
 
-### 6.9 Facts about the i960 backend options
+### 6.12 Facts about the i960 backend options
 
 Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
 
@@ -554,6 +601,62 @@ Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
 - `-fprofile-arcs` compiles and references `__bb_init_func`. Section 6.8 shows a way to
   collect its profile without target file I/O.
 
+### 6.10 Start-up profile
+
+With 4 KiB WAD reads, as the card bridge uses, the engine executes 74.1 million
+instructions before the first frame and issues 5,045 WAD reads for 15.0 MB
+([`results/startup-profile.json`](results/startup-profile.json)). The repository
+records the same 5,045 reads for the card's baseline run.
+
+| Function | Share of modelled time | Instructions | Note |
+| --- | ---: | ---: | --- |
+| WAD `cache_copy` | 55% | 45.0 M | 7.4 M word copies at six instructions per word. |
+| `R_InitTextureMapping` | 12% | 4.2 M | Called twice; 875,000 read misses. |
+| `R_GenerateLookup` | 7% | 4.0 M | 963 calls. |
+| `strncasecmp` | 6% | 4.6 M | 137,226 calls from name lookups. |
+| `memset` | 2% | 2.8 M | Byte loop. |
+
+The model gives 3.1–4.1 s of processor time for start-up, not counting the host's
+service time per read. The word copy is the obvious target: an unrolled loop, or the
+four-word `ldq`/`stq` instructions if calibration cases 20–23 show the bus bursts them.
+With 64 KiB read-ahead the same start-up copies 57.5 MB and takes 140.7 million
+instructions.
+
+### 6.11 Reliability of the recommended flags and remaining test failures
+
+Source: [`../gcc-i960-cc-clobber/results/torture-leaf-fix-and-flags.json`](../gcc-i960-cc-clobber/results/torture-leaf-fix-and-flags.json).
+All with the compiler carrying the three patches, in the interpreter.
+
+| Flags | Pass (of 694) | New failures against `-O2` |
+| --- | ---: | --- |
+| `-O2 -funroll-loops` | 629 | none |
+| `-O3 -funroll-loops` | 632 | none |
+| `-O2 -mno-leaf-procedures` | 629 | none |
+| `-Os -mno-leaf-procedures` | 629 | none |
+| `-O2 -mno-tail-call -mno-leaf-procedures` | 629 | none |
+| `-O2 -fno-strict-aliasing -funroll-loops -mno-leaf-procedures` | 629 | none |
+
+Adding newlib's headers to the test harness raises the count to 646 at `-Os` and `-O2`.
+The 48 that still do not pass:
+
+| Count | Reason |
+| ---: | --- |
+| 20 | Link: the harness has no `sprintf`, `atexit`, `ffs` or 80-bit float helpers. |
+| 10 | Abort: use `long double`, which is 80-bit and unsupported in this soft-float build. |
+| 8 | Step limit: long string and memory tests in a slow interpreter. |
+| 2 | Compile: one x86-style inline assembly test, one harness header gap. |
+| 2 | Trap: `fault` instructions and `__builtin_setjmp`, which the interpreter does not model. |
+| 6 | Abort, not i960-specific as far as examined: `bitfld-1`, `builtin-constant`, `20020412-1` (variable-size `va_arg`), `920428-2`, `eeprof-1`, `complex-6`. |
+
+One of these is worth knowing about. `bitfld-1` fails at every optimization level
+because GCC 3.3 drops a cast of an unsigned bit-field to `unsigned`: with
+`unsigned u:7`, the expression `i % (unsigned) bit.u` is evaluated as signed. A modern
+host compiler evaluates it as unsigned, so such code would behave differently on the
+card and on the host. No use of this pattern was looked for in Doom.
+
+No further i960-specific miscompile was found beyond the three described here and in
+the compiler document.
+
 ## 7. Applying the handbook ideas to this card
 
 The January 1995 handbook *i960 Processors and Related Products* (order 272084) is
@@ -567,7 +670,7 @@ its ideas using what was measured here.
 | Timers and interrupt handling | Not examined in this cycle. |
 | Profile-guided optimization | Done with GCC's own two-pass mechanism (section 6.8): fewer taken branches, no fewer instructions, small modelled gain. The profile is also available directly, with exact counts per function and instruction address. |
 | Hot-path layout | Worth doing: link order alone changes I-misses threefold (section 6.5). 90% of execution is in 9.9 KB of code, which fits the 16 KB cache if kept together. |
-| Instruction scheduling | The backend has no Jx scheduling model (section 6.9), and frame time is memory-bound, so little is expected. |
+| Instruction scheduling | The backend has no Jx scheduling model (section 6.12), and frame time is memory-bound, so little is expected. |
 | Frequently used data in faster memory | The largest modelled gain: 44 scalars take 28% of loads and 17% of stores (section 6.4). Needs an ownership check of the on-chip RAM first. |
 | MON960 as a debug-monitor model | Not examined. The offline interpreter now covers much of what a monitor would be used for when studying engine behaviour. |
 
@@ -579,8 +682,9 @@ cache and from search results for the instruction cache.
 
 - **No hardware.** Every time in milliseconds is a model output.
 - **The cost model has four numbers fitted to seven loops.** It does not separate
-  addressing modes, branch direction, byte from word stores, or call cost. It ignores
-  instruction-cache misses entirely because their cost is unknown.
+  addressing modes, branch direction, byte from word stores, sequential from strided
+  stores, or call cost. It ignores instruction-cache misses entirely because their cost
+  is unknown. It matches seven card phase timings it was not fitted to (section 4.2).
 - **The per-word data-cache behaviour is inferred** from two timings, not read in a
   manual. With 16-byte line fills instead, the model gives 25,023 misses per frame and
   34.3–43.7 ms. Letting stores validate cached words changes misses by about 1%
@@ -598,7 +702,7 @@ cache and from search results for the instruction cache.
 ## 9. Proposed card measurements
 
 [`tools/calib2.h`](tools/calib2.h) is a second kernel set in the style of
-`cache_bench/bench.h`: 20 cases of 1,048,576 iterations, written in assembly so the
+`cache_bench/bench.h`: 24 cases of 1,048,576 iterations, written in assembly so the
 addressing mode is fixed. Each case differs from its baseline by one operation. It
 compiles with the project toolchain and runs in the interpreter; the expected
 instruction, load and store counts are in
@@ -615,6 +719,7 @@ builder and has not run on a card.
 | 14, 15 | `call`/`ret` against a register branch and return. Predicts the leaf-procedure gain. |
 | 16, 17, 18 | `mulo`, `emul`, `divo`. |
 | 19 | Alternating forward branch. |
+| 20, 21, 22, 23 | Single-word loads and stores against the four-word `ldq`/`stq` forms over 64 KiB. If the bus bursts them, copies and clears should use them; GCC never emits them. |
 
 ## 10. Follow-ups, in order
 
@@ -629,7 +734,8 @@ builder and has not run on a card.
 6. **Add `always_inline` to `R_ColumnIndex`** for builds that do not use
    `--fast-columns`.
 7. **Try the wall-loop locals and register-argument changes** on the card after item 2
-   shows what loads cost. Use `-mno-leaf-procedures` in any case (section 6.2).
+   shows what loads cost. Use `-mno-leaf-procedures` in any case (section 6.2), or the
+   leaf-return fix if a `bal` rewrite tool is written.
 8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
 9. **Rerun this analysis with the pinned WAD** and with the high-detail build.

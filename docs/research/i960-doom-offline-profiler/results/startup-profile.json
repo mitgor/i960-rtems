@@ -1,0 +1,240 @@
+{
+ "max_read": 4096,
+ "instructions": 74104560.0,
+ "loads": 13491660.0,
+ "stores": 9658030.0,
+ "read_misses": 2601085.0,
+ "wad_reads": 5045,
+ "wad_bytes": 15013064,
+ "est_seconds": [
+  3.10645127,
+  4.0722467700000005
+ ],
+ "functions": [
+  {
+   "name": "_doom_nl_cache_copy",
+   "insns": 44993945,
+   "loads": 7408941,
+   "stores": 7408941,
+   "dmiss": 823261,
+   "entries": 35905,
+   "cycles_lo": 171198501.0
+  },
+  {
+   "name": "_R_InitTextureMapping",
+   "insns": 4222482,
+   "loads": 1029826,
+   "stores": 12756,
+   "dmiss": 875010,
+   "entries": 2,
+   "cycles_lo": 36195848.0
+  },
+  {
+   "name": "_R_GenerateLookup",
+   "insns": 3960809,
+   "loads": 1339030,
+   "stores": 541407,
+   "dmiss": 190353,
+   "entries": 963,
+   "cycles_lo": 22244770.0
+  },
+  {
+   "name": "_doom_nl_strncasecmp",
+   "insns": 4617509,
+   "loads": 1266096,
+   "stores": 0,
+   "dmiss": 143969,
+   "entries": 137226,
+   "cycles_lo": 18902084.0
+  },
+  {
+   "name": "_doom_cache_read",
+   "insns": 1545652,
+   "loads": 354739,
+   "stores": 121839,
+   "dmiss": 170386,
+   "entries": 2328,
+   "cycles_lo": 9699433.0
+  },
+  {
+   "name": "_doom_nl_memset",
+   "insns": 2796476,
+   "loads": 0,
+   "stores": 556363,
+   "dmiss": 0,
+   "entries": 1629,
+   "cycles_lo": 6695904.0
+  },
+  {
+   "name": "_R_InitSpriteDefs",
+   "insns": 1209611,
+   "loads": 243211,
+   "stores": 638,
+   "dmiss": 3101,
+   "entries": 1,
+   "cycles_lo": 3358640.0
+  },
+  {
+   "name": "_SHA1_Update",
+   "insns": 947178,
+   "loads": 164171,
+   "stores": 126408,
+   "dmiss": 127,
+   "entries": 25110,
+   "cycles_lo": 3111765.0
+  },
+  {
+   "name": "_Transform",
+   "insns": 1608369,
+   "loads": 119679,
+   "stores": 82705,
+   "dmiss": 2098,
+   "entries": 973,
+   "cycles_lo": 3015539.0
+  },
+  {
+   "name": "_Z_Malloc",
+   "insns": 393184,
+   "loads": 101978,
+   "stores": 81699,
+   "dmiss": 44054,
+   "entries": 6544,
+   "cycles_lo": 2884910.0
+  },
+  {
+   "name": "_doom_nl_memcpy",
+   "insns": 685711,
+   "loads": 92596,
+   "stores": 92596,
+   "dmiss": 19059,
+   "entries": 4171,
+   "cycles_lo": 2509161.0
+  },
+  {
+   "name": "_W_LumpNameHash",
+   "insns": 551443,
+   "loads": 151903,
+   "stores": 0,
+   "dmiss": 12288,
+   "entries": 7270,
+   "cycles_lo": 2105713.0
+  },
+  {
+   "name": "_doom_nl_strncpy",
+   "insns": 526134,
+   "loads": 53964,
+   "stores": 59033,
+   "dmiss": 14320,
+   "entries": 7378,
+   "cycles_lo": 1782526.0
+  },
+  {
+   "name": "_doom_nl_strcmp",
+   "insns": 287492,
+   "loads": 100546,
+   "stores": 0,
+   "dmiss": 13045,
+   "entries": 14282,
+   "cycles_lo": 1429793.0
+  },
+  {
+   "name": "_doom_nl_DG_Init",
+   "insns": 393232,
+   "loads": 3,
+   "stores": 131075,
+   "dmiss": 2,
+   "entries": 1,
+   "cycles_lo": 1310834.0
+  },
+  {
+   "name": "_R_InitTextures",
+   "insns": 181110,
+   "loads": 44121,
+   "stores": 17599,
+   "dmiss": 12913,
+   "entries": 1,
+   "cycles_lo": 971377.0
+  },
+  {
+   "name": "_P_LoadSegs",
+   "insns": 143528,
+   "loads": 51185,
+   "stores": 16458,
+   "dmiss": 12104,
+   "entries": 1,
+   "cycles_lo": 935945.0
+  },
+  {
+   "name": "_P_GroupLines",
+   "insns": 92840,
+   "loads": 42100,
+   "stores": 9427,
+   "dmiss": 16293,
+   "entries": 1,
+   "cycles_lo": 898807.0
+  },
+  {
+   "name": "_doom_nl_calloc",
+   "insns": 265703,
+   "loads": 0,
+   "stores": 88564,
+   "dmiss": 0,
+   "entries": 1,
+   "cycles_lo": 885657.0
+  },
+  {
+   "name": "_doom_column_c",
+   "insns": 179112,
+   "loads": 36042,
+   "stores": 30066,
+   "dmiss": 8041,
+   "entries": 747,
+   "cycles_lo": 851180.0
+  },
+  {
+   "name": "_Z_CheckHeap",
+   "insns": 75024,
+   "loads": 32847,
+   "stores": 0,
+   "dmiss": 18718,
+   "entries": 1,
+   "cycles_lo": 833760.0
+  },
+  {
+   "name": "_W_CacheLumpNum",
+   "insns": 159446,
+   "loads": 30305,
+   "stores": 2325,
+   "dmiss": 13203,
+   "entries": 5596,
+   "cycles_lo": 777913.0
+  },
+  {
+   "name": "_P_LoadLineDefs",
+   "insns": 105532,
+   "loads": 36561,
+   "stores": 18802,
+   "dmiss": 10198,
+   "entries": 1,
+   "cycles_lo": 761047.0
+  },
+  {
+   "name": "_doom_span",
+   "insns": 192722,
+   "loads": 27944,
+   "stores": 20060,
+   "dmiss": 7477,
+   "entries": 646,
+   "cycles_lo": 737525.0
+  },
+  {
+   "name": "_SearchCollection",
+   "insns": 130017,
+   "loads": 43058,
+   "stores": 0,
+   "dmiss": 9608,
+   "entries": 221,
+   "cycles_lo": 733987.0
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "patched3_normal": {
+  "Os": {
+   "flags": [
+    "-Os"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  },
+  "O2": {
+   "flags": [
+    "-O2"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  }
+ },
+ "forced_bal_entry": {
+  "patched2 Os": {
+   "flags": [
+    "-Os"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 464,
+    "exit": 142,
+    "abort": 38,
+    "trap": 3,
+    "link": 7,
+    "timeout": 1
+   }
+  },
+  "patched2 O2": {
+   "flags": [
+    "-O2"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 467,
+    "exit": 139,
+    "abort": 38,
+    "trap": 3,
+    "link": 7,
+    "timeout": 1
+   }
+  },
+  "patched3 Os": {
+   "flags": [
+    "-Os"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  },
+  "patched3 O2": {
+   "flags": [
+    "-O2"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  }
+ },
+ "recommended_flags_patched3": [
+  {
+   "flags": [
+    "-O2",
+    "-funroll-loops"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  },
+  {
+   "flags": [
+    "-O3",
+    "-funroll-loops"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 632,
+    "abort": 14,
+    "link": 7,
+    "timeout": 1,
+    "trap": 1
+   }
+  },
+  {
+   "flags": [
+    "-O2",
+    "-mno-leaf-procedures"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  },
+  {
+   "flags": [
+    "-Os",
+    "-mno-leaf-procedures"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  },
+  {
+   "flags": [
+    "-O2",
+    "-mno-tail-call",
+    "-mno-leaf-procedures"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  },
+  {
+   "flags": [
+    "-O2",
+    "-fno-strict-aliasing",
+    "-funroll-loops",
+    "-mno-leaf-procedures"
+   ],
+   "counts": {
+    "compile": 39,
+    "pass": 629,
+    "abort": 15,
+    "timeout": 2,
+    "trap": 2,
+    "link": 7
+   }
+  }
+ ],
+ "with_newlib_headers_patched3": {
+  "O0": {
+   "flags": [
+    "-O0",
+    "-I/tmp/claude-0/-home-user-i960-rtems/c3ddd4ff-f94f-5311-ab78-684fc9c0075f/scratchpad/repro/nl/newlib-1.11.0/newlib/libc/include"
+   ],
+   "counts": {
+    "pass": 642,
+    "abort": 15,
+    "compile": 2,
+    "timeout": 10,
+    "link": 24,
+    "trap": 1
+   }
+  },
+  "Os": {
+   "flags": [
+    "-Os",
+    "-I/tmp/claude-0/-home-user-i960-rtems/c3ddd4ff-f94f-5311-ab78-684fc9c0075f/scratchpad/repro/nl/newlib-1.11.0/newlib/libc/include"
+   ],
+   "counts": {
+    "pass": 646,
+    "abort": 16,
+    "compile": 2,
+    "timeout": 8,
+    "trap": 2,
+    "link": 20
+   }
+  },
+  "O2": {
+   "flags": [
+    "-O2",
+    "-I/tmp/claude-0/-home-user-i960-rtems/c3ddd4ff-f94f-5311-ab78-684fc9c0075f/scratchpad/repro/nl/newlib-1.11.0/newlib/libc/include"
+   ],
+   "counts": {
+    "pass": 646,
+    "abort": 16,
+    "compile": 2,
+    "timeout": 8,
+    "trap": 2,
+    "link": 20
+   }
+  }
+ },
+ "not_passing_with_headers_O2": {
+  "20010605-2": "abort",
+  "20010724-1": "compile",
+  "20011008-3": "timeout",
+  "20020412-1": "abort",
+  "20020413-1": "abort",
+  "20020418-1": "trap:CTRL op 1e",
+  "20020720-1": "link",
+  "20021120-3": "link",
+  "920428-2": "abort",
+  "920501-6": "timeout",
+  "920501-8": "link",
+  "920501-9": "link",
+  "920726-1": "link",
+  "930513-1": "link",
+  "930622-2": "link",
+  "960215-1": "abort",
+  "960327-1": "link",
+  "960405-1": "abort",
+  "960513-1": "abort",
+  "980605-1": "link",
+  "980709-1": "link",
+  "990413-2": "compile",
+  "990826-0": "link",
+  "991112-1": "link",
+  "align-2": "abort",
+  "arith-rand-ll": "timeout",
+  "bitfld-1": "abort",
+  "built-in-setjmp": "trap:write outside memory",
+  "builtin-complex-1": "abort",
+  "builtin-constant": "abort",
+  "complex-6": "abort",
+  "conversion": "link",
+  "eeprof-1": "abort",
+  "ffs-1": "link",
+  "ffs-2": "link",
+  "gofast": "link",
+  "memcpy-1": "timeout",
+  "memcpy-2": "timeout",
+  "regstack-1": "abort",
+  "stdio-opt-1": "link",
+  "stdio-opt-3": "link",
+  "strcmp-1": "timeout",
+  "strcpy-1": "timeout",
+  "strncmp-1": "timeout",
+  "struct-ret-1": "link",
+  "va-arg-21": "link",
+  "va-arg-5": "abort",
+  "va-arg-6": "abort"
+ }
+}

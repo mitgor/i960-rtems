@@ -19,6 +19,8 @@ p.add_argument('--wad', required=True); p.add_argument('--out', required=True)
 p.add_argument('--frames', type=int, default=40); p.add_argument('--warm', type=int, default=8)
 p.add_argument('--cache', action='store_true'); p.add_argument('--keys', default='')
 p.add_argument('--dump-frame', default=None); p.add_argument('--max-steps', type=int, default=20_000_000_000)
+p.add_argument('--max-read', type=int, default=65536, help='runtime API max_read: 4096 or 65536')
+p.add_argument('--bal-rewrite', action='store_true', help='rewrite callx to leaf procedures into bal to their .lf entry (needs the leaf-return compiler fix)')
 p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
@@ -41,6 +43,15 @@ tend = max(v for v, t, n in syms if t in 'tT') + 0x4000
 cpu = CPU(MEM, TEXT, tend - TEXT)
 for t, off, va, pa, fsz, msz, fl, al in segs:
     if t == 1 and fsz: cpu.mem[va:va + fsz] = d[off:off + fsz]
+bal_sites = 0
+if a.bal_rewrite:
+    lf = {}
+    for v, t, n in syms:
+        if n.endswith('.lf') and ('_' + n[:-3]) in sym: lf[sym['_' + n[:-3]]] = v
+    for ip in range(TEXT, tend, 4):
+        if cpu.rd32(ip) == 0x86003000 and cpu.rd32(ip + 4) in lf:
+            cpu.wr32(ip, 0x0b000000 | ((lf[cpu.rd32(ip + 4)] - ip) & 0xfffffc)); cpu.wr32(ip + 4, 0x5c801610); bal_sites += 1
+    print('bal rewrite: %d leaf entries, %d call sites rewritten' % (len(lf), bal_sites))
 wad = open(a.wad, 'rb').read()
 
 state = dict(heap=HEAP, ms=1000, frames=0, allocs=[], reads=0, read_bytes=0, t0=time.time(), base=None, per_frame=[], last_steps=0)
@@ -108,13 +119,15 @@ hooks = [h_alloc, h_release, h_ticks, h_read, h_one, h_wait, h_zero, h_mark]
 for i, fn in enumerate(hooks): cpu.hooks[MEM + 16 * i] = fn
 H = lambda i: MEM + 16 * i
 API = 0x8000
-io = [0x31545244, 0x00010001, 96, 15, 4, 1, 8 << 20, 65536, 1, len(wad)] + [0] * 8 + [H(0), H(1), H(2), H(3), 0, 0]
+io = [0x31545244, 0x00010001, 96, 15, 4, 1, 8 << 20, a.max_read, 1, len(wad)] + [0] * 8 + [H(0), H(1), H(2), H(3), 0, 0]
 owned = [0x3252444f, 0x00020001, 144, 15, H(4), H(5), H(6), 0]
 chk = [H(7), 0, 0, 0]
 for i, v in enumerate(io + owned + chk): cpu.wr32(API + 4 * i, v)
 cpu.dc_lines = a.dcache_lines; cpu.ic_sets = a.icache_sets
 cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid
 cpu.mmio = lambda addr: 0
+if a.warm == 0:
+    state['base'] = snapshot(cpu); state['base_depth'] = 0; cpu.cache = a.cache; phase['last'] = pstate(cpu)
 cpu.r[16] = API; cpu.r[1] = STACK; cpu.r[31] = STACK - 64
 dsyms = sorted((v, n) for v, t, n in syms if t in 'dDbBcCrR' and not n.startswith(('L', '.')))
 dsize = {n: (dsyms[i + 1][0] - v if i + 1 < len(dsyms) else 4) for i, (v, n) in enumerate(dsyms)}

@@ -1,0 +1,26 @@
+{
+ "leaf_entries": 186,
+ "call_sites_rewritten": 515,
+ "walk2_identical_to_host": {
+  "patched3": 400,
+  "patched3 with bal rewrite": 400
+ },
+ "runs": [
+  {
+   "variant": "v20-patched3",
+   "frames_identical": true,
+   "insns": 852088.5375,
+   "calls": 11477.71875,
+   "loads": 170844.325,
+   "stores": 94209.13125
+  },
+  {
+   "variant": "v21-patched3-bal",
+   "frames_identical": true,
+   "insns": 847758.50625,
+   "calls": 7147.6875,
+   "loads": 170844.325,
+   "stores": 94209.13125
+  }
+ ]
+}
