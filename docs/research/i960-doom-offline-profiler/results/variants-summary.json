@@ -418,5 +418,50 @@
   "calls": 6539,
   "est_ms_lo": 36.24,
   "est_ms_hi": 42.83
+ },
+ {
+  "variant": "v28-visplane-align",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 801908,
+  "loads": 170627,
+  "stores": 86664,
+  "dmiss": 46803,
+  "imiss": 6601,
+  "calls": 11478,
+  "est_ms_lo": 39.13,
+  "est_ms_hi": 47.8
+ },
+ {
+  "variant": "v29-all",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 731040,
+  "loads": 154182,
+  "stores": 59211,
+  "dmiss": 47490,
+  "imiss": 3732,
+  "calls": 7193,
+  "est_ms_lo": 35.63,
+  "est_ms_hi": 41.55
+ },
+ {
+  "variant": "v30-all-bal",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 730385,
+  "loads": 154182,
+  "stores": 59211,
+  "dmiss": 47490,
+  "imiss": 3723,
+  "calls": 6539,
+  "est_ms_lo": 35.62,
+  "est_ms_hi": 41.54
  }
 ]

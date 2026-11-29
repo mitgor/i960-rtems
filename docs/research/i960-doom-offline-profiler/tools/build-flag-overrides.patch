@@ -1,5 +1,5 @@
 --- a/game/doom/build.py	2026-11-28 20:37:43.402050249 +0000
-+++ b/game/doom/build.py	2026-11-29 08:14:49.521069334 +0000
++++ b/game/doom/build.py	2026-11-29 08:27:44.739742588 +0000
 @@ -1,6 +1,6 @@
  #!/usr/bin/env python3
  """Pinned-source compile inventory; i960 output is relocatable, NOT loadable firmware."""
@@ -26,7 +26,7 @@
  elif a.platform_runtime:
   cc='gcc';prefix='';flags+=['-m32','-D__SINGLE_THREAD__','-funsigned-char','-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
  else:
-@@ -175,10 +175,20 @@
+@@ -175,10 +175,24 @@
  if a.sanitize:
   assert a.platform_runtime and a.target=='host32'
   flags+=['-fsanitize=address','-g','-fno-omit-frame-pointer']
@@ -37,6 +37,10 @@
 + # Prototype: FixedMul as an always-inlined function (same expression as m_fixed.c).
 + patch('m_fixed.h','fixed_t FixedMul\t(fixed_t a, fixed_t b);','#include <stdint.h>\nstatic inline __attribute__((always_inline)) fixed_t FixedMul(fixed_t a, fixed_t b){return ((int64_t) a * (int64_t) b) >> FRACBITS;}')
 + patch('m_fixed.c','fixed_t\nFixedMul\n( fixed_t\ta,\n  fixed_t\tb )\n{\n    return ((int64_t) a * (int64_t) b) >> FRACBITS;\n}','/* FixedMul is inline in m_fixed.h for this build. */')
++if os.environ.get('DOOM_VISPLANE_ALIGN'):
++ # Prototype: word-align visplane top[] and bottom[] so the per-frame memset of top[] can use word stores.
++ patch('r_defs.h','  byte\t\tpad1;','  byte\t\tpad0[3];\n  byte\t\tpad1;')
++ patch('r_defs.h','  byte\t\tpad3;','  byte\t\tpad3;\n  byte\t\tpad3b[2];')
 +if os.environ.get('DOOM_SEGLOOP_LOCALS'):
 + import importlib.util
 + spec=importlib.util.spec_from_file_location('segloop',here/'segloop_locals.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(str(src/'r_segs.c'))

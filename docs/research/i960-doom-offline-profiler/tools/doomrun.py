@@ -24,6 +24,7 @@ p.add_argument('--bal-rewrite', action='store_true', help='rewrite callx to leaf
 p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
+p.add_argument('--insn-profile', default='', help='comma list of functions whose per-instruction counts and read misses are written to the result')
 p.add_argument('--pin', default=None, help='file listing data symbols modelled as on-chip data RAM')
 p.add_argument('--dcache-lines', type=int, default=256); p.add_argument('--icache-sets', type=int, default=512)
 a = p.parse_args()
@@ -198,7 +199,8 @@ for x in res:
     v = sym[x['name']]; lo = (v - TEXT) >> 2; k = dict(reg=0, branch=0, lda=0, load=0, store=0, call=0)
     for i in range(lo, lo + x['size'] // 4):
         if cpu.cnt[i]: k[klass(cpu.rd32(TEXT + 4 * i))] += cpu.cnt[i]
-    x.update(loads=k['load'], stores=k['store'], branches=k['branch'])
+    sub = sum(cpu.cnt[i] for i in range(lo, lo + x['size'] // 4) if cpu.cnt[i] and (cpu.rd32(TEXT + 4 * i) >> 24) in (0x82, 0x8a, 0xc2, 0xca))
+    x.update(loads=k['load'], stores=k['store'], stores_sub=sub, branches=k['branch'])
     x['cycles_lo'] = cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], x['dmiss'], False)
     x['cycles_hi'] = cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], x['dmiss'], True)
 res.sort(key=lambda x: -x['cycles_lo'])
@@ -229,6 +231,21 @@ dm = sorted(([n, c / nfr, dsize.get(n, 4)] for n, c in persym.items()), key=lamb
 out['dmiss_regions_per_frame'] = dict({k: v / nfr for k, v in region.items()}, static_data=sum(persym.values()) / nfr)
 out['dmiss_symbols_per_frame'] = dm[:150]
 out['pinned'] = dict(symbols=pinned_syms, bytes=sum(dsize.get(n, 4) for n in pinned_syms), loads_per_frame=cpu.pin_loads / nfr, stores_per_frame=cpu.pin_stores / nfr)
+ipro = {}
+for fn in filter(None, a.insn_profile.split(',')):
+    if fn not in sym: continue
+    v = sym[fn]; e = min(x for x, n in funcs if x > v) if any(x > v for x, n in funcs) else tend
+    dis = subprocess.check_output([a.nm.replace('-nm', '-objdump'), '-d', '--start-address=0x%x' % v, '--stop-address=0x%x' % e, elf], universal_newlines=True).splitlines()
+    rows = []
+    for l in dis:
+        q = l.split('\t')
+        if len(q) >= 3 and q[0].strip().endswith(':'):
+            try: ad = int(q[0].strip()[:-1], 16)
+            except ValueError: continue
+            i = (ad - TEXT) >> 2
+            if cpu.cnt[i]: rows.append(dict(addr='%x' % ad, text=' '.join(q[2:]).strip(), count=cpu.cnt[i] / nfr, read_miss=cpu.dmiss[i] / nfr))
+    ipro[fn] = rows
+out['insn_profile'] = ipro
 switch(cpu, 0)
 ph = {}
 for i, nme in enumerate(PH):
