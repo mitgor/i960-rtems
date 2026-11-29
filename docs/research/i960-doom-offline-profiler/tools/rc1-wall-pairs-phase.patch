@@ -1,0 +1,27 @@
+--- a/game/doom/columns/column.c
++++ b/game/doom/columns/column.c
+@@ -27,9 +27,13 @@
+                               const unsigned char *map, unsigned frac,
+                               unsigned step, unsigned n) {
+  typedef unsigned short halfword __attribute__((__may_alias__));
++ /* Keep the wrapped seven-bit texel index in the high bits. Unsigned
++  * addition preserves the same 16.16 sampling sequence modulo 128. */
++ frac <<= 9;
++ step <<= 9;
+  while (n >= 2) {
+-  unsigned a = source[(frac >> 16) & 127u];
+-  unsigned b = source[((frac + step) >> 16) & 127u];
++  unsigned a = source[frac >> 25];
++  unsigned b = source[(frac + step) >> 25];
+   unsigned first = map[a], second = map[b];
+   *(halfword *)dst = first * 0x101u;
+   *(halfword *)(dst + 320) = second * 0x101u;
+@@ -38,7 +42,7 @@
+   n -= 2;
+  }
+  if (n) {
+-  unsigned pixel = map[source[(frac >> 16) & 127u]];
++  unsigned pixel = map[source[frac >> 25]];
+   *(halfword *)dst = pixel * 0x101u;
+  }
+ }

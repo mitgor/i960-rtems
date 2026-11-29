@@ -12,7 +12,7 @@ out=$(cd "$3" && pwd)
 # resulting kernel are unchanged.
 exp_defs=()
 exp_objs=()
-for exp in DOOM_EXP_ARENA_STACK DOOM_EXP_KERNEL_CACHE DOOM_EXP_BIU_PREFETCH; do
+for exp in DOOM_EXP_ARENA_STACK DOOM_EXP_KERNEL_CACHE DOOM_EXP_BIU_PREFETCH DOOM_EXP_WORD_IRQ_GUARD; do
  if [[ ${!exp:-0} != 0 ]]; then exp_defs+=("-D$exp=${!exp}"); fi
 done
 read -r -a exp_cflags <<< "${ACCELE_EXP_CFLAGS:-}"

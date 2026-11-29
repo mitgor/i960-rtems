@@ -1,0 +1,1 @@
+../../current/accele160-doom-v43-rc1/benchmark.sh

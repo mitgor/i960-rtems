@@ -9,6 +9,7 @@ SECTIONS {
  ASSERT(. <= 0xc0724000, "RTEMS image crosses owned interrupt stack")
  . = 0xc0724000;
  .irqstack : { *(.irqstack) . = ALIGN(16); }
+ ASSERT((_switch_irq_areas & 3) == 0, "interrupt guards require word alignment")
  ASSERT(. <= 0xc072c000, "interrupt stacks cross entry stack")
  . = 0xc072c000;
  .entry_stack : { BYTE(0); . = . + 4094; BYTE(0); }

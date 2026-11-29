@@ -21,6 +21,7 @@ class CPU:
         self.r = [0] * 36
         self.cc = 0
         self.ip = 0
+        self.trace_controls = 0
         self.frames = []
         self.hooks = {}
         self.hook_base = mem_size          # addresses >= hook_base are host hooks
@@ -347,6 +348,8 @@ class CPU:
                         else: r[d] = (a % b) & M32
                     elif o == 0x66d or o == 0x66c:
                         pass                                      # flushreg / syncf
+                    elif o == 0x654 and s1 == 0:                 # modtc with zero mask only reads TC
+                        r[d] = self.trace_controls
                     elif o == 0x65c:                              # dcctl: report a 4 KB direct-mapped cache, enabled
                         r[d] = 0x8221
                     elif o == 0x65b or o == 0x658 or o == 0x659 or o == 0x65a:   # icctl / intctl / sysctl / intdis-class: no effect modelled

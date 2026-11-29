@@ -890,8 +890,20 @@ void switch_irq_leave(unsigned int id,unsigned int frame){unsigned int i,tc,*sav
  measure(id);
  if(!lifetime_leave(&life[id],(unsigned int)_Thread_Executing,frame,
                     REG(frame-16),REG(frame-12),REG(frame-8)))switch_fault|=4u;
+#if DOOM_EXP_WORD_IRQ_GUARD
+ /* The linker guarantees word alignment. Both guards belong to this ISR. */
+ typedef unsigned int guard_word __attribute__((__may_alias__));
+ const guard_word *low=(const guard_word *)switch_irq_areas[id];
+ const guard_word *high=(const guard_word *)(switch_irq_areas[id]+8128);
+ unsigned int diff=0;
+ for(i=0;i<64/sizeof(guard_word);i++)
+  diff|=(low[i]^0xa5a5a5a5u)|(high[i]^0xa5a5a5a5u);
+ if(diff)switch_fault|=16u;
+#else
  for(i=0;i<64;i++)if(switch_irq_areas[id][i]!=0xa5u||
                         switch_irq_areas[id][8128+i]!=0xa5u)switch_fault|=16u;
+#endif
+#line 887
  save=(unsigned int*)(switch_irq_areas[id]+64);
  __asm__ volatile("modtc 0,0,%0":"=r"(tc));
  if((tc^save[16])&0x0f000000u)switch_fault|=32u;

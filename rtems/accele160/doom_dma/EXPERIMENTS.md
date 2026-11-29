@@ -152,3 +152,5 @@ Emulator first (Mac), then hardware with the usual full audits and paired flash 
 
 Expected gains are modelled, not measured: about 1.5–2.8 ms per frame for the stack, and
 unknown for the kernel cache and prefetch.
+
+The [Wall-Guard A1 experiment](../../../artifacts/experiments/accele160-doom-wall-guard-a1/README.md) adds DOOM_EXP_WORD_IRQ_GUARD=1 to the RC1 switch set for a separate word-wide interrupt-stack guard comparison.

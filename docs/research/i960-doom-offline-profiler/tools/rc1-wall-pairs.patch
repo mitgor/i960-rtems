@@ -1,0 +1,49 @@
+--- a/game/doom/columns/column.c
++++ b/game/doom/columns/column.c
+@@ -20,6 +20,28 @@
+   dst+=320;frac+=step; \
+  } \
+ } while(0)
++
++/* The wraparound wall path samples two rows before looking up either colour.
++ * Posts retain their clamped path. */
++static inline void wall_pairs(unsigned char *dst, const unsigned char *source,
++                              const unsigned char *map, unsigned frac,
++                              unsigned step, unsigned n) {
++ typedef unsigned short halfword __attribute__((__may_alias__));
++ while (n >= 2) {
++  unsigned a = source[(frac >> 16) & 127u];
++  unsigned b = source[((frac + step) >> 16) & 127u];
++  unsigned first = map[a], second = map[b];
++  *(halfword *)dst = first * 0x101u;
++  *(halfword *)(dst + 320) = second * 0x101u;
++  frac += step + step;
++  dst += 640;
++  n -= 2;
++ }
++ if (n) {
++  unsigned pixel = map[source[(frac >> 16) & 127u]];
++  *(halfword *)dst = pixel * 0x101u;
++ }
++}
+ #if defined(DOOM_COLUMN_PREFETCH) && defined(__i960__)
+ /* Read the source bytes this column will use with four-word loads first. This only pays
+  * if ldq validates all four words in the data cache (calibration cases 26-28); a single
+@@ -50,7 +72,7 @@
+  /* Low detail writes the same pixel to two adjacent bytes. When they form one aligned
+   * 16-bit unit, one store replaces two bus writes. Other cases keep the byte path. */
+  if(dst2==dst+1&&!((unsigned long)dst&1u)){
+-  if(length>0){PAIR(1);}else {PAIR(0);}
++  if(length>0){PAIR(1);}else {wall_pairs(dst,source,map,frac,step,n);}
+   return;
+  }
+ #endif
+@@ -65,7 +87,7 @@
+  PREFETCH();
+ #ifdef DOOM_COLUMN_PAIR
+  if(dst2==dst+1&&!((unsigned long)dst&1u)){
+-  if(length>0){PAIR(1);}else {PAIR(0);}
++  if(length>0){PAIR(1);}else {wall_pairs(dst,source,map,frac,step,n);}
+   return;
+  }
+ #endif
