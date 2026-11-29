@@ -1,3 +1,17 @@
+## OPT-IN KERNEL EXPERIMENTS FOR EXCLUSIVE ACCELERAID DOOM — 2026-11-29 (offline only)
+
+Read `rtems/accele160/doom_dma/EXPERIMENTS.md` before building or testing these. **None has run in the emulator or on a card.** All are off by default; with every switch off the kernel (`483ccbb4…`) and engine image are byte-identical to before the change.
+- **Switches** (environment variables for `rtems/accele160/doom_dma/build.sh`, passed through and recorded by `game/doom/play/accele160/build.py`):
+  - `DOOM_EXP_ARENA_STACK=1`: the engine runs on a 64 KiB stack from the data-cached arena (`experiments.h`, `exp_stack.S`). The task's interrupt-lifetime bounds are moved with interrupts masked.
+  - `DOOM_EXP_KERNEL_CACHE=1`: while the engine runs, logical memory template 0 moves from `c0000000`/4 MiB to `c0700000`/512 KiB so the kernel grant is data-cached; stock value restored on exit. Refused with service/runtime profiles.
+  - `DOOM_EXP_BIU_PREFETCH=1`: sets bit 0 of `0x1640` while the engine runs, restores it after.
+  - `ACCELE_EXP_DEFS=-DACCELE_EXP_WORD_MEM` for `rtems/build.py`: word `memset`/`memcpy` in `rtems/accele160/libc.c` (needs its own RTEMS tree).
+  - `ACCELE_EXP_HAZARD_SCAN=1` fails the kernel build on a condition-code hazard; `ACCELE_EXP_CFLAGS` adds compiler flags.
+- **`app.c` line numbers must not shift:** its fatal codes embed `__LINE__`. The experiment include is followed by `#line 618`; keep that if you edit above it.
+- **Offline tests that pass:** native sanitizer tests (`test_experiments.sh`, `rtems/accele160/test_libc.sh`); real i960 code in the interpreter (`docs/research/i960-doom-offline-profiler/tools/kernel_exp_target_tests.sh`, `kernel_exp_regs_test.py`); real Doom through the real trampoline for 2,000 frames, identical to host-native, using under 3 KB of stack; full builds with stock and patched compilers.
+- **Not tested:** timer interrupts and task switches while on the arena stack (the interpreter has no interrupts), and cache coherence of the kernel grant. Fatal codes `77e10–77e33` belong to the experiments.
+- **Now buildable offline:** `rtems/build.py --profile accele160` and the complete `game/doom/play/accele160/build.py` (engine, admission and kernel) run in a sandbox from the sources in `artifacts/rtems-20261011/sources`. The 21 kernel ELF files under `artifacts/current` and the current stock-compiler kernel have no condition-code hazard.
+
 ## OFFLINE DOOM PROFILER AND COMPILER/MEMORY FINDINGS — 2026-11-29 (offline only)
 
 Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optimization or compiler work. `CARD-SESSION-PLAN.md` beside it proposes the card sessions that would test these findings. **Nothing here has run on a card.**
@@ -16,6 +30,7 @@ Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optim
   - The controller keeps one SDRAM row (1 KiB at 32 bits) open per 4 MiB leaf; changing row costs 6 SDRAM clocks in the manual. About 40% of a Doom frame's bus accesses change row (58,000 per frame in the reconstructed layout). The cost model has no term for this.
   - Data cache rules are now exact: one load validates one word; `ldl`/`ldq` validate all their words; a missing word store takes the line; byte/16-bit stores never do. Interpreter option `--jx`; `--sdram` counts row changes.
   - Bus-interface control `0x1640`: bit 1 write merging (aligned pairs of word stores), bit 0 instruction prefetch. Boot block writes 2 (prefetch off); present value on the card unknown.
+  - The RTEMS kernel image, interrupt stacks and workspace (all task stacks, including the Doom engine's) sit at `c0710000–c078ffff`, outside every data-cache template, so they are never data-cached. Doom does 5,000–10,000 stack loads per frame; a stack inside the cached arena is modelled at 1.5–2.8 ms per frame.
   - Turning ECC off in exclusive mode would remove the read-modify-writes but is high risk (stale check bytes); not recommended before measurements.
   - EBCR bit 2 (configuration cycle retry) is confirmed in the RM/RN manual; bits 8–9 may read set on a 32-bit card, so `setpci ... 40.w` may show `0348` instead of `0048`.
 - **Multi-word loads:** the card's two screen copies (6.5 ms with `ld`/`st`, 3.0 ms with `ldl`/`stl`) show a two-word bus access costs about the same as a one-word access. Prototypes, frames unchanged: `-DDOOM_SCREEN_QUAD` (`ldq`/`stq` copy, modelled 3.0 → about 1.6 ms, needs 16-byte aligned buffers) and `-DDOOM_COLUMN_PREFETCH` (modelled +0.7 ms; the Jx manual says `ldq` validates all four words, calibration cases 26–28 would confirm).

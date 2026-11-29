@@ -208,6 +208,25 @@ argue that strided and sequential reads cost the same. Case 4 also contains a mu
 so its extra 3.6 cycles per load could be the multiply, a row change every third load, or
 both.
 
+### 6.1 The RTEMS kernel region is outside the data cache
+
+**Firmware and repository** (`rtems/accele160/doom_dma/link.ld`, `app.c`):
+
+- The kernel image is linked at `c0710000`, its interrupt stacks at `c0724000`, and
+  the RTEMS workspace, which holds every task stack, at `c0730000–c075ffff`.
+- The stock cache templates cover `c0000000–c05fffff`. In exclusive Doom mode the
+  second template is moved to `c0800000–c0ffffff`. Neither covers `c0710000–c078ffff`.
+- So kernel data, the interrupt stack and all task stacks are never data-cached. The
+  Doom engine runs on an RTEMS task stack, so **its stack is uncached too**. The
+  interpreter runs so far treated the stack as cached.
+
+Counting stack traffic in the interpreter (`--pin-stack`,
+[`results/sdram-pages.json`](results/sdram-pages.json), key `stack`): the baseline does
+5,467 stack loads and 5,052 stack stores per frame; the all-prototype build does 10,316
+and 2,686. At 35 cycles instead of 8 per load that is about 1.5 ms per frame for the
+baseline and 2.8 ms for the all-prototype build, which passes more arguments on the
+stack. Giving the engine a stack inside the cached arena would recover this.
+
 ## 7. What software can do, in order of confidence
 
 | Option | Basis | Expected effect | Risk |
@@ -219,6 +238,8 @@ both.
 | Turn instruction prefetch on (`0x1640` bit 0) if the card has it off | 273158 12.4.4.3, boot block | Fewer bus fetches for straight-line code on instruction-cache misses (3,000–6,500 per frame). | A plain control bit with reset value on. Restore on exit. |
 | Keep stores in aligned pairs so they merge | 273158 12.4.4.4 | Two word stores become one bus access. `stl` to an 8-byte aligned address has the same effect. | None. |
 | Turn ECC off during exclusive Doom (`0x1534` = 0) | 273158 13.3.7.5 | Removes the read-modify-write from all narrow stores and the check from reads. | **High.** Memory written with ECC off has stale check bytes. If ECC is turned on again without rewriting that memory, reads fault. Exclusive Doom is reset-only and the boot block re-initialises memory, but this must be proven on a spare, with the stock flash audit, before use. Not recommended before the cheaper options are measured. |
+| Run the Doom engine on a stack inside the cached arena | Section 6.1 | About 1.5–2.8 ms per frame by the model. | Low: the project already switches to owned stacks elsewhere. |
+| Data-cache the kernel region in exclusive mode (repoint the first template, which then covers only parked firmware) | Section 6.1; same mechanism as the accepted private cache map | Faster kernel, interrupt and network paths. | Medium: host-written control and staging pages in that region must stay uncached or be invalidated, as for the WAD pages today. |
 | Place hot buffers in different leaves | 273158 13.3.4 | Small under the reconstructed layout; avoids up to 23,000 row changes if the real layout is worse. | None. |
 
 Not possible: shortening SDRAM timing, changing the bus width, enlarging the caches.
