@@ -11,7 +11,9 @@
  * `buf` must be word aligned, at least C2_BYTES long, and inside a cacheable region.
  * Case 13 reads on-chip data RAM words 0x380-0x3fc and never writes them.
  * Cases 20-23 compare single-word accesses with the four-word ldq/stq forms, which GCC never
- * emits; if the bus bursts them, copies and clears could use them. ldq/stq need a 16-byte
+ * emits; if the bus bursts them, copies and clears could use them. Cases 22-25 also show
+ * whether a store narrower than the memory data path costs more (as it would if ECC makes
+ * it a read-modify-write). ldq/stq need a 16-byte
  * aligned address, so `buf` must be 16-byte aligned.
  * Expected instruction counts per case are in calib2-counts.json (from the interpreter).
  */
@@ -19,7 +21,7 @@
 #define I960_CALIB2_H
 #define C2_STEPS 1048576u
 #define C2_BYTES 131072u
-#define C2_CASES 24u
+#define C2_CASES 26u
 #ifdef __i960__
 #define C2_LOOP(body) __asm__ volatile( \
     "mov 0,r4\n mov %1,r5\n mov 0,r6\n mov 0,r7\n lda 1048576,r14\n lda 255,r12\n lda 65535,r13\n" \
@@ -56,6 +58,8 @@ static unsigned c2_run(unsigned kind, unsigned char *buf)
     case 21: C2_LOOP("ldq (r5)[r6*1],r8\n addo r7,r8,r7\n lda 16(r6),r6\n and r6,r13,r6"); break; /* four-word loads (ldq), sequential over 64 KiB */
     case 22: C2_LOOP("st r4,(r5)[r6*1]\n lda 4(r6),r6\n and r6,r13,r6"); break;                   /* word stores, sequential over 64 KiB */
     case 23: C2_LOOP("stq r8,(r5)[r6*1]\n lda 16(r6),r6\n and r6,r13,r6"); break;                 /* four-word stores (stq), sequential over 64 KiB */
+    case 24: C2_LOOP("stl r8,(r5)[r6*1]\n lda 8(r6),r6\n and r6,r13,r6"); break;                  /* two-word stores (stl), sequential over 64 KiB */
+    case 25: C2_LOOP("stob r4,(r5)[r6*1]\n lda 1(r6),r6\n and r6,r13,r6"); break;                 /* byte stores, sequential over 64 KiB */
     }
     return h;
 }

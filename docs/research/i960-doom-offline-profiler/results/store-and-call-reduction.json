@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "variant": "v1-patched2",
+   "insns": 848277,
+   "loads": 170844,
+   "stores": 94209,
+   "sub_word_stores": 56061,
+   "calls": 11478,
+   "est_ms": [
+    40.1,
+    49.5
+   ]
+  },
+  {
+   "variant": "v25-span-align",
+   "insns": 851262,
+   "loads": 170844,
+   "stores": 86645,
+   "sub_word_stores": 46055,
+   "calls": 11478,
+   "est_ms": [
+    39.6,
+    48.3
+   ]
+  },
+  {
+   "variant": "v22-inline-fixedmul",
+   "insns": 816234,
+   "loads": 169894,
+   "stores": 94367,
+   "sub_word_stores": null,
+   "calls": 7683,
+   "est_ms": [
+    40.2,
+    49.6
+   ]
+  },
+  {
+   "variant": "v26-all-spanalign",
+   "insns": 760982,
+   "loads": 154182,
+   "stores": 65914,
+   "sub_word_stores": 31093,
+   "calls": 7193,
+   "est_ms": [
+    36.3,
+    42.8
+   ]
+  },
+  {
+   "variant": "v27-all-spanalign-bal",
+   "insns": 760328,
+   "loads": 154182,
+   "stores": 65914,
+   "sub_word_stores": 31093,
+   "calls": 6539,
+   "est_ms": [
+    36.2,
+    42.8
+   ]
+  }
+ ],
+ "walk2_identical_to_host": {
+  "v27-all-spanalign-bal": 400,
+  "v23-all-patched3": 400
+ }
+}

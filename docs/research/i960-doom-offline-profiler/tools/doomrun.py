@@ -75,7 +75,7 @@ def h_one(c): ret(c, 1)
 def h_zero(c): ret(c, 0)
 def h_wait(c): state['ms'] += c.r[16]; ret(c, 0)
 def snapshot(c):
-    return dict(taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
+    return dict(stores_sub=c.stores_sub, stores_far=c.stores_far, taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
                 dmiss_wr=c.dmiss_wr, rc_spill=c.rc_spill, rc_fill=c.rc_fill)
 def h_mark(c):
     stage = c.r[16]
@@ -101,7 +101,7 @@ def h_mark(c):
 
 PH = ['other', 'bsp_walls', 'planes', 'masked']
 phase = dict(cur=0, last=None, acc=[dict() for _ in PH])
-def pstate(c): return dict(steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
+def pstate(c): return dict(sub=c.stores_sub, far=c.stores_far, steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
 def switch(c, new):
     now = pstate(c)
     if phase['last'] is not None and state['base'] is not None:

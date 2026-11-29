@@ -48,6 +48,9 @@ class CPU:
         self.dmiss_rd = 0
         self.dmiss_wr = 0
         self.loads = 0
+        self.stores_far = 0
+        self.stores_sub = 0
+        self.last_store_line = 0
         self.taken = 0
         self.nottaken = 0
         self.stores = 0
@@ -169,6 +172,11 @@ class CPU:
                             ip = nxt; continue
                         if cache:
                             dl = addr >> 4; s = dl & dmask; wb = 1 << ((addr >> 2) & 3)
+                            if op & 2:
+                                if op != 0x92 and op < 0x98: self.stores_sub += 1   # byte or 16-bit store
+                                dd = dl - self.last_store_line
+                                if dd > 1 or dd < -1: self.stores_far += 1
+                                self.last_store_line = dl
                             if pinned[dl]:
                                 if op & 2: self.stores += 1; self.pin_stores += 1
                                 else: self.loads += 1; self.pin_loads += 1

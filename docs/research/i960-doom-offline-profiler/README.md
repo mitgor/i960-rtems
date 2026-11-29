@@ -43,8 +43,9 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
-   With all source prototypes and flags together (v19), the model gives 37.0–44.4 ms
-   against 40.1–49.5 ms, about 8–10%, with identical frames on both walks.
+   With every prototype and flag together (v27, section 6.12) a frame has 30% fewer
+   stores, 43% fewer calls and 10% fewer instructions and loads, with identical frames
+   on both walks. The model gives 36.2–42.8 ms against 40.1–49.5 ms.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
      per-pixel helper). Builds without `--fast-columns` make a real call per pixel.
@@ -106,6 +107,7 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/intram_scan.py`](tools/intram_scan.py) | Finds firmware instructions that address the on-chip data RAM. |
 | [`tools/column-pair-and-regargs.patch`](tools/column-pair-and-regargs.patch) | Prototypes of the paired 16-bit column store (section 6.6) and register-passed column arguments (section 6.7). |
 | [`tools/segloop_locals.py`](tools/segloop_locals.py) | Prototype that keeps the wall loop's globals in locals (section 6.7). Enabled by `DOOM_SEGLOOP_LOCALS=1` after the overrides patch. |
+| [`tools/span-align.patch`](tools/span-align.patch) | Prototype of span alignment (section 6.12). |
 | [`tools/pgo.sh`](tools/pgo.sh) | Two-pass profile-guided build (section 6.8). |
 | [`tools/leafbal_leaf.c`](tools/leafbal_leaf.c), [`tools/leafbal_caller.s`](tools/leafbal_caller.s), [`tools/leafbal_run.py`](tools/leafbal_run.py) | Test showing that a leaf procedure entered with `bal` returns wrongly (section 6.2). |
 | [`tools/keys2.txt`](tools/keys2.txt) | Key script of the second walk (turning, firing, door use). |
@@ -584,23 +586,6 @@ counted transitions). Source: [`results/pgo-results.json`](results/pgo-results.j
   At one extra cycle it is under 0.2 ms per frame.
 - The profile here comes from the same walk it is measured on.
 
-### 6.12 Facts about the i960 backend options
-
-Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
-
-- `-mrp`, `-mja`, `-mjd`, `-mka` and `-msa` all set the same two flags: K-series and
-  complex addressing. There is no Jx-specific tuning.
-- `-mjf` additionally sets hardware floating point, which is wrong for a JF core.
-- Leaf procedures and tail calls are switched on at optimization level 2 and above,
-  and `-Os` counts as level 2. The source comments that tail-call validity detection
-  "is not totally complete".
-- Code alignment and branch-prediction suffixes are only set by `-mca`/`-mcf`. The
-  branch-prediction flag is marked "not used currently".
-- The scheduling description models two ALUs with a 2-cycle load, a 5-cycle multiply
-  and a 35-cycle divide for every processor. It is not a Jx model.
-- `-fprofile-arcs` compiles and references `__bb_init_func`. Section 6.8 shows a way to
-  collect its profile without target file I/O.
-
 ### 6.10 Start-up profile
 
 With 4 KiB WAD reads, as the card bridge uses, the engine executes 74.1 million
@@ -657,6 +642,85 @@ card and on the host. No use of this pattern was looked for in Doom.
 No further i960-specific miscompile was found beyond the three described here and in
 the compiler document.
 
+### 6.12 More store and call reductions
+
+Three further prototypes, each with identical frames on both walks
+([`results/store-and-call-reduction.json`](results/store-and-call-reduction.json)):
+
+**Span alignment** ([`tools/span-align.patch`](tools/span-align.patch)). In low detail a
+span's destination is even but only word-aligned half the time. The existing kernel
+then writes four separate bytes for every two samples. Emitting one sample as a 16-bit
+store first makes every following pair use the aligned word store. `doom_span` stores
+fall from 15,458 to 7,894 per frame; byte and 16-bit stores in the whole frame fall
+from 56,061 to 46,055.
+
+**`FixedMul` inline** (`DOOM_INLINE_FIXEDMUL=1` with the overrides patch). `FixedMul`
+is called 3,794 times per frame, a third of all calls. As an `always_inline` function
+with the same expression it removes those calls and 32,000 instructions per frame
+(3.8%).
+
+**Everything together** (v27): the fixed compiler, unrolling, `-O2` everywhere,
+fast memory, paired column stores, span alignment, register-passed column arguments,
+wall-loop locals, inline `FixedMul`, and the `bal` rewrite.
+
+| Per frame | Baseline (v1) | Everything (v27) | Change |
+| --- | ---: | ---: | ---: |
+| Instructions | 848,277 | 760,328 | −10% |
+| Loads | 170,844 | 154,182 | −10% |
+| Stores | 94,209 | 65,914 | −30% |
+| Byte and 16-bit stores | 56,061 | 31,093 | −45% |
+| Calls | 11,478 | 6,539 | −43% |
+| Model | 40.1–49.5 ms | 36.2–42.8 ms | −10% to −14% |
+
+The model does not credit the removed calls and treats all stores alike, so the real
+effect could be larger (see the next section).
+
+### 6.13 Do narrow stores cost more? An ECC question
+
+Two observations point the same way:
+
+- For the static view the model matches planes and masked drawing with a store cost
+  of 7 cycles but needs about 13 for walls (section 4.2). Wall stores are 71% byte
+  stores; plane stores are 61% byte stores only because of the alignment issue above.
+- The boot block writes `14` to the memory controller's ECC control register (`0x1534`)
+  on the path taken for one memory-module type, and the runtime reads the ECC error
+  log registers (`0x153c`, `0x1544`). A search result quoting the RM/RN evaluation-board
+  manual lists a single-byte write with ECC as an 11-clock read-modify-write. The
+  manual itself was not opened.
+
+If ECC is enabled on this card, every store narrower than the memory data path would
+be a read-modify-write. Solving for a separate byte-store cost from the two wall rows
+gives about 18 cycles against 7 for word stores, but that two-cost model then
+overestimates planes by 1.6 ms, so the data do not settle it
+([`results/model-validation-bytestore.json`](results/model-validation-bytestore.json)).
+
+What would settle it, all read-only or bounded:
+
+- Read `0x1534` once on the card.
+- Calibration cases 22–25: word, four-word, two-word and byte stores over the same
+  64 KiB.
+
+If narrow stores are expensive, the paired column store, span alignment and word
+`memset` matter more than the model says, and two-word (`stl`) span and fill stores
+become worth trying.
+
+### 6.14 Facts about the i960 backend options
+
+Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
+
+- `-mrp`, `-mja`, `-mjd`, `-mka` and `-msa` all set the same two flags: K-series and
+  complex addressing. There is no Jx-specific tuning.
+- `-mjf` additionally sets hardware floating point, which is wrong for a JF core.
+- Leaf procedures and tail calls are switched on at optimization level 2 and above,
+  and `-Os` counts as level 2. The source comments that tail-call validity detection
+  "is not totally complete".
+- Code alignment and branch-prediction suffixes are only set by `-mca`/`-mcf`. The
+  branch-prediction flag is marked "not used currently".
+- The scheduling description models two ALUs with a 2-cycle load, a 5-cycle multiply
+  and a 35-cycle divide for every processor. It is not a Jx model.
+- `-fprofile-arcs` compiles and references `__bb_init_func`. Section 6.8 shows a way to
+  collect its profile without target file I/O.
+
 ## 7. Applying the handbook ideas to this card
 
 The January 1995 handbook *i960 Processors and Related Products* (order 272084) is
@@ -670,7 +734,7 @@ its ideas using what was measured here.
 | Timers and interrupt handling | Not examined in this cycle. |
 | Profile-guided optimization | Done with GCC's own two-pass mechanism (section 6.8): fewer taken branches, no fewer instructions, small modelled gain. The profile is also available directly, with exact counts per function and instruction address. |
 | Hot-path layout | Worth doing: link order alone changes I-misses threefold (section 6.5). 90% of execution is in 9.9 KB of code, which fits the 16 KB cache if kept together. |
-| Instruction scheduling | The backend has no Jx scheduling model (section 6.12), and frame time is memory-bound, so little is expected. |
+| Instruction scheduling | The backend has no Jx scheduling model (section 6.14), and frame time is memory-bound, so little is expected. |
 | Frequently used data in faster memory | The largest modelled gain: 44 scalars take 28% of loads and 17% of stores (section 6.4). Needs an ownership check of the on-chip RAM first. |
 | MON960 as a debug-monitor model | Not examined. The offline interpreter now covers much of what a monitor would be used for when studying engine behaviour. |
 
@@ -702,7 +766,7 @@ cache and from search results for the instruction cache.
 ## 9. Proposed card measurements
 
 [`tools/calib2.h`](tools/calib2.h) is a second kernel set in the style of
-`cache_bench/bench.h`: 24 cases of 1,048,576 iterations, written in assembly so the
+`cache_bench/bench.h`: 26 cases of 1,048,576 iterations, written in assembly so the
 addressing mode is fixed. Each case differs from its baseline by one operation. It
 compiles with the project toolchain and runs in the interpreter; the expected
 instruction, load and store counts are in
@@ -720,12 +784,14 @@ builder and has not run on a card.
 | 16, 17, 18 | `mulo`, `emul`, `divo`. |
 | 19 | Alternating forward branch. |
 | 20, 21, 22, 23 | Single-word loads and stores against the four-word `ldq`/`stq` forms over 64 KiB. If the bus bursts them, copies and clears should use them; GCC never emits them. |
+| 24, 25 | Two-word (`stl`) and byte stores over the same 64 KiB. With 22 and 23 these show whether narrow stores cost more (section 6.13). |
 
 ## 10. Follow-ups, in order
 
 1. **Card run with the patched compiler**, play build unchanged otherwise. Expect the
    four pixels to disappear. This is also the first card validation of the compiler fix.
-2. **Run `calib2.h` once on the card.** One session turns the model's guesses into
+2. **Read the ECC control register `0x1534` once** (read-only), and
+   **run `calib2.h` once on the card.** One session turns the model's guesses into
    measured costs per operation.
 3. **Change the engine link order** and measure on the card. No source or flag change.
 4. **Try the paired column store** on the card with the existing full audits.

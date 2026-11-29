@@ -238,5 +238,25 @@
   "read_miss_words": 1,
   "calls": 1,
   "result": 0
+ },
+ {
+  "case": 24,
+  "insns": 5242897,
+  "per_iteration": 5.0,
+  "loads": 1,
+  "stores": 1048576,
+  "read_miss_words": 1,
+  "calls": 1,
+  "result": 0
+ },
+ {
+  "case": 25,
+  "insns": 5242897,
+  "per_iteration": 5.0,
+  "loads": 1,
+  "stores": 1048576,
+  "read_miss_words": 1,
+  "calls": 1,
+  "result": 0
  }
 ]

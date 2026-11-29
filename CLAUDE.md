@@ -13,8 +13,10 @@ Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optim
 - **Model independently validated:** for the static start view it predicts cached walls/planes/masked 23–30/14–17/6.5–7.8 ms (card 27.5/14.5/6.0) and uncached 46–52/25–28/14.6–15.9 ms (card 52/25/14.5). Strided wall stores appear to cost about twice sequential ones.
 - **Start-up:** 74.1 M instructions and 5,045 WAD reads before the first frame; 55% of modelled time is the WAD cache word copy.
 - **GCC 3.3 generic quirk:** a cast of an unsigned bit-field to `unsigned` is dropped (`bitfld-1`), so such expressions evaluate as signed on the card but unsigned on a modern host.
+- **More prototypes, frames identical on both walks:** span alignment halves span stores; inline `FixedMul` removes a third of all calls. Everything together (v27): −30% stores, −45% byte/16-bit stores, −43% calls, −10% instructions and loads.
+- **Open ECC question:** the boot block writes 14 to the ECC control register `0x1534` for one module type. If ECC is on, byte and 16-bit stores may be read-modify-write cycles. Read `0x1534` once on the card and run calibration cases 22–25 before deciding.
 - **Stock firmware uses the on-chip data RAM** (`0x000–0x3ff`), for example an interrupt-nesting counter at `0x30`. Do not use that RAM without a read-only snapshot first.
-- **Next card measurement:** `tools/calib2.h` (24 fixed loops) would replace the model's guesses with measured costs. It is not wired into any builder.
+- **Next card measurement:** `tools/calib2.h` (26 fixed loops) would replace the model's guesses with measured costs. It is not wired into any builder.
 
 ## GCC i960 CONDITION-CODE BUG: ROOT CAUSE AND PATCH — 2026-11-29 (offline only)
 
