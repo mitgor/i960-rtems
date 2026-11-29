@@ -32,3 +32,5 @@ The model is sensitive to placement, but the best offset changed between traces 
 Two constraints matter for future tests. Intel’s memory-controller manual makes the ECC partial-write penalty conditional on the programmed SDRAM bus width and ECC enable. Verify those settings for this board when interpreting narrow-store experiments. Doom also retains its indexed screen and row pointers across frames, so rotating the render target into an in-flight presentation slot requires a separate ownership and partial-redraw proof. [Intel RM/RN manual, §13.3.7.2](../../reference/intel-i960/27315801-rm-rn-developers-manual.pdf) · [Screen lifetime and card tests](../../../game/doom/screen_copy/README.md)
 
 The [Wall-Guard A1 results](../../../artifacts/experiments/accele160-doom-wall-guard-a1/README.md) include compiled-code tests of the wall loop and the complete interrupt exit function.
+
+[RC1 frame-staging measurements](RC1-FRAME-STAGING.md) isolate the card-side copy and checksum in the released runner.

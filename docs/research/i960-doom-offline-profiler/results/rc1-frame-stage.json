@@ -1,0 +1,81 @@
+{
+  "runner_sha256": "afbe5a28507de84cfa89bf6b0d8f1aa03500ed11f6bc607b065a89e90240c6dd",
+  "fixtures": [
+    {
+      "name": "zero",
+      "slot": 0,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "fnv1a": "5e509dc5"
+    },
+    {
+      "name": "address-pattern",
+      "slot": 1,
+      "sha256": "567611d48fb799749271304160864bd8a362961e77c9f30cfbdb3ccbaea887a3",
+      "fnv1a": "cc569dc5"
+    },
+    {
+      "name": "frame-167.bin",
+      "slot": 0,
+      "sha256": "e8d3a494fe5989e87217dd4f4768b8ba1a301e22c2e53f246ce2331e610829d1",
+      "fnv1a": "e0a6f03c"
+    },
+    {
+      "name": "frame-168.bin",
+      "slot": 1,
+      "sha256": "69a52fde5d01acf5ae7a72b6f973017e786126320390741a80d8106a15c4551d",
+      "fnv1a": "7ed178e9"
+    }
+  ],
+  "modes": {
+    "combined": {
+      "guest_instructions": 327779,
+      "word_reads": 16384,
+      "word_writes": 16384,
+      "conditional_branches": 16400,
+      "instruction_counts": {
+        "destination_setup": 17,
+        "frame_load": 16384,
+        "multiply": 65536,
+        "other_hash": 196608,
+        "shared_setup_and_loop": 32850,
+        "stage_store": 16384
+      },
+      "modeled_ms_100mhz": {
+        "one_cycle_multiply": 9.99539,
+        "four_cycle_multiply": 11.96147
+      }
+    },
+    "copy_only": {
+      "guest_instructions": 65635,
+      "word_reads": 16384,
+      "word_writes": 16384,
+      "conditional_branches": 16400,
+      "instruction_counts": {
+        "destination_setup": 17,
+        "frame_load": 16384,
+        "shared_setup_and_loop": 32850,
+        "stage_store": 16384
+      },
+      "modeled_ms_100mhz": {
+        "one_cycle_multiply": 7.37395,
+        "four_cycle_multiply": 7.37395
+      }
+    },
+    "hash_only": {
+      "guest_instructions": 311378,
+      "word_reads": 16384,
+      "word_writes": 0,
+      "conditional_branches": 16400,
+      "instruction_counts": {
+        "frame_load": 16384,
+        "multiply": 65536,
+        "other_hash": 196608,
+        "shared_setup_and_loop": 32850
+      },
+      "modeled_ms_100mhz": {
+        "one_cycle_multiply": 8.84834,
+        "four_cycle_multiply": 10.81442
+      }
+    }
+  }
+}
