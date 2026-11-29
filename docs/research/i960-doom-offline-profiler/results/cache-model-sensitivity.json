@@ -1,0 +1,34 @@
+[
+ {
+  "model": "per-word valid (default)",
+  "dmiss_per_frame": 46495,
+  "est_ms": [
+   40.1,
+   49.5
+  ]
+ },
+ {
+  "model": "line fill",
+  "dmiss_per_frame": 25023,
+  "est_ms": [
+   34.3,
+   43.7
+  ]
+ },
+ {
+  "model": "per-word valid, stores validate",
+  "dmiss_per_frame": 45894,
+  "est_ms": [
+   39.9,
+   49.3
+  ]
+ },
+ {
+  "model": "line fill, stores validate",
+  "dmiss_per_frame": 25023,
+  "est_ms": [
+   34.3,
+   43.7
+  ]
+ }
+]

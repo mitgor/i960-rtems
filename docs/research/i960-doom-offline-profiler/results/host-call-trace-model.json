@@ -1,0 +1,296 @@
+{
+ "frames": 100,
+ "calls_per_frame": 69371.31,
+ "leaf_calls_per_frame": 53504.15,
+ "leaf_share": 0.7712720143240772,
+ "max_depth_in_window": 39,
+ "leafprocs_in_asm": 173,
+ "depth_histogram": {
+  "-2": 100,
+  "-1": 400,
+  "0": 1842,
+  "1": 2621,
+  "2": 262822,
+  "3": 378335,
+  "4": 420570,
+  "5": 510291,
+  "6": 380928,
+  "7": 124668,
+  "8": 10722,
+  "9": 13952,
+  "10": 14342,
+  "11": 44572,
+  "12": 21385,
+  "13": 45920,
+  "14": 20334,
+  "15": 21249,
+  "16": 36001,
+  "17": 38900,
+  "18": 52308,
+  "19": 76603,
+  "20": 174360,
+  "21": 398871,
+  "22": 854756,
+  "23": 741901,
+  "24": 237456,
+  "25": 1400049,
+  "26": 406431,
+  "27": 19297,
+  "28": 204305,
+  "29": 8501,
+  "30": 4618,
+  "31": 2597,
+  "32": 1433,
+  "33": 809,
+  "34": 905,
+  "35": 765,
+  "36": 750,
+  "37": 346,
+  "38": 96,
+  "39": 20
+ },
+ "model": {
+  "N=4,call": {
+   "spills_per_frame": 777.37,
+   "fills_per_frame": 777.38
+  },
+  "N=4,bal": {
+   "spills_per_frame": 690.84,
+   "fills_per_frame": 690.85
+  },
+  "N=6,call": {
+   "spills_per_frame": 450.58,
+   "fills_per_frame": 450.59
+  },
+  "N=6,bal": {
+   "spills_per_frame": 412.15,
+   "fills_per_frame": 412.16
+  },
+  "N=8,call": {
+   "spills_per_frame": 280.07,
+   "fills_per_frame": 280.08
+  },
+  "N=8,bal": {
+   "spills_per_frame": 263.05,
+   "fills_per_frame": 263.06
+  },
+  "N=12,call": {
+   "spills_per_frame": 145.84,
+   "fills_per_frame": 145.85
+  },
+  "N=12,bal": {
+   "spills_per_frame": 143.57,
+   "fills_per_frame": 143.58
+  },
+  "N=16,call": {
+   "spills_per_frame": 85.32,
+   "fills_per_frame": 85.33
+  },
+  "N=16,bal": {
+   "spills_per_frame": 84.99,
+   "fills_per_frame": 85.0
+  }
+ },
+ "top": [
+  {
+   "name": "R_ColumnIndex",
+   "calls_per_frame": 49092.07,
+   "leafproc": true
+  },
+  {
+   "name": "R_DrawColumn",
+   "calls_per_frame": 4277.56,
+   "leafproc": false
+  },
+  {
+   "name": "FixedMul",
+   "calls_per_frame": 3524.5,
+   "leafproc": true
+  },
+  {
+   "name": "R_MakeSpans",
+   "calls_per_frame": 2285.33,
+   "leafproc": false
+  },
+  {
+   "name": "R_GetColumn",
+   "calls_per_frame": 1302.21,
+   "leafproc": false
+  },
+  {
+   "name": "P_DivlineSide",
+   "calls_per_frame": 831.4,
+   "leafproc": false
+  },
+  {
+   "name": "R_PointToAngle",
+   "calls_per_frame": 694.9,
+   "leafproc": false
+  },
+  {
+   "name": "SlopeDiv",
+   "calls_per_frame": 694.9,
+   "leafproc": true
+  },
+  {
+   "name": "Z_ChangeTag2",
+   "calls_per_frame": 634.83,
+   "leafproc": false
+  },
+  {
+   "name": "W_CacheLumpNum",
+   "calls_per_frame": 606.13,
+   "leafproc": false
+  },
+  {
+   "name": "R_PointOnSide",
+   "calls_per_frame": 596.13,
+   "leafproc": false
+  },
+  {
+   "name": "R_DrawMaskedColumn",
+   "calls_per_frame": 577.45,
+   "leafproc": false
+  },
+  {
+   "name": "FixedDiv",
+   "calls_per_frame": 398.61,
+   "leafproc": false
+  },
+  {
+   "name": "P_MobjThinker",
+   "calls_per_frame": 369.52,
+   "leafproc": false
+  },
+  {
+   "name": "P_CrossBSPNode",
+   "calls_per_frame": 324.26,
+   "leafproc": false
+  },
+  {
+   "name": "R_AddLine",
+   "calls_per_frame": 227.48,
+   "leafproc": false
+  },
+  {
+   "name": "R_RenderBSPNode",
+   "calls_per_frame": 185.16,
+   "leafproc": false
+  },
+  {
+   "name": "PIT_CheckLine",
+   "calls_per_frame": 162.69,
+   "leafproc": false
+  },
+  {
+   "name": "R_ScaleFromGlobalAngle",
+   "calls_per_frame": 150.11,
+   "leafproc": false
+  },
+  {
+   "name": "R_MapPlane",
+   "calls_per_frame": 148.4,
+   "leafproc": false
+  },
+  {
+   "name": "R_DrawSpan",
+   "calls_per_frame": 148.4,
+   "leafproc": false
+  },
+  {
+   "name": "PIT_CheckThing",
+   "calls_per_frame": 135.71,
+   "leafproc": false
+  },
+  {
+   "name": "R_FindPlane",
+   "calls_per_frame": 133.03,
+   "leafproc": false
+  },
+  {
+   "name": "R_CheckPlane",
+   "calls_per_frame": 128.91,
+   "leafproc": false
+  },
+  {
+   "name": "R_CheckBBox",
+   "calls_per_frame": 114.85,
+   "leafproc": false
+  },
+  {
+   "name": "M_AddToBox",
+   "calls_per_frame": 101.22,
+   "leafproc": true
+  },
+  {
+   "name": "P_CrossSubsector",
+   "calls_per_frame": 95.49,
+   "leafproc": false
+  },
+  {
+   "name": "P_BlockThingsIterator",
+   "calls_per_frame": 88.55,
+   "leafproc": false
+  },
+  {
+   "name": "R_StoreWallRange",
+   "calls_per_frame": 81.04,
+   "leafproc": false
+  },
+  {
+   "name": "R_PointToDist",
+   "calls_per_frame": 81.04,
+   "leafproc": false
+  },
+  {
+   "name": "R_RenderSegLoop",
+   "calls_per_frame": 81.04,
+   "leafproc": false
+  },
+  {
+   "name": "R_Subsector",
+   "calls_per_frame": 70.31,
+   "leafproc": false
+  },
+  {
+   "name": "R_AddSprites",
+   "calls_per_frame": 70.31,
+   "leafproc": false
+  },
+  {
+   "name": "R_ClipPassWallSegment",
+   "calls_per_frame": 55.67,
+   "leafproc": false
+  },
+  {
+   "name": "R_ClipSolidWallSegment",
+   "calls_per_frame": 51.48,
+   "leafproc": false
+  },
+  {
+   "name": "V_MarkRect",
+   "calls_per_frame": 50.61,
+   "leafproc": false
+  },
+  {
+   "name": "R_PointInSubsector",
+   "calls_per_frame": 42.52,
+   "leafproc": false
+  },
+  {
+   "name": "R_ProjectSprite",
+   "calls_per_frame": 41.09,
+   "leafproc": false
+  },
+  {
+   "name": "P_SetMobjState",
+   "calls_per_frame": 39.75,
+   "leafproc": false
+  },
+  {
+   "name": "V_DrawPatch",
+   "calls_per_frame": 39.56,
+   "leafproc": false
+  }
+ ]
+}

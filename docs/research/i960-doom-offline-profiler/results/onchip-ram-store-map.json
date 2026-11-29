@@ -1,0 +1,306 @@
+{
+ "store_words": {
+  "0x000": {
+   "runtime": 22,
+   "loader": 1,
+   "bootblock": 2
+  },
+  "0x004": {
+   "runtime": 27
+  },
+  "0x008": {
+   "runtime": 25
+  },
+  "0x00c": {
+   "runtime": 25
+  },
+  "0x010": {
+   "runtime": 14,
+   "loader": 1,
+   "bootblock": 1
+  },
+  "0x014": {
+   "runtime": 15
+  },
+  "0x018": {
+   "runtime": 10,
+   "loader": 1,
+   "bootblock": 1
+  },
+  "0x01c": {
+   "runtime": 9,
+   "loader": 1,
+   "bootblock": 1
+  },
+  "0x020": {
+   "runtime": 3,
+   "loader": 1,
+   "bootblock": 1
+  },
+  "0x024": {
+   "runtime": 3
+  },
+  "0x028": {
+   "runtime": 4
+  },
+  "0x02c": {
+   "runtime": 2
+  },
+  "0x030": {
+   "runtime": 215,
+   "loader": 3
+  },
+  "0x034": {
+   "loader": 2,
+   "bootblock": 1
+  },
+  "0x038": {
+   "bootblock": 1
+  },
+  "0x03c": {
+   "bootblock": 1
+  },
+  "0x040": {
+   "runtime": 3
+  },
+  "0x044": {
+   "runtime": 3
+  },
+  "0x048": {
+   "runtime": 2
+  },
+  "0x04c": {
+   "runtime": 1,
+   "bootblock": 1
+  },
+  "0x050": {
+   "runtime": 1,
+   "bootblock": 1
+  },
+  "0x054": {
+   "runtime": 1,
+   "bootblock": 1
+  },
+  "0x058": {
+   "bootblock": 1
+  },
+  "0x05c": {
+   "bootblock": 1
+  },
+  "0x070": {
+   "runtime": 2
+  },
+  "0x074": {
+   "runtime": 2
+  },
+  "0x078": {
+   "runtime": 2
+  },
+  "0x07c": {
+   "runtime": 7
+  },
+  "0x080": {
+   "runtime": 6
+  },
+  "0x084": {
+   "runtime": 5
+  },
+  "0x088": {
+   "runtime": 1
+  },
+  "0x09c": {
+   "runtime": 1
+  },
+  "0x0a0": {
+   "runtime": 1
+  },
+  "0x0a4": {
+   "runtime": 1
+  },
+  "0x0fc": {
+   "runtime": 5
+  },
+  "0x100": {
+   "runtime": 6
+  },
+  "0x104": {
+   "runtime": 6
+  },
+  "0x108": {
+   "runtime": 7
+  },
+  "0x10c": {
+   "runtime": 1
+  },
+  "0x110": {
+   "runtime": 3
+  },
+  "0x114": {
+   "runtime": 4
+  },
+  "0x118": {
+   "runtime": 5
+  },
+  "0x11c": {
+   "runtime": 2
+  },
+  "0x120": {
+   "runtime": 1
+  },
+  "0x128": {
+   "runtime": 1
+  },
+  "0x12c": {
+   "runtime": 1
+  },
+  "0x130": {
+   "runtime": 2
+  },
+  "0x134": {
+   "runtime": 1
+  },
+  "0x138": {
+   "runtime": 2
+  },
+  "0x158": {
+   "runtime": 1
+  },
+  "0x15c": {
+   "runtime": 3
+  },
+  "0x160": {
+   "runtime": 3
+  },
+  "0x164": {
+   "runtime": 2
+  },
+  "0x168": {
+   "runtime": 2
+  },
+  "0x16c": {
+   "runtime": 2
+  },
+  "0x17c": {
+   "runtime": 1
+  },
+  "0x180": {
+   "runtime": 1
+  },
+  "0x184": {
+   "runtime": 1
+  },
+  "0x188": {
+   "runtime": 1
+  },
+  "0x18c": {
+   "runtime": 1
+  },
+  "0x210": {
+   "runtime": 6
+  },
+  "0x214": {
+   "runtime": 11
+  },
+  "0x218": {
+   "runtime": 5
+  },
+  "0x21c": {
+   "runtime": 5
+  },
+  "0x220": {
+   "runtime": 4
+  },
+  "0x230": {
+   "runtime": 1
+  },
+  "0x2fc": {
+   "runtime": 1
+  },
+  "0x300": {
+   "runtime": 1
+  },
+  "0x304": {
+   "runtime": 1
+  },
+  "0x310": {
+   "runtime": 2
+  },
+  "0x314": {
+   "runtime": 2
+  },
+  "0x318": {
+   "runtime": 2
+  },
+  "0x31c": {
+   "runtime": 2
+  },
+  "0x320": {
+   "runtime": 2
+  },
+  "0x3b0": {
+   "runtime": 2
+  },
+  "0x3b4": {
+   "runtime": 2
+  },
+  "0x3b8": {
+   "runtime": 2
+  },
+  "0x3bc": {
+   "runtime": 2
+  },
+  "0x3c0": {
+   "runtime": 2
+  }
+ },
+ "no_store_runs": [
+  [
+   "0x060",
+   16
+  ],
+  [
+   "0x08c",
+   16
+  ],
+  [
+   "0x0a8",
+   84
+  ],
+  [
+   "0x124",
+   4
+  ],
+  [
+   "0x13c",
+   28
+  ],
+  [
+   "0x170",
+   12
+  ],
+  [
+   "0x190",
+   128
+  ],
+  [
+   "0x224",
+   12
+  ],
+  [
+   "0x234",
+   200
+  ],
+  [
+   "0x308",
+   8
+  ],
+  [
+   "0x324",
+   140
+  ],
+  [
+   "0x3c4",
+   60
+  ]
+ ]
+}

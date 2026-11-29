@@ -75,6 +75,7 @@ known, so try the next one if a link fails.
 
 | What | Link | Status |
 | --- | --- | --- |
+| Freedoom 0.13.0 (Ubuntu build; not the project's pinned WAD) | <http://archive.ubuntu.com/ubuntu/pool/universe/f/freedoom/> (`freedoom_0.13.0-1_all.deb`, sha256 `b7dd8423…a77ae`) | Downloaded |
 | PCI ID database | <http://archive.ubuntu.com/ubuntu/pool/main/p/pci.ids/> (`pci.ids_0.0~2026.10.24-1_all.deb`); upstream <https://admin.pci-ids.ucw.cz/read/PC/8086> | Ubuntu package downloaded |
 
 ## 2. Intel documents
@@ -127,6 +128,7 @@ All rows are "Search only" unless marked.
 | 80960Jx Specification Update | 272852-006 | <https://datasheets.chipdb.org/Intel/80960/specupdt/27285206.PDF> |
 | Upgrading JA/JF/JD designs to the JT | 273176-001 | <https://mark-ogden.uk/files/intel/publications/273176-001%20Upgrading%20Designs%20from%20the%203.3%20V%2C%205%20V%20Tolerant%2080960JA%2CJF%2CJD%20Embedded%20Processors%20to%20the%2080960JT-May98.pdf> |
 | Jx family datasheet | — | <https://media.digikey.com/pdf/data%20sheets/intel%20pdfs/80960ja,jc,jd,jf,js,jt.pdf>; <https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1121/80960JA,JC,JD,JF,JS,JT.pdf> |
+| *i960 Processors and Related Products* handbook, Jan 1995 (JA/JF overview, C tools and GNU/960, MON960 chapters) | 272084 | <https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/intel/i960/i960_Processors_and_Related_Products_Jan95.pdf> |
 | Jx product highlights | 272506-04 | <https://datasheets.chipdb.org/Intel/80960/OVERVIEW/27250604.PDF> |
 | JT press release | 1998 | <https://www.intel.com/pressroom/archive/releases/1998/EM031698.HTM> |
 | Hx Developer's Manual (DEVICEID layout) | 272484-002 | <http://www.nj7p.info/Manuals/PDFs/Intel/272484-002.pdf>; <https://mark-ogden.uk/files/intel/publications/272484-002%20i960%20Hx%20Microrpcessor%20Devlopers%20Manual-Sep98.pdf> |

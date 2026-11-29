@@ -1,0 +1,66 @@
+[
+ {
+  "variant": "v1-patched2",
+  "frames_identical": 168,
+  "insns": 848277,
+  "taken": 76589,
+  "not_taken": 40232,
+  "loads": 170844,
+  "stores": 94209,
+  "imiss": 6562,
+  "dmiss": 46495,
+  "calls": 11478,
+  "est_ms": [
+   40.1,
+   49.5
+  ]
+ },
+ {
+  "variant": "p1-pgo",
+  "frames_identical": 168,
+  "insns": 849809,
+  "taken": 68871,
+  "not_taken": 47788,
+  "loads": 170844,
+  "stores": 94209,
+  "imiss": 4551,
+  "dmiss": 46598,
+  "calls": 12634,
+  "est_ms": [
+   40.1,
+   49.5
+  ]
+ },
+ {
+  "variant": "v15-flags-only-best",
+  "frames_identical": 168,
+  "insns": 787632,
+  "taken": 63208,
+  "not_taken": 43926,
+  "loads": 165266,
+  "stores": 92883,
+  "imiss": 4159,
+  "dmiss": 47553,
+  "calls": 11549,
+  "est_ms": [
+   39.2,
+   48.5
+  ]
+ },
+ {
+  "variant": "p2-pgo-flagsbest",
+  "frames_identical": 168,
+  "insns": 787823,
+  "taken": 44832,
+  "not_taken": 61137,
+  "loads": 165266,
+  "stores": 92883,
+  "imiss": 2750,
+  "dmiss": 48120,
+  "calls": 12633,
+  "est_ms": [
+   39.3,
+   48.6
+  ]
+ }
+]

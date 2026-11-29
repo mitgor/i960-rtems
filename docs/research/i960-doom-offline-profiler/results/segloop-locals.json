@@ -1,0 +1,41 @@
+{
+ "R_RenderSegLoop_per_frame": {
+  "baseline": {
+   "insns": 55152,
+   "loads": 23012,
+   "read_misses": 2254,
+   "stores": 7549
+  },
+  "locals": {
+   "insns": 49679,
+   "loads": 15885,
+   "read_misses": 2931,
+   "stores": 6476
+  }
+ },
+ "whole_frame": {
+  "baseline": {
+   "steps": 848277,
+   "loads": 170844,
+   "stores": 94209,
+   "dmiss_rd": 46495
+  },
+  "locals": {
+   "steps": 842804,
+   "loads": 163717,
+   "stores": 93137,
+   "dmiss_rd": 47314
+  }
+ },
+ "frames_identical": true,
+ "est_ms": {
+  "baseline": [
+   40.0712416875,
+   49.492154812500004
+  ],
+  "locals": [
+   39.6736523125,
+   48.9873148125
+  ]
+ }
+}

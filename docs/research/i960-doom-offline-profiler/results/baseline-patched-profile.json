@@ -1,0 +1,2059 @@
+{
+ "status": "stopped at frame limit",
+ "frames": 168,
+ "warm": 8,
+ "window_frames": 160,
+ "total_steps": 283708083,
+ "per_frame_window": {
+  "steps": 848277.41875,
+  "calls": 11477.71875,
+  "rets": 11477.71875,
+  "loads": 170844.325,
+  "stores": 94209.13125,
+  "imiss": 6562.05,
+  "dmiss_rd": 46495.4625,
+  "dmiss_wr": 71793.19375,
+  "rc_spill": 60.29375,
+  "rc_fill": 60.29375
+ },
+ "max_depth": 35,
+ "startup_steps": 140690937,
+ "wad_reads": 878,
+ "wad_bytes": 57499848,
+ "guest_heap": 6577024,
+ "cache_model": {
+  "enabled": true,
+  "dcache_bytes": 4096,
+  "icache_bytes": 16384
+ },
+ "cost_model": {
+  "reg": 1.0,
+  "branch": 2.0,
+  "lda": 1.0,
+  "load_hit": 8.0,
+  "load_miss": 35.0,
+  "store_lo": 7.0,
+  "store_hi": 17.0,
+  "call": 2.0
+ },
+ "est_ms_per_frame": [
+  40.0712416875,
+  49.492154812500004
+ ],
+ "phases_per_frame": {
+  "other": {
+   "steps": 80650.4,
+   "loads": 19670.2375,
+   "stores": 13211.4375,
+   "miss": 12427.55625,
+   "calls": 812.03125,
+   "imiss": 985.2125,
+   "est_ms_lo": 6.450968874999999,
+   "est_ms_hi": 7.772112624999999
+  },
+  "bsp_walls": {
+   "steps": 371491.7625,
+   "loads": 78898.35,
+   "stores": 50097.725,
+   "miss": 16161.5625,
+   "calls": 5720.29375,
+   "imiss": 1654.91875,
+   "est_ms_lo": 17.21352671875,
+   "est_ms_hi": 22.22329921875
+  },
+  "planes": {
+   "steps": 326920.7125,
+   "loads": 51571.59375,
+   "stores": 22958.35625,
+   "miss": 14149.44375,
+   "calls": 4135.49375,
+   "imiss": 98.34375,
+   "est_ms_lo": 12.708046781250001,
+   "est_ms_hi": 15.003882406250002
+  },
+  "masked": {
+   "steps": 69386.23125,
+   "loads": 20704.14375,
+   "stores": 7941.6125,
+   "miss": 3756.9,
+   "calls": 810.21875,
+   "imiss": 3823.575,
+   "est_ms_lo": 3.7358633125,
+   "est_ms_hi": 4.5300245624999995
+  }
+ },
+ "dmiss_regions_per_frame": {
+  "heap": 28971.075,
+  "stack": 681.6375,
+  "other": 2259.53125,
+  "static_data": 14583.21875
+ },
+ "image_sha256": "72e142392a11760c32d907c6ee260a84a2f70cf3c411cf09d48a7c7947fb9ec8",
+ "wad_sha256": "5920dd3f11264075dd1488e57b2617c89da71a425491306718c181de3ecdc8cd",
+ "functions": [
+  {
+   "name": "_doom_column_c",
+   "insns": 26030988,
+   "entries": 89825,
+   "size": 328,
+   "dmiss": 1020589,
+   "loads": 5147700,
+   "stores": 4429100,
+   "branches": 3022999,
+   "cycles_lo": 119308215.0,
+   "cycles_hi": 163599215.0
+  },
+  {
+   "name": "_doom_span",
+   "insns": 32357022,
+   "entries": 90630,
+   "size": 256,
+   "dmiss": 1116449,
+   "loads": 4711474,
+   "stores": 2473372,
+   "branches": 4099975,
+   "cycles_lo": 114512300.0,
+   "cycles_hi": 139246020.0
+  },
+  {
+   "name": "_doom_screen_copy",
+   "insns": 3841440,
+   "entries": 160,
+   "size": 192,
+   "dmiss": 1280000,
+   "loads": 1280000,
+   "stores": 1280000,
+   "branches": 320160,
+   "cycles_lo": 55361920.0,
+   "cycles_hi": 68161920.0
+  },
+  {
+   "name": "_R_RenderSegLoop",
+   "insns": 8824394,
+   "entries": 10334,
+   "size": 1136,
+   "dmiss": 360714,
+   "loads": 3681929,
+   "stores": 1207831,
+   "branches": 1610381,
+   "cycles_lo": 53382899.0,
+   "cycles_hi": 65461209.0
+  },
+  {
+   "name": "_R_MapPlane",
+   "insns": 5234676,
+   "entries": 90630,
+   "size": 480,
+   "dmiss": 678663,
+   "loads": 1721970,
+   "stores": 895368,
+   "branches": 773088,
+   "cycles_lo": 42247929.0,
+   "cycles_hi": 51201609.0
+  },
+  {
+   "name": "_R_StoreWallRange",
+   "insns": 2986516,
+   "entries": 10334,
+   "size": 3264,
+   "dmiss": 277624,
+   "loads": 1347120,
+   "stores": 500607,
+   "branches": 391050,
+   "cycles_lo": 23452489.0,
+   "cycles_hi": 28458559.0
+  },
+  {
+   "name": "_R_DrawColumnLow",
+   "insns": 3774360,
+   "entries": 90015,
+   "size": 304,
+   "dmiss": 227800,
+   "loads": 1078280,
+   "stores": 718600,
+   "branches": 359490,
+   "cycles_lo": 22323850.0,
+   "cycles_hi": 29509850.0
+  },
+  {
+   "name": "_doom_nl_memset",
+   "insns": 7860897,
+   "entries": 4953,
+   "size": 64,
+   "dmiss": 0,
+   "loads": 0,
+   "stores": 1563264,
+   "branches": 1568217,
+   "cycles_lo": 18818604.0,
+   "cycles_hi": 34451244.0
+  },
+  {
+   "name": "_R_DrawSpanLow",
+   "insns": 3625200,
+   "entries": 90630,
+   "size": 288,
+   "dmiss": 237430,
+   "loads": 996930,
+   "stores": 181260,
+   "branches": 362520,
+   "cycles_lo": 18555030.0,
+   "cycles_hi": 20367630.0
+  },
+  {
+   "name": "_doom_nl_memcpy",
+   "insns": 3619909,
+   "entries": 20611,
+   "size": 80,
+   "dmiss": 113768,
+   "loads": 490630,
+   "stores": 490630,
+   "branches": 511241,
+   "cycles_lo": 13622298.0,
+   "cycles_hi": 18528598.0
+  },
+  {
+   "name": "_R_DrawMaskedColumn",
+   "insns": 2231026,
+   "entries": 22570,
+   "size": 368,
+   "dmiss": 120088,
+   "loads": 794820,
+   "stores": 285158,
+   "branches": 260539,
+   "cycles_lo": 13066972.0,
+   "cycles_hi": 15918552.0
+  },
+  {
+   "name": "_R_DrawSprite",
+   "insns": 1867071,
+   "entries": 2268,
+   "size": 672,
+   "dmiss": 164689,
+   "loads": 755179,
+   "stores": 48280,
+   "branches": 650551,
+   "cycles_lo": 12543568.0,
+   "cycles_hi": 13026368.0
+  },
+  {
+   "name": "_FixedMul",
+   "insns": 9714480,
+   "entries": 607155,
+   "size": 80,
+   "dmiss": 0,
+   "loads": 0,
+   "stores": 0,
+   "branches": 0,
+   "cycles_lo": 10321635.0,
+   "cycles_hi": 10321635.0
+  },
+  {
+   "name": "_R_DrawPlanes",
+   "insns": 1565488,
+   "entries": 160,
+   "size": 720,
+   "dmiss": 129463,
+   "loads": 668882,
+   "stores": 21365,
+   "branches": 187223,
+   "cycles_lo": 10223562.0,
+   "cycles_hi": 10437212.0
+  },
+  {
+   "name": "_R_GetColumn",
+   "insns": 1010646,
+   "entries": 59316,
+   "size": 128,
+   "dmiss": 161859,
+   "loads": 556648,
+   "stores": 0,
+   "branches": 79846,
+   "cycles_lo": 9455323.0,
+   "cycles_hi": 9455323.0
+  },
+  {
+   "name": "_P_MobjThinker",
+   "insns": 637594,
+   "entries": 34020,
+   "size": 224,
+   "dmiss": 241288,
+   "loads": 260268,
+   "stores": 16682,
+   "branches": 237982,
+   "cycles_lo": 9346822.0,
+   "cycles_hi": 9513642.0
+  },
+  {
+   "name": "_V_DrawPatch",
+   "insns": 2421803,
+   "entries": 3367,
+   "size": 640,
+   "dmiss": 57435,
+   "loads": 442226,
+   "stores": 193966,
+   "branches": 314096,
+   "cycles_lo": 8552756.0,
+   "cycles_hi": 10492416.0
+  },
+  {
+   "name": "_R_AddLine",
+   "insns": 743273,
+   "entries": 25015,
+   "size": 336,
+   "dmiss": 157992,
+   "loads": 267842,
+   "stores": 51666,
+   "branches": 118532,
+   "cycles_lo": 7391400.0,
+   "cycles_hi": 7908060.0
+  },
+  {
+   "name": "_R_MakeSpans",
+   "insns": 2756885,
+   "entries": 152007,
+   "size": 336,
+   "dmiss": 79327,
+   "loads": 90630,
+   "stores": 90630,
+   "branches": 1005242,
+   "cycles_lo": 7324783.0,
+   "cycles_hi": 8231083.0
+  },
+  {
+   "name": "_R_CheckBBox",
+   "insns": 788558,
+   "entries": 12516,
+   "size": 448,
+   "dmiss": 92171,
+   "loads": 257210,
+   "stores": 0,
+   "branches": 137234,
+   "cycles_lo": 5252405.0,
+   "cycles_hi": 5252405.0
+  },
+  {
+   "name": "_R_PointOnSide",
+   "insns": 483386,
+   "entries": 16053,
+   "size": 416,
+   "dmiss": 87220,
+   "loads": 202621,
+   "stores": 77540,
+   "branches": 68862,
+   "cycles_lo": 4811814.0,
+   "cycles_hi": 5587214.0
+  },
+  {
+   "name": "_R_PointToAngle",
+   "insns": 1045119,
+   "entries": 75325,
+   "size": 352,
+   "dmiss": 49448,
+   "loads": 225975,
+   "stores": 0,
+   "branches": 305981,
+   "cycles_lo": 4418671.0,
+   "cycles_hi": 4418671.0
+  },
+  {
+   "name": "_W_CacheLumpNum",
+   "insns": 1182674,
+   "entries": 45487,
+   "size": 192,
+   "dmiss": 43068,
+   "loads": 227437,
+   "stores": 2,
+   "branches": 181946,
+   "cycles_lo": 4210505.0,
+   "cycles_hi": 4210525.0
+  },
+  {
+   "name": "_R_FindPlane",
+   "insns": 752001,
+   "entries": 16001,
+   "size": 240,
+   "dmiss": 60157,
+   "loads": 191904,
+   "stores": 10638,
+   "branches": 305813,
+   "cycles_lo": 4106983.0,
+   "cycles_hi": 4213363.0
+  },
+  {
+   "name": "_R_DrawVisSprite",
+   "insns": 592364,
+   "entries": 2428,
+   "size": 528,
+   "dmiss": 41364,
+   "loads": 189028,
+   "stores": 34492,
+   "branches": 59772,
+   "cycles_lo": 3326320.0,
+   "cycles_hi": 3671240.0
+  },
+  {
+   "name": "_doom_nl_DG_DrawFrame",
+   "insns": 463360,
+   "entries": 160,
+   "size": 736,
+   "dmiss": 41763,
+   "loads": 125760,
+   "stores": 123840,
+   "branches": 42560,
+   "cycles_lo": 3258641.0,
+   "cycles_hi": 4497041.0
+  },
+  {
+   "name": "_R_Subsector",
+   "insns": 478555,
+   "entries": 8041,
+   "size": 320,
+   "dmiss": 45058,
+   "loads": 136697,
+   "stores": 32164,
+   "branches": 81221,
+   "cycles_lo": 2983303.0,
+   "cycles_hi": 3304943.0
+  },
+  {
+   "name": "_P_RunThinkers",
+   "insns": 319950,
+   "entries": 162,
+   "size": 96,
+   "dmiss": 71118,
+   "loads": 71118,
+   "stores": 0,
+   "branches": 106596,
+   "cycles_lo": 2880198.0,
+   "cycles_hi": 2880198.0
+  },
+  {
+   "name": "_R_ScaleFromGlobalAngle",
+   "insns": 581840,
+   "entries": 18769,
+   "size": 192,
+   "dmiss": 44708,
+   "loads": 131383,
+   "stores": 0,
+   "branches": 56307,
+   "cycles_lo": 2840020.0,
+   "cycles_hi": 2840020.0
+  },
+  {
+   "name": "_R_ProjectSprite",
+   "insns": 352611,
+   "entries": 3450,
+   "size": 832,
+   "dmiss": 48020,
+   "loads": 119556,
+   "stores": 29530,
+   "branches": 38809,
+   "cycles_lo": 2734386.0,
+   "cycles_hi": 3029686.0
+  },
+  {
+   "name": "_Z_ChangeTag2",
+   "insns": 874289,
+   "entries": 49758,
+   "size": 176,
+   "dmiss": 24464,
+   "loads": 95245,
+   "stores": 49758,
+   "branches": 145003,
+   "cycles_lo": 2694841.0,
+   "cycles_hi": 3192421.0
+  },
+  {
+   "name": "_R_RenderMaskedSegRange",
+   "insns": 318742,
+   "entries": 1234,
+   "size": 720,
+   "dmiss": 35395,
+   "loads": 141510,
+   "stores": 48404,
+   "branches": 33320,
+   "cycles_lo": 2605177.0,
+   "cycles_hi": 3089217.0
+  },
+  {
+   "name": "_R_CheckPlane",
+   "insns": 525910,
+   "entries": 14640,
+   "size": 240,
+   "dmiss": 34694,
+   "loads": 92910,
+   "stores": 40064,
+   "branches": 154246,
+   "cycles_lo": 2524984.0,
+   "cycles_hi": 2925624.0
+  },
+  {
+   "name": "_P_UpdateSpecials",
+   "insns": 242838,
+   "entries": 162,
+   "size": 688,
+   "dmiss": 17820,
+   "loads": 88614,
+   "stores": 12474,
+   "branches": 44712,
+   "cycles_lo": 1463994.0,
+   "cycles_hi": 1588734.0
+  },
+  {
+   "name": "_SlopeDiv",
+   "insns": 1054550,
+   "entries": 75325,
+   "size": 64,
+   "dmiss": 0,
+   "loads": 0,
+   "stores": 0,
+   "branches": 150650,
+   "cycles_lo": 1355850.0,
+   "cycles_hi": 1355850.0
+  },
+  {
+   "name": "_R_RenderBSPNode",
+   "insns": 268899,
+   "entries": 20557,
+   "size": 144,
+   "dmiss": 18978,
+   "loads": 57945,
+   "stores": 0,
+   "branches": 48995,
+   "cycles_lo": 1286139.0,
+   "cycles_hi": 1286139.0
+  },
+  {
+   "name": "_P_CrossSubsector",
+   "insns": 131129,
+   "entries": 1416,
+   "size": 560,
+   "dmiss": 25417,
+   "loads": 56656,
+   "stores": 6211,
+   "branches": 20984,
+   "cycles_lo": 1282959.0,
+   "cycles_hi": 1345069.0
+  },
+  {
+   "name": "_doom_div_fast",
+   "insns": 779766,
+   "entries": 45794,
+   "size": 112,
+   "dmiss": 0,
+   "loads": 0,
+   "stores": 0,
+   "branches": 274702,
+   "cycles_lo": 1145994.0,
+   "cycles_hi": 1145994.0
+  },
+  {
+   "name": "_R_ClipSolidWallSegment",
+   "insns": 146397,
+   "entries": 3876,
+   "size": 336,
+   "dmiss": 15058,
+   "loads": 34149,
+   "stores": 20526,
+   "branches": 31366,
+   "cycles_lo": 953889.0,
+   "cycles_hi": 1159149.0
+  },
+  {
+   "name": "_R_SortVisSprites",
+   "insns": 165678,
+   "entries": 160,
+   "size": 304,
+   "dmiss": 7284,
+   "loads": 58288,
+   "stores": 19424,
+   "branches": 49216,
+   "cycles_lo": 936282.0,
+   "cycles_hi": 1130522.0
+  },
+  {
+   "name": "_P_DivlineSide",
+   "insns": 243943,
+   "entries": 13888,
+   "size": 160,
+   "dmiss": 10059,
+   "loads": 50228,
+   "stores": 0,
+   "branches": 52757,
+   "cycles_lo": 933777.0,
+   "cycles_hi": 933777.0
+  },
+  {
+   "name": "_R_PointToDist",
+   "insns": 249142,
+   "entries": 10334,
+   "size": 144,
+   "dmiss": 11701,
+   "loads": 41336,
+   "stores": 0,
+   "branches": 20668,
+   "cycles_lo": 926759.0,
+   "cycles_hi": 926759.0
+  },
+  {
+   "name": "_R_AddSprites",
+   "insns": 79914,
+   "entries": 8041,
+   "size": 144,
+   "dmiss": 15879,
+   "loads": 26807,
+   "stores": 4850,
+   "branches": 18766,
+   "cycles_lo": 755653.0,
+   "cycles_hi": 804153.0
+  },
+  {
+   "name": "_STlib_drawNum",
+   "insns": 109760,
+   "entries": 1760,
+   "size": 352,
+   "dmiss": 13120,
+   "loads": 34720,
+   "stores": 1760,
+   "branches": 14880,
+   "cycles_lo": 739360.0,
+   "cycles_hi": 756960.0
+  },
+  {
+   "name": "_G_BuildTiccmd",
+   "insns": 41405,
+   "entries": 162,
+   "size": 1952,
+   "dmiss": 14387,
+   "loads": 19714,
+   "stores": 2591,
+   "branches": 11522,
+   "cycles_lo": 595406.0,
+   "cycles_hi": 621316.0
+  },
+  {
+   "name": "_R_ClipPassWallSegment",
+   "insns": 106052,
+   "entries": 6664,
+   "size": 160,
+   "dmiss": 7391,
+   "loads": 25692,
+   "stores": 0,
+   "branches": 30218,
+   "cycles_lo": 523663.0,
+   "cycles_hi": 523663.0
+  },
+  {
+   "name": "_R_ClearPlanes",
+   "insns": 158240,
+   "entries": 160,
+   "size": 256,
+   "dmiss": 481,
+   "loads": 1280,
+   "stores": 51840,
+   "branches": 25760,
+   "cycles_lo": 517627.0,
+   "cycles_hi": 1036027.0
+  },
+  {
+   "name": "_M_AddToBox",
+   "insns": 133484,
+   "entries": 10268,
+   "size": 80,
+   "dmiss": 640,
+   "loads": 41072,
+   "stores": 0,
+   "branches": 41072,
+   "cycles_lo": 499876.0,
+   "cycles_hi": 499876.0
+  },
+  {
+   "name": "_R_DrawMasked",
+   "insns": 64965,
+   "entries": 160,
+   "size": 160,
+   "dmiss": 11334,
+   "loads": 14564,
+   "stores": 0,
+   "branches": 23576,
+   "cycles_lo": 499756.0,
+   "cycles_hi": 499756.0
+  },
+  {
+   "name": "_P_SetMobjState",
+   "insns": 50002,
+   "entries": 2476,
+   "size": 112,
+   "dmiss": 8139,
+   "loads": 14856,
+   "stores": 9904,
+   "branches": 7428,
+   "cycles_lo": 443557.0,
+   "cycles_hi": 542597.0
+  },
+  {
+   "name": "_W_ReleaseLumpNum",
+   "insns": 72641,
+   "entries": 4273,
+   "size": 112,
+   "dmiss": 6718,
+   "loads": 21365,
+   "stores": 0,
+   "branches": 8546,
+   "cycles_lo": 416401.0,
+   "cycles_hi": 416401.0
+  },
+  {
+   "name": "_doom_nl_abs",
+   "insns": 261988,
+   "entries": 41139,
+   "size": 32,
+   "dmiss": 0,
+   "loads": 0,
+   "stores": 0,
+   "branches": 41139,
+   "cycles_lo": 385405.0,
+   "cycles_hi": 385405.0
+  },
+  {
+   "name": "_P_CrossBSPNode",
+   "insns": 91772,
+   "entries": 5152,
+   "size": 192,
+   "dmiss": 3272,
+   "loads": 19615,
+   "stores": 0,
+   "branches": 18411,
+   "cycles_lo": 350349.0,
+   "cycles_hi": 350349.0
+  },
+  {
+   "name": "_doom_nl_present_mark",
+   "insns": 47308,
+   "entries": 4172,
+   "size": 448,
+   "dmiss": 6077,
+   "loads": 6732,
+   "stores": 2240,
+   "branches": 9464,
+   "cycles_lo": 292159.0,
+   "cycles_hi": 314559.0
+  },
+  {
+   "name": "_doom_div_unsigned",
+   "insns": 228660,
+   "entries": 45732,
+   "size": 32,
+   "dmiss": 0,
+   "loads": 0,
+   "stores": 0,
+   "branches": 0,
+   "cycles_lo": 274392.0,
+   "cycles_hi": 274392.0
+  },
+  {
+   "name": "_P_LookForPlayers",
+   "insns": 53536,
+   "entries": 458,
+   "size": 256,
+   "dmiss": 2806,
+   "loads": 14188,
+   "stores": 3660,
+   "branches": 11895,
+   "cycles_lo": 263843.0,
+   "cycles_hi": 300443.0
+  },
+  {
+   "name": "_STlib_updateMultIcon",
+   "insns": 17964,
+   "entries": 1600,
+   "size": 288,
+   "dmiss": 6617,
+   "loads": 8147,
+   "stores": 7,
+   "branches": 4814,
+   "cycles_lo": 260122.0,
+   "cycles_hi": 260192.0
+  },
+  {
+   "name": "_doom_nl_present_record",
+   "insns": 21280,
+   "entries": 160,
+   "size": 592,
+   "dmiss": 4800,
+   "loads": 6720,
+   "stores": 7040,
+   "branches": 640,
+   "cycles_lo": 241440.0,
+   "cycles_hi": 311840.0
+  },
+  {
+   "name": "_V_CopyRect",
+   "insns": 172553,
+   "entries": 1767,
+   "size": 208,
+   "dmiss": 0,
+   "loads": 1767,
+   "stores": 0,
+   "branches": 31466,
+   "cycles_lo": 235485.0,
+   "cycles_hi": 235485.0
+  },
+  {
+   "name": "_P_CheckSight",
+   "insns": 31185,
+   "entries": 919,
+   "size": 400,
+   "dmiss": 3487,
+   "loads": 10926,
+   "stores": 2689,
+   "branches": 1661,
+   "cycles_lo": 220707.0,
+   "cycles_hi": 247597.0
+  }
+ ],
+ "dmiss_symbols_per_frame": [
+  [
+   "_visplanes",
+   1292.8125,
+   84992
+  ],
+  [
+   "_drawsegs",
+   1101.76875,
+   12288
+  ],
+  [
+   "_columnofs",
+   1068.53125,
+   4480
+  ],
+  [
+   "_ylookup",
+   715.675,
+   3328
+  ],
+  [
+   "_xtoviewangle",
+   653.24375,
+   1284
+  ],
+  [
+   "_cachedheight",
+   506.31875,
+   800
+  ],
+  [
+   "_spanstart",
+   495.79375,
+   800
+  ],
+  [
+   "_floorclip",
+   314.88125,
+   640
+  ],
+  [
+   "_zlight",
+   293.10625,
+   8192
+  ],
+  [
+   "_ds_yfrac",
+   277.20625,
+   4
+  ],
+  [
+   "_cachedystep",
+   276.5375,
+   800
+  ],
+  [
+   "_cachedxstep",
+   273.71875,
+   800
+  ],
+  [
+   "_ceilingclip",
+   270.58125,
+   640
+  ],
+  [
+   "_cacheddistance",
+   264.14375,
+   800
+  ],
+  [
+   "_yslope",
+   260.925,
+   800
+  ],
+  [
+   "_colors",
+   256.0,
+   1024
+  ],
+  [
+   "_dc_postlength",
+   248.7,
+   4
+  ],
+  [
+   "_projection",
+   248.13125,
+   4
+  ],
+  [
+   "_vissprites",
+   241.31875,
+   7680
+  ],
+  [
+   "_distscale",
+   218.8625,
+   1280
+  ],
+  [
+   "_dc_yl",
+   216.025,
+   4
+  ],
+  [
+   "_viewangletox",
+   191.13125,
+   16384
+  ],
+  [
+   "_rw_distance",
+   189.8125,
+   4
+  ],
+  [
+   "_solidsegs",
+   178.9625,
+   256
+  ],
+  [
+   "_viewwindowy",
+   174.0,
+   4
+  ],
+  [
+   "_topstep",
+   162.81875,
+   4
+  ],
+  [
+   "_ds_colormap",
+   141.425,
+   8
+  ],
+  [
+   "_ds_y",
+   140.45625,
+   4
+  ],
+  [
+   "_rw_x",
+   135.225,
+   4
+  ],
+  [
+   "_rw_angle1",
+   127.9375,
+   4
+  ],
+  [
+   "_rw_scale",
+   125.8125,
+   4
+  ],
+  [
+   "_detailshift",
+   122.425,
+   12
+  ],
+  [
+   "_viewx",
+   118.56875,
+   12
+  ],
+  [
+   "_scalelight",
+   118.34375,
+   3072
+  ],
+  [
+   "_setblocks",
+   111.2,
+   4
+  ],
+  [
+   "_walllights",
+   110.225,
+   4
+  ],
+  [
+   "_worldbottom",
+   110.19375,
+   4
+  ],
+  [
+   "_checkcoord",
+   109.49375,
+   192
+  ],
+  [
+   "_baseyscale",
+   102.8375,
+   12
+  ],
+  [
+   "_planezlight",
+   98.5,
+   12
+  ],
+  [
+   "_openings",
+   93.65625,
+   40960
+  ],
+  [
+   "_lnodes",
+   89.46875,
+   288
+  ],
+  [
+   "_anims",
+   89.1,
+   640
+  ],
+  [
+   "_skytexture",
+   83.86875,
+   4
+  ],
+  [
+   "_ds_xfrac",
+   83.8375,
+   8
+  ],
+  [
+   "_frontsector",
+   79.0375,
+   8
+  ],
+  [
+   "_players",
+   76.5,
+   1152
+  ],
+  [
+   "_rw_centerangle",
+   74.6875,
+   4
+  ],
+  [
+   "_spritetopoffset",
+   73.5375,
+   4
+  ],
+  [
+   "_numlumps",
+   73.38125,
+   4
+  ],
+  [
+   "_planeheight",
+   69.84375,
+   16
+  ],
+  [
+   "_lastspritelump",
+   69.35,
+   4
+  ],
+  [
+   "_states",
+   66.45,
+   27076
+  ],
+  [
+   "_spritelights",
+   64.225,
+   8
+  ],
+  [
+   "_centerxfrac",
+   56.675,
+   4
+  ],
+  [
+   "_newend",
+   55.53125,
+   8
+  ],
+  [
+   "_texturecolumnofs",
+   51.41875,
+   4
+  ],
+  [
+   "_newvissprite",
+   49.425,
+   8
+  ],
+  [
+   "_clipbot",
+   49.11875,
+   640
+  ],
+  [
+   "_cliptop",
+   44.78125,
+   640
+  ],
+  [
+   "_mainzone",
+   43.26875,
+   12
+  ],
+  [
+   "_ceilingplane",
+   42.4375,
+   12
+  ],
+  [
+   "_dc_colormap",
+   41.14375,
+   16
+  ],
+  [
+   "_fuzzcolfunc",
+   40.01875,
+   8
+  ],
+  [
+   "_floorfunc",
+   39.05,
+   12
+  ],
+  [
+   "_centery",
+   38.13125,
+   16
+  ],
+  [
+   "_bound_path",
+   36.40625,
+   4
+  ],
+  [
+   "_negonearray",
+   33.65625,
+   640
+  ],
+  [
+   "_screenheightarray",
+   30.76875,
+   640
+  ],
+  [
+   "_bmaporgx",
+   27.85625,
+   4
+  ],
+  [
+   "_lastvisplane",
+   26.6125,
+   16
+  ],
+  [
+   "_subsectors",
+   26.275,
+   4
+  ],
+  [
+   "_texturetranslation",
+   25.2875,
+   4
+  ],
+  [
+   "_w_maxammo",
+   25.0,
+   128
+  ],
+  [
+   "_sttminus",
+   24.88125,
+   4
+  ],
+  [
+   "_clipangle",
+   23.51875,
+   4
+  ],
+  [
+   "_w_ammo",
+   23.0,
+   128
+  ],
+  [
+   "_ticdata",
+   21.2625,
+   20480
+  ],
+  [
+   "_validcount",
+   19.48125,
+   4
+  ],
+  [
+   "_gamekeydown",
+   18.05,
+   1024
+  ]
+ ],
+ "per_frame": [
+  {
+   "frame": 1,
+   "steps": 140690937,
+   "hash": "5f06270ab5a61d25"
+  },
+  {
+   "frame": 2,
+   "steps": 1040633,
+   "hash": "5f06270ab5a61d25"
+  },
+  {
+   "frame": 3,
+   "steps": 1041237,
+   "hash": "64d57e8e59a37465"
+  },
+  {
+   "frame": 4,
+   "steps": 1041429,
+   "hash": "64d57e8e59a37465"
+  },
+  {
+   "frame": 5,
+   "steps": 1043460,
+   "hash": "64d57e8e59a37465"
+  },
+  {
+   "frame": 6,
+   "steps": 1041716,
+   "hash": "d702ca78b06a6420"
+  },
+  {
+   "frame": 7,
+   "steps": 1041806,
+   "hash": "793d8c6ae8f34646"
+  },
+  {
+   "frame": 8,
+   "steps": 1042478,
+   "hash": "7c00909cfbd1feed"
+  },
+  {
+   "frame": 9,
+   "steps": 1050352,
+   "hash": "a5a68e87ff61d20f"
+  },
+  {
+   "frame": 10,
+   "steps": 1044371,
+   "hash": "359be634d2ffaf66"
+  },
+  {
+   "frame": 11,
+   "steps": 1046027,
+   "hash": "4456e4b80f171c4d"
+  },
+  {
+   "frame": 12,
+   "steps": 1047319,
+   "hash": "f1fe6df0e3674c01"
+  },
+  {
+   "frame": 13,
+   "steps": 1050141,
+   "hash": "73d0bd1260012cb1"
+  },
+  {
+   "frame": 14,
+   "steps": 1054255,
+   "hash": "4bb7388e0f609d6c"
+  },
+  {
+   "frame": 15,
+   "steps": 1058393,
+   "hash": "bee975c8b48e223a"
+  },
+  {
+   "frame": 16,
+   "steps": 1055971,
+   "hash": "b86db2dd22634269"
+  },
+  {
+   "frame": 17,
+   "steps": 1056469,
+   "hash": "6601cfa2faab5226"
+  },
+  {
+   "frame": 18,
+   "steps": 1048389,
+   "hash": "28ee7365aaf7dd60"
+  },
+  {
+   "frame": 19,
+   "steps": 1081878,
+   "hash": "7ad1650b464c0008"
+  },
+  {
+   "frame": 20,
+   "steps": 1083993,
+   "hash": "cbf7b3364a67957c"
+  },
+  {
+   "frame": 21,
+   "steps": 1087541,
+   "hash": "7e5c91b6ac896be6"
+  },
+  {
+   "frame": 22,
+   "steps": 1082253,
+   "hash": "9789df6725e6a321"
+  },
+  {
+   "frame": 23,
+   "steps": 1102473,
+   "hash": "61b7e6f446abc3ba"
+  },
+  {
+   "frame": 24,
+   "steps": 1105988,
+   "hash": "8b12df38690df493"
+  },
+  {
+   "frame": 25,
+   "steps": 1092671,
+   "hash": "ceef0935ab622219"
+  },
+  {
+   "frame": 26,
+   "steps": 1107383,
+   "hash": "6a96b94673c648e2"
+  },
+  {
+   "frame": 27,
+   "steps": 1123073,
+   "hash": "2a2f977cb6a9b1a8"
+  },
+  {
+   "frame": 28,
+   "steps": 1105368,
+   "hash": "4cdda57323358949"
+  },
+  {
+   "frame": 29,
+   "steps": 1117863,
+   "hash": "7e493aac3a3f0913"
+  },
+  {
+   "frame": 30,
+   "steps": 1128417,
+   "hash": "34938cf5acc2df65"
+  },
+  {
+   "frame": 31,
+   "steps": 1140120,
+   "hash": "a90447317212df78"
+  },
+  {
+   "frame": 32,
+   "steps": 1155217,
+   "hash": "66c1bced70a46dca"
+  },
+  {
+   "frame": 33,
+   "steps": 1145900,
+   "hash": "53268a24088217d3"
+  },
+  {
+   "frame": 34,
+   "steps": 1127444,
+   "hash": "9b02936ad39cbafa"
+  },
+  {
+   "frame": 35,
+   "steps": 1109913,
+   "hash": "d4798e3f396a1a17"
+  },
+  {
+   "frame": 36,
+   "steps": 1104916,
+   "hash": "23785777b994b89b"
+  },
+  {
+   "frame": 37,
+   "steps": 1101315,
+   "hash": "dc33978695eceb51"
+  },
+  {
+   "frame": 38,
+   "steps": 1093866,
+   "hash": "b40a72c6bd27ffdc"
+  },
+  {
+   "frame": 39,
+   "steps": 1060665,
+   "hash": "3f194e93c8528d9c"
+  },
+  {
+   "frame": 40,
+   "steps": 1022112,
+   "hash": "f53f408021e8854b"
+  },
+  {
+   "frame": 41,
+   "steps": 1023584,
+   "hash": "2227e58e8d3d3098"
+  },
+  {
+   "frame": 42,
+   "steps": 1007302,
+   "hash": "43e0b7d14ead3a70"
+  },
+  {
+   "frame": 43,
+   "steps": 1039153,
+   "hash": "a05e537eb210a55b"
+  },
+  {
+   "frame": 44,
+   "steps": 1019474,
+   "hash": "340eaecdd66e2a14"
+  },
+  {
+   "frame": 45,
+   "steps": 1020382,
+   "hash": "ae3abddd1493f7f9"
+  },
+  {
+   "frame": 46,
+   "steps": 1007871,
+   "hash": "5717b8c4230b3b22"
+  },
+  {
+   "frame": 47,
+   "steps": 1008994,
+   "hash": "d5a19b14576eb909"
+  },
+  {
+   "frame": 48,
+   "steps": 1035209,
+   "hash": "ddd996dd3e806173"
+  },
+  {
+   "frame": 49,
+   "steps": 1000709,
+   "hash": "b3aafd45ae614317"
+  },
+  {
+   "frame": 50,
+   "steps": 967286,
+   "hash": "e646ebff6fd082dc"
+  },
+  {
+   "frame": 51,
+   "steps": 945259,
+   "hash": "0bc3334a50aa5e62"
+  },
+  {
+   "frame": 52,
+   "steps": 913968,
+   "hash": "79f76163edca5672"
+  },
+  {
+   "frame": 53,
+   "steps": 864379,
+   "hash": "30e7369a1cc06882"
+  },
+  {
+   "frame": 54,
+   "steps": 837534,
+   "hash": "a375a7f8c497b29f"
+  },
+  {
+   "frame": 55,
+   "steps": 809030,
+   "hash": "2849e8ab13bffd90"
+  },
+  {
+   "frame": 56,
+   "steps": 815962,
+   "hash": "ea875bd17af59e70"
+  },
+  {
+   "frame": 57,
+   "steps": 784696,
+   "hash": "2b1dac3a8d490655"
+  },
+  {
+   "frame": 58,
+   "steps": 774691,
+   "hash": "b052621806b5060c"
+  },
+  {
+   "frame": 59,
+   "steps": 770937,
+   "hash": "d631bdb68a353d40"
+  },
+  {
+   "frame": 60,
+   "steps": 781573,
+   "hash": "f3de638fceb3a082"
+  },
+  {
+   "frame": 61,
+   "steps": 769666,
+   "hash": "aa074ea02c24fae2"
+  },
+  {
+   "frame": 62,
+   "steps": 771009,
+   "hash": "55726ccb3d9a5732"
+  },
+  {
+   "frame": 63,
+   "steps": 743316,
+   "hash": "3ace5ac353583b0a"
+  },
+  {
+   "frame": 64,
+   "steps": 745275,
+   "hash": "e445f57a396e0a1a"
+  },
+  {
+   "frame": 65,
+   "steps": 726053,
+   "hash": "236d5a5e40844c2c"
+  },
+  {
+   "frame": 66,
+   "steps": 713384,
+   "hash": "7c0ae315ebe30705"
+  },
+  {
+   "frame": 67,
+   "steps": 707714,
+   "hash": "41b10a6cbc953a47"
+  },
+  {
+   "frame": 68,
+   "steps": 706534,
+   "hash": "d95cc96d81398752"
+  },
+  {
+   "frame": 69,
+   "steps": 663531,
+   "hash": "23da7dd98d03ea3a"
+  },
+  {
+   "frame": 70,
+   "steps": 657866,
+   "hash": "dd64fb578b9d07db"
+  },
+  {
+   "frame": 71,
+   "steps": 656428,
+   "hash": "a449b39947d8dda2"
+  },
+  {
+   "frame": 72,
+   "steps": 630279,
+   "hash": "98fe1c618b468343"
+  },
+  {
+   "frame": 73,
+   "steps": 628962,
+   "hash": "91f6e9adac9911b7"
+  },
+  {
+   "frame": 74,
+   "steps": 641201,
+   "hash": "3cce0c9993fb691c"
+  },
+  {
+   "frame": 75,
+   "steps": 669741,
+   "hash": "ed122714adc10772"
+  },
+  {
+   "frame": 76,
+   "steps": 667568,
+   "hash": "95d49f25fe6f2c93"
+  },
+  {
+   "frame": 77,
+   "steps": 668497,
+   "hash": "bca8cf06dad29f70"
+  },
+  {
+   "frame": 78,
+   "steps": 665686,
+   "hash": "9d587cfcfb34b298"
+  },
+  {
+   "frame": 79,
+   "steps": 657157,
+   "hash": "9ddf718a75b47cb4"
+  },
+  {
+   "frame": 80,
+   "steps": 611018,
+   "hash": "169211ec9695a5e7"
+  },
+  {
+   "frame": 81,
+   "steps": 610566,
+   "hash": "3d0a681a0472cc33"
+  },
+  {
+   "frame": 82,
+   "steps": 619788,
+   "hash": "58dcb0b093bb2498"
+  },
+  {
+   "frame": 83,
+   "steps": 627485,
+   "hash": "e33a5cad5cdd7b4d"
+  },
+  {
+   "frame": 84,
+   "steps": 676510,
+   "hash": "b23d4f614ed0ff79"
+  },
+  {
+   "frame": 85,
+   "steps": 733493,
+   "hash": "76c6e9a64771479d"
+  },
+  {
+   "frame": 86,
+   "steps": 751572,
+   "hash": "318b566ad377e905"
+  },
+  {
+   "frame": 87,
+   "steps": 739440,
+   "hash": "514e139bb653eb30"
+  },
+  {
+   "frame": 88,
+   "steps": 760888,
+   "hash": "adf809d97018ef6b"
+  },
+  {
+   "frame": 89,
+   "steps": 784057,
+   "hash": "aeb0fb73361ceb08"
+  },
+  {
+   "frame": 90,
+   "steps": 794729,
+   "hash": "5b7120ca90a50f32"
+  },
+  {
+   "frame": 91,
+   "steps": 796882,
+   "hash": "19ad5b4044bd6baf"
+  },
+  {
+   "frame": 92,
+   "steps": 802982,
+   "hash": "52f81bb6be38e9cb"
+  },
+  {
+   "frame": 93,
+   "steps": 828969,
+   "hash": "67b15e61cdd0b71f"
+  },
+  {
+   "frame": 94,
+   "steps": 813280,
+   "hash": "ffe408d018cf1da3"
+  },
+  {
+   "frame": 95,
+   "steps": 855890,
+   "hash": "4cb660d251039755"
+  },
+  {
+   "frame": 96,
+   "steps": 840336,
+   "hash": "e39cfc35a8c6adad"
+  },
+  {
+   "frame": 97,
+   "steps": 848865,
+   "hash": "ce91bfe3a97b0dbd"
+  },
+  {
+   "frame": 98,
+   "steps": 867528,
+   "hash": "f8a7fe7b7fd4f228"
+  },
+  {
+   "frame": 99,
+   "steps": 883586,
+   "hash": "4beb8c23d452ad7a"
+  },
+  {
+   "frame": 100,
+   "steps": 888353,
+   "hash": "3686c0239ccd392b"
+  },
+  {
+   "frame": 101,
+   "steps": 894688,
+   "hash": "878e8eb302b35910"
+  },
+  {
+   "frame": 102,
+   "steps": 912408,
+   "hash": "85280f56f8cd14a0"
+  },
+  {
+   "frame": 103,
+   "steps": 928966,
+   "hash": "2f4dad49abeab78e"
+  },
+  {
+   "frame": 104,
+   "steps": 902591,
+   "hash": "7ae542ce99e52eb6"
+  },
+  {
+   "frame": 105,
+   "steps": 905606,
+   "hash": "2231d5905a857798"
+  },
+  {
+   "frame": 106,
+   "steps": 892572,
+   "hash": "076fd580d183fa50"
+  },
+  {
+   "frame": 107,
+   "steps": 894604,
+   "hash": "de401ba64875ac07"
+  },
+  {
+   "frame": 108,
+   "steps": 901355,
+   "hash": "5ff3899eac95c000"
+  },
+  {
+   "frame": 109,
+   "steps": 891895,
+   "hash": "693444ca0dd3c365"
+  },
+  {
+   "frame": 110,
+   "steps": 894428,
+   "hash": "736fe08550216a4d"
+  },
+  {
+   "frame": 111,
+   "steps": 880349,
+   "hash": "2784eca57b98bf09"
+  },
+  {
+   "frame": 112,
+   "steps": 875979,
+   "hash": "42ee9fe38ff23042"
+  },
+  {
+   "frame": 113,
+   "steps": 914026,
+   "hash": "22c19eff15d9f94e"
+  },
+  {
+   "frame": 114,
+   "steps": 877707,
+   "hash": "a450b2305f1e938a"
+  },
+  {
+   "frame": 115,
+   "steps": 882486,
+   "hash": "e8a9402e2b94b161"
+  },
+  {
+   "frame": 116,
+   "steps": 889091,
+   "hash": "c68f10c4357c20a4"
+  },
+  {
+   "frame": 117,
+   "steps": 894631,
+   "hash": "ff600cb0846007f4"
+  },
+  {
+   "frame": 118,
+   "steps": 896599,
+   "hash": "4d11ca59495a2253"
+  },
+  {
+   "frame": 119,
+   "steps": 907918,
+   "hash": "5197f7f8c5f0f5b7"
+  },
+  {
+   "frame": 120,
+   "steps": 864609,
+   "hash": "3c7426c08822140e"
+  },
+  {
+   "frame": 121,
+   "steps": 859362,
+   "hash": "a6b34a352403a224"
+  },
+  {
+   "frame": 122,
+   "steps": 878054,
+   "hash": "7a0eac352c0e9df7"
+  },
+  {
+   "frame": 123,
+   "steps": 887787,
+   "hash": "449b3967d3bb335a"
+  },
+  {
+   "frame": 124,
+   "steps": 868274,
+   "hash": "f0fe56cad281e932"
+  },
+  {
+   "frame": 125,
+   "steps": 860466,
+   "hash": "d2636acee181853a"
+  },
+  {
+   "frame": 126,
+   "steps": 818632,
+   "hash": "520f23b8b161f385"
+  },
+  {
+   "frame": 127,
+   "steps": 827762,
+   "hash": "6e63441d8215af9a"
+  },
+  {
+   "frame": 128,
+   "steps": 797357,
+   "hash": "91a47d8dcb3868dc"
+  },
+  {
+   "frame": 129,
+   "steps": 766277,
+   "hash": "b053844446ec0c1b"
+  },
+  {
+   "frame": 130,
+   "steps": 778110,
+   "hash": "db85d1a8ea76b782"
+  },
+  {
+   "frame": 131,
+   "steps": 735478,
+   "hash": "a951e0b84d22f39f"
+  },
+  {
+   "frame": 132,
+   "steps": 727901,
+   "hash": "3a31ef0910f9d0a2"
+  },
+  {
+   "frame": 133,
+   "steps": 774294,
+   "hash": "16941e42b3a7a3f7"
+  },
+  {
+   "frame": 134,
+   "steps": 752539,
+   "hash": "fcd192eb8a8ea5d8"
+  },
+  {
+   "frame": 135,
+   "steps": 724782,
+   "hash": "c7d6664c372f77af"
+  },
+  {
+   "frame": 136,
+   "steps": 720848,
+   "hash": "16d5daeb3408b3bf"
+  },
+  {
+   "frame": 137,
+   "steps": 702367,
+   "hash": "2d767509bac1dbdb"
+  },
+  {
+   "frame": 138,
+   "steps": 700281,
+   "hash": "afb6251520dd97a9"
+  },
+  {
+   "frame": 139,
+   "steps": 701881,
+   "hash": "1ee69351db00ff87"
+  },
+  {
+   "frame": 140,
+   "steps": 694402,
+   "hash": "1dc698b8e43359d5"
+  },
+  {
+   "frame": 141,
+   "steps": 687133,
+   "hash": "9a7c3e06749ea3ab"
+  },
+  {
+   "frame": 142,
+   "steps": 734937,
+   "hash": "2ca97bef9f73d51a"
+  },
+  {
+   "frame": 143,
+   "steps": 693157,
+   "hash": "d1387222a25f7d48"
+  },
+  {
+   "frame": 144,
+   "steps": 700321,
+   "hash": "7a9a868922402fee"
+  },
+  {
+   "frame": 145,
+   "steps": 697596,
+   "hash": "89728b9b74da6b00"
+  },
+  {
+   "frame": 146,
+   "steps": 704114,
+   "hash": "21e230ab7db36487"
+  },
+  {
+   "frame": 147,
+   "steps": 709594,
+   "hash": "93c0cf4eecfaccf7"
+  },
+  {
+   "frame": 148,
+   "steps": 709228,
+   "hash": "5f5a5f53e0fe5b04"
+  },
+  {
+   "frame": 149,
+   "steps": 712087,
+   "hash": "eca6ca2b8a199fd2"
+  },
+  {
+   "frame": 150,
+   "steps": 708132,
+   "hash": "d0eb126355a870fe"
+  },
+  {
+   "frame": 151,
+   "steps": 706935,
+   "hash": "17cac41f1c4157fe"
+  },
+  {
+   "frame": 152,
+   "steps": 739507,
+   "hash": "64b4636c63d01f43"
+  },
+  {
+   "frame": 153,
+   "steps": 703664,
+   "hash": "50a867f8d0e6aab2"
+  },
+  {
+   "frame": 154,
+   "steps": 725580,
+   "hash": "03bcb0d16e932509"
+  },
+  {
+   "frame": 155,
+   "steps": 712906,
+   "hash": "ef94d01ab63b900d"
+  },
+  {
+   "frame": 156,
+   "steps": 716355,
+   "hash": "16567d9aa1671060"
+  },
+  {
+   "frame": 157,
+   "steps": 720614,
+   "hash": "8ab8f58f5eec51b0"
+  },
+  {
+   "frame": 158,
+   "steps": 717127,
+   "hash": "68a0c94fd29308e2"
+  },
+  {
+   "frame": 159,
+   "steps": 699069,
+   "hash": "6b1a57e1bf87e719"
+  },
+  {
+   "frame": 160,
+   "steps": 692037,
+   "hash": "371eb1b79a8b1549"
+  },
+  {
+   "frame": 161,
+   "steps": 693984,
+   "hash": "19dbb4fd43dff12c"
+  },
+  {
+   "frame": 162,
+   "steps": 721652,
+   "hash": "99e2d1d772ff629b"
+  },
+  {
+   "frame": 163,
+   "steps": 701441,
+   "hash": "3c553cbc73ce0e2c"
+  },
+  {
+   "frame": 164,
+   "steps": 711847,
+   "hash": "55c594cf346483ae"
+  },
+  {
+   "frame": 165,
+   "steps": 700960,
+   "hash": "5176f9a3ecf54198"
+  },
+  {
+   "frame": 166,
+   "steps": 688789,
+   "hash": "3bf4b7f66648c60c"
+  },
+  {
+   "frame": 167,
+   "steps": 691619,
+   "hash": "7e2f09f1e1fa7064"
+  },
+  {
+   "frame": 168,
+   "steps": 698507,
+   "hash": "af47490a531ad325"
+  }
+ ]
+}

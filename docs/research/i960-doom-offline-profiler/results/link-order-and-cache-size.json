@@ -1,0 +1,43 @@
+[
+ {
+  "link_order": "v1-patched2",
+  "imiss": 6562.05,
+  "dmiss": 46495.4625,
+  "insns": 848277.41875,
+  "frames_identical": true
+ },
+ {
+  "link_order": "l1-hotfirst",
+  "imiss": 2343.2,
+  "dmiss": 52701.6125,
+  "insns": 848277.41875,
+  "frames_identical": true
+ },
+ {
+  "link_order": "l2-hotlast",
+  "imiss": 2198.85625,
+  "dmiss": 53244.4875,
+  "insns": 848277.41875,
+  "frames_identical": true
+ },
+ {
+  "link_order": "l3-reverse",
+  "imiss": 2540.95625,
+  "dmiss": 46902.04375,
+  "insns": 848277.41875,
+  "frames_identical": true
+ },
+ {
+  "link_order": "l4-alpha",
+  "imiss": 2838.78125,
+  "dmiss": 46924.58125,
+  "insns": 848277.41875,
+  "frames_identical": true
+ },
+ {
+  "link_order": "v1-patched2 with 4 KB two-way I-cache and 2 KB D-cache",
+  "imiss": 24939.41875,
+  "dmiss": 60641.68125,
+  "insns": 848277.41875
+ }
+]
