@@ -1,5 +1,5 @@
 --- a/game/doom/build.py	2026-11-28 20:37:43.402050249 +0000
-+++ b/game/doom/build.py	2026-11-29 08:32:46.505051743 +0000
++++ b/game/doom/build.py	2026-11-29 11:31:25.300564121 +0000
 @@ -1,6 +1,6 @@
  #!/usr/bin/env python3
  """Pinned-source compile inventory; i960 output is relocatable, NOT loadable firmware."""
@@ -26,7 +26,7 @@
  elif a.platform_runtime:
   cc='gcc';prefix='';flags+=['-m32','-D__SINGLE_THREAD__','-funsigned-char','-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
  else:
-@@ -175,10 +175,28 @@
+@@ -175,10 +175,32 @@
  if a.sanitize:
   assert a.platform_runtime and a.target=='host32'
   flags+=['-fsanitize=address','-g','-fno-omit-frame-pointer']
@@ -48,6 +48,10 @@
 +if os.environ.get('DOOM_SEGLOOP_LOCALS'):
 + import importlib.util
 + spec=importlib.util.spec_from_file_location('segloop',here/'segloop_locals.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(str(src/'r_segs.c'))
++if os.environ.get('DOOM_DIRECT_ARGS'):
++ assert os.environ.get('DOOM_SEGLOOP_LOCALS') and os.environ.get('DOOM_COLUMN_REGARGS')
++ import importlib.util
++ spec=importlib.util.spec_from_file_location('directargs',here/'direct_args.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(src)
  commands=[];failures=[];objs=[]
  with (out/'compile.log').open('w') as log:
   for f in sources:

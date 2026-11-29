@@ -90,12 +90,41 @@
     34.2,
     39.8
    ]
+  },
+  {
+   "variant": "v34-all-args",
+   "insns": 693982,
+   "loads": 141806,
+   "stores": 48455,
+   "sub_word_stores": 18520,
+   "calls": 6958,
+   "taken_branches": 46133,
+   "read_misses": 44417,
+   "est_ms": [
+    32.9,
+    37.7
+   ]
+  },
+  {
+   "variant": "v35-all-args-bal",
+   "insns": 693391,
+   "loads": 141806,
+   "stores": 48455,
+   "sub_word_stores": 18520,
+   "calls": 6368,
+   "taken_branches": 46133,
+   "read_misses": 44417,
+   "est_ms": [
+    32.9,
+    37.7
+   ]
   }
  ],
  "walk2_identical_to_host": {
   "v33-all-bal": 400,
   "v31-stnum-skip": 400,
-  "v30-all-bal": 400
+  "v30-all-bal": 400,
+  "v35-all-args-bal": 400
  },
  "static_view": {
   "static-v1": {
@@ -145,6 +174,34 @@
      6.2
     ]
    }
+  },
+  "static-v35": {
+   "est_ms": [
+    41.0945275,
+    47.0340625
+   ],
+   "phases": {
+    "other": [
+     4.8,
+     5.7
+    ],
+    "bsp_walls": [
+     18.5,
+     21.9
+    ],
+    "planes": [
+     12.2,
+     13.2
+    ],
+    "masked": [
+     5.5,
+     6.3
+    ]
+   }
   }
+ },
+ "walk3_identical_to_host": {
+  "v33-all-bal": 2000,
+  "v35-all-args-bal": 2000
  }
 }

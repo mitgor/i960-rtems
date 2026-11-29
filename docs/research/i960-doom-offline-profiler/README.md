@@ -44,10 +44,10 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
-   With every prototype and flag together (v33, section 6.11) a frame has 41% fewer
-   stores, 45% fewer calls, 18% fewer instructions and 13% fewer loads, with identical
-   frames on both walks. The model gives 34.2–39.8 ms against 40.1–49.5 ms. Read misses
-   do not change, and they are the largest single cost.
+   With every prototype and flag together (v35, section 6.11) a frame has 49% fewer
+   stores, 45% fewer calls, 18% fewer instructions and 17% fewer loads, with frames
+   identical to host-native on all three walks. The model gives 32.9–37.7 ms against
+   40.1–49.5 ms. Read misses fall only 4%, and they are the largest single cost.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
      per-pixel helper). Builds without `--fast-columns` make a real call per pixel.
@@ -140,7 +140,7 @@ directory. A symlink to the binutils `size` is enough.
 ### 2.4 Applying the prototypes
 
 [`tools/all-prototypes.patch`](tools/all-prototypes.patch) is every source and builder
-change in one patch against `game/doom` (seven files, 201 lines). It applies to a clean
+change in one patch against `game/doom` (eight files). It applies to a clean
 checkout with `patch -p1`. With no option set, the patched builders produce
 byte-identical `.text` and `.data` to the unmodified builders, so it is opt-in.
 Options are environment variables read by `game/doom/build.py`:
@@ -152,6 +152,7 @@ Options are environment variables read by `game/doom/build.py`:
 | `DOOM_DEFS=-DDOOM_SPAN_ALIGN` | Span alignment (section 6.11). |
 | `DOOM_COLUMN_REGARGS=1` with `-DDOOM_COLUMN_REGARGS` | Column arguments in registers (section 6.7). |
 | `DOOM_SEGLOOP_LOCALS=1` | Wall-loop locals (section 6.7). |
+| `DOOM_DIRECT_ARGS=1` (needs the two above) | Wall and span parameters as arguments (section 6.11). |
 | `DOOM_INLINE_FIXEDMUL=1` | Inline `FixedMul` (section 6.11). |
 | `DOOM_VISPLANE_ALIGN=1` | Word-aligned visplane arrays (section 6.11). |
 | `DOOM_STNUM_SKIP=1` | Status-bar numbers redrawn only on change (section 6.11). |
@@ -243,7 +244,7 @@ automap. The host-native run produces 1,249 distinct frames
 | --- | ---: |
 | Stock compiler | 634 |
 | Patched compiler, current flags | 2,000 |
-| Patched compiler, all prototypes and the `bal` rewrite (v33) | 2,000 |
+| Patched compiler, all prototypes and the `bal` rewrite (v33 and v35) | 2,000 |
 
 ### 3.3 High detail
 
@@ -711,7 +712,7 @@ the compiler document.
 
 ### 6.11 More store and call reductions
 
-Five further prototypes, each with identical frames on both walks
+Six further prototypes, each with identical frames on the walks
 ([`results/store-and-call-reduction.json`](results/store-and-call-reduction.json)):
 
 **Span alignment** ([`tools/span-align.patch`](tools/span-align.patch)). In low detail a
@@ -743,25 +744,33 @@ Redrawing only on a change, a refresh request, or after the widget was off remov
 36,000 instructions, 5,700 loads and 3,600 stores per frame. It relies on the
 persistent `I_VideoBuffer` the project already keeps.
 
-**Everything together** (v33): the compiler with all three fixes, unrolling, `-O2`
-everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
-register-passed column arguments, wall-loop locals, inline `FixedMul`, the status-bar
-change, and the `bal` rewrite applied by [`tools/bal_rewrite.py`](tools/bal_rewrite.py)
-to the relocatable image.
+**Wall and span parameters as arguments** (`DOOM_DIRECT_ARGS=1`,
+[`tools/direct_args.py`](tools/direct_args.py)). `R_RenderSegLoop` and `R_MapPlane` hand
+each column and span to the drawing function through seven or eight global variables,
+which the drawing function reads back. For the low-detail wall and span paths the
+prototype calls direct-argument versions instead; every other column and span function
+keeps the global protocol. This removes 6,700 loads, 7,100 stores and 1,600 read
+misses per frame.
 
-| Per frame (walk) | Baseline (v1) | Everything (v33) | Change |
+**Everything together** (v35): the compiler with all three fixes, unrolling, `-O2`
+everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
+register-passed column arguments, wall-loop locals, direct wall and span arguments,
+inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
+[`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable image.
+
+| Per frame (walk) | Baseline (v1) | Everything (v35) | Change |
 | --- | ---: | ---: | ---: |
-| Instructions | 848,277 | 696,641 | −18% |
-| Loads | 170,844 | 148,543 | −13% |
-| Stores | 94,209 | 55,566 | −41% |
+| Instructions | 848,277 | 693,391 | −18% |
+| Loads | 170,844 | 141,806 | −17% |
+| Stores | 94,209 | 48,455 | −49% |
 | Byte and 16-bit stores | 56,061 | 18,520 | −67% |
 | Calls | 11,478 | 6,368 | −45% |
-| Taken branches | 76,589 | 45,940 | −40% |
-| Read misses | 46,495 | 46,065 | −1% |
-| Model, walk | 40.1–49.5 ms | 34.2–39.8 ms | −15% to −20% |
-| Model, static start view | 50.3–62.2 ms | 42.7–49.4 ms | −15% to −21% |
+| Taken branches | 76,589 | 46,133 | −40% |
+| Read misses | 46,495 | 44,417 | −4% |
+| Model, walk | 40.1–49.5 ms | 32.9–37.7 ms | −18% to −24% |
+| Model, static start view | 50.3–62.2 ms | 41.1–47.0 ms | −18% to −24% |
 
-- Frames are identical to host-native on both walks.
+- Frames are identical to host-native on all three walks (168, 400 and 2,000 frames).
 - The span and column prototypes also pass the project's `render/test_span.c` and a new
   randomized comparison of 400,000 column jobs
   ([`tools/column_prototype_test.c`](tools/column_prototype_test.c)), both under
