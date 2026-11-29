@@ -1,0 +1,12145 @@
+{
+ "date": "2026-11-29",
+ "wad_sha256": "7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d",
+ "walk": "168 frames, 8 warm-up, pinned WAD, Jx cache model, stack counted separately (--pin-stack)",
+ "cost_model_cycles": {
+  "reg": 1.0,
+  "branch": 2.0,
+  "lda": 1.0,
+  "load_hit": 8.0,
+  "load_miss": 35.0,
+  "store_lo": 7.0,
+  "store_hi": 17.0,
+  "call": 2.0
+ },
+ "variants": {
+  "a0-v40": {
+   "label": "v40 (all wall-loop values in locals)",
+   "image_sha256": "6e6f95ab0c97ca5086dc7b6781f9ba4da9d9150961e15e8e00d3441f2745a636",
+   "frames_equal_host_native": "168/168",
+   "per_frame": {
+    "steps": 648719.8,
+    "loads": 137805.6,
+    "stores": 44455.2,
+    "pin_loads": 10316.5,
+    "pin_stores": 2686.5,
+    "dmiss_rd": 40288.2,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.65,
+    35.09
+   ],
+   "extra_ms_if_stack_uncached": 2.79,
+   "functions_per_frame": [
+    {
+     "name": "_doom_span",
+     "instr": 164624,
+     "loads": 29447,
+     "read_miss": 9177,
+     "stores": 7894,
+     "calls": 566.4,
+     "ms_lo": 6.761
+    },
+    {
+     "name": "_doom_column_reg",
+     "instr": 135995,
+     "loads": 27682,
+     "read_miss": 6011,
+     "stores": 13841,
+     "calls": 561.4,
+     "ms_lo": 5.864
+    },
+    {
+     "name": "_R_MapPlane",
+     "instr": 52098,
+     "loads": 10762,
+     "read_miss": 4246,
+     "stores": 1065,
+     "calls": 566.4,
+     "ms_lo": 2.539
+    },
+    {
+     "name": "_R_RenderSegLoop",
+     "instr": 54874,
+     "loads": 16135,
+     "read_miss": 1587,
+     "stores": 4966,
+     "calls": 64.6,
+     "ms_lo": 2.526
+    },
+    {
+     "name": "_doom_screen_copy",
+     "instr": 16005,
+     "loads": 4000,
+     "read_miss": 4000,
+     "stores": 4000,
+     "calls": 1.0,
+     "ms_lo": 1.78
+    },
+    {
+     "name": "_R_StoreWallRange",
+     "instr": 20862,
+     "loads": 6940,
+     "read_miss": 1148,
+     "stores": 3193,
+     "calls": 64.6,
+     "ms_lo": 1.228
+    },
+    {
+     "name": "_R_DrawMaskedColumn",
+     "instr": 15490,
+     "loads": 4968,
+     "read_miss": 531,
+     "stores": 1782,
+     "calls": 141.1,
+     "ms_lo": 0.777
+    },
+    {
+     "name": "_R_DrawSprite",
+     "instr": 10171,
+     "loads": 3086,
+     "read_miss": 1034,
+     "stores": 302,
+     "calls": 14.2,
+     "ms_lo": 0.658
+    },
+    {
+     "name": "_R_DrawPlanes",
+     "instr": 8641,
+     "loads": 4181,
+     "read_miss": 828,
+     "stores": 134,
+     "calls": 1.0,
+     "ms_lo": 0.627
+    },
+    {
+     "name": "_P_MobjThinker",
+     "instr": 3985,
+     "loads": 1627,
+     "read_miss": 1508,
+     "stores": 104,
+     "calls": 212.6,
+     "ms_lo": 0.584
+    },
+    {
+     "name": "_R_PlaneSpanLow",
+     "instr": 19259,
+     "loads": 1699,
+     "read_miss": 815,
+     "stores": 0,
+     "calls": 566.4,
+     "ms_lo": 0.56
+    },
+    {
+     "name": "_R_GetColumn",
+     "instr": 6188,
+     "loads": 3351,
+     "read_miss": 906,
+     "stores": 0,
+     "calls": 370.7,
+     "ms_lo": 0.552
+    },
+    {
+     "name": "_R_AddLine",
+     "instr": 4645,
+     "loads": 1674,
+     "read_miss": 963,
+     "stores": 323,
+     "calls": 156.3,
+     "ms_lo": 0.455
+    },
+    {
+     "name": "_R_WallColumnLow",
+     "instr": 10148,
+     "loads": 1351,
+     "read_miss": 836,
+     "stores": 0,
+     "calls": 339.0,
+     "ms_lo": 0.439
+    },
+    {
+     "name": "_R_MakeSpans",
+     "instr": 18875,
+     "loads": 566,
+     "read_miss": 304,
+     "stores": 566,
+     "calls": 950.0,
+     "ms_lo": 0.426
+    },
+    {
+     "name": "_R_DrawColumnLow",
+     "instr": 6931,
+     "loads": 2683,
+     "read_miss": 316,
+     "stores": 0,
+     "calls": 223.6,
+     "ms_lo": 0.354
+    },
+    {
+     "name": "_R_CheckBBox",
+     "instr": 4928,
+     "loads": 1608,
+     "read_miss": 641,
+     "stores": 0,
+     "calls": 78.2,
+     "ms_lo": 0.346
+    },
+    {
+     "name": "_R_PointToAngle",
+     "instr": 6983,
+     "loads": 1412,
+     "read_miss": 328,
+     "stores": 0,
+     "calls": 470.8,
+     "ms_lo": 0.285
+    },
+    {
+     "name": "_W_CacheLumpNum",
+     "instr": 7392,
+     "loads": 1421,
+     "read_miss": 300,
+     "stores": 0,
+     "calls": 284.3,
+     "ms_lo": 0.271
+    },
+    {
+     "name": "_R_FindPlane",
+     "instr": 4700,
+     "loads": 1199,
+     "read_miss": 420,
+     "stores": 66,
+     "calls": 100.0,
+     "ms_lo": 0.269
+    },
+    {
+     "name": "_doom_nl_memset",
+     "instr": 6788,
+     "loads": 0,
+     "read_miss": 0,
+     "stores": 2443,
+     "calls": 31.0,
+     "ms_lo": 0.223
+    },
+    {
+     "name": "_R_DrawVisSprite",
+     "instr": 3854,
+     "loads": 1181,
+     "read_miss": 252,
+     "stores": 216,
+     "calls": 15.2,
+     "ms_lo": 0.208
+    },
+    {
+     "name": "_doom_nl_DG_DrawFrame",
+     "instr": 2895,
+     "loads": 786,
+     "read_miss": 258,
+     "stores": 774,
+     "calls": 1.0,
+     "ms_lo": 0.203
+    },
+    {
+     "name": "_R_ScaleFromGlobalAngle",
+     "instr": 5513,
+     "loads": 821,
+     "read_miss": 270,
+     "stores": 0,
+     "calls": 117.3,
+     "ms_lo": 0.191
+    },
+    {
+     "name": "_P_RunThinkers",
+     "instr": 2001,
+     "loads": 444,
+     "read_miss": 444,
+     "stores": 0,
+     "calls": 1.0,
+     "ms_lo": 0.182
+    },
+    {
+     "name": "_Z_ChangeTag2",
+     "instr": 5464,
+     "loads": 595,
+     "read_miss": 186,
+     "stores": 311,
+     "calls": 311.0,
+     "ms_lo": 0.177
+    },
+    {
+     "name": "_R_Subsector",
+     "instr": 3083,
+     "loads": 854,
+     "read_miss": 240,
+     "stores": 201,
+     "calls": 50.3,
+     "ms_lo": 0.176
+    },
+    {
+     "name": "_R_ProjectSprite",
+     "instr": 2962,
+     "loads": 694,
+     "read_miss": 291,
+     "stores": 185,
+     "calls": 21.6,
+     "ms_lo": 0.171
+    },
+    {
+     "name": "_R_CheckPlane",
+     "instr": 3498,
+     "loads": 581,
+     "read_miss": 212,
+     "stores": 250,
+     "calls": 91.5,
+     "ms_lo": 0.158
+    },
+    {
+     "name": "_R_RenderMaskedSegRange",
+     "instr": 2158,
+     "loads": 704,
+     "read_miss": 192,
+     "stores": 303,
+     "calls": 7.7,
+     "ms_lo": 0.144
+    }
+   ]
+  },
+  "a1-carried": {
+   "label": "v41: DOOM_SEGLOOP_KEEP= (invariants read from globals)",
+   "image_sha256": "d6bba730a0b8ca78b79cb7e798144da7655d2f2a687903947f934f2410c4237e",
+   "frames_equal_host_native": "168/168, 400/400, 2000/2000",
+   "per_frame": {
+    "steps": 646346.8,
+    "loads": 137404.4,
+    "stores": 41949.5,
+    "pin_loads": 278.9,
+    "pin_stores": 180.8,
+    "dmiss_rd": 41535.9,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.78,
+    34.98
+   ],
+   "extra_ms_if_stack_uncached": 0.08,
+   "functions_per_frame": [
+    {
+     "name": "_doom_span",
+     "instr": 164624,
+     "loads": 29447,
+     "read_miss": 9253,
+     "stores": 7894,
+     "calls": 566.4,
+     "ms_lo": 6.781
+    },
+    {
+     "name": "_doom_column_reg",
+     "instr": 135995,
+     "loads": 27682,
+     "read_miss": 6085,
+     "stores": 13841,
+     "calls": 561.4,
+     "ms_lo": 5.884
+    },
+    {
+     "name": "_R_MapPlane",
+     "instr": 52098,
+     "loads": 10762,
+     "read_miss": 4365,
+     "stores": 1065,
+     "calls": 566.4,
+     "ms_lo": 2.571
+    },
+    {
+     "name": "_R_RenderSegLoop",
+     "instr": 52501,
+     "loads": 15734,
+     "read_miss": 2201,
+     "stores": 2460,
+     "calls": 64.6,
+     "ms_lo": 2.489
+    },
+    {
+     "name": "_doom_screen_copy",
+     "instr": 16005,
+     "loads": 4000,
+     "read_miss": 4000,
+     "stores": 4000,
+     "calls": 1.0,
+     "ms_lo": 1.78
+    },
+    {
+     "name": "_R_StoreWallRange",
+     "instr": 20862,
+     "loads": 6940,
+     "read_miss": 1184,
+     "stores": 3193,
+     "calls": 64.6,
+     "ms_lo": 1.237
+    },
+    {
+     "name": "_R_DrawMaskedColumn",
+     "instr": 15490,
+     "loads": 4968,
+     "read_miss": 623,
+     "stores": 1782,
+     "calls": 141.1,
+     "ms_lo": 0.802
+    },
+    {
+     "name": "_R_DrawSprite",
+     "instr": 10171,
+     "loads": 3086,
+     "read_miss": 1040,
+     "stores": 302,
+     "calls": 14.2,
+     "ms_lo": 0.66
+    },
+    {
+     "name": "_R_DrawPlanes",
+     "instr": 8641,
+     "loads": 4181,
+     "read_miss": 833,
+     "stores": 134,
+     "calls": 1.0,
+     "ms_lo": 0.628
+    },
+    {
+     "name": "_P_MobjThinker",
+     "instr": 3985,
+     "loads": 1627,
+     "read_miss": 1508,
+     "stores": 104,
+     "calls": 212.6,
+     "ms_lo": 0.584
+    },
+    {
+     "name": "_R_GetColumn",
+     "instr": 6188,
+     "loads": 3351,
+     "read_miss": 1016,
+     "stores": 0,
+     "calls": 370.7,
+     "ms_lo": 0.582
+    },
+    {
+     "name": "_R_PlaneSpanLow",
+     "instr": 19259,
+     "loads": 1699,
+     "read_miss": 821,
+     "stores": 0,
+     "calls": 566.4,
+     "ms_lo": 0.562
+    },
+    {
+     "name": "_R_AddLine",
+     "instr": 4645,
+     "loads": 1674,
+     "read_miss": 997,
+     "stores": 323,
+     "calls": 156.3,
+     "ms_lo": 0.465
+    },
+    {
+     "name": "_R_WallColumnLow",
+     "instr": 10148,
+     "loads": 1351,
+     "read_miss": 813,
+     "stores": 0,
+     "calls": 339.0,
+     "ms_lo": 0.433
+    },
+    {
+     "name": "_R_MakeSpans",
+     "instr": 18875,
+     "loads": 566,
+     "read_miss": 311,
+     "stores": 566,
+     "calls": 950.0,
+     "ms_lo": 0.428
+    },
+    {
+     "name": "_R_CheckBBox",
+     "instr": 4928,
+     "loads": 1608,
+     "read_miss": 662,
+     "stores": 0,
+     "calls": 78.2,
+     "ms_lo": 0.351
+    },
+    {
+     "name": "_R_DrawColumnLow",
+     "instr": 6931,
+     "loads": 2683,
+     "read_miss": 300,
+     "stores": 0,
+     "calls": 223.6,
+     "ms_lo": 0.349
+    },
+    {
+     "name": "_R_PointToAngle",
+     "instr": 6983,
+     "loads": 1412,
+     "read_miss": 334,
+     "stores": 0,
+     "calls": 470.8,
+     "ms_lo": 0.287
+    },
+    {
+     "name": "_W_CacheLumpNum",
+     "instr": 7392,
+     "loads": 1421,
+     "read_miss": 339,
+     "stores": 0,
+     "calls": 284.3,
+     "ms_lo": 0.282
+    },
+    {
+     "name": "_R_FindPlane",
+     "instr": 4700,
+     "loads": 1199,
+     "read_miss": 423,
+     "stores": 66,
+     "calls": 100.0,
+     "ms_lo": 0.269
+    },
+    {
+     "name": "_doom_nl_memset",
+     "instr": 6788,
+     "loads": 0,
+     "read_miss": 0,
+     "stores": 2443,
+     "calls": 31.0,
+     "ms_lo": 0.223
+    },
+    {
+     "name": "_R_DrawVisSprite",
+     "instr": 3854,
+     "loads": 1181,
+     "read_miss": 254,
+     "stores": 216,
+     "calls": 15.2,
+     "ms_lo": 0.208
+    },
+    {
+     "name": "_doom_nl_DG_DrawFrame",
+     "instr": 2895,
+     "loads": 786,
+     "read_miss": 258,
+     "stores": 774,
+     "calls": 1.0,
+     "ms_lo": 0.203
+    },
+    {
+     "name": "_R_ScaleFromGlobalAngle",
+     "instr": 5513,
+     "loads": 821,
+     "read_miss": 267,
+     "stores": 0,
+     "calls": 117.3,
+     "ms_lo": 0.191
+    },
+    {
+     "name": "_P_RunThinkers",
+     "instr": 2001,
+     "loads": 444,
+     "read_miss": 444,
+     "stores": 0,
+     "calls": 1.0,
+     "ms_lo": 0.182
+    },
+    {
+     "name": "_Z_ChangeTag2",
+     "instr": 5464,
+     "loads": 595,
+     "read_miss": 203,
+     "stores": 311,
+     "calls": 311.0,
+     "ms_lo": 0.182
+    },
+    {
+     "name": "_R_Subsector",
+     "instr": 3083,
+     "loads": 854,
+     "read_miss": 253,
+     "stores": 201,
+     "calls": 50.3,
+     "ms_lo": 0.18
+    },
+    {
+     "name": "_R_ProjectSprite",
+     "instr": 2962,
+     "loads": 694,
+     "read_miss": 291,
+     "stores": 185,
+     "calls": 21.6,
+     "ms_lo": 0.172
+    },
+    {
+     "name": "_R_CheckPlane",
+     "instr": 3498,
+     "loads": 581,
+     "read_miss": 217,
+     "stores": 250,
+     "calls": 91.5,
+     "ms_lo": 0.159
+    },
+    {
+     "name": "_R_RenderMaskedSegRange",
+     "instr": 2158,
+     "loads": 704,
+     "read_miss": 203,
+     "stores": 303,
+     "calls": 7.7,
+     "ms_lo": 0.147
+    }
+   ]
+  },
+  "a2-hot": {
+   "label": "4 invariants kept local",
+   "image_sha256": "b961ca0af42efc7da8df8b2007a697d7b8a6eb79cdcd56e798ff00d6a4556440",
+   "frames_equal_host_native": "168/168",
+   "per_frame": {
+    "steps": 645481.8,
+    "loads": 136345.6,
+    "stores": 42143.3,
+    "pin_loads": 1660.6,
+    "pin_stores": 374.5,
+    "dmiss_rd": 41286.4,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.64,
+    34.86
+   ],
+   "extra_ms_if_stack_uncached": 0.45,
+   "functions_per_frame": [
+    {
+     "name": "_doom_span",
+     "instr": 164624,
+     "loads": 29447,
+     "read_miss": 9251,
+     "stores": 7894,
+     "calls": 566.4,
+     "ms_lo": 6.78
+    },
+    {
+     "name": "_doom_column_reg",
+     "instr": 135995,
+     "loads": 27682,
+     "read_miss": 6079,
+     "stores": 13841,
+     "calls": 561.4,
+     "ms_lo": 5.882
+    },
+    {
+     "name": "_R_MapPlane",
+     "instr": 52098,
+     "loads": 10762,
+     "read_miss": 4365,
+     "stores": 1065,
+     "calls": 566.4,
+     "ms_lo": 2.571
+    },
+    {
+     "name": "_R_RenderSegLoop",
+     "instr": 51636,
+     "loads": 14675,
+     "read_miss": 1978,
+     "stores": 2654,
+     "calls": 64.6,
+     "ms_lo": 2.358
+    },
+    {
+     "name": "_doom_screen_copy",
+     "instr": 16005,
+     "loads": 4000,
+     "read_miss": 4000,
+     "stores": 4000,
+     "calls": 1.0,
+     "ms_lo": 1.78
+    },
+    {
+     "name": "_R_StoreWallRange",
+     "instr": 20862,
+     "loads": 6940,
+     "read_miss": 1187,
+     "stores": 3193,
+     "calls": 64.6,
+     "ms_lo": 1.238
+    },
+    {
+     "name": "_R_DrawMaskedColumn",
+     "instr": 15490,
+     "loads": 4968,
+     "read_miss": 623,
+     "stores": 1782,
+     "calls": 141.1,
+     "ms_lo": 0.802
+    },
+    {
+     "name": "_R_DrawSprite",
+     "instr": 10171,
+     "loads": 3086,
+     "read_miss": 1040,
+     "stores": 302,
+     "calls": 14.2,
+     "ms_lo": 0.66
+    },
+    {
+     "name": "_R_DrawPlanes",
+     "instr": 8641,
+     "loads": 4181,
+     "read_miss": 833,
+     "stores": 134,
+     "calls": 1.0,
+     "ms_lo": 0.628
+    },
+    {
+     "name": "_P_MobjThinker",
+     "instr": 3985,
+     "loads": 1627,
+     "read_miss": 1508,
+     "stores": 104,
+     "calls": 212.6,
+     "ms_lo": 0.584
+    },
+    {
+     "name": "_R_GetColumn",
+     "instr": 6188,
+     "loads": 3351,
+     "read_miss": 1016,
+     "stores": 0,
+     "calls": 370.7,
+     "ms_lo": 0.582
+    },
+    {
+     "name": "_R_PlaneSpanLow",
+     "instr": 19259,
+     "loads": 1699,
+     "read_miss": 826,
+     "stores": 0,
+     "calls": 566.4,
+     "ms_lo": 0.563
+    },
+    {
+     "name": "_R_AddLine",
+     "instr": 4645,
+     "loads": 1674,
+     "read_miss": 996,
+     "stores": 323,
+     "calls": 156.3,
+     "ms_lo": 0.464
+    },
+    {
+     "name": "_R_WallColumnLow",
+     "instr": 10148,
+     "loads": 1351,
+     "read_miss": 811,
+     "stores": 0,
+     "calls": 339.0,
+     "ms_lo": 0.432
+    },
+    {
+     "name": "_R_MakeSpans",
+     "instr": 18875,
+     "loads": 566,
+     "read_miss": 312,
+     "stores": 566,
+     "calls": 950.0,
+     "ms_lo": 0.428
+    },
+    {
+     "name": "_R_CheckBBox",
+     "instr": 4928,
+     "loads": 1608,
+     "read_miss": 661,
+     "stores": 0,
+     "calls": 78.2,
+     "ms_lo": 0.351
+    },
+    {
+     "name": "_R_DrawColumnLow",
+     "instr": 6931,
+     "loads": 2683,
+     "read_miss": 300,
+     "stores": 0,
+     "calls": 223.6,
+     "ms_lo": 0.349
+    },
+    {
+     "name": "_R_PointToAngle",
+     "instr": 6983,
+     "loads": 1412,
+     "read_miss": 333,
+     "stores": 0,
+     "calls": 470.8,
+     "ms_lo": 0.287
+    },
+    {
+     "name": "_W_CacheLumpNum",
+     "instr": 7392,
+     "loads": 1421,
+     "read_miss": 340,
+     "stores": 0,
+     "calls": 284.3,
+     "ms_lo": 0.282
+    },
+    {
+     "name": "_R_FindPlane",
+     "instr": 4700,
+     "loads": 1199,
+     "read_miss": 420,
+     "stores": 66,
+     "calls": 100.0,
+     "ms_lo": 0.269
+    },
+    {
+     "name": "_doom_nl_memset",
+     "instr": 6788,
+     "loads": 0,
+     "read_miss": 0,
+     "stores": 2443,
+     "calls": 31.0,
+     "ms_lo": 0.223
+    },
+    {
+     "name": "_R_DrawVisSprite",
+     "instr": 3854,
+     "loads": 1181,
+     "read_miss": 254,
+     "stores": 216,
+     "calls": 15.2,
+     "ms_lo": 0.208
+    },
+    {
+     "name": "_doom_nl_DG_DrawFrame",
+     "instr": 2895,
+     "loads": 786,
+     "read_miss": 258,
+     "stores": 774,
+     "calls": 1.0,
+     "ms_lo": 0.203
+    },
+    {
+     "name": "_R_ScaleFromGlobalAngle",
+     "instr": 5513,
+     "loads": 821,
+     "read_miss": 265,
+     "stores": 0,
+     "calls": 117.3,
+     "ms_lo": 0.19
+    },
+    {
+     "name": "_P_RunThinkers",
+     "instr": 2001,
+     "loads": 444,
+     "read_miss": 444,
+     "stores": 0,
+     "calls": 1.0,
+     "ms_lo": 0.182
+    },
+    {
+     "name": "_R_Subsector",
+     "instr": 3083,
+     "loads": 854,
+     "read_miss": 252,
+     "stores": 201,
+     "calls": 50.3,
+     "ms_lo": 0.18
+    },
+    {
+     "name": "_Z_ChangeTag2",
+     "instr": 5464,
+     "loads": 595,
+     "read_miss": 188,
+     "stores": 311,
+     "calls": 311.0,
+     "ms_lo": 0.178
+    },
+    {
+     "name": "_R_ProjectSprite",
+     "instr": 2962,
+     "loads": 694,
+     "read_miss": 291,
+     "stores": 185,
+     "calls": 21.6,
+     "ms_lo": 0.171
+    },
+    {
+     "name": "_R_CheckPlane",
+     "instr": 3498,
+     "loads": 581,
+     "read_miss": 217,
+     "stores": 250,
+     "calls": 91.5,
+     "ms_lo": 0.159
+    },
+    {
+     "name": "_R_RenderMaskedSegRange",
+     "instr": 2158,
+     "loads": 704,
+     "read_miss": 203,
+     "stores": 303,
+     "calls": 7.7,
+     "ms_lo": 0.147
+    }
+   ]
+  },
+  "a3-hot8": {
+   "label": "8 invariants kept local",
+   "image_sha256": "560e478cf02044d8672acf1fe6d3186be2201679e813f3ec43369607731a37ab",
+   "frames_equal_host_native": "168/168",
+   "per_frame": {
+    "steps": 647239.1,
+    "loads": 137327.1,
+    "stores": 42401.6,
+    "pin_loads": 5273.7,
+    "pin_stores": 632.9,
+    "dmiss_rd": 40411.1,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.51,
+    34.75
+   ],
+   "extra_ms_if_stack_uncached": 1.42,
+   "functions_per_frame": [
+    {
+     "name": "_doom_span",
+     "instr": 164624,
+     "loads": 29447,
+     "read_miss": 9146,
+     "stores": 7894,
+     "calls": 566.4,
+     "ms_lo": 6.752
+    },
+    {
+     "name": "_doom_column_reg",
+     "instr": 135995,
+     "loads": 27682,
+     "read_miss": 6018,
+     "stores": 13841,
+     "calls": 561.4,
+     "ms_lo": 5.866
+    },
+    {
+     "name": "_R_MapPlane",
+     "instr": 52098,
+     "loads": 10762,
+     "read_miss": 4244,
+     "stores": 1065,
+     "calls": 566.4,
+     "ms_lo": 2.538
+    },
+    {
+     "name": "_R_RenderSegLoop",
+     "instr": 53393,
+     "loads": 15656,
+     "read_miss": 1786,
+     "stores": 2912,
+     "calls": 64.6,
+     "ms_lo": 2.408
+    },
+    {
+     "name": "_doom_screen_copy",
+     "instr": 16005,
+     "loads": 4000,
+     "read_miss": 4000,
+     "stores": 4000,
+     "calls": 1.0,
+     "ms_lo": 1.78
+    },
+    {
+     "name": "_R_StoreWallRange",
+     "instr": 20862,
+     "loads": 6940,
+     "read_miss": 1140,
+     "stores": 3193,
+     "calls": 64.6,
+     "ms_lo": 1.225
+    },
+    {
+     "name": "_R_DrawMaskedColumn",
+     "instr": 15490,
+     "loads": 4968,
+     "read_miss": 536,
+     "stores": 1782,
+     "calls": 141.1,
+     "ms_lo": 0.779
+    },
+    {
+     "name": "_R_DrawSprite",
+     "instr": 10171,
+     "loads": 3086,
+     "read_miss": 1036,
+     "stores": 302,
+     "calls": 14.2,
+     "ms_lo": 0.659
+    },
+    {
+     "name": "_R_DrawPlanes",
+     "instr": 8641,
+     "loads": 4181,
+     "read_miss": 827,
+     "stores": 134,
+     "calls": 1.0,
+     "ms_lo": 0.627
+    },
+    {
+     "name": "_P_MobjThinker",
+     "instr": 3985,
+     "loads": 1627,
+     "read_miss": 1508,
+     "stores": 104,
+     "calls": 212.6,
+     "ms_lo": 0.584
+    },
+    {
+     "name": "_R_GetColumn",
+     "instr": 6188,
+     "loads": 3351,
+     "read_miss": 938,
+     "stores": 0,
+     "calls": 370.7,
+     "ms_lo": 0.561
+    },
+    {
+     "name": "_R_PlaneSpanLow",
+     "instr": 19259,
+     "loads": 1699,
+     "read_miss": 806,
+     "stores": 0,
+     "calls": 566.4,
+     "ms_lo": 0.558
+    },
+    {
+     "name": "_R_AddLine",
+     "instr": 4645,
+     "loads": 1674,
+     "read_miss": 968,
+     "stores": 323,
+     "calls": 156.3,
+     "ms_lo": 0.457
+    },
+    {
+     "name": "_R_WallColumnLow",
+     "instr": 10148,
+     "loads": 1351,
+     "read_miss": 812,
+     "stores": 0,
+     "calls": 339.0,
+     "ms_lo": 0.432
+    },
+    {
+     "name": "_R_MakeSpans",
+     "instr": 18875,
+     "loads": 566,
+     "read_miss": 307,
+     "stores": 566,
+     "calls": 950.0,
+     "ms_lo": 0.427
+    },
+    {
+     "name": "_R_DrawColumnLow",
+     "instr": 6931,
+     "loads": 2683,
+     "read_miss": 318,
+     "stores": 0,
+     "calls": 223.6,
+     "ms_lo": 0.354
+    },
+    {
+     "name": "_R_CheckBBox",
+     "instr": 4928,
+     "loads": 1608,
+     "read_miss": 629,
+     "stores": 0,
+     "calls": 78.2,
+     "ms_lo": 0.343
+    },
+    {
+     "name": "_R_PointToAngle",
+     "instr": 6983,
+     "loads": 1412,
+     "read_miss": 328,
+     "stores": 0,
+     "calls": 470.8,
+     "ms_lo": 0.286
+    },
+    {
+     "name": "_W_CacheLumpNum",
+     "instr": 7392,
+     "loads": 1421,
+     "read_miss": 295,
+     "stores": 0,
+     "calls": 284.3,
+     "ms_lo": 0.27
+    },
+    {
+     "name": "_R_FindPlane",
+     "instr": 4700,
+     "loads": 1199,
+     "read_miss": 421,
+     "stores": 66,
+     "calls": 100.0,
+     "ms_lo": 0.269
+    },
+    {
+     "name": "_doom_nl_memset",
+     "instr": 6788,
+     "loads": 0,
+     "read_miss": 0,
+     "stores": 2443,
+     "calls": 31.0,
+     "ms_lo": 0.223
+    },
+    {
+     "name": "_R_DrawVisSprite",
+     "instr": 3854,
+     "loads": 1181,
+     "read_miss": 258,
+     "stores": 216,
+     "calls": 15.2,
+     "ms_lo": 0.209
+    },
+    {
+     "name": "_doom_nl_DG_DrawFrame",
+     "instr": 2895,
+     "loads": 786,
+     "read_miss": 258,
+     "stores": 774,
+     "calls": 1.0,
+     "ms_lo": 0.203
+    },
+    {
+     "name": "_R_ScaleFromGlobalAngle",
+     "instr": 5513,
+     "loads": 821,
+     "read_miss": 266,
+     "stores": 0,
+     "calls": 117.3,
+     "ms_lo": 0.19
+    },
+    {
+     "name": "_P_RunThinkers",
+     "instr": 2001,
+     "loads": 444,
+     "read_miss": 444,
+     "stores": 0,
+     "calls": 1.0,
+     "ms_lo": 0.182
+    },
+    {
+     "name": "_R_Subsector",
+     "instr": 3083,
+     "loads": 854,
+     "read_miss": 237,
+     "stores": 201,
+     "calls": 50.3,
+     "ms_lo": 0.175
+    },
+    {
+     "name": "_R_ProjectSprite",
+     "instr": 2962,
+     "loads": 694,
+     "read_miss": 296,
+     "stores": 185,
+     "calls": 21.6,
+     "ms_lo": 0.173
+    },
+    {
+     "name": "_Z_ChangeTag2",
+     "instr": 5464,
+     "loads": 595,
+     "read_miss": 165,
+     "stores": 311,
+     "calls": 311.0,
+     "ms_lo": 0.172
+    },
+    {
+     "name": "_R_CheckPlane",
+     "instr": 3498,
+     "loads": 581,
+     "read_miss": 212,
+     "stores": 250,
+     "calls": 91.5,
+     "ms_lo": 0.158
+    },
+    {
+     "name": "_R_RenderMaskedSegRange",
+     "instr": 2158,
+     "loads": 704,
+     "read_miss": 194,
+     "stores": 303,
+     "calls": 7.7,
+     "ms_lo": 0.144
+    }
+   ]
+  }
+ },
+ "insn_profile_v40": {
+  "_doom_span": [
+   [
+    "12df90",
+    566.4,
+    0.0,
+    "mov g0,r4"
+   ],
+   [
+    "12df94",
+    566.4,
+    0.0,
+    "mov g1,r7"
+   ],
+   [
+    "12df98",
+    566.4,
+    0.0,
+    "mov g2,r8"
+   ],
+   [
+    "12df9c",
+    566.4,
+    0.0,
+    "mov g4,r6"
+   ],
+   [
+    "12dfa0",
+    566.4,
+    0.0,
+    "mov g5,r5"
+   ],
+   [
+    "12dfa4",
+    566.4,
+    0.0,
+    "mov g6,r9"
+   ],
+   [
+    "12dfa8",
+    566.4,
+    0.0,
+    "cmpobe 0,g6,12e114 <_doom_nlL8>"
+   ],
+   [
+    "12dfac",
+    566.4,
+    0.0,
+    "cmpobe 0,g5,12dfb8 <_doom_nlL7>"
+   ],
+   [
+    "12dfb0",
+    566.4,
+    0.0,
+    "and g0,3,g4"
+   ],
+   [
+    "12dfb4",
+    566.4,
+    0.0,
+    "cmpobe 2,g4,12e2e4 <_doom_nlL56>"
+   ],
+   [
+    "12dfb8",
+    566.4,
+    0.0,
+    "cmpobe 0,r9,12e114 <_doom_nlL8>"
+   ],
+   [
+    "12dfbc",
+    566.4,
+    0.0,
+    "and r4,3,g4"
+   ],
+   [
+    "12dfc0",
+    566.4,
+    0.0,
+    "cmpobne 0,g4,12e114 <_doom_nlL8>"
+   ],
+   [
+    "12dfc4",
+    566.4,
+    0.0,
+    "cmpobge 1,r5,12e0d8 <_doom_nlL25>"
+   ],
+   [
+    "12dfc8",
+    495.9,
+    0.0,
+    "subo r5,1,g4"
+   ],
+   [
+    "12dfcc",
+    495.9,
+    0.0,
+    "and 3,g4,g4"
+   ],
+   [
+    "12dfd0",
+    495.9,
+    0.0,
+    "lda 0xfc0,g13"
+   ],
+   [
+    "12dfd4",
+    495.9,
+    0.0,
+    "subo 2,r5,g2"
+   ],
+   [
+    "12dfd8",
+    495.9,
+    0.0,
+    "cmpobl 1,g2,12e108 <_doom_nlL57>"
+   ],
+   [
+    "12dfdc",
+    278.5,
+    0.0,
+    "addo g3,r6,g0"
+   ],
+   [
+    "12dfe0",
+    278.5,
+    0.0,
+    "shro 4,g0,g4"
+   ],
+   [
+    "12dfe4",
+    278.5,
+    0.0,
+    "shro 26,g0,g6"
+   ],
+   [
+    "12dfe8",
+    278.5,
+    0.0,
+    "shro 4,g3,g7"
+   ],
+   [
+    "12dfec",
+    278.5,
+    0.0,
+    "and g4,g13,g4"
+   ],
+   [
+    "12dff0",
+    278.5,
+    0.0,
+    "or g6,g4,g6"
+   ],
+   [
+    "12dff4",
+    278.5,
+    0.0,
+    "shro 26,g3,g5"
+   ],
+   [
+    "12dff8",
+    278.5,
+    205.1,
+    "ldob (r7)[g6],g1"
+   ],
+   [
+    "12dffc",
+    278.5,
+    0.0,
+    "and g7,g13,g7"
+   ],
+   [
+    "12e000",
+    278.5,
+    0.0,
+    "or g5,g7,g5"
+   ],
+   [
+    "12e004",
+    278.5,
+    205.6,
+    "ldob (r7)[g5],g6"
+   ],
+   [
+    "12e008",
+    278.5,
+    64.4,
+    "ldob (r8)[g1],g4"
+   ],
+   [
+    "12e00c",
+    278.5,
+    42.6,
+    "ldob (r8)[g6],g5"
+   ],
+   [
+    "12e010",
+    278.5,
+    0.0,
+    "shlo 16,g4,g4"
+   ],
+   [
+    "12e014",
+    278.5,
+    0.0,
+    "addo g0,r6,g3"
+   ],
+   [
+    "12e018",
+    278.5,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "12e01c",
+    278.5,
+    0.0,
+    "shlo 8,g5,g6"
+   ],
+   [
+    "12e020",
+    278.5,
+    0.0,
+    "mov g2,r5"
+   ],
+   [
+    "12e024",
+    278.5,
+    0.0,
+    "or g5,g6,g5"
+   ],
+   [
+    "12e028",
+    278.5,
+    0.0,
+    "st g5,(r4)"
+   ],
+   [
+    "12e02c",
+    278.5,
+    0.0,
+    "addo r4,4,r4"
+   ],
+   [
+    "12e030",
+    278.5,
+    0.0,
+    "cmpobge 1,g2,12e0d8 <_doom_nlL25>"
+   ],
+   [
+    "12e034",
+    3412.9,
+    0.0,
+    "addo g3,r6,g1"
+   ],
+   [
+    "12e038",
+    3412.9,
+    0.0,
+    "shro 4,g1,g4"
+   ],
+   [
+    "12e03c",
+    3412.9,
+    0.0,
+    "shro 26,g1,g6"
+   ],
+   [
+    "12e040",
+    3412.9,
+    0.0,
+    "shro 4,g3,g7"
+   ],
+   [
+    "12e044",
+    3412.9,
+    0.0,
+    "and g4,g13,g4"
+   ],
+   [
+    "12e048",
+    3412.9,
+    0.0,
+    "or g6,g4,g6"
+   ],
+   [
+    "12e04c",
+    3412.9,
+    0.0,
+    "shro 26,g3,g5"
+   ],
+   [
+    "12e050",
+    3412.9,
+    1912.3,
+    "ldob (r7)[g6],g2"
+   ],
+   [
+    "12e054",
+    3412.9,
+    0.0,
+    "and g7,g13,g7"
+   ],
+   [
+    "12e058",
+    3412.9,
+    0.0,
+    "or g5,g7,g5"
+   ],
+   [
+    "12e05c",
+    3412.9,
+    1891.2,
+    "ldob (r7)[g5],g0"
+   ],
+   [
+    "12e060",
+    3412.9,
+    188.1,
+    "ldob (r8)[g2],g4"
+   ],
+   [
+    "12e064",
+    3412.9,
+    141.9,
+    "ldob (r8)[g0],g6"
+   ],
+   [
+    "12e068",
+    3412.9,
+    0.0,
+    "shlo 16,g4,g4"
+   ],
+   [
+    "12e06c",
+    3412.9,
+    0.0,
+    "addo g1,r6,g3"
+   ],
+   [
+    "12e070",
+    3412.9,
+    0.0,
+    "addo r6,g3,g2"
+   ],
+   [
+    "12e074",
+    3412.9,
+    0.0,
+    "or g6,g4,g6"
+   ],
+   [
+    "12e078",
+    3412.9,
+    0.0,
+    "shlo 8,g6,g4"
+   ],
+   [
+    "12e07c",
+    3412.9,
+    0.0,
+    "shro 4,g2,g5"
+   ],
+   [
+    "12e080",
+    3412.9,
+    0.0,
+    "shro 26,g2,g7"
+   ],
+   [
+    "12e084",
+    3412.9,
+    0.0,
+    "or g6,g4,g6"
+   ],
+   [
+    "12e088",
+    3412.9,
+    0.0,
+    "shro 4,g3,g0"
+   ],
+   [
+    "12e08c",
+    3412.9,
+    0.0,
+    "and g5,g13,g5"
+   ],
+   [
+    "12e090",
+    3412.9,
+    0.0,
+    "st g6,(r4)"
+   ],
+   [
+    "12e094",
+    3412.9,
+    0.0,
+    "or g7,g5,g7"
+   ],
+   [
+    "12e098",
+    3412.9,
+    0.0,
+    "shro 26,g3,g4"
+   ],
+   [
+    "12e09c",
+    3412.9,
+    1901.4,
+    "ldob (r7)[g7],g1"
+   ],
+   [
+    "12e0a0",
+    3412.9,
+    0.0,
+    "and g0,g13,g0"
+   ],
+   [
+    "12e0a4",
+    3412.9,
+    0.0,
+    "or g4,g0,g4"
+   ],
+   [
+    "12e0a8",
+    3412.9,
+    1877.7,
+    "ldob (r7)[g4],g6"
+   ],
+   [
+    "12e0ac",
+    3412.9,
+    155.8,
+    "ldob (r8)[g1],g5"
+   ],
+   [
+    "12e0b0",
+    3412.9,
+    123.2,
+    "ldob (r8)[g6],g4"
+   ],
+   [
+    "12e0b4",
+    3412.9,
+    0.0,
+    "shlo 16,g5,g5"
+   ],
+   [
+    "12e0b8",
+    3412.9,
+    0.0,
+    "addo g2,r6,g3"
+   ],
+   [
+    "12e0bc",
+    3412.9,
+    0.0,
+    "or g4,g5,g4"
+   ],
+   [
+    "12e0c0",
+    3412.9,
+    0.0,
+    "shlo 8,g4,g6"
+   ],
+   [
+    "12e0c4",
+    3412.9,
+    0.0,
+    "subo 4,r5,r5"
+   ],
+   [
+    "12e0c8",
+    3412.9,
+    0.0,
+    "or g4,g6,g4"
+   ],
+   [
+    "12e0cc",
+    3412.9,
+    0.0,
+    "st g4,0x4(r4)"
+   ],
+   [
+    "12e0d0",
+    3412.9,
+    0.0,
+    "addo r4,8,r4"
+   ],
+   [
+    "12e0d4",
+    3412.9,
+    0.0,
+    "cmpobl 1,r5,12e034 <_doom_nlL12>"
+   ],
+   [
+    "12e0d8",
+    566.4,
+    0.0,
+    "cmpobe 0,r5,12e104 <_doom_nlL6>"
+   ],
+   [
+    "12e0dc",
+    275.0,
+    0.0,
+    "shro 4,g3,g4"
+   ],
+   [
+    "12e0e0",
+    275.0,
+    0.0,
+    "lda 0xfc0,g6"
+   ],
+   [
+    "12e0e4",
+    275.0,
+    0.0,
+    "shro 26,g3,g5"
+   ],
+   [
+    "12e0e8",
+    275.0,
+    0.0,
+    "and g4,g6,g4"
+   ],
+   [
+    "12e0ec",
+    275.0,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "12e0f0",
+    275.0,
+    198.6,
+    "ldob (r7)[g5],g6"
+   ],
+   [
+    "12e0f4",
+    275.0,
+    33.2,
+    "ldob (r8)[g6],g0"
+   ],
+   [
+    "12e0f8",
+    275.0,
+    0.0,
+    "stob g0,(r4)"
+   ],
+   [
+    "12e0fc",
+    275.0,
+    0.0,
+    "cmpobe 0,r9,12e104 <_doom_nlL6>"
+   ],
+   [
+    "12e104",
+    566.4,
+    0.0,
+    "ret"
+   ],
+   [
+    "12e108",
+    412.2,
+    0.0,
+    "cmpobe 0,g4,12e034 <_doom_nlL12>"
+   ],
+   [
+    "12e10c",
+    312.0,
+    0.0,
+    "cmpibge 1,g4,12e034 <_doom_nlL12>"
+   ],
+   [
+    "12e110",
+    194.8,
+    0.0,
+    "b 12dfdc <_doom_nlL49>"
+   ],
+   [
+    "12e2e4",
+    239.8,
+    0.0,
+    "shro 4,g3,g4"
+   ],
+   [
+    "12e2e8",
+    239.8,
+    0.0,
+    "shro 26,g3,g5"
+   ],
+   [
+    "12e2ec",
+    239.8,
+    0.0,
+    "lda 0xfc0,g6"
+   ],
+   [
+    "12e2f0",
+    239.8,
+    0.0,
+    "and g4,g6,g4"
+   ],
+   [
+    "12e2f4",
+    239.8,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "12e2f8",
+    239.8,
+    178.3,
+    "ldob (g1)[g5],g6"
+   ],
+   [
+    "12e2fc",
+    239.8,
+    0.0,
+    "addo g3,r6,g3"
+   ],
+   [
+    "12e300",
+    239.8,
+    68.5,
+    "ldob (g2)[g6],g5"
+   ],
+   [
+    "12e304",
+    239.8,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "12e308",
+    239.8,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "12e30c",
+    239.8,
+    0.0,
+    "addo g0,2,r4"
+   ],
+   [
+    "12e310",
+    239.8,
+    0.0,
+    "addo g4,g5,g4"
+   ],
+   [
+    "12e314",
+    239.8,
+    0.0,
+    "stos g4,(g0)"
+   ],
+   [
+    "12e318",
+    239.8,
+    0.0,
+    "b 12dfb8 <_doom_nlL7>"
+   ]
+  ],
+  "_doom_column_reg": [
+   [
+    "1502e0",
+    561.4,
+    0.0,
+    "mov g2,r6"
+   ],
+   [
+    "1502e4",
+    561.4,
+    0.0,
+    "mov g3,r5"
+   ],
+   [
+    "1502e8",
+    561.4,
+    0.0,
+    "mov g4,g13"
+   ],
+   [
+    "1502ec",
+    561.4,
+    0.0,
+    "mov g5,r4"
+   ],
+   [
+    "1502f0",
+    561.4,
+    0.0,
+    "mov g6,g3"
+   ],
+   [
+    "1502f4",
+    561.4,
+    0.0,
+    "mov g7,g2"
+   ],
+   [
+    "1502f8",
+    561.4,
+    0.0,
+    "addo g0,1,g4"
+   ],
+   [
+    "1502fc",
+    561.4,
+    0.0,
+    "cmpobe g4,g1,150874 <_doom_nlL513>"
+   ],
+   [
+    "150478",
+    208.1,
+    0.0,
+    "ret"
+   ],
+   [
+    "150874",
+    561.4,
+    0.0,
+    "bbs 0,g0,150300 <_doom_nlL273>"
+   ],
+   [
+    "150878",
+    561.4,
+    0.0,
+    "cmpibge 0,g7,150a28 <_doom_nlL274>"
+   ],
+   [
+    "15087c",
+    223.6,
+    0.0,
+    "subo 1,g6,g3"
+   ],
+   [
+    "150880",
+    223.6,
+    0.0,
+    "subo 1,0,g4"
+   ],
+   [
+    "150884",
+    223.6,
+    0.0,
+    "cmpobe g4,g3,150478 <_doom_nlL271>"
+   ],
+   [
+    "150888",
+    223.6,
+    0.0,
+    "mov g4,r7"
+   ],
+   [
+    "15088c",
+    223.6,
+    0.0,
+    "andnot g3,3,g4"
+   ],
+   [
+    "150890",
+    223.6,
+    0.0,
+    "cmpobe 0,g4,150900 <_doom_nlL284>"
+   ],
+   [
+    "150894",
+    194.1,
+    0.0,
+    "cmpibl 2,g4,1508cc <_doom_nlL482>"
+   ],
+   [
+    "150898",
+    87.4,
+    0.0,
+    "cmpibge 1,g4,1509ec <L532>"
+   ],
+   [
+    "15089c",
+    87.4,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "1508a0",
+    87.4,
+    0.0,
+    "cmpibg 0,g4,1509e4 <L533>"
+   ],
+   [
+    "1508a4",
+    87.4,
+    0.0,
+    "cmpibg g2,g4,1508ac <L490>"
+   ],
+   [
+    "1508ac",
+    87.4,
+    40.6,
+    "ldob (r6)[g4],g4"
+   ],
+   [
+    "1508b0",
+    87.4,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "1508b4",
+    87.4,
+    19.1,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "1508b8",
+    87.4,
+    0.0,
+    "subo 1,g3,g3"
+   ],
+   [
+    "1508bc",
+    87.4,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "1508c0",
+    87.4,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "1508c4",
+    87.4,
+    0.0,
+    "stos g5,(g0)"
+   ],
+   [
+    "1508cc",
+    194.1,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "1508d0",
+    194.1,
+    0.0,
+    "cmpibg 0,g4,1509dc <L534>"
+   ],
+   [
+    "1508d4",
+    194.1,
+    0.0,
+    "cmpibg g2,g4,1508dc <_doom_nlL494>"
+   ],
+   [
+    "1508dc",
+    194.1,
+    114.2,
+    "ldob (r6)[g4],g4"
+   ],
+   [
+    "1508e0",
+    194.1,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "1508e4",
+    194.1,
+    31.0,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "1508e8",
+    194.1,
+    0.0,
+    "subo 1,g3,g3"
+   ],
+   [
+    "1508ec",
+    194.1,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "1508f0",
+    194.1,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "1508f4",
+    194.1,
+    0.0,
+    "stos g5,(g0)"
+   ],
+   [
+    "1508f8",
+    194.1,
+    0.0,
+    "lda 0x140(g0),g0"
+   ],
+   [
+    "1508fc",
+    194.1,
+    0.0,
+    "cmpobe r7,g3,150478 <_doom_nlL271>"
+   ],
+   [
+    "150900",
+    340.6,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "150904",
+    340.6,
+    0.0,
+    "cmpibg 0,g4,1509d4 <L535>"
+   ],
+   [
+    "150908",
+    340.6,
+    0.0,
+    "cmpibg g2,g4,150910 <_doom_nlL498>"
+   ],
+   [
+    "150910",
+    340.6,
+    111.8,
+    "ldob (r6)[g4],g4"
+   ],
+   [
+    "150914",
+    340.6,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150918",
+    340.6,
+    31.9,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "15091c",
+    340.6,
+    0.0,
+    "lda 0x140(g0),g7"
+   ],
+   [
+    "150920",
+    340.6,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "150924",
+    340.6,
+    0.0,
+    "shri 16,g13,g6"
+   ],
+   [
+    "150928",
+    340.6,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "15092c",
+    340.6,
+    0.0,
+    "stos g5,(g0)"
+   ],
+   [
+    "150930",
+    340.6,
+    0.0,
+    "cmpibg 0,g6,1509cc <L536>"
+   ],
+   [
+    "150934",
+    340.6,
+    0.0,
+    "cmpibg g2,g6,15093c <L502>"
+   ],
+   [
+    "15093c",
+    340.6,
+    111.2,
+    "ldob (r6)[g6],g4"
+   ],
+   [
+    "150940",
+    340.6,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150944",
+    340.6,
+    24.6,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "150948",
+    340.6,
+    0.0,
+    "lda 0x280(g0),g1"
+   ],
+   [
+    "15094c",
+    340.6,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "150950",
+    340.6,
+    0.0,
+    "shri 16,g13,g6"
+   ],
+   [
+    "150954",
+    340.6,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "150958",
+    340.6,
+    0.0,
+    "stos g5,(g7)"
+   ],
+   [
+    "15095c",
+    340.6,
+    0.0,
+    "cmpibg 0,g6,1509c4 <L537>"
+   ],
+   [
+    "150960",
+    340.6,
+    0.0,
+    "cmpibg g2,g6,150968 <_doom_nlL506>"
+   ],
+   [
+    "150968",
+    340.6,
+    106.9,
+    "ldob (r6)[g6],g4"
+   ],
+   [
+    "15096c",
+    340.6,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150970",
+    340.6,
+    22.7,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "150974",
+    340.6,
+    0.0,
+    "lda 0x3c0(g0),g7"
+   ],
+   [
+    "150978",
+    340.6,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "15097c",
+    340.6,
+    0.0,
+    "shri 16,g13,g6"
+   ],
+   [
+    "150980",
+    340.6,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "150984",
+    340.6,
+    0.0,
+    "stos g5,(g1)"
+   ],
+   [
+    "150988",
+    340.6,
+    0.0,
+    "cmpibg 0,g6,1509bc <L538>"
+   ],
+   [
+    "15098c",
+    340.6,
+    0.0,
+    "cmpibg g2,g6,150994 <L510>"
+   ],
+   [
+    "150994",
+    340.6,
+    111.5,
+    "ldob (r6)[g6],g4"
+   ],
+   [
+    "150998",
+    340.6,
+    0.0,
+    "lda 0x500(g0),g0"
+   ],
+   [
+    "15099c",
+    340.6,
+    24.9,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "1509a0",
+    340.6,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "1509a4",
+    340.6,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "1509a8",
+    340.6,
+    0.0,
+    "subo 4,g3,g3"
+   ],
+   [
+    "1509ac",
+    340.6,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "1509b0",
+    340.6,
+    0.0,
+    "stos g5,(g7)"
+   ],
+   [
+    "1509b4",
+    340.6,
+    0.0,
+    "cmpobne r7,g3,150900 <_doom_nlL284>"
+   ],
+   [
+    "1509b8",
+    82.4,
+    0.0,
+    "ret"
+   ],
+   [
+    "1509ec",
+    40.6,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "1509f0",
+    40.6,
+    0.0,
+    "cmpibg 0,g4,150a20 <L539>"
+   ],
+   [
+    "1509f4",
+    40.6,
+    0.0,
+    "cmpibg g7,g4,1509fc <L486>"
+   ],
+   [
+    "1509fc",
+    40.6,
+    24.6,
+    "ldob (r6)[g4],g4"
+   ],
+   [
+    "150a00",
+    40.6,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150a04",
+    40.6,
+    15.1,
+    "ldob (r5)[g4],g5"
+   ],
+   [
+    "150a08",
+    40.6,
+    0.0,
+    "subo 1,g3,g3"
+   ],
+   [
+    "150a0c",
+    40.6,
+    0.0,
+    "shlo 8,g5,g4"
+   ],
+   [
+    "150a10",
+    40.6,
+    0.0,
+    "or g5,g4,g5"
+   ],
+   [
+    "150a14",
+    40.6,
+    0.0,
+    "stos g5,(g0)"
+   ],
+   [
+    "150a18",
+    40.6,
+    0.0,
+    "lda 0x140(g0),g0"
+   ],
+   [
+    "150a1c",
+    40.6,
+    0.0,
+    "b 15089c <_doom_nlL483>"
+   ],
+   [
+    "150a28",
+    337.8,
+    0.0,
+    "subo 1,g6,g3"
+   ],
+   [
+    "150a2c",
+    337.8,
+    0.0,
+    "subo 1,0,g4"
+   ],
+   [
+    "150a30",
+    337.8,
+    0.0,
+    "cmpobe g4,g3,150478 <_doom_nlL271>"
+   ],
+   [
+    "150a34",
+    337.8,
+    0.0,
+    "mov g4,g1"
+   ],
+   [
+    "150a38",
+    337.8,
+    0.0,
+    "lda 0x7f,g7"
+   ],
+   [
+    "150a3c",
+    337.8,
+    0.0,
+    "andnot g3,3,g4"
+   ],
+   [
+    "150a40",
+    337.8,
+    0.0,
+    "cmpobe 0,g4,150aa0 <L295>"
+   ],
+   [
+    "150a44",
+    255.7,
+    0.0,
+    "cmpibl 2,g4,150a74 <_doom_nlL463>"
+   ],
+   [
+    "150a48",
+    167.9,
+    0.0,
+    "cmpibge 1,g4,150b30 <L540>"
+   ],
+   [
+    "150a4c",
+    167.9,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "150a50",
+    167.9,
+    0.0,
+    "subo 1,g3,g3"
+   ],
+   [
+    "150a54",
+    167.9,
+    0.0,
+    "and g4,g7,g4"
+   ],
+   [
+    "150a58",
+    167.9,
+    127.0,
+    "ldob (r6)[g4],g6"
+   ],
+   [
+    "150a5c",
+    167.9,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150a60",
+    167.9,
+    42.1,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150a64",
+    167.9,
+    0.0,
+    "shlo 8,g4,g5"
+   ],
+   [
+    "150a68",
+    167.9,
+    0.0,
+    "or g4,g5,g4"
+   ],
+   [
+    "150a6c",
+    167.9,
+    0.0,
+    "stos g4,(g0)"
+   ],
+   [
+    "150a74",
+    255.7,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "150a78",
+    255.7,
+    0.0,
+    "subo 1,g3,g3"
+   ],
+   [
+    "150a7c",
+    255.7,
+    0.0,
+    "and g4,g7,g4"
+   ],
+   [
+    "150a80",
+    255.7,
+    178.2,
+    "ldob (r6)[g4],g6"
+   ],
+   [
+    "150a84",
+    255.7,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150a88",
+    255.7,
+    57.4,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150a8c",
+    255.7,
+    0.0,
+    "shlo 8,g4,g5"
+   ],
+   [
+    "150a90",
+    255.7,
+    0.0,
+    "or g4,g5,g4"
+   ],
+   [
+    "150a94",
+    255.7,
+    0.0,
+    "stos g4,(g0)"
+   ],
+   [
+    "150a98",
+    255.7,
+    0.0,
+    "lda 0x140(g0),g0"
+   ],
+   [
+    "150a9c",
+    255.7,
+    0.0,
+    "cmpobe g1,g3,150478 <_doom_nlL271>"
+   ],
+   [
+    "150aa0",
+    2914.2,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "150aa4",
+    2914.2,
+    0.0,
+    "subo 4,g3,g3"
+   ],
+   [
+    "150aa8",
+    2914.2,
+    0.0,
+    "and g4,g7,g4"
+   ],
+   [
+    "150aac",
+    2914.2,
+    1113.2,
+    "ldob (r6)[g4],g6"
+   ],
+   [
+    "150ab0",
+    2914.2,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150ab4",
+    2914.2,
+    122.4,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150ab8",
+    2914.2,
+    0.0,
+    "shri 16,g13,g5"
+   ],
+   [
+    "150abc",
+    2914.2,
+    0.0,
+    "shlo 8,g4,g6"
+   ],
+   [
+    "150ac0",
+    2914.2,
+    0.0,
+    "and g5,g7,g5"
+   ],
+   [
+    "150ac4",
+    2914.2,
+    0.0,
+    "or g4,g6,g4"
+   ],
+   [
+    "150ac8",
+    2914.2,
+    0.0,
+    "stos g4,(g0)"
+   ],
+   [
+    "150acc",
+    2914.2,
+    1089.9,
+    "ldob (r6)[g5],g6"
+   ],
+   [
+    "150ad0",
+    2914.2,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150ad4",
+    2914.2,
+    102.2,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150ad8",
+    2914.2,
+    0.0,
+    "shri 16,g13,g5"
+   ],
+   [
+    "150adc",
+    2914.2,
+    0.0,
+    "shlo 8,g4,g6"
+   ],
+   [
+    "150ae0",
+    2914.2,
+    0.0,
+    "and g5,g7,g5"
+   ],
+   [
+    "150ae4",
+    2914.2,
+    0.0,
+    "or g4,g6,g4"
+   ],
+   [
+    "150ae8",
+    2914.2,
+    0.0,
+    "stos g4,0x140(g0)"
+   ],
+   [
+    "150aec",
+    2914.2,
+    1089.3,
+    "ldob (r6)[g5],g6"
+   ],
+   [
+    "150af0",
+    2914.2,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150af4",
+    2914.2,
+    91.6,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150af8",
+    2914.2,
+    0.0,
+    "shri 16,g13,g5"
+   ],
+   [
+    "150afc",
+    2914.2,
+    0.0,
+    "shlo 8,g4,g6"
+   ],
+   [
+    "150b00",
+    2914.2,
+    0.0,
+    "and g5,g7,g5"
+   ],
+   [
+    "150b04",
+    2914.2,
+    0.0,
+    "or g4,g6,g4"
+   ],
+   [
+    "150b08",
+    2914.2,
+    0.0,
+    "stos g4,0x280(g0)"
+   ],
+   [
+    "150b0c",
+    2914.2,
+    1071.0,
+    "ldob (r6)[g5],g6"
+   ],
+   [
+    "150b10",
+    2914.2,
+    0.0,
+    "addo g13,r4,g13"
+   ],
+   [
+    "150b14",
+    2914.2,
+    91.9,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150b18",
+    2914.2,
+    0.0,
+    "shlo 8,g4,g5"
+   ],
+   [
+    "150b1c",
+    2914.2,
+    0.0,
+    "or g4,g5,g4"
+   ],
+   [
+    "150b20",
+    2914.2,
+    0.0,
+    "stos g4,0x3c0(g0)"
+   ],
+   [
+    "150b24",
+    2914.2,
+    0.0,
+    "lda 0x500(g0),g0"
+   ],
+   [
+    "150b28",
+    2914.2,
+    0.0,
+    "cmpobne g1,g3,150aa0 <L295>"
+   ],
+   [
+    "150b2c",
+    270.9,
+    0.0,
+    "ret"
+   ],
+   [
+    "150b30",
+    76.3,
+    0.0,
+    "shri 16,g13,g4"
+   ],
+   [
+    "150b34",
+    76.3,
+    0.0,
+    "addo g3,g1,g3"
+   ],
+   [
+    "150b38",
+    76.3,
+    0.0,
+    "and g4,g7,g4"
+   ],
+   [
+    "150b3c",
+    76.3,
+    73.4,
+    "ldob (r6)[g4],g6"
+   ],
+   [
+    "150b40",
+    76.3,
+    0.0,
+    "addo g13,g5,g13"
+   ],
+   [
+    "150b44",
+    76.3,
+    24.6,
+    "ldob (r5)[g6],g4"
+   ],
+   [
+    "150b48",
+    76.3,
+    0.0,
+    "shlo 8,g4,g5"
+   ],
+   [
+    "150b4c",
+    76.3,
+    0.0,
+    "or g4,g5,g4"
+   ],
+   [
+    "150b50",
+    76.3,
+    0.0,
+    "stos g4,(g0)"
+   ],
+   [
+    "150b54",
+    76.3,
+    0.0,
+    "lda 0x140(g0),g0"
+   ],
+   [
+    "150b58",
+    76.3,
+    0.0,
+    "b 150a4c <_doom_nlL464>"
+   ]
+  ],
+  "_R_RenderSegLoop": [
+   [
+    "131b50",
+    64.6,
+    0.0,
+    "lda 0x74(sp),sp"
+   ],
+   [
+    "131b54",
+    64.6,
+    0.0,
+    "stq g8,0xa0(fp)"
+   ],
+   [
+    "131b58",
+    64.6,
+    0.0,
+    "st g12,0xb0(fp)"
+   ],
+   [
+    "131b5c",
+    64.6,
+    30.0,
+    "ld 187104 <_colfunc>,g5"
+   ],
+   [
+    "131b64",
+    64.6,
+    0.0,
+    "lda 12e410 <_R_DrawColumnLow>,g4"
+   ],
+   [
+    "131b6c",
+    64.6,
+    0.0,
+    "cmpi g5,g4"
+   ],
+   [
+    "131b70",
+    64.6,
+    25.6,
+    "ld 1a8174 <_pixlow>,g4"
+   ],
+   [
+    "131b78",
+    64.6,
+    6.5,
+    "ld 1a8178 <_rw_stopx>,g5"
+   ],
+   [
+    "131b80",
+    64.6,
+    2.7,
+    "ld 1a81a0 <_rw_scalestep>,g6"
+   ],
+   [
+    "131b88",
+    64.6,
+    0.0,
+    "st g4,0x48(fp)"
+   ],
+   [
+    "131b8c",
+    64.6,
+    2.7,
+    "ld 1a81a4 <_bottomstep>,g4"
+   ],
+   [
+    "131b94",
+    64.6,
+    0.0,
+    "st g5,0x4c(fp)"
+   ],
+   [
+    "131b98",
+    64.6,
+    0.0,
+    "st g6,0x50(fp)"
+   ],
+   [
+    "131b9c",
+    64.6,
+    18.2,
+    "ld 1a8194 <_pixhighstep>,g5"
+   ],
+   [
+    "131ba4",
+    64.6,
+    33.4,
+    "ld 1a81d4 <_pixlowstep>,g6"
+   ],
+   [
+    "131bac",
+    64.6,
+    0.0,
+    "st g4,0x54(fp)"
+   ],
+   [
+    "131bb0",
+    64.6,
+    2.1,
+    "ld 1a8168 <_markceiling>,g4"
+   ],
+   [
+    "131bb8",
+    64.6,
+    0.0,
+    "st g5,0x58(fp)"
+   ],
+   [
+    "131bbc",
+    64.6,
+    0.0,
+    "st g6,0x5c(fp)"
+   ],
+   [
+    "131bc0",
+    64.6,
+    1.7,
+    "ld 1a8198 <_markfloor>,g5"
+   ],
+   [
+    "131bc8",
+    64.6,
+    3.5,
+    "ld 1a81d8 <_segtextured>,g6"
+   ],
+   [
+    "131bd0",
+    64.6,
+    0.0,
+    "st g4,0x60(fp)"
+   ],
+   [
+    "131bd4",
+    64.6,
+    11.1,
+    "ld 1a8188 <_maskedtexture>,g4"
+   ],
+   [
+    "131bdc",
+    64.6,
+    0.0,
+    "st g5,0x64(fp)"
+   ],
+   [
+    "131be0",
+    64.6,
+    0.0,
+    "st g6,0x68(fp)"
+   ],
+   [
+    "131be4",
+    64.6,
+    3.8,
+    "ld 1a81c8 <_toptexture>,g5"
+   ],
+   [
+    "131bec",
+    64.6,
+    11.1,
+    "ld 1a8184 <_bottomtexture>,g6"
+   ],
+   [
+    "131bf4",
+    64.6,
+    0.0,
+    "st g4,0x6c(fp)"
+   ],
+   [
+    "131bf8",
+    64.6,
+    9.1,
+    "ld 1a81bc <_rw_centerangle>,g4"
+   ],
+   [
+    "131c00",
+    64.6,
+    2.0,
+    "ld 1a819c <_rw_x>,r6"
+   ],
+   [
+    "131c08",
+    64.6,
+    10.1,
+    "ld 1a818c <_rw_scale>,r12"
+   ],
+   [
+    "131c10",
+    64.6,
+    2.8,
+    "ld 1a8190 <_topfrac>,r14"
+   ],
+   [
+    "131c18",
+    64.6,
+    2.9,
+    "ld 1a81d0 <_bottomfrac>,r13"
+   ],
+   [
+    "131c20",
+    64.6,
+    12.2,
+    "ld 1a81b8 <_pixhigh>,g11"
+   ],
+   [
+    "131c28",
+    64.6,
+    2.1,
+    "ld 1a816c <_topstep>,g10"
+   ],
+   [
+    "131c30",
+    64.6,
+    3.8,
+    "ld 1a81e0 <_midtexture>,g8"
+   ],
+   [
+    "131c38",
+    64.6,
+    0.0,
+    "st g5,0x70(fp)"
+   ],
+   [
+    "131c3c",
+    64.6,
+    0.0,
+    "st g6,0x74(fp)"
+   ],
+   [
+    "131c40",
+    64.6,
+    0.0,
+    "st g4,0x78(fp)"
+   ],
+   [
+    "131c44",
+    64.6,
+    7.6,
+    "ld 1a81c4 <_rw_offset>,g5"
+   ],
+   [
+    "131c4c",
+    64.6,
+    7.3,
+    "ld 1a81cc <_walllights>,g6"
+   ],
+   [
+    "131c54",
+    64.6,
+    13.8,
+    "ld 1a8160 <_rw_midtexturemid>,g4"
+   ],
+   [
+    "131c5c",
+    64.6,
+    0.0,
+    "st g5,0x7c(fp)"
+   ],
+   [
+    "131c60",
+    64.6,
+    17.3,
+    "ld 1a8170 <_rw_toptexturemid>,g5"
+   ],
+   [
+    "131c68",
+    64.6,
+    0.0,
+    "st g6,0x80(fp)"
+   ],
+   [
+    "131c6c",
+    64.6,
+    0.0,
+    "st g4,0x84(fp)"
+   ],
+   [
+    "131c70",
+    64.6,
+    15.5,
+    "ld 1a8180 <_rw_bottomtexturemid>,g6"
+   ],
+   [
+    "131c78",
+    64.6,
+    6.5,
+    "ld 1a7e34 <_ceilingplane>,g4"
+   ],
+   [
+    "131c80",
+    64.6,
+    0.0,
+    "st g5,0x88(fp)"
+   ],
+   [
+    "131c84",
+    64.6,
+    2.0,
+    "ld 19cab0 <_floorplane>,g5"
+   ],
+   [
+    "131c8c",
+    64.6,
+    0.0,
+    "st g6,0x8c(fp)"
+   ],
+   [
+    "131c90",
+    64.6,
+    0.0,
+    "stl g4,0x90(fp)"
+   ],
+   [
+    "131c94",
+    64.6,
+    28.6,
+    "ld 17ee60 <_viewheight>,g6"
+   ],
+   [
+    "131c9c",
+    64.6,
+    20.5,
+    "ld 1a81c0 <_maskedtexturecol>,g4"
+   ],
+   [
+    "131ca4",
+    64.6,
+    3.7,
+    "ld 1a81dc <_rw_distance>,r15"
+   ],
+   [
+    "131cac",
+    64.6,
+    0.0,
+    "ld 0x4c(fp),g5"
+   ],
+   [
+    "131cb0",
+    64.6,
+    0.0,
+    "st g6,0x98(fp)"
+   ],
+   [
+    "131cb4",
+    64.6,
+    0.0,
+    "st g4,0x9c(fp)"
+   ],
+   [
+    "131cb8",
+    64.6,
+    0.0,
+    "teste g9"
+   ],
+   [
+    "131cbc",
+    64.6,
+    0.0,
+    "st g14,0x40(fp)"
+   ],
+   [
+    "131cc0",
+    64.6,
+    0.0,
+    "st g14,0x44(fp)"
+   ],
+   [
+    "131cc4",
+    64.6,
+    0.0,
+    "cmpible g5,r6,132078 <_doom_nlL69>"
+   ],
+   [
+    "131cc8",
+    64.6,
+    0.0,
+    "shlo 1,r6,g4"
+   ],
+   [
+    "131ccc",
+    64.6,
+    0.0,
+    "ld 0x48(fp),g6"
+   ],
+   [
+    "131cd0",
+    64.6,
+    0.0,
+    "lda 0xfff,g5"
+   ],
+   [
+    "131cd4",
+    64.6,
+    0.0,
+    "lda 1a7890 <_ceilingclip>(g4),r9"
+   ],
+   [
+    "131cdc",
+    64.6,
+    0.0,
+    "lda 19cde0 <_floorclip>(g4),r8"
+   ],
+   [
+    "131ce4",
+    64.6,
+    0.0,
+    "addo g6,g5,g12"
+   ],
+   [
+    "131ce8",
+    64.6,
+    0.0,
+    "addo r14,g5,r11"
+   ],
+   [
+    "131cec",
+    658.6,
+    116.2,
+    "ldis (r9),g4"
+   ],
+   [
+    "131cf0",
+    658.6,
+    0.0,
+    "shri 12,r11,r4"
+   ],
+   [
+    "131cf4",
+    658.6,
+    0.0,
+    "addo g4,1,g4"
+   ],
+   [
+    "131cf8",
+    658.6,
+    0.0,
+    "cmpible g4,r4,131d00 <_doom_nlL33>"
+   ],
+   [
+    "131cfc",
+    240.1,
+    0.0,
+    "mov g4,r4"
+   ],
+   [
+    "131d00",
+    658.6,
+    10.5,
+    "ld 0x60(fp),g5"
+   ],
+   [
+    "131d04",
+    658.6,
+    0.0,
+    "cmpobe 0,g5,131d34 <_doom_nlL70>"
+   ],
+   [
+    "131d08",
+    452.9,
+    98.4,
+    "ldos (r8),g6"
+   ],
+   [
+    "131d0c",
+    452.9,
+    86.6,
+    "ldis (r8),g7"
+   ],
+   [
+    "131d10",
+    452.9,
+    0.0,
+    "subo 1,r4,g5"
+   ],
+   [
+    "131d14",
+    452.9,
+    0.0,
+    "cmpibg g7,g5,131d1c <_doom_nlL35>"
+   ],
+   [
+    "131d1c",
+    452.9,
+    0.0,
+    "cmpibl g5,g4,131d38 <_doom_nlL34>"
+   ],
+   [
+    "131d20",
+    265.5,
+    15.3,
+    "ld 0x90(fp),g6"
+   ],
+   [
+    "131d24",
+    265.5,
+    0.0,
+    "stob g4,18 <_I_InitTimidityConfig-0xfffe8>(r6)[g6]"
+   ],
+   [
+    "131d2c",
+    265.5,
+    0.0,
+    "stob g5,15c <_I_InitTimidityConfig-0xffea4>(r6)[g6]"
+   ],
+   [
+    "131d38",
+    658.6,
+    0.0,
+    "shlo 16,g6,g4"
+   ],
+   [
+    "131d3c",
+    658.6,
+    0.0,
+    "shri 12,r13,r5"
+   ],
+   [
+    "131d40",
+    658.6,
+    0.0,
+    "shri 16,g4,g4"
+   ],
+   [
+    "131d44",
+    658.6,
+    0.0,
+    "cmpibg g4,r5,131d4c <_doom_nlL37>"
+   ],
+   [
+    "131d48",
+    201.6,
+    0.0,
+    "subo 1,g4,r5"
+   ],
+   [
+    "131d4c",
+    658.6,
+    9.0,
+    "ld 0x64(fp),g5"
+   ],
+   [
+    "131d50",
+    658.6,
+    0.0,
+    "cmpobe 0,g5,131d80 <_doom_nlL38>"
+   ],
+   [
+    "131d54",
+    444.3,
+    0.0,
+    "subo 1,g4,g5"
+   ],
+   [
+    "131d58",
+    444.3,
+    0.0,
+    "ldis (r9),g6"
+   ],
+   [
+    "131d5c",
+    444.3,
+    0.0,
+    "addo r5,1,g4"
+   ],
+   [
+    "131d60",
+    444.3,
+    0.0,
+    "cmpibl g6,g4,131d68 <_doom_nlL39>"
+   ],
+   [
+    "131d68",
+    444.3,
+    0.0,
+    "cmpibl g5,g4,131d80 <_doom_nlL38>"
+   ],
+   [
+    "131d6c",
+    272.6,
+    10.2,
+    "ld 0x94(fp),g6"
+   ],
+   [
+    "131d70",
+    272.6,
+    0.0,
+    "stob g4,18 <_I_InitTimidityConfig-0xfffe8>(r6)[g6]"
+   ],
+   [
+    "131d78",
+    272.6,
+    0.0,
+    "stob g5,15c <_I_InitTimidityConfig-0xffea4>(r6)[g6]"
+   ],
+   [
+    "131d80",
+    658.6,
+    10.9,
+    "ld 0x68(fp),g4"
+   ],
+   [
+    "131d84",
+    658.6,
+    0.0,
+    "mov 0,r10"
+   ],
+   [
+    "131d88",
+    658.6,
+    0.0,
+    "cmpobe 0,g4,131e24 <_doom_nlL45>"
+   ],
+   [
+    "131d8c",
+    434.6,
+    19.9,
+    "ld 0x78(fp),g5"
+   ],
+   [
+    "131d90",
+    434.6,
+    357.1,
+    "ld 182be0 <_xtoviewangle>[r6*4],g4"
+   ],
+   [
+    "131d98",
+    434.6,
+    0.0,
+    "shri 31,r15,g0"
+   ],
+   [
+    "131d9c",
+    434.6,
+    0.0,
+    "addo g5,g4,g4"
+   ],
+   [
+    "131da0",
+    434.6,
+    0.0,
+    "shro 19,g4,g4"
+   ],
+   [
+    "131da4",
+    434.6,
+    0.0,
+    "shri 12,r12,g1"
+   ],
+   [
+    "131da8",
+    434.6,
+    421.3,
+    "ld 138f74 <_finetangent>[g4*4],g7"
+   ],
+   [
+    "131db0",
+    434.6,
+    0.0,
+    "addo 31,16,g2"
+   ],
+   [
+    "131db4",
+    434.6,
+    0.0,
+    "emul g7,r15,g4"
+   ],
+   [
+    "131db8",
+    434.6,
+    0.0,
+    "shri 31,g7,g6"
+   ],
+   [
+    "131dbc",
+    434.6,
+    0.0,
+    "and g0,g7,g0"
+   ],
+   [
+    "131dc0",
+    434.6,
+    0.0,
+    "and g6,r15,g6"
+   ],
+   [
+    "131dc4",
+    434.6,
+    0.0,
+    "subo g6,g5,g5"
+   ],
+   [
+    "131dc8",
+    434.6,
+    0.0,
+    "subo g0,g5,g5"
+   ],
+   [
+    "131dcc",
+    434.6,
+    0.0,
+    "shro 16,g4,g6"
+   ],
+   [
+    "131dd0",
+    434.6,
+    0.0,
+    "shlo 16,g5,g7"
+   ],
+   [
+    "131dd4",
+    434.6,
+    0.0,
+    "or g6,g7,g4"
+   ],
+   [
+    "131dd8",
+    434.6,
+    20.2,
+    "ld 0x7c(fp),g6"
+   ],
+   [
+    "131ddc",
+    434.6,
+    0.0,
+    "subo g4,g6,r10"
+   ],
+   [
+    "131de0",
+    434.6,
+    0.0,
+    "shri 16,r10,r10"
+   ],
+   [
+    "131de4",
+    434.6,
+    0.0,
+    "cmpobge g2,g1,131dec <_doom_nlL43>"
+   ],
+   [
+    "131de8",
+    19.5,
+    0.0,
+    "mov g2,g1"
+   ],
+   [
+    "131dec",
+    434.6,
+    0.0,
+    "subo 1,0,g4"
+   ],
+   [
+    "131df0",
+    434.6,
+    0.0,
+    "divo r12,g4,g4"
+   ],
+   [
+    "131df4",
+    434.6,
+    0.0,
+    "st g4,0x44(fp)"
+   ],
+   [
+    "131df8",
+    434.6,
+    15.2,
+    "ld 0x80(fp),g4"
+   ],
+   [
+    "131dfc",
+    434.6,
+    91.2,
+    "ld (g4)[g1*4],g1"
+   ],
+   [
+    "131e00",
+    434.6,
+    0.0,
+    "st g1,0x40(fp)"
+   ],
+   [
+    "131e04",
+    434.6,
+    0.0,
+    "cmpobne 0,g9,131e24 <_doom_nlL45>"
+   ],
+   [
+    "131e24",
+    658.6,
+    0.0,
+    "cmpobe 0,g8,131ee4 <_doom_nlL46>"
+   ],
+   [
+    "131e28",
+    156.2,
+    0.0,
+    "cmpobe 0,g9,131ea0 <_doom_nlL47>"
+   ],
+   [
+    "131e2c",
+    156.2,
+    0.0,
+    "mov r10,g1"
+   ],
+   [
+    "131e30",
+    156.2,
+    0.0,
+    "mov g8,g0"
+   ],
+   [
+    "131e34",
+    156.2,
+    0.0,
+    "callx 12ced0 <_R_GetColumn>"
+   ],
+   [
+    "131e3c",
+    156.2,
+    0.0,
+    "mov g0,g5"
+   ],
+   [
+    "131e40",
+    156.2,
+    1.0,
+    "ld 0x44(fp),g3"
+   ],
+   [
+    "131e44",
+    156.2,
+    8.6,
+    "ld 0x84(fp),g4"
+   ],
+   [
+    "131e48",
+    156.2,
+    1.0,
+    "ld 0x40(fp),g6"
+   ],
+   [
+    "131e4c",
+    156.2,
+    0.0,
+    "mov r6,g0"
+   ],
+   [
+    "131e50",
+    156.2,
+    0.0,
+    "mov r4,g1"
+   ],
+   [
+    "131e54",
+    156.2,
+    0.0,
+    "mov r5,g2"
+   ],
+   [
+    "131e58",
+    156.2,
+    0.0,
+    "callx 12f990 <_R_WallColumnLow>"
+   ],
+   [
+    "131e60",
+    156.2,
+    0.0,
+    "subo 1,0,g4"
+   ],
+   [
+    "131e64",
+    156.2,
+    0.0,
+    "stos g4,(r8)"
+   ],
+   [
+    "131e68",
+    156.2,
+    13.0,
+    "ld 0x98(fp),g4"
+   ],
+   [
+    "131e70",
+    658.6,
+    20.1,
+    "ld 0x50(fp),g5"
+   ],
+   [
+    "131e74",
+    658.6,
+    20.1,
+    "ld 0x54(fp),g6"
+   ],
+   [
+    "131e78",
+    658.6,
+    14.4,
+    "ld 0x4c(fp),g4"
+   ],
+   [
+    "131e7c",
+    658.6,
+    0.0,
+    "addo r12,g5,r12"
+   ],
+   [
+    "131e80",
+    658.6,
+    0.0,
+    "addo r14,g10,r14"
+   ],
+   [
+    "131e84",
+    658.6,
+    0.0,
+    "addo r11,g10,r11"
+   ],
+   [
+    "131e88",
+    658.6,
+    0.0,
+    "addo r13,g6,r13"
+   ],
+   [
+    "131e8c",
+    658.6,
+    0.0,
+    "addo r6,1,r6"
+   ],
+   [
+    "131e90",
+    658.6,
+    0.0,
+    "addo r9,2,r9"
+   ],
+   [
+    "131e94",
+    658.6,
+    0.0,
+    "addo r8,2,r8"
+   ],
+   [
+    "131e98",
+    658.6,
+    0.0,
+    "cmpibg g4,r6,131cec <_doom_nlL67>"
+   ],
+   [
+    "131e9c",
+    64.6,
+    0.0,
+    "b 132078 <_doom_nlL69>"
+   ],
+   [
+    "131ee4",
+    502.3,
+    5.8,
+    "ld 0x70(fp),g5"
+   ],
+   [
+    "131ee8",
+    502.3,
+    0.0,
+    "cmpobe 0,g5,13206c <_doom_nlL50>"
+   ],
+   [
+    "131eec",
+    160.3,
+    0.0,
+    "shri 12,g11,r7"
+   ],
+   [
+    "131ef0",
+    160.3,
+    5.9,
+    "ld 0x58(fp),g6"
+   ],
+   [
+    "131ef4",
+    160.3,
+    0.5,
+    "ldis (r8),g4"
+   ],
+   [
+    "131ef8",
+    160.3,
+    0.0,
+    "addo g11,g6,g11"
+   ],
+   [
+    "131efc",
+    160.3,
+    0.0,
+    "cmpibg g4,r7,131f04 <_doom_nlL51>"
+   ],
+   [
+    "131f00",
+    4.2,
+    0.0,
+    "subo 1,g4,r7"
+   ],
+   [
+    "131f04",
+    160.3,
+    0.0,
+    "cmpibg r4,r7,132060 <_doom_nlL71>"
+   ],
+   [
+    "131f08",
+    106.1,
+    0.0,
+    "cmpobe 0,g9,13201c <_doom_nlL53>"
+   ],
+   [
+    "131f0c",
+    106.1,
+    0.0,
+    "ld 0x70(fp),g0"
+   ],
+   [
+    "131f10",
+    106.1,
+    0.0,
+    "mov r10,g1"
+   ],
+   [
+    "131f14",
+    106.1,
+    0.0,
+    "callx 12ced0 <_R_GetColumn>"
+   ],
+   [
+    "131f1c",
+    106.1,
+    0.0,
+    "mov g0,g5"
+   ],
+   [
+    "131f20",
+    106.1,
+    0.6,
+    "ld 0x44(fp),g3"
+   ],
+   [
+    "131f24",
+    106.1,
+    4.5,
+    "ld 0x88(fp),g4"
+   ],
+   [
+    "131f28",
+    106.1,
+    0.6,
+    "ld 0x40(fp),g6"
+   ],
+   [
+    "131f2c",
+    106.1,
+    0.0,
+    "mov r6,g0"
+   ],
+   [
+    "131f30",
+    106.1,
+    0.0,
+    "mov r4,g1"
+   ],
+   [
+    "131f34",
+    106.1,
+    0.0,
+    "mov r7,g2"
+   ],
+   [
+    "131f38",
+    106.1,
+    0.0,
+    "callx 12f990 <_R_WallColumnLow>"
+   ],
+   [
+    "131f44",
+    502.3,
+    5.8,
+    "ld 0x74(fp),g6"
+   ],
+   [
+    "131f48",
+    502.3,
+    0.0,
+    "cmpobe 0,g6,132010 <_doom_nlL58>"
+   ],
+   [
+    "131f4c",
+    86.4,
+    2.0,
+    "ld 0x48(fp),g5"
+   ],
+   [
+    "131f50",
+    86.4,
+    1.6,
+    "ld 0x5c(fp),g6"
+   ],
+   [
+    "131f54",
+    86.4,
+    0.0,
+    "shri 12,g12,r7"
+   ],
+   [
+    "131f58",
+    86.4,
+    0.0,
+    "addo g5,g6,g5"
+   ],
+   [
+    "131f5c",
+    86.4,
+    0.5,
+    "ldis (r9),g4"
+   ],
+   [
+    "131f60",
+    86.4,
+    0.0,
+    "st g5,0x48(fp)"
+   ],
+   [
+    "131f64",
+    86.4,
+    0.0,
+    "addo g12,g6,g12"
+   ],
+   [
+    "131f68",
+    86.4,
+    0.0,
+    "cmpibl g4,r7,131f70 <_doom_nlL59>"
+   ],
+   [
+    "131f70",
+    86.4,
+    0.0,
+    "cmpibl r5,r7,132004 <_doom_nlL72>"
+   ],
+   [
+    "131f74",
+    76.7,
+    0.0,
+    "cmpobe 0,g9,131fc0 <_doom_nlL61>"
+   ],
+   [
+    "131f78",
+    76.7,
+    0.0,
+    "ld 0x74(fp),g0"
+   ],
+   [
+    "131f7c",
+    76.7,
+    0.0,
+    "mov r10,g1"
+   ],
+   [
+    "131f80",
+    76.7,
+    0.0,
+    "callx 12ced0 <_R_GetColumn>"
+   ],
+   [
+    "131f88",
+    76.7,
+    0.0,
+    "mov g0,g5"
+   ],
+   [
+    "131f8c",
+    76.7,
+    1.4,
+    "ld 0x44(fp),g3"
+   ],
+   [
+    "131f90",
+    76.7,
+    2.6,
+    "ld 0x8c(fp),g4"
+   ],
+   [
+    "131f94",
+    76.7,
+    1.4,
+    "ld 0x40(fp),g6"
+   ],
+   [
+    "131f98",
+    76.7,
+    0.0,
+    "movl r6,g0"
+   ],
+   [
+    "131f9c",
+    76.7,
+    0.0,
+    "mov r5,g2"
+   ],
+   [
+    "131fa0",
+    76.7,
+    0.0,
+    "callx 12f990 <_R_WallColumnLow>"
+   ],
+   [
+    "131fac",
+    502.3,
+    3.9,
+    "ld 0x6c(fp),g6"
+   ],
+   [
+    "131fb0",
+    502.3,
+    0.0,
+    "cmpobe 0,g6,131e70 <_doom_nlL49>"
+   ],
+   [
+    "131fb4",
+    31.7,
+    0.2,
+    "ld 0x9c(fp),g4"
+   ],
+   [
+    "131fb8",
+    31.7,
+    0.0,
+    "stos r10,(g4)[r6*2]"
+   ],
+   [
+    "131fbc",
+    31.7,
+    0.0,
+    "b 131e70 <_doom_nlL49>"
+   ],
+   [
+    "132004",
+    211.4,
+    0.0,
+    "addo r5,1,g4"
+   ],
+   [
+    "132008",
+    211.4,
+    0.0,
+    "stos g4,(r8)"
+   ],
+   [
+    "13200c",
+    211.4,
+    0.0,
+    "b 131fac <_doom_nlL64>"
+   ],
+   [
+    "132010",
+    416.0,
+    2.0,
+    "ld 0x64(fp),g5"
+   ],
+   [
+    "132014",
+    416.0,
+    0.0,
+    "cmpobe 0,g5,131fac <_doom_nlL64>"
+   ],
+   [
+    "132018",
+    201.7,
+    0.0,
+    "b 132004 <_doom_nlL72>"
+   ],
+   [
+    "132060",
+    193.4,
+    0.0,
+    "subo 1,r4,g4"
+   ],
+   [
+    "132064",
+    193.4,
+    0.0,
+    "stos g4,(r9)"
+   ],
+   [
+    "132068",
+    193.4,
+    0.0,
+    "b 131f44 <_doom_nlL56>"
+   ],
+   [
+    "13206c",
+    342.0,
+    0.5,
+    "ld 0x60(fp),g5"
+   ],
+   [
+    "132070",
+    342.0,
+    0.0,
+    "cmpobe 0,g5,131f44 <_doom_nlL56>"
+   ],
+   [
+    "132074",
+    139.2,
+    0.0,
+    "b 132060 <_doom_nlL71>"
+   ],
+   [
+    "132078",
+    64.6,
+    6.4,
+    "ld 0x48(fp),g5"
+   ],
+   [
+    "13207c",
+    64.6,
+    0.0,
+    "st r6,1a819c <_rw_x>"
+   ],
+   [
+    "132084",
+    64.6,
+    0.0,
+    "st r12,1a818c <_rw_scale>"
+   ],
+   [
+    "13208c",
+    64.6,
+    0.0,
+    "st r14,1a8190 <_topfrac>"
+   ],
+   [
+    "132094",
+    64.6,
+    0.0,
+    "st r13,1a81d0 <_bottomfrac>"
+   ],
+   [
+    "13209c",
+    64.6,
+    0.0,
+    "st g11,1a81b8 <_pixhigh>"
+   ],
+   [
+    "1320a4",
+    64.6,
+    0.0,
+    "st g5,1a8174 <_pixlow>"
+   ],
+   [
+    "1320ac",
+    64.6,
+    6.4,
+    "ldq 0xa0(fp),g8"
+   ],
+   [
+    "1320b0",
+    64.6,
+    8.6,
+    "ld 0xb0(fp),g12"
+   ],
+   [
+    "1320b4",
+    64.6,
+    0.0,
+    "ret"
+   ]
+  ],
+  "_R_MapPlane": [
+   [
+    "130990",
+    566.4,
+    0.0,
+    "mov g0,r7"
+   ],
+   [
+    "130994",
+    566.4,
+    0.0,
+    "mov g1,r8"
+   ],
+   [
+    "130998",
+    566.4,
+    0.0,
+    "mov g2,r9"
+   ],
+   [
+    "13099c",
+    566.4,
+    0.0,
+    "cmpibg g1,g2,1309bc <_doom_nlL4>"
+   ],
+   [
+    "1309a0",
+    566.4,
+    0.0,
+    "cmpibg 0,g1,1309bc <_doom_nlL4>"
+   ],
+   [
+    "1309a4",
+    566.4,
+    76.9,
+    "ld 17fb80 <_viewwidth>,g4"
+   ],
+   [
+    "1309ac",
+    566.4,
+    0.0,
+    "cmpible g4,g2,1309bc <_doom_nlL4>"
+   ],
+   [
+    "1309b0",
+    566.4,
+    80.3,
+    "ld 17ee60 <_viewheight>,g4"
+   ],
+   [
+    "1309b8",
+    566.4,
+    0.0,
+    "cmpibge g4,g0,1309d8 <_doom_nlL3>"
+   ],
+   [
+    "1309d8",
+    566.4,
+    58.5,
+    "ld 19c450 <_planeheight>,r5"
+   ],
+   [
+    "1309e0",
+    566.4,
+    513.8,
+    "ld 19c790 <_cachedheight>[r7*4],g4"
+   ],
+   [
+    "1309e8",
+    566.4,
+    0.0,
+    "cmpobe g4,r5,130c08 <_doom_nlL5>"
+   ],
+   [
+    "1309ec",
+    266.1,
+    264.8,
+    "ld 1a7e40 <_yslope>[r7*4],g4"
+   ],
+   [
+    "1309f4",
+    266.1,
+    0.0,
+    "shri 31,r5,g6"
+   ],
+   [
+    "1309f8",
+    266.1,
+    0.0,
+    "emul r5,g4,g0"
+   ],
+   [
+    "1309fc",
+    266.1,
+    0.0,
+    "shri 31,g4,g5"
+   ],
+   [
+    "130a00",
+    266.1,
+    0.0,
+    "and g6,g4,g6"
+   ],
+   [
+    "130a04",
+    266.1,
+    0.0,
+    "and g5,r5,g5"
+   ],
+   [
+    "130a08",
+    266.1,
+    52.7,
+    "ld 1a7880 <_basexscale>,r4"
+   ],
+   [
+    "130a10",
+    266.1,
+    0.0,
+    "subo g6,g1,g1"
+   ],
+   [
+    "130a14",
+    266.1,
+    0.0,
+    "subo g5,g1,g1"
+   ],
+   [
+    "130a18",
+    266.1,
+    0.0,
+    "shlo 16,g1,g6"
+   ],
+   [
+    "130a1c",
+    266.1,
+    0.0,
+    "shro 16,g0,g4"
+   ],
+   [
+    "130a20",
+    266.1,
+    52.7,
+    "ld 1a7884 <_baseyscale>,g13"
+   ],
+   [
+    "130a28",
+    266.1,
+    0.0,
+    "or g6,g4,g0"
+   ],
+   [
+    "130a2c",
+    266.1,
+    0.0,
+    "emul r4,g0,g4"
+   ],
+   [
+    "130a30",
+    266.1,
+    0.0,
+    "emul g0,g13,g6"
+   ],
+   [
+    "130a34",
+    266.1,
+    0.0,
+    "shri 31,g0,r6"
+   ],
+   [
+    "130a38",
+    266.1,
+    0.0,
+    "shri 31,r4,g2"
+   ],
+   [
+    "130a3c",
+    266.1,
+    0.0,
+    "shri 31,g13,g3"
+   ],
+   [
+    "130a40",
+    266.1,
+    0.0,
+    "and r6,r4,r4"
+   ],
+   [
+    "130a44",
+    266.1,
+    0.0,
+    "and r6,g13,g13"
+   ],
+   [
+    "130a48",
+    266.1,
+    0.0,
+    "subo r4,g5,g5"
+   ],
+   [
+    "130a4c",
+    266.1,
+    0.0,
+    "and g2,g0,g2"
+   ],
+   [
+    "130a50",
+    266.1,
+    0.0,
+    "subo g13,g7,g7"
+   ],
+   [
+    "130a54",
+    266.1,
+    0.0,
+    "and g3,g0,g3"
+   ],
+   [
+    "130a58",
+    266.1,
+    0.0,
+    "subo g2,g5,g5"
+   ],
+   [
+    "130a5c",
+    266.1,
+    0.0,
+    "subo g3,g7,g7"
+   ],
+   [
+    "130a60",
+    266.1,
+    0.0,
+    "shlo 16,g5,g13"
+   ],
+   [
+    "130a64",
+    266.1,
+    0.0,
+    "shro 16,g4,g2"
+   ],
+   [
+    "130a68",
+    266.1,
+    0.0,
+    "shlo 16,g7,r4"
+   ],
+   [
+    "130a6c",
+    266.1,
+    0.0,
+    "shro 16,g6,g3"
+   ],
+   [
+    "130a70",
+    266.1,
+    0.0,
+    "or g13,g2,g4"
+   ],
+   [
+    "130a74",
+    266.1,
+    0.0,
+    "or r4,g3,g6"
+   ],
+   [
+    "130a78",
+    266.1,
+    0.0,
+    "mov g0,r3"
+   ],
+   [
+    "130a7c",
+    266.1,
+    0.0,
+    "st r5,19c790 <_cachedheight>[r7*4]"
+   ],
+   [
+    "130a84",
+    266.1,
+    0.0,
+    "st g0,1a7b10 <_cacheddistance>[r7*4]"
+   ],
+   [
+    "130a8c",
+    266.1,
+    0.0,
+    "st g4,187120 <_cachedxstep>[r7*4]"
+   ],
+   [
+    "130a94",
+    266.1,
+    0.0,
+    "mov g4,r11"
+   ],
+   [
+    "130a98",
+    266.1,
+    0.0,
+    "st g6,19d560 <_cachedystep>[r7*4]"
+   ],
+   [
+    "130aa0",
+    266.1,
+    0.0,
+    "mov g6,r10"
+   ],
+   [
+    "130aa4",
+    566.4,
+    193.0,
+    "ld 19d060 <_distscale>[r8*4],g6"
+   ],
+   [
+    "130aac",
+    566.4,
+    183.6,
+    "ld 182be0 <_xtoviewangle>[r8*4],g1"
+   ],
+   [
+    "130ab4",
+    566.4,
+    0.0,
+    "emul r3,g6,g4"
+   ],
+   [
+    "130ab8",
+    566.4,
+    0.0,
+    "shri 31,g6,g0"
+   ],
+   [
+    "130abc",
+    566.4,
+    77.9,
+    "ld 182bc8 <_viewangle>,g7"
+   ],
+   [
+    "130ac4",
+    566.4,
+    0.0,
+    "and g0,r3,g0"
+   ],
+   [
+    "130ac8",
+    566.4,
+    0.0,
+    "addo g7,g1,g7"
+   ],
+   [
+    "130acc",
+    566.4,
+    0.0,
+    "and r6,g6,g6"
+   ],
+   [
+    "130ad0",
+    566.4,
+    0.0,
+    "subo g6,g5,g5"
+   ],
+   [
+    "130ad4",
+    566.4,
+    0.0,
+    "subo g0,g5,g5"
+   ],
+   [
+    "130ad8",
+    566.4,
+    0.0,
+    "shro 19,g7,g7"
+   ],
+   [
+    "130adc",
+    566.4,
+    0.0,
+    "shlo 16,g5,g1"
+   ],
+   [
+    "130ae0",
+    566.4,
+    0.0,
+    "shro 16,g4,g0"
+   ],
+   [
+    "130ae4",
+    566.4,
+    88.6,
+    "ld 16ddf0 <_finecosine>,g6"
+   ],
+   [
+    "130aec",
+    566.4,
+    566.4,
+    "ld 13cf74 <_finesine>[g7*4],r4"
+   ],
+   [
+    "130af4",
+    566.4,
+    0.0,
+    "or g1,g0,g4"
+   ],
+   [
+    "130af8",
+    566.4,
+    566.4,
+    "ld (g6)[g7*4],r5"
+   ],
+   [
+    "130afc",
+    566.4,
+    0.0,
+    "emul r4,g4,g0"
+   ],
+   [
+    "130b00",
+    566.4,
+    0.0,
+    "emul r5,g4,g6"
+   ],
+   [
+    "130b04",
+    566.4,
+    0.0,
+    "shri 31,g4,g2"
+   ],
+   [
+    "130b08",
+    566.4,
+    0.0,
+    "shri 31,r4,g13"
+   ],
+   [
+    "130b0c",
+    566.4,
+    0.0,
+    "shri 31,r5,g3"
+   ],
+   [
+    "130b10",
+    566.4,
+    0.0,
+    "and g2,r4,r4"
+   ],
+   [
+    "130b14",
+    566.4,
+    0.0,
+    "and g3,g4,g3"
+   ],
+   [
+    "130b18",
+    566.4,
+    0.0,
+    "subo g3,g7,g7"
+   ],
+   [
+    "130b1c",
+    566.4,
+    0.0,
+    "and g2,r5,g2"
+   ],
+   [
+    "130b20",
+    566.4,
+    0.0,
+    "and g13,g4,g13"
+   ],
+   [
+    "130b24",
+    566.4,
+    0.0,
+    "subo g2,g7,g7"
+   ],
+   [
+    "130b28",
+    566.4,
+    0.0,
+    "subo g13,g1,g1"
+   ],
+   [
+    "130b2c",
+    566.4,
+    0.0,
+    "shlo 16,g7,g2"
+   ],
+   [
+    "130b30",
+    566.4,
+    0.0,
+    "shro 16,g6,g4"
+   ],
+   [
+    "130b34",
+    566.4,
+    0.0,
+    "subo r4,g1,g1"
+   ],
+   [
+    "130b38",
+    566.4,
+    0.0,
+    "shro 16,g0,g3"
+   ],
+   [
+    "130b3c",
+    566.4,
+    0.0,
+    "or g2,g4,g6"
+   ],
+   [
+    "130b40",
+    566.4,
+    0.0,
+    "shlo 16,g1,g13"
+   ],
+   [
+    "130b44",
+    566.4,
+    91.7,
+    "ld 181ed8 <_viewy>,g5"
+   ],
+   [
+    "130b4c",
+    566.4,
+    90.6,
+    "ld 181fb0 <_fixedcolormap>,r4"
+   ],
+   [
+    "130b54",
+    566.4,
+    75.0,
+    "ld 182bd4 <_viewx>,g4"
+   ],
+   [
+    "130b5c",
+    566.4,
+    0.0,
+    "or g13,g3,g0"
+   ],
+   [
+    "130b60",
+    566.4,
+    0.0,
+    "subo g5,0,g5"
+   ],
+   [
+    "130b64",
+    566.4,
+    0.0,
+    "addo g4,g6,g3"
+   ],
+   [
+    "130b68",
+    566.4,
+    0.0,
+    "subo g0,g5,g5"
+   ],
+   [
+    "130b6c",
+    566.4,
+    0.0,
+    "mov r4,g7"
+   ],
+   [
+    "130b70",
+    566.4,
+    0.0,
+    "cmpobne 0,r4,130b90 <_doom_nlL14>"
+   ],
+   [
+    "130b74",
+    566.4,
+    0.0,
+    "shri 20,r3,g0"
+   ],
+   [
+    "130b78",
+    566.4,
+    0.0,
+    "lda 0x7f,g4"
+   ],
+   [
+    "130b7c",
+    566.4,
+    0.0,
+    "cmpobge g4,g0,130b84 <_doom_nlL15>"
+   ],
+   [
+    "130b84",
+    566.4,
+    61.3,
+    "ld 187444 <_planezlight>,g4"
+   ],
+   [
+    "130b90",
+    566.4,
+    92.7,
+    "ld 181ed4 <_spanfunc>,g6"
+   ],
+   [
+    "130b98",
+    566.4,
+    0.0,
+    "lda 12f170 <_R_DrawSpanLow>,g4"
+   ],
+   [
+    "130ba0",
+    566.4,
+    0.0,
+    "cmpobe g4,g6,130be8 <_doom_nlL17>"
+   ],
+   [
+    "130be8",
+    566.4,
+    0.0,
+    "mov g5,g4"
+   ],
+   [
+    "130bec",
+    566.4,
+    0.0,
+    "mov r7,g0"
+   ],
+   [
+    "130bf0",
+    566.4,
+    0.0,
+    "mov r8,g1"
+   ],
+   [
+    "130bf4",
+    566.4,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "130bf8",
+    566.4,
+    0.0,
+    "mov r11,g5"
+   ],
+   [
+    "130bfc",
+    566.4,
+    0.0,
+    "mov r10,g6"
+   ],
+   [
+    "130c00",
+    566.4,
+    0.0,
+    "bx 12fa30 <_R_PlaneSpanLow>"
+   ],
+   [
+    "130c08",
+    300.3,
+    256.7,
+    "ld 1a7b10 <_cacheddistance>[r7*4],r3"
+   ],
+   [
+    "130c10",
+    300.3,
+    261.7,
+    "ld 187120 <_cachedxstep>[r7*4],r11"
+   ],
+   [
+    "130c18",
+    300.3,
+    252.2,
+    "ld 19d560 <_cachedystep>[r7*4],r10"
+   ],
+   [
+    "130c20",
+    300.3,
+    0.0,
+    "shri 31,r3,r6"
+   ],
+   [
+    "130c24",
+    300.3,
+    0.0,
+    "b 130aa4 <_doom_nlL9>"
+   ]
+  ],
+  "_R_StoreWallRange": [
+   [
+    "1320e0",
+    64.6,
+    0.0,
+    "addo 16,sp,sp"
+   ],
+   [
+    "1320e4",
+    64.6,
+    0.0,
+    "stq g8,0x40(fp)"
+   ],
+   [
+    "1320e8",
+    64.6,
+    6.4,
+    "ld 17dc50 <_ds_p>,g5"
+   ],
+   [
+    "1320f0",
+    64.6,
+    0.0,
+    "mov g0,g11"
+   ],
+   [
+    "1320f4",
+    64.6,
+    0.0,
+    "mov g1,r5"
+   ],
+   [
+    "1320f8",
+    64.6,
+    0.0,
+    "lda 17db40 <_curline>,g4"
+   ],
+   [
+    "132100",
+    64.6,
+    0.0,
+    "cmpobe g4,g5,132850 <_doom_nlL73>"
+   ],
+   [
+    "132104",
+    64.6,
+    17.4,
+    "ld 17fb80 <_viewwidth>,g4"
+   ],
+   [
+    "13210c",
+    64.6,
+    0.0,
+    "cmpible g4,g0,132114 <_doom_nlL76>"
+   ],
+   [
+    "132110",
+    64.6,
+    0.0,
+    "cmpibge g1,g0,13212c <_doom_nlL75>"
+   ],
+   [
+    "13212c",
+    64.6,
+    2.3,
+    "ld 17db40 <_curline>,g4"
+   ],
+   [
+    "132134",
+    64.6,
+    0.0,
+    "setbit 30,0,r4"
+   ],
+   [
+    "132138",
+    64.6,
+    61.6,
+    "ld 0x10(g4),g0"
+   ],
+   [
+    "13213c",
+    64.6,
+    0.0,
+    "st g0,17db44 <_sidedef>"
+   ],
+   [
+    "132144",
+    64.6,
+    62.4,
+    "ld 0x14(g4),g5"
+   ],
+   [
+    "132148",
+    64.6,
+    0.0,
+    "st g5,17ab34 <_linedef>"
+   ],
+   [
+    "132150",
+    64.6,
+    59.0,
+    "ldos 0x10(g5),g4"
+   ],
+   [
+    "132154",
+    64.6,
+    0.0,
+    "setbit 8,g4,g4"
+   ],
+   [
+    "132158",
+    64.6,
+    0.0,
+    "stos g4,0x10(g5)"
+   ],
+   [
+    "13215c",
+    64.6,
+    1.5,
+    "ld 17db40 <_curline>,g6"
+   ],
+   [
+    "132164",
+    64.6,
+    1.4,
+    "ld 1a81ac <_rw_angle1>,g0"
+   ],
+   [
+    "13216c",
+    64.6,
+    61.6,
+    "ld 0xc(g6),g4"
+   ],
+   [
+    "132170",
+    64.6,
+    0.0,
+    "lda 40000000 <_end+0x3fe33680>(g4),g4"
+   ],
+   [
+    "132178",
+    64.6,
+    0.0,
+    "subo g0,g4,g0"
+   ],
+   [
+    "13217c",
+    64.6,
+    0.0,
+    "st g4,1a81a8 <_rw_normalangle>"
+   ],
+   [
+    "132184",
+    64.6,
+    0.0,
+    "callx 1565e0 <_doom_nl_abs>"
+   ],
+   [
+    "13218c",
+    64.6,
+    0.0,
+    "cmpobge r4,g0,132194 <_doom_nlL77>"
+   ],
+   [
+    "132194",
+    64.6,
+    0.0,
+    "ld 17db40 <_curline>,g4"
+   ],
+   [
+    "13219c",
+    64.6,
+    0.0,
+    "subo g0,r4,r4"
+   ],
+   [
+    "1321a0",
+    64.6,
+    6.9,
+    "ld (g4),g5"
+   ],
+   [
+    "1321a4",
+    64.6,
+    0.0,
+    "shro 19,r4,r4"
+   ],
+   [
+    "1321a8",
+    64.6,
+    2.9,
+    "ld 0x4(g5),g1"
+   ],
+   [
+    "1321ac",
+    64.6,
+    2.9,
+    "ld (g5),g0"
+   ],
+   [
+    "1321b0",
+    64.6,
+    0.0,
+    "callx 12fe80 <_R_PointToDist>"
+   ],
+   [
+    "1321b8",
+    64.6,
+    0.0,
+    "shri 31,g0,r9"
+   ],
+   [
+    "1321bc",
+    64.6,
+    0.0,
+    "mov g0,r7"
+   ],
+   [
+    "1321c0",
+    64.6,
+    60.7,
+    "ld 13cf74 <_finesine>[r4*4],g0"
+   ],
+   [
+    "1321c8",
+    64.6,
+    0.0,
+    "st g11,1a819c <_rw_x>"
+   ],
+   [
+    "1321d0",
+    64.6,
+    0.0,
+    "emul r7,g0,g4"
+   ],
+   [
+    "1321d4",
+    64.6,
+    0.0,
+    "shri 31,g0,g6"
+   ],
+   [
+    "1321d8",
+    64.6,
+    0.0,
+    "and r9,g0,g7"
+   ],
+   [
+    "1321dc",
+    64.6,
+    0.0,
+    "and g6,r7,g6"
+   ],
+   [
+    "1321e0",
+    64.6,
+    0.0,
+    "addo r5,1,g1"
+   ],
+   [
+    "1321e4",
+    64.6,
+    0.0,
+    "subo g7,g5,g5"
+   ],
+   [
+    "1321e8",
+    64.6,
+    0.0,
+    "subo g6,g5,g5"
+   ],
+   [
+    "1321ec",
+    64.6,
+    0.0,
+    "shlo 16,g5,g7"
+   ],
+   [
+    "1321f0",
+    64.6,
+    0.0,
+    "shro 16,g4,g6"
+   ],
+   [
+    "1321f4",
+    64.6,
+    0.0,
+    "or g7,g6,g4"
+   ],
+   [
+    "1321f8",
+    64.6,
+    0.6,
+    "ld 17dc50 <_ds_p>,g6"
+   ],
+   [
+    "132200",
+    64.6,
+    0.0,
+    "st g4,1a81dc <_rw_distance>"
+   ],
+   [
+    "132208",
+    64.6,
+    0.0,
+    "st g11,0x4(g6)"
+   ],
+   [
+    "13220c",
+    64.6,
+    0.2,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132214",
+    64.6,
+    0.0,
+    "st r5,0x8(g4)"
+   ],
+   [
+    "132218",
+    64.6,
+    1.5,
+    "ld 17db40 <_curline>,g5"
+   ],
+   [
+    "132220",
+    64.6,
+    0.2,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132228",
+    64.6,
+    0.0,
+    "st g5,(g4)"
+   ],
+   [
+    "13222c",
+    64.6,
+    51.0,
+    "ld 182be0 <_xtoviewangle>[g11*4],g6"
+   ],
+   [
+    "132234",
+    64.6,
+    2.9,
+    "ld 182bc8 <_viewangle>,g0"
+   ],
+   [
+    "13223c",
+    64.6,
+    2.0,
+    "ld 17dc50 <_ds_p>,r4"
+   ],
+   [
+    "132244",
+    64.6,
+    0.0,
+    "addo g0,g6,g0"
+   ],
+   [
+    "132248",
+    64.6,
+    0.0,
+    "st g1,1a8178 <_rw_stopx>"
+   ],
+   [
+    "132250",
+    64.6,
+    0.0,
+    "callx 12ff30 <_R_ScaleFromGlobalAngle>"
+   ],
+   [
+    "132258",
+    64.6,
+    0.0,
+    "st g0,1a818c <_rw_scale>"
+   ],
+   [
+    "132260",
+    64.6,
+    0.0,
+    "st g0,0xc(r4)"
+   ],
+   [
+    "132264",
+    64.6,
+    0.0,
+    "cmpibl g11,r5,132dec <_doom_nlL149>"
+   ],
+   [
+    "132268",
+    11.9,
+    0.1,
+    "ld 17dc50 <_ds_p>,g5"
+   ],
+   [
+    "132270",
+    11.9,
+    0.1,
+    "ld 0xc(g5),g4"
+   ],
+   [
+    "132278",
+    64.6,
+    4.9,
+    "ld 17db48 <_frontsector>,g5"
+   ],
+   [
+    "132280",
+    64.6,
+    11.9,
+    "ld 17fec0 <_viewz>,g6"
+   ],
+   [
+    "132288",
+    64.6,
+    10.0,
+    "ld 0x4(g5),g4"
+   ],
+   [
+    "13228c",
+    64.6,
+    0.0,
+    "subo g6,g4,g13"
+   ],
+   [
+    "132290",
+    64.6,
+    0.0,
+    "st g13,1a8164 <_worldtop>"
+   ],
+   [
+    "132298",
+    64.6,
+    9.9,
+    "ld (g5),g4"
+   ],
+   [
+    "13229c",
+    64.6,
+    0.0,
+    "subo g6,g4,r6"
+   ],
+   [
+    "1322a0",
+    64.6,
+    0.1,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1322a8",
+    64.6,
+    0.0,
+    "st r6,1a817c <_worldbottom>"
+   ],
+   [
+    "1322b0",
+    64.6,
+    0.0,
+    "st g14,1a8188 <_maskedtexture>"
+   ],
+   [
+    "1322b8",
+    64.6,
+    0.0,
+    "st g14,1a8184 <_bottomtexture>"
+   ],
+   [
+    "1322c0",
+    64.6,
+    0.0,
+    "st g14,1a81c8 <_toptexture>"
+   ],
+   [
+    "1322c8",
+    64.6,
+    0.0,
+    "st g14,1a81e0 <_midtexture>"
+   ],
+   [
+    "1322d0",
+    64.6,
+    0.0,
+    "st g14,0x2c(g4)"
+   ],
+   [
+    "1322d4",
+    64.6,
+    4.2,
+    "ld 17ab30 <_backsector>,g5"
+   ],
+   [
+    "1322dc",
+    64.6,
+    0.0,
+    "cmpobne 0,g5,1329b8 <_doom_nlL81>"
+   ],
+   [
+    "1322e0",
+    19.7,
+    1.4,
+    "ld 17db44 <_sidedef>,g0"
+   ],
+   [
+    "1322e8",
+    19.7,
+    9.0,
+    "ld 17dcbc <_texturetranslation>,g4"
+   ],
+   [
+    "1322f0",
+    19.7,
+    19.4,
+    "ldis 0xc(g0),g6"
+   ],
+   [
+    "1322f4",
+    19.7,
+    0.0,
+    "mov 1,g7"
+   ],
+   [
+    "1322f8",
+    19.7,
+    14.2,
+    "ld (g4)[g6*4],g5"
+   ],
+   [
+    "1322fc",
+    19.7,
+    0.0,
+    "mov g0,g1"
+   ],
+   [
+    "132300",
+    19.7,
+    2.0,
+    "ld 17ab34 <_linedef>,g4"
+   ],
+   [
+    "132308",
+    19.7,
+    0.0,
+    "st g5,1a81e0 <_midtexture>"
+   ],
+   [
+    "132310",
+    19.7,
+    0.0,
+    "st g7,1a8198 <_markfloor>"
+   ],
+   [
+    "132318",
+    19.7,
+    0.0,
+    "st g7,1a8168 <_markceiling>"
+   ],
+   [
+    "132320",
+    19.7,
+    0.8,
+    "ldos 0x10(g4),g5"
+   ],
+   [
+    "132324",
+    19.7,
+    0.0,
+    "bbc 4,g5,1329ac <_doom_nlL82>"
+   ],
+   [
+    "132354",
+    19.7,
+    0.0,
+    "st g4,1a8160 <_rw_midtexturemid>"
+   ],
+   [
+    "13235c",
+    19.7,
+    19.4,
+    "ld 0x4(g1),g5"
+   ],
+   [
+    "132360",
+    19.7,
+    0.0,
+    "ld 1a8160 <_rw_midtexturemid>,g4"
+   ],
+   [
+    "132368",
+    19.7,
+    0.0,
+    "lda 1a8490 <_screenheightarray>,g6"
+   ],
+   [
+    "132370",
+    19.7,
+    0.0,
+    "addo g4,g5,g4"
+   ],
+   [
+    "132374",
+    19.7,
+    0.0,
+    "st g4,1a8160 <_rw_midtexturemid>"
+   ],
+   [
+    "13237c",
+    19.7,
+    0.7,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132384",
+    19.7,
+    0.0,
+    "mov 3,g5"
+   ],
+   [
+    "132388",
+    19.7,
+    0.0,
+    "st g5,0x18(g4)"
+   ],
+   [
+    "13238c",
+    19.7,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132394",
+    19.7,
+    0.0,
+    "lda 1a8200 <_negonearray>,g5"
+   ],
+   [
+    "13239c",
+    19.7,
+    0.0,
+    "st g6,0x24(g4)"
+   ],
+   [
+    "1323a0",
+    19.7,
+    0.5,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1323a8",
+    19.7,
+    0.0,
+    "lda 7fffffff <_end+0x7fe3367f>,g6"
+   ],
+   [
+    "1323b0",
+    19.7,
+    0.0,
+    "st g5,0x28(g4)"
+   ],
+   [
+    "1323b4",
+    19.7,
+    0.5,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1323bc",
+    19.7,
+    0.0,
+    "setbit 31,0,g5"
+   ],
+   [
+    "1323c0",
+    19.7,
+    0.0,
+    "st g6,0x1c(g4)"
+   ],
+   [
+    "1323c4",
+    19.7,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1323cc",
+    19.7,
+    0.0,
+    "st g5,0x20(g4)"
+   ],
+   [
+    "1323d0",
+    19.7,
+    0.1,
+    "ld 17db48 <_frontsector>,g2"
+   ],
+   [
+    "1323d8",
+    19.7,
+    0.2,
+    "ld 17fec0 <_viewz>,g3"
+   ],
+   [
+    "1323e0",
+    19.7,
+    0.0,
+    "ld 17ab30 <_backsector>,r15"
+   ],
+   [
+    "1323e8",
+    19.7,
+    0.2,
+    "ld 1a8164 <_worldtop>,g13"
+   ],
+   [
+    "1323f0",
+    19.7,
+    0.0,
+    "ld 1a817c <_worldbottom>,r6"
+   ],
+   [
+    "1323f8",
+    64.6,
+    1.1,
+    "ld 1a81c8 <_toptexture>,g5"
+   ],
+   [
+    "132400",
+    64.6,
+    7.8,
+    "ld 1a81e0 <_midtexture>,g4"
+   ],
+   [
+    "132408",
+    64.6,
+    0.9,
+    "ld 1a8184 <_bottomtexture>,g6"
+   ],
+   [
+    "132410",
+    64.6,
+    0.0,
+    "or g4,g5,g4"
+   ],
+   [
+    "132414",
+    64.6,
+    1.1,
+    "ld 1a8188 <_maskedtexture>,g5"
+   ],
+   [
+    "13241c",
+    64.6,
+    0.0,
+    "or g4,g6,g4"
+   ],
+   [
+    "132420",
+    64.6,
+    0.0,
+    "or g5,g4,g4"
+   ],
+   [
+    "132424",
+    64.6,
+    0.0,
+    "st g4,1a81d8 <_segtextured>"
+   ],
+   [
+    "13242c",
+    64.6,
+    0.0,
+    "cmpobe 0,g4,132568 <_doom_nlL109>"
+   ],
+   [
+    "132430",
+    46.3,
+    3.0,
+    "ld 1a81ac <_rw_angle1>,g4"
+   ],
+   [
+    "132438",
+    46.3,
+    0.7,
+    "ld 1a81a8 <_rw_normalangle>,r4"
+   ],
+   [
+    "132440",
+    46.3,
+    0.0,
+    "subo g4,r4,g1"
+   ],
+   [
+    "132444",
+    46.3,
+    0.0,
+    "mov g1,g0"
+   ],
+   [
+    "132448",
+    46.3,
+    0.0,
+    "setbit 31,0,g4"
+   ],
+   [
+    "13244c",
+    46.3,
+    0.0,
+    "cmpobge g4,g1,132454 <_doom_nlL110>"
+   ],
+   [
+    "132450",
+    30.8,
+    0.0,
+    "subo g1,0,g0"
+   ],
+   [
+    "132454",
+    46.3,
+    0.0,
+    "setbit 30,0,g4"
+   ],
+   [
+    "132458",
+    46.3,
+    0.0,
+    "cmpobge g4,g0,132460 <_doom_nlL111>"
+   ],
+   [
+    "132460",
+    46.3,
+    0.0,
+    "shro 19,g0,g6"
+   ],
+   [
+    "132464",
+    46.3,
+    44.8,
+    "ld 13cf74 <_finesine>[g6*4],g0"
+   ],
+   [
+    "13246c",
+    46.3,
+    0.0,
+    "emul r7,g0,g4"
+   ],
+   [
+    "132470",
+    46.3,
+    0.0,
+    "shri 31,g0,g6"
+   ],
+   [
+    "132474",
+    46.3,
+    0.0,
+    "and r9,g0,g7"
+   ],
+   [
+    "132478",
+    46.3,
+    0.0,
+    "and g6,r7,g6"
+   ],
+   [
+    "13247c",
+    46.3,
+    0.0,
+    "subo g7,g5,g5"
+   ],
+   [
+    "132480",
+    46.3,
+    0.0,
+    "subo g6,g5,g5"
+   ],
+   [
+    "132484",
+    46.3,
+    0.0,
+    "shlo 16,g5,g7"
+   ],
+   [
+    "132488",
+    46.3,
+    0.0,
+    "shro 16,g4,g6"
+   ],
+   [
+    "13248c",
+    46.3,
+    0.0,
+    "or g7,g6,g4"
+   ],
+   [
+    "132490",
+    46.3,
+    0.0,
+    "st g4,1a81c4 <_rw_offset>"
+   ],
+   [
+    "132498",
+    46.3,
+    0.0,
+    "cmpibg 0,g1,1324a8 <_doom_nlL113>"
+   ],
+   [
+    "13249c",
+    15.5,
+    0.0,
+    "subo g4,0,g4"
+   ],
+   [
+    "1324a0",
+    15.5,
+    0.0,
+    "st g4,1a81c4 <_rw_offset>"
+   ],
+   [
+    "1324a8",
+    46.3,
+    0.2,
+    "ld 17db44 <_sidedef>,g4"
+   ],
+   [
+    "1324b0",
+    46.3,
+    0.8,
+    "ld 17db40 <_curline>,g0"
+   ],
+   [
+    "1324b8",
+    46.3,
+    43.9,
+    "ld (g4),g6"
+   ],
+   [
+    "1324bc",
+    46.3,
+    45.2,
+    "ld 0x8(g0),g7"
+   ],
+   [
+    "1324c0",
+    46.3,
+    0.0,
+    "ld 1a81c4 <_rw_offset>,g4"
+   ],
+   [
+    "1324c8",
+    46.3,
+    1.1,
+    "ld 182bc8 <_viewangle>,g5"
+   ],
+   [
+    "1324d0",
+    46.3,
+    0.0,
+    "addo g6,g7,g6"
+   ],
+   [
+    "1324d4",
+    46.3,
+    0.0,
+    "addo g4,g6,g4"
+   ],
+   [
+    "1324d8",
+    46.3,
+    0.0,
+    "subo r4,g5,g5"
+   ],
+   [
+    "1324dc",
+    46.3,
+    0.0,
+    "lda 40000000 <_end+0x3fe33680>(g5),g5"
+   ],
+   [
+    "1324e4",
+    46.3,
+    0.0,
+    "st g4,1a81c4 <_rw_offset>"
+   ],
+   [
+    "1324ec",
+    46.3,
+    16.2,
+    "ld 181fb0 <_fixedcolormap>,g4"
+   ],
+   [
+    "1324f4",
+    46.3,
+    0.0,
+    "st g5,1a81bc <_rw_centerangle>"
+   ],
+   [
+    "1324fc",
+    46.3,
+    0.0,
+    "cmpobne 0,g4,132568 <_doom_nlL109>"
+   ],
+   [
+    "132500",
+    46.3,
+    6.6,
+    "ldos 0xc(g2),g5"
+   ],
+   [
+    "132504",
+    46.3,
+    9.2,
+    "ld 0x4(g0),r4"
+   ],
+   [
+    "132508",
+    46.3,
+    0.0,
+    "shlo 16,g5,g5"
+   ],
+   [
+    "13250c",
+    46.3,
+    6.3,
+    "ld (g0),g1"
+   ],
+   [
+    "132510",
+    46.3,
+    0.0,
+    "shri 20,g5,g5"
+   ],
+   [
+    "132514",
+    46.3,
+    28.7,
+    "ld 181ed0 <_extralight>,g4"
+   ],
+   [
+    "13251c",
+    46.3,
+    3.0,
+    "ld 0x4(g1),g7"
+   ],
+   [
+    "132520",
+    46.3,
+    5.7,
+    "ld 0x4(r4),g6"
+   ],
+   [
+    "132524",
+    46.3,
+    0.0,
+    "addo g5,g4,g0"
+   ],
+   [
+    "132528",
+    46.3,
+    0.0,
+    "cmpobe g6,g7,1329a4 <_doom_nlL150>"
+   ],
+   [
+    "13252c",
+    29.7,
+    2.1,
+    "ld (g1),g5"
+   ],
+   [
+    "132530",
+    29.7,
+    4.1,
+    "ld (r4),g4"
+   ],
+   [
+    "132534",
+    29.7,
+    0.0,
+    "cmpobe g4,g5,13299c <_doom_nlL151>"
+   ],
+   [
+    "132538",
+    46.3,
+    0.0,
+    "lda 181fc0 <_scalelight>,g4"
+   ],
+   [
+    "132540",
+    46.3,
+    0.0,
+    "cmpibg 0,g0,132560 <_doom_nlL148>"
+   ],
+   [
+    "132544",
+    46.3,
+    0.0,
+    "lda 182b00 <_scalelight+0xb40>,g4"
+   ],
+   [
+    "13254c",
+    46.3,
+    0.0,
+    "cmpibl 15,g0,132560 <_doom_nlL148>"
+   ],
+   [
+    "132550",
+    46.3,
+    0.0,
+    "lda (g0)[g0*2],g4"
+   ],
+   [
+    "132554",
+    46.3,
+    0.0,
+    "shlo 6,g4,g4"
+   ],
+   [
+    "132558",
+    46.3,
+    0.0,
+    "lda 181fc0 <_scalelight>(g4),g4"
+   ],
+   [
+    "132560",
+    46.3,
+    0.0,
+    "st g4,1a81cc <_walllights>"
+   ],
+   [
+    "132568",
+    64.6,
+    2.3,
+    "ld (g2),g4"
+   ],
+   [
+    "13256c",
+    64.6,
+    0.0,
+    "cmpibg g3,g4,132578 <_doom_nlL122>"
+   ],
+   [
+    "132578",
+    64.6,
+    2.3,
+    "ld 0x4(g2),g4"
+   ],
+   [
+    "13257c",
+    64.6,
+    0.0,
+    "cmpibl g3,g4,132598 <_doom_nlL123>"
+   ],
+   [
+    "132598",
+    64.6,
+    0.0,
+    "shri 4,g13,r13"
+   ],
+   [
+    "13259c",
+    64.6,
+    5.2,
+    "ld 1a81a0 <_rw_scalestep>,r12"
+   ],
+   [
+    "1325a4",
+    64.6,
+    0.0,
+    "shri 4,r6,r14"
+   ],
+   [
+    "1325a8",
+    64.6,
+    2.3,
+    "ld 1a818c <_rw_scale>,r3"
+   ],
+   [
+    "1325b0",
+    64.6,
+    0.0,
+    "emul r12,r13,g4"
+   ],
+   [
+    "1325b4",
+    64.6,
+    0.0,
+    "emul r13,r3,g6"
+   ],
+   [
+    "1325b8",
+    64.6,
+    0.0,
+    "emul r12,r14,g0"
+   ],
+   [
+    "1325bc",
+    64.6,
+    0.0,
+    "emul r14,r3,g2"
+   ],
+   [
+    "1325c0",
+    64.6,
+    0.0,
+    "shri 31,g13,r5"
+   ],
+   [
+    "1325c4",
+    64.6,
+    0.0,
+    "shri 31,r12,g9"
+   ],
+   [
+    "1325c8",
+    64.6,
+    0.0,
+    "shri 31,r6,r6"
+   ],
+   [
+    "1325cc",
+    64.6,
+    0.0,
+    "shri 31,r3,g10"
+   ],
+   [
+    "1325d0",
+    64.6,
+    0.0,
+    "and g9,r13,g13"
+   ],
+   [
+    "1325d4",
+    64.6,
+    0.0,
+    "and r5,r3,r7"
+   ],
+   [
+    "1325d8",
+    64.6,
+    0.0,
+    "and g9,r14,r4"
+   ],
+   [
+    "1325dc",
+    64.6,
+    0.0,
+    "subo g13,g5,g5"
+   ],
+   [
+    "1325e0",
+    64.6,
+    0.0,
+    "and r6,r3,r8"
+   ],
+   [
+    "1325e4",
+    64.6,
+    0.0,
+    "subo r7,g7,g7"
+   ],
+   [
+    "1325e8",
+    64.6,
+    0.0,
+    "subo r4,g1,g1"
+   ],
+   [
+    "1325ec",
+    64.6,
+    0.0,
+    "and g10,r13,g13"
+   ],
+   [
+    "1325f0",
+    64.6,
+    0.0,
+    "subo r8,g3,g3"
+   ],
+   [
+    "1325f4",
+    64.6,
+    0.0,
+    "and r5,r12,r5"
+   ],
+   [
+    "1325f8",
+    64.6,
+    0.0,
+    "and r6,r12,r6"
+   ],
+   [
+    "1325fc",
+    64.6,
+    0.0,
+    "and g10,r14,r4"
+   ],
+   [
+    "132600",
+    64.6,
+    0.0,
+    "subo g13,g7,g7"
+   ],
+   [
+    "132604",
+    64.6,
+    0.0,
+    "subo r6,g1,g1"
+   ],
+   [
+    "132608",
+    64.6,
+    0.0,
+    "subo r4,g3,g3"
+   ],
+   [
+    "13260c",
+    64.6,
+    0.0,
+    "subo r5,g5,g5"
+   ],
+   [
+    "132610",
+    64.6,
+    16.8,
+    "ld 182bd0 <_centeryfrac>,g13"
+   ],
+   [
+    "132618",
+    64.6,
+    0.0,
+    "shlo 16,g5,r5"
+   ],
+   [
+    "13261c",
+    64.6,
+    0.0,
+    "shro 16,g4,r4"
+   ],
+   [
+    "132620",
+    64.6,
+    0.0,
+    "shlo 16,g7,r7"
+   ],
+   [
+    "132624",
+    64.6,
+    0.0,
+    "shro 16,g6,r6"
+   ],
+   [
+    "132628",
+    64.6,
+    0.0,
+    "shlo 16,g1,r9"
+   ],
+   [
+    "13262c",
+    64.6,
+    0.0,
+    "shro 16,g0,r8"
+   ],
+   [
+    "132630",
+    64.6,
+    0.0,
+    "shlo 16,g3,r11"
+   ],
+   [
+    "132634",
+    64.6,
+    0.0,
+    "shro 16,g2,r10"
+   ],
+   [
+    "132638",
+    64.6,
+    0.0,
+    "shri 4,g13,g8"
+   ],
+   [
+    "13263c",
+    64.6,
+    0.0,
+    "or r5,r4,g4"
+   ],
+   [
+    "132640",
+    64.6,
+    0.0,
+    "or r7,r6,g6"
+   ],
+   [
+    "132644",
+    64.6,
+    0.0,
+    "or r9,r8,g0"
+   ],
+   [
+    "132648",
+    64.6,
+    0.0,
+    "or r11,r10,g2"
+   ],
+   [
+    "13264c",
+    64.6,
+    0.0,
+    "subo g4,0,g4"
+   ],
+   [
+    "132650",
+    64.6,
+    0.0,
+    "subo g6,g8,g6"
+   ],
+   [
+    "132654",
+    64.6,
+    0.0,
+    "subo g0,0,g0"
+   ],
+   [
+    "132658",
+    64.6,
+    0.0,
+    "subo g2,g8,g2"
+   ],
+   [
+    "13265c",
+    64.6,
+    0.0,
+    "st g4,1a816c <_topstep>"
+   ],
+   [
+    "132664",
+    64.6,
+    0.0,
+    "st g6,1a8190 <_topfrac>"
+   ],
+   [
+    "13266c",
+    64.6,
+    0.0,
+    "st g0,1a81a4 <_bottomstep>"
+   ],
+   [
+    "132674",
+    64.6,
+    0.0,
+    "st g2,1a81d0 <_bottomfrac>"
+   ],
+   [
+    "13267c",
+    64.6,
+    0.0,
+    "st r13,1a8164 <_worldtop>"
+   ],
+   [
+    "132684",
+    64.6,
+    0.0,
+    "st r14,1a817c <_worldbottom>"
+   ],
+   [
+    "13268c",
+    64.6,
+    0.0,
+    "cmpobe 0,r15,132778 <_doom_nlL128>"
+   ],
+   [
+    "132690",
+    44.9,
+    0.5,
+    "ld 1a81b0 <_worldhigh>,g1"
+   ],
+   [
+    "132698",
+    44.9,
+    0.5,
+    "ld 1a81b4 <_worldlow>,r4"
+   ],
+   [
+    "1326a0",
+    44.9,
+    0.0,
+    "shri 4,g1,g3"
+   ],
+   [
+    "1326a4",
+    44.9,
+    0.0,
+    "shri 4,r4,g13"
+   ],
+   [
+    "1326a8",
+    44.9,
+    0.0,
+    "st g3,1a81b0 <_worldhigh>"
+   ],
+   [
+    "1326b0",
+    44.9,
+    0.0,
+    "st g13,1a81b4 <_worldlow>"
+   ],
+   [
+    "1326b8",
+    44.9,
+    0.0,
+    "cmpible r13,g3,132718 <_doom_nlL129>"
+   ],
+   [
+    "1326bc",
+    7.7,
+    0.0,
+    "emul g3,r3,g4"
+   ],
+   [
+    "1326c0",
+    7.7,
+    0.0,
+    "emul r12,g3,g6"
+   ],
+   [
+    "1326c4",
+    7.7,
+    0.0,
+    "shri 31,g1,g1"
+   ],
+   [
+    "1326c8",
+    7.7,
+    0.0,
+    "and g9,g3,g2"
+   ],
+   [
+    "1326cc",
+    7.7,
+    0.0,
+    "and g1,r3,g0"
+   ],
+   [
+    "1326d0",
+    7.7,
+    0.0,
+    "subo g0,g5,g5"
+   ],
+   [
+    "1326d4",
+    7.7,
+    0.0,
+    "and g10,g3,g0"
+   ],
+   [
+    "1326d8",
+    7.7,
+    0.0,
+    "subo g2,g7,g7"
+   ],
+   [
+    "1326dc",
+    7.7,
+    0.0,
+    "and g1,r12,g1"
+   ],
+   [
+    "1326e0",
+    7.7,
+    0.0,
+    "subo g0,g5,g5"
+   ],
+   [
+    "1326e4",
+    7.7,
+    0.0,
+    "subo g1,g7,g7"
+   ],
+   [
+    "1326e8",
+    7.7,
+    0.0,
+    "shlo 16,g5,g2"
+   ],
+   [
+    "1326ec",
+    7.7,
+    0.0,
+    "shro 16,g4,g0"
+   ],
+   [
+    "1326f0",
+    7.7,
+    0.0,
+    "shlo 16,g7,g3"
+   ],
+   [
+    "1326f4",
+    7.7,
+    0.0,
+    "shro 16,g6,g1"
+   ],
+   [
+    "1326f8",
+    7.7,
+    0.0,
+    "or g2,g0,g4"
+   ],
+   [
+    "1326fc",
+    7.7,
+    0.0,
+    "or g3,g1,g6"
+   ],
+   [
+    "132700",
+    7.7,
+    0.0,
+    "subo g4,g8,g4"
+   ],
+   [
+    "132704",
+    7.7,
+    0.0,
+    "subo g6,0,g6"
+   ],
+   [
+    "132708",
+    7.7,
+    0.0,
+    "st g4,1a81b8 <_pixhigh>"
+   ],
+   [
+    "132710",
+    7.7,
+    0.0,
+    "st g6,1a8194 <_pixhighstep>"
+   ],
+   [
+    "132718",
+    44.9,
+    0.0,
+    "cmpibge r14,g13,132778 <_doom_nlL128>"
+   ],
+   [
+    "13271c",
+    14.8,
+    0.0,
+    "emul g13,r3,g4"
+   ],
+   [
+    "132720",
+    14.8,
+    0.0,
+    "emul r12,g13,g6"
+   ],
+   [
+    "132724",
+    14.8,
+    0.0,
+    "shri 31,r4,g0"
+   ],
+   [
+    "132728",
+    14.8,
+    0.0,
+    "and g9,g13,g3"
+   ],
+   [
+    "13272c",
+    14.8,
+    0.0,
+    "and g0,r3,g1"
+   ],
+   [
+    "132730",
+    14.8,
+    0.0,
+    "and g0,r12,g0"
+   ],
+   [
+    "132734",
+    14.8,
+    0.0,
+    "subo g1,g5,g5"
+   ],
+   [
+    "132738",
+    14.8,
+    0.0,
+    "and g10,g13,g2"
+   ],
+   [
+    "13273c",
+    14.8,
+    0.0,
+    "subo g3,g7,g7"
+   ],
+   [
+    "132740",
+    14.8,
+    0.0,
+    "subo g2,g5,g5"
+   ],
+   [
+    "132744",
+    14.8,
+    0.0,
+    "subo g0,g7,g7"
+   ],
+   [
+    "132748",
+    14.8,
+    0.0,
+    "shlo 16,g5,g1"
+   ],
+   [
+    "13274c",
+    14.8,
+    0.0,
+    "shro 16,g4,g0"
+   ],
+   [
+    "132750",
+    14.8,
+    0.0,
+    "shlo 16,g7,g3"
+   ],
+   [
+    "132754",
+    14.8,
+    0.0,
+    "shro 16,g6,g2"
+   ],
+   [
+    "132758",
+    14.8,
+    0.0,
+    "or g1,g0,g4"
+   ],
+   [
+    "13275c",
+    14.8,
+    0.0,
+    "or g3,g2,g6"
+   ],
+   [
+    "132760",
+    14.8,
+    0.0,
+    "subo g4,g8,g4"
+   ],
+   [
+    "132764",
+    14.8,
+    0.0,
+    "subo g6,0,g6"
+   ],
+   [
+    "132768",
+    14.8,
+    0.0,
+    "st g4,1a8174 <_pixlow>"
+   ],
+   [
+    "132770",
+    14.8,
+    0.0,
+    "st g6,1a81d4 <_pixlowstep>"
+   ],
+   [
+    "132778",
+    64.6,
+    0.9,
+    "ld 1a8168 <_markceiling>,g4"
+   ],
+   [
+    "132780",
+    64.6,
+    0.0,
+    "cmpobne 0,g4,13296c <_doom_nlL152>"
+   ],
+   [
+    "132784",
+    64.6,
+    2.7,
+    "ld 1a8198 <_markfloor>,g4"
+   ],
+   [
+    "13278c",
+    64.6,
+    0.0,
+    "cmpobne 0,g4,13293c <_doom_nlL153>"
+   ],
+   [
+    "132790",
+    64.6,
+    0.0,
+    "callx 131b50 <_R_RenderSegLoop>"
+   ],
+   [
+    "132798",
+    64.6,
+    20.5,
+    "ld 17dc50 <_ds_p>,g7"
+   ],
+   [
+    "1327a0",
+    64.6,
+    18.6,
+    "ld 0x18(g7),g4"
+   ],
+   [
+    "1327a4",
+    64.6,
+    0.0,
+    "bbs 1,g4,1327b4 <_doom_nlL138>"
+   ],
+   [
+    "1327a8",
+    35.3,
+    2.2,
+    "ld 1a8188 <_maskedtexture>,g2"
+   ],
+   [
+    "1327b0",
+    35.3,
+    0.0,
+    "cmpobe 0,g2,1327bc <_doom_nlL137>"
+   ],
+   [
+    "1327b4",
+    33.4,
+    13.5,
+    "ld 0x24(g7),g4"
+   ],
+   [
+    "1327b8",
+    33.4,
+    0.0,
+    "cmpobe 0,g4,1328cc <_doom_nlL154>"
+   ],
+   [
+    "1327bc",
+    64.6,
+    0.6,
+    "ld 0x18(g7),g4"
+   ],
+   [
+    "1327c0",
+    64.6,
+    0.0,
+    "bbs 0,g4,1327d0 <_doom_nlL140>"
+   ],
+   [
+    "1327c4",
+    32.2,
+    1.6,
+    "ld 1a8188 <_maskedtexture>,g2"
+   ],
+   [
+    "1327cc",
+    32.2,
+    0.0,
+    "cmpobe 0,g2,132844 <_doom_nlL142>"
+   ],
+   [
+    "1327d0",
+    36.5,
+    13.6,
+    "ld 0x28(g7),g4"
+   ],
+   [
+    "1327d4",
+    36.5,
+    0.0,
+    "cmpobe 0,g4,132854 <_doom_nlL155>"
+   ],
+   [
+    "1327d8",
+    19.9,
+    4.7,
+    "ld 1a8188 <_maskedtexture>,g2"
+   ],
+   [
+    "1327e0",
+    36.5,
+    0.0,
+    "cmpobe 0,g2,132844 <_doom_nlL142>"
+   ],
+   [
+    "1327e4",
+    4.1,
+    0.2,
+    "ld 0x18(g7),g4"
+   ],
+   [
+    "1327e8",
+    4.1,
+    0.0,
+    "bbs 1,g4,132814 <_doom_nlL141>"
+   ],
+   [
+    "1327ec",
+    4.1,
+    0.0,
+    "or g4,2,g4"
+   ],
+   [
+    "1327f0",
+    4.1,
+    0.0,
+    "st g4,0x18(g7)"
+   ],
+   [
+    "1327f4",
+    4.1,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1327fc",
+    4.1,
+    0.0,
+    "setbit 31,0,g5"
+   ],
+   [
+    "132800",
+    4.1,
+    0.0,
+    "st g5,0x20(g4)"
+   ],
+   [
+    "132804",
+    4.1,
+    0.1,
+    "ld 17dc50 <_ds_p>,g7"
+   ],
+   [
+    "13280c",
+    4.1,
+    0.1,
+    "ld 1a8188 <_maskedtexture>,g2"
+   ],
+   [
+    "132814",
+    4.1,
+    0.0,
+    "cmpobe 0,g2,132844 <_doom_nlL142>"
+   ],
+   [
+    "132818",
+    4.1,
+    0.1,
+    "ld 0x18(g7),g4"
+   ],
+   [
+    "13281c",
+    4.1,
+    0.0,
+    "bbs 0,g4,132844 <_doom_nlL142>"
+   ],
+   [
+    "132820",
+    4.1,
+    0.0,
+    "or g4,1,g4"
+   ],
+   [
+    "132824",
+    4.1,
+    0.0,
+    "st g4,0x18(g7)"
+   ],
+   [
+    "132828",
+    4.1,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132830",
+    4.1,
+    0.0,
+    "lda 7fffffff <_end+0x7fe3367f>,g5"
+   ],
+   [
+    "132838",
+    4.1,
+    0.0,
+    "st g5,0x1c(g4)"
+   ],
+   [
+    "13283c",
+    4.1,
+    0.0,
+    "ld 17dc50 <_ds_p>,g7"
+   ],
+   [
+    "132844",
+    64.6,
+    0.0,
+    "lda 0x30(g7),g4"
+   ],
+   [
+    "132848",
+    64.6,
+    0.0,
+    "st g4,17dc50 <_ds_p>"
+   ],
+   [
+    "132850",
+    64.6,
+    0.0,
+    "b 132e44 <_doom_nlLi960R3>"
+   ],
+   [
+    "132854",
+    16.6,
+    0.1,
+    "ld 1a8178 <_rw_stopx>,g2"
+   ],
+   [
+    "13285c",
+    16.6,
+    0.0,
+    "shlo 1,g11,r4"
+   ],
+   [
+    "132860",
+    16.6,
+    0.0,
+    "subo g11,g2,g2"
+   ],
+   [
+    "132864",
+    16.6,
+    0.0,
+    "shlo 1,g2,g2"
+   ],
+   [
+    "132868",
+    16.6,
+    0.0,
+    "lda 19cde0 <_floorclip>(r4),g1"
+   ],
+   [
+    "132870",
+    16.6,
+    7.1,
+    "ld 187440 <_lastopening>,g0"
+   ],
+   [
+    "132878",
+    16.6,
+    0.0,
+    "callx 151560 <_doom_nl_memcpy>"
+   ],
+   [
+    "132880",
+    16.6,
+    0.0,
+    "ld 187440 <_lastopening>,g4"
+   ],
+   [
+    "132888",
+    16.6,
+    0.2,
+    "ld 17dc50 <_ds_p>,g5"
+   ],
+   [
+    "132890",
+    16.6,
+    0.0,
+    "subo r4,g4,g4"
+   ],
+   [
+    "132894",
+    16.6,
+    0.0,
+    "st g4,0x28(g5)"
+   ],
+   [
+    "132898",
+    16.6,
+    0.0,
+    "ld 1a8178 <_rw_stopx>,g6"
+   ],
+   [
+    "1328a0",
+    16.6,
+    0.0,
+    "ld 187440 <_lastopening>,g4"
+   ],
+   [
+    "1328a8",
+    16.6,
+    0.0,
+    "subo g11,g6,g6"
+   ],
+   [
+    "1328ac",
+    16.6,
+    0.0,
+    "lda (g4)[g6*2],g6"
+   ],
+   [
+    "1328b0",
+    16.6,
+    0.2,
+    "ld 17dc50 <_ds_p>,g7"
+   ],
+   [
+    "1328b8",
+    16.6,
+    0.2,
+    "ld 1a8188 <_maskedtexture>,g2"
+   ],
+   [
+    "1328c0",
+    16.6,
+    0.0,
+    "st g6,187440 <_lastopening>"
+   ],
+   [
+    "1328c8",
+    16.6,
+    0.0,
+    "b 1327e0 <_doom_nlL139>"
+   ],
+   [
+    "1328cc",
+    11.8,
+    1.5,
+    "ld 1a8178 <_rw_stopx>,g2"
+   ],
+   [
+    "1328d4",
+    11.8,
+    0.0,
+    "shlo 1,g11,r4"
+   ],
+   [
+    "1328d8",
+    11.8,
+    0.0,
+    "subo g11,g2,g2"
+   ],
+   [
+    "1328dc",
+    11.8,
+    0.0,
+    "shlo 1,g2,g2"
+   ],
+   [
+    "1328e0",
+    11.8,
+    0.0,
+    "lda 1a7890 <_ceilingclip>(r4),g1"
+   ],
+   [
+    "1328e8",
+    11.8,
+    7.1,
+    "ld 187440 <_lastopening>,g0"
+   ],
+   [
+    "1328f0",
+    11.8,
+    0.0,
+    "callx 151560 <_doom_nl_memcpy>"
+   ],
+   [
+    "1328f8",
+    11.8,
+    0.0,
+    "ld 187440 <_lastopening>,g4"
+   ],
+   [
+    "132900",
+    11.8,
+    0.1,
+    "ld 17dc50 <_ds_p>,g6"
+   ],
+   [
+    "132908",
+    11.8,
+    0.0,
+    "subo r4,g4,g4"
+   ],
+   [
+    "13290c",
+    11.8,
+    0.0,
+    "st g4,0x24(g6)"
+   ],
+   [
+    "132910",
+    11.8,
+    0.0,
+    "ld 1a8178 <_rw_stopx>,g5"
+   ],
+   [
+    "132918",
+    11.8,
+    0.0,
+    "ld 187440 <_lastopening>,g4"
+   ],
+   [
+    "132920",
+    11.8,
+    0.0,
+    "subo g11,g5,g5"
+   ],
+   [
+    "132924",
+    11.8,
+    0.0,
+    "lda (g4)[g5*2],g5"
+   ],
+   [
+    "132928",
+    11.8,
+    0.1,
+    "ld 17dc50 <_ds_p>,g7"
+   ],
+   [
+    "132930",
+    11.8,
+    0.0,
+    "st g5,187440 <_lastopening>"
+   ],
+   [
+    "132938",
+    11.8,
+    0.0,
+    "b 1327bc <_doom_nlL137>"
+   ],
+   [
+    "13293c",
+    54.3,
+    5.7,
+    "ld 1a8178 <_rw_stopx>,g2"
+   ],
+   [
+    "132944",
+    54.3,
+    5.6,
+    "ld 19cab0 <_floorplane>,g0"
+   ],
+   [
+    "13294c",
+    54.3,
+    2.5,
+    "ld 1a819c <_rw_x>,g1"
+   ],
+   [
+    "132954",
+    54.3,
+    0.0,
+    "subo 1,g2,g2"
+   ],
+   [
+    "132958",
+    54.3,
+    0.0,
+    "callx 130eb0 <_R_CheckPlane>"
+   ],
+   [
+    "132960",
+    54.3,
+    0.0,
+    "st g0,19cab0 <_floorplane>"
+   ],
+   [
+    "132968",
+    54.3,
+    0.0,
+    "b 132790 <_doom_nlL136>"
+   ],
+   [
+    "13296c",
+    37.2,
+    1.2,
+    "ld 1a8178 <_rw_stopx>,g2"
+   ],
+   [
+    "132974",
+    37.2,
+    8.7,
+    "ld 1a7e34 <_ceilingplane>,g0"
+   ],
+   [
+    "13297c",
+    37.2,
+    0.9,
+    "ld 1a819c <_rw_x>,g1"
+   ],
+   [
+    "132984",
+    37.2,
+    0.0,
+    "subo 1,g2,g2"
+   ],
+   [
+    "132988",
+    37.2,
+    0.0,
+    "callx 130eb0 <_R_CheckPlane>"
+   ],
+   [
+    "132990",
+    37.2,
+    0.0,
+    "st g0,1a7e34 <_ceilingplane>"
+   ],
+   [
+    "132998",
+    37.2,
+    0.0,
+    "b 132784 <_doom_nlL135>"
+   ],
+   [
+    "13299c",
+    24.8,
+    0.0,
+    "addo g0,1,g0"
+   ],
+   [
+    "1329a0",
+    24.8,
+    0.0,
+    "b 132538 <_doom_nlL116>"
+   ],
+   [
+    "1329a4",
+    16.6,
+    0.0,
+    "subo 1,g0,g0"
+   ],
+   [
+    "1329a8",
+    16.6,
+    0.0,
+    "b 132538 <_doom_nlL116>"
+   ],
+   [
+    "1329ac",
+    19.7,
+    0.2,
+    "ld 1a8164 <_worldtop>,g4"
+   ],
+   [
+    "1329b4",
+    19.7,
+    0.0,
+    "b 132354 <_doom_nlL145>"
+   ],
+   [
+    "1329b8",
+    44.9,
+    0.5,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1329c0",
+    44.9,
+    0.0,
+    "st g14,0x24(g4)"
+   ],
+   [
+    "1329c4",
+    44.9,
+    0.0,
+    "st g14,0x28(g4)"
+   ],
+   [
+    "1329c8",
+    44.9,
+    0.5,
+    "ld 17dc50 <_ds_p>,g5"
+   ],
+   [
+    "1329d0",
+    44.9,
+    0.0,
+    "st g14,0x18(g5)"
+   ],
+   [
+    "1329d4",
+    44.9,
+    0.1,
+    "ld 17db48 <_frontsector>,g2"
+   ],
+   [
+    "1329dc",
+    44.9,
+    0.0,
+    "ld 17ab30 <_backsector>,r15"
+   ],
+   [
+    "1329e4",
+    44.9,
+    0.2,
+    "ld (g2),g4"
+   ],
+   [
+    "1329e8",
+    44.9,
+    2.2,
+    "ld (r15),g5"
+   ],
+   [
+    "1329ec",
+    44.9,
+    0.0,
+    "cmpibge g5,g4,132dc4 <_doom_nlL85>"
+   ],
+   [
+    "1329f0",
+    10.6,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "1329f8",
+    10.6,
+    0.0,
+    "mov 1,g6"
+   ],
+   [
+    "1329fc",
+    10.6,
+    0.0,
+    "st g6,0x18(g4)"
+   ],
+   [
+    "132a00",
+    10.6,
+    0.0,
+    "ld 17db48 <_frontsector>,g5"
+   ],
+   [
+    "132a0c",
+    12.5,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132a14",
+    12.5,
+    0.0,
+    "st g6,0x1c(g4)"
+   ],
+   [
+    "132a18",
+    12.5,
+    0.0,
+    "ld 17db48 <_frontsector>,g2"
+   ],
+   [
+    "132a20",
+    12.5,
+    0.0,
+    "ld 17ab30 <_backsector>,r15"
+   ],
+   [
+    "132a28",
+    44.9,
+    0.2,
+    "ld 0x4(g2),g4"
+   ],
+   [
+    "132a2c",
+    44.9,
+    2.0,
+    "ld 0x4(r15),g5"
+   ],
+   [
+    "132a30",
+    44.9,
+    0.0,
+    "cmpible g5,g4,132d9c <_doom_nlL88>"
+   ],
+   [
+    "132a34",
+    7.0,
+    0.0,
+    "ld 17dc50 <_ds_p>,g6"
+   ],
+   [
+    "132a3c",
+    7.0,
+    0.0,
+    "ld 0x18(g6),g4"
+   ],
+   [
+    "132a40",
+    7.0,
+    0.0,
+    "or 2,g4,g4"
+   ],
+   [
+    "132a44",
+    7.0,
+    0.0,
+    "st g4,0x18(g6)"
+   ],
+   [
+    "132a48",
+    7.0,
+    0.0,
+    "ld 17db48 <_frontsector>,g5"
+   ],
+   [
+    "132a54",
+    7.7,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132a5c",
+    7.7,
+    0.0,
+    "st g6,0x20(g4)"
+   ],
+   [
+    "132a60",
+    7.7,
+    0.0,
+    "ld 17db48 <_frontsector>,g2"
+   ],
+   [
+    "132a68",
+    7.7,
+    0.0,
+    "ld 17ab30 <_backsector>,r15"
+   ],
+   [
+    "132a70",
+    44.9,
+    0.0,
+    "ld 0x4(r15),g5"
+   ],
+   [
+    "132a74",
+    44.9,
+    0.0,
+    "ld (g2),g4"
+   ],
+   [
+    "132a78",
+    44.9,
+    0.0,
+    "cmpibl g4,g5,132ac8 <_doom_nlL91>"
+   ],
+   [
+    "132ac8",
+    44.9,
+    0.0,
+    "ld (r15),g5"
+   ],
+   [
+    "132acc",
+    44.9,
+    0.0,
+    "ld 0x4(g2),g4"
+   ],
+   [
+    "132ad0",
+    44.9,
+    0.0,
+    "cmpibg g4,g5,132b1c <_doom_nlL92>"
+   ],
+   [
+    "132ad4",
+    1.9,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132adc",
+    1.9,
+    0.0,
+    "lda 1a8490 <_screenheightarray>,g5"
+   ],
+   [
+    "132ae4",
+    1.9,
+    0.0,
+    "st g5,0x24(g4)"
+   ],
+   [
+    "132ae8",
+    1.9,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132af0",
+    1.9,
+    0.0,
+    "setbit 31,0,g6"
+   ],
+   [
+    "132af4",
+    1.9,
+    0.0,
+    "st g6,0x20(g4)"
+   ],
+   [
+    "132af8",
+    1.9,
+    0.0,
+    "ld 17dc50 <_ds_p>,g5"
+   ],
+   [
+    "132b00",
+    1.9,
+    0.0,
+    "ld 0x18(g5),g4"
+   ],
+   [
+    "132b04",
+    1.9,
+    0.0,
+    "or 2,g4,g4"
+   ],
+   [
+    "132b08",
+    1.9,
+    0.0,
+    "st g4,0x18(g5)"
+   ],
+   [
+    "132b0c",
+    1.9,
+    0.0,
+    "ld 17db48 <_frontsector>,g2"
+   ],
+   [
+    "132b14",
+    1.9,
+    0.0,
+    "ld 17ab30 <_backsector>,r15"
+   ],
+   [
+    "132b1c",
+    44.9,
+    0.0,
+    "ld 0x4(r15),g4"
+   ],
+   [
+    "132b20",
+    44.9,
+    0.3,
+    "ld 17fec0 <_viewz>,g3"
+   ],
+   [
+    "132b28",
+    44.9,
+    0.0,
+    "subo g3,g4,g6"
+   ],
+   [
+    "132b2c",
+    44.9,
+    0.0,
+    "st g6,1a81b0 <_worldhigh>"
+   ],
+   [
+    "132b34",
+    44.9,
+    0.0,
+    "ld (r15),g4"
+   ],
+   [
+    "132b38",
+    44.9,
+    0.0,
+    "mov g3,r8"
+   ],
+   [
+    "132b3c",
+    44.9,
+    0.0,
+    "subo g3,g4,g4"
+   ],
+   [
+    "132b40",
+    44.9,
+    0.0,
+    "st g4,1a81b4 <_worldlow>"
+   ],
+   [
+    "132b48",
+    44.9,
+    8.5,
+    "ldis 0xa(g2),g5"
+   ],
+   [
+    "132b4c",
+    44.9,
+    9.1,
+    "ld 1a81e4 <_skyflatnum>,g4"
+   ],
+   [
+    "132b54",
+    44.9,
+    0.0,
+    "cmpobe g4,g5,132d88 <_doom_nlL156>"
+   ],
+   [
+    "132b58",
+    44.9,
+    0.0,
+    "ld 1a817c <_worldbottom>,r6"
+   ],
+   [
+    "132b60",
+    44.9,
+    0.0,
+    "ld 1a81b4 <_worldlow>,g1"
+   ],
+   [
+    "132b68",
+    44.9,
+    0.0,
+    "mov r6,r5"
+   ],
+   [
+    "132b6c",
+    44.9,
+    0.0,
+    "cmpobe r6,g1,132d64 <_doom_nlL157>"
+   ],
+   [
+    "132b70",
+    34.6,
+    0.0,
+    "mov 1,g4"
+   ],
+   [
+    "132b74",
+    34.6,
+    0.0,
+    "st g4,1a8198 <_markfloor>"
+   ],
+   [
+    "132b7c",
+    44.9,
+    0.7,
+    "ld 1a8164 <_worldtop>,g13"
+   ],
+   [
+    "132b84",
+    44.9,
+    0.0,
+    "ld 1a81b0 <_worldhigh>,g6"
+   ],
+   [
+    "132b8c",
+    44.9,
+    0.0,
+    "mov g13,r4"
+   ],
+   [
+    "132b90",
+    44.9,
+    0.0,
+    "cmpobe g13,g6,132d40 <_doom_nlL158>"
+   ],
+   [
+    "132b94",
+    16.4,
+    0.0,
+    "mov 1,g4"
+   ],
+   [
+    "132b98",
+    16.4,
+    0.0,
+    "st g4,1a8168 <_markceiling>"
+   ],
+   [
+    "132ba0",
+    44.9,
+    0.0,
+    "ld 0x4(r15),g5"
+   ],
+   [
+    "132ba4",
+    44.9,
+    0.0,
+    "ld (g2),g4"
+   ],
+   [
+    "132ba8",
+    44.9,
+    0.0,
+    "cmpibge g4,g5,132bb8 <_doom_nlL101>"
+   ],
+   [
+    "132bac",
+    44.7,
+    0.0,
+    "ld (r15),g5"
+   ],
+   [
+    "132bb0",
+    44.7,
+    0.0,
+    "ld 0x4(g2),g4"
+   ],
+   [
+    "132bb4",
+    44.7,
+    0.0,
+    "cmpibg g4,g5,132bcc <_doom_nlL100>"
+   ],
+   [
+    "132bb8",
+    2.1,
+    0.0,
+    "mov 1,g4"
+   ],
+   [
+    "132bbc",
+    2.1,
+    0.0,
+    "st g4,1a8168 <_markceiling>"
+   ],
+   [
+    "132bc4",
+    2.1,
+    0.0,
+    "st g4,1a8198 <_markfloor>"
+   ],
+   [
+    "132bcc",
+    44.9,
+    0.0,
+    "cmpible r4,g6,132d34 <_doom_nlL143>"
+   ],
+   [
+    "132bd0",
+    7.7,
+    0.4,
+    "ld 17db44 <_sidedef>,g0"
+   ],
+   [
+    "132bd8",
+    7.7,
+    4.1,
+    "ld 17dcbc <_texturetranslation>,g4"
+   ],
+   [
+    "132be0",
+    7.7,
+    7.1,
+    "ldis 0x8(g0),g6"
+   ],
+   [
+    "132be4",
+    7.7,
+    7.7,
+    "ld (g4)[g6*4],g5"
+   ],
+   [
+    "132be8",
+    7.7,
+    0.2,
+    "ld 17ab34 <_linedef>,g4"
+   ],
+   [
+    "132bf0",
+    7.7,
+    0.0,
+    "st g5,1a81c8 <_toptexture>"
+   ],
+   [
+    "132bf8",
+    7.7,
+    0.5,
+    "ldos 0x10(g4),g5"
+   ],
+   [
+    "132bfc",
+    7.7,
+    0.0,
+    "bbc 3,g5,132d0c <_doom_nlL103>"
+   ],
+   [
+    "132c00",
+    6.7,
+    0.0,
+    "st r4,1a8170 <_rw_toptexturemid>"
+   ],
+   [
+    "132c08",
+    44.9,
+    0.0,
+    "cmpibge r5,g1,132c3c <_doom_nlL105>"
+   ],
+   [
+    "132c0c",
+    14.8,
+    13.8,
+    "ldis 0xa(g0),g6"
+   ],
+   [
+    "132c10",
+    14.8,
+    5.6,
+    "ld 17dcbc <_texturetranslation>,g4"
+   ],
+   [
+    "132c18",
+    14.8,
+    8.7,
+    "ld (g4)[g6*4],g5"
+   ],
+   [
+    "132c1c",
+    14.8,
+    1.0,
+    "ld 17ab34 <_linedef>,g4"
+   ],
+   [
+    "132c24",
+    14.8,
+    0.0,
+    "st g5,1a8184 <_bottomtexture>"
+   ],
+   [
+    "132c2c",
+    14.8,
+    0.7,
+    "ldos 0x10(g4),g5"
+   ],
+   [
+    "132c30",
+    14.8,
+    0.0,
+    "bbc 4,g5,132d00 <_doom_nlL106>"
+   ],
+   [
+    "132c3c",
+    44.9,
+    39.6,
+    "ld 0x4(g0),g5"
+   ],
+   [
+    "132c40",
+    44.9,
+    21.6,
+    "ld 1a8170 <_rw_toptexturemid>,g4"
+   ],
+   [
+    "132c48",
+    44.9,
+    0.0,
+    "addo g5,g4,g4"
+   ],
+   [
+    "132c4c",
+    44.9,
+    0.0,
+    "st g4,1a8170 <_rw_toptexturemid>"
+   ],
+   [
+    "132c54",
+    44.9,
+    0.3,
+    "ld 0x4(g0),g5"
+   ],
+   [
+    "132c58",
+    44.9,
+    7.0,
+    "ld 1a8180 <_rw_bottomtexturemid>,g4"
+   ],
+   [
+    "132c60",
+    44.9,
+    0.0,
+    "addo g5,g4,g4"
+   ],
+   [
+    "132c64",
+    44.9,
+    0.0,
+    "st g4,1a8180 <_rw_bottomtexturemid>"
+   ],
+   [
+    "132c6c",
+    44.9,
+    24.3,
+    "ldis 0xc(g0),g5"
+   ],
+   [
+    "132c70",
+    44.9,
+    0.0,
+    "cmpobe 0,g5,1323f8 <_doom_nlL84>"
+   ],
+   [
+    "132c74",
+    4.1,
+    0.2,
+    "ld 1a819c <_rw_x>,g4"
+   ],
+   [
+    "132c7c",
+    4.1,
+    2.8,
+    "ld 187440 <_lastopening>,g5"
+   ],
+   [
+    "132c84",
+    4.1,
+    0.0,
+    "shlo 1,g4,g4"
+   ],
+   [
+    "132c88",
+    4.1,
+    0.0,
+    "mov 1,g2"
+   ],
+   [
+    "132c8c",
+    4.1,
+    0.0,
+    "subo g4,g5,g5"
+   ],
+   [
+    "132c90",
+    4.1,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132c98",
+    4.1,
+    0.0,
+    "st g2,1a8188 <_maskedtexture>"
+   ],
+   [
+    "132ca0",
+    4.1,
+    0.0,
+    "st g5,1a81c0 <_maskedtexturecol>"
+   ],
+   [
+    "132ca8",
+    4.1,
+    0.0,
+    "st g5,0x2c(g4)"
+   ],
+   [
+    "132cac",
+    4.1,
+    0.2,
+    "ld 1a8178 <_rw_stopx>,g6"
+   ],
+   [
+    "132cb4",
+    4.1,
+    0.1,
+    "ld 1a819c <_rw_x>,g4"
+   ],
+   [
+    "132cbc",
+    4.1,
+    0.0,
+    "ld 187440 <_lastopening>,g5"
+   ],
+   [
+    "132cc4",
+    4.1,
+    0.0,
+    "subo g4,g6,g6"
+   ],
+   [
+    "132cc8",
+    4.1,
+    0.0,
+    "lda (g5)[g6*2],g6"
+   ],
+   [
+    "132ccc",
+    4.1,
+    0.0,
+    "ld 17db48 <_frontsector>,g2"
+   ],
+   [
+    "132cd4",
+    4.1,
+    0.1,
+    "ld 17fec0 <_viewz>,g3"
+   ],
+   [
+    "132cdc",
+    4.1,
+    0.0,
+    "ld 17ab30 <_backsector>,r15"
+   ],
+   [
+    "132ce4",
+    4.1,
+    0.1,
+    "ld 1a8164 <_worldtop>,g13"
+   ],
+   [
+    "132cec",
+    4.1,
+    0.0,
+    "ld 1a817c <_worldbottom>,r6"
+   ],
+   [
+    "132cf4",
+    4.1,
+    0.0,
+    "st g6,187440 <_lastopening>"
+   ],
+   [
+    "132cfc",
+    4.1,
+    0.0,
+    "b 1323f8 <_doom_nlL84>"
+   ],
+   [
+    "132d00",
+    14.8,
+    0.0,
+    "st g1,1a8180 <_rw_bottomtexturemid>"
+   ],
+   [
+    "132d08",
+    14.8,
+    0.0,
+    "b 132c3c <_doom_nlL105>"
+   ],
+   [
+    "132d34",
+    37.2,
+    1.6,
+    "ld 17db44 <_sidedef>,g0"
+   ],
+   [
+    "132d3c",
+    37.2,
+    0.0,
+    "b 132c08 <_doom_nlL102>"
+   ],
+   [
+    "132d40",
+    30.3,
+    14.8,
+    "ldis 0xa(r15),g5"
+   ],
+   [
+    "132d44",
+    30.3,
+    0.0,
+    "ldis 0xa(g2),g4"
+   ],
+   [
+    "132d48",
+    30.3,
+    0.0,
+    "cmpobne g4,g5,132b94 <_doom_nlL98>"
+   ],
+   [
+    "132d4c",
+    30.3,
+    0.0,
+    "ldis 0xc(r15),g5"
+   ],
+   [
+    "132d50",
+    30.3,
+    0.0,
+    "ldis 0xc(g2),g4"
+   ],
+   [
+    "132d54",
+    30.3,
+    0.0,
+    "cmpobne g4,g5,132b94 <_doom_nlL98>"
+   ],
+   [
+    "132d58",
+    28.6,
+    0.0,
+    "st g14,1a8168 <_markceiling>"
+   ],
+   [
+    "132d60",
+    28.6,
+    0.0,
+    "b 132ba0 <_doom_nlL99>"
+   ],
+   [
+    "132d64",
+    19.4,
+    10.3,
+    "ldis 0x8(r15),g5"
+   ],
+   [
+    "132d68",
+    19.4,
+    0.0,
+    "ldis 0x8(g2),g4"
+   ],
+   [
+    "132d6c",
+    19.4,
+    0.0,
+    "cmpobne g4,g5,132b70 <_doom_nlL95>"
+   ],
+   [
+    "132d70",
+    11.4,
+    0.0,
+    "ldis 0xc(r15),g5"
+   ],
+   [
+    "132d74",
+    11.4,
+    0.0,
+    "ldis 0xc(g2),g4"
+   ],
+   [
+    "132d78",
+    11.4,
+    0.0,
+    "cmpobne g4,g5,132b70 <_doom_nlL95>"
+   ],
+   [
+    "132d7c",
+    10.3,
+    0.0,
+    "st g14,1a8198 <_markfloor>"
+   ],
+   [
+    "132d84",
+    10.3,
+    0.0,
+    "b 132b7c <_doom_nlL96>"
+   ],
+   [
+    "132d9c",
+    38.0,
+    0.2,
+    "ld 17fec0 <_viewz>,g4"
+   ],
+   [
+    "132da4",
+    38.0,
+    0.0,
+    "cmpible g4,g5,132a70 <_doom_nlL89>"
+   ],
+   [
+    "132dc4",
+    34.3,
+    0.6,
+    "ld 17fec0 <_viewz>,g4"
+   ],
+   [
+    "132dcc",
+    34.3,
+    0.0,
+    "cmpibge g4,g5,132a28 <_doom_nlL86>"
+   ],
+   [
+    "132dd0",
+    1.9,
+    0.0,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "132dd8",
+    1.9,
+    0.0,
+    "mov 1,g5"
+   ],
+   [
+    "132ddc",
+    1.9,
+    0.0,
+    "st g5,0x18(g4)"
+   ],
+   [
+    "132de0",
+    1.9,
+    0.0,
+    "lda 7fffffff <_end+0x7fe3367f>,g6"
+   ],
+   [
+    "132de8",
+    1.9,
+    0.0,
+    "b 132a0c <_doom_nlL146>"
+   ],
+   [
+    "132dec",
+    52.7,
+    44.0,
+    "ld 182be0 <_xtoviewangle>[r5*4],g4"
+   ],
+   [
+    "132df4",
+    52.7,
+    0.3,
+    "ld 182bc8 <_viewangle>,g0"
+   ],
+   [
+    "132dfc",
+    52.7,
+    2.0,
+    "ld 17dc50 <_ds_p>,r4"
+   ],
+   [
+    "132e04",
+    52.7,
+    0.0,
+    "addo g0,g4,g0"
+   ],
+   [
+    "132e08",
+    52.7,
+    0.0,
+    "callx 12ff30 <_R_ScaleFromGlobalAngle>"
+   ],
+   [
+    "132e10",
+    52.7,
+    0.0,
+    "st g0,0x10(r4)"
+   ],
+   [
+    "132e14",
+    52.7,
+    0.1,
+    "ld 17dc50 <_ds_p>,g7"
+   ],
+   [
+    "132e1c",
+    52.7,
+    0.8,
+    "ld 1a818c <_rw_scale>,g5"
+   ],
+   [
+    "132e24",
+    52.7,
+    0.8,
+    "ld 0x10(g7),g4"
+   ],
+   [
+    "132e28",
+    52.7,
+    0.0,
+    "subo g11,r5,g6"
+   ],
+   [
+    "132e2c",
+    52.7,
+    0.0,
+    "subo g5,g4,g4"
+   ],
+   [
+    "132e30",
+    52.7,
+    0.0,
+    "divi g6,g4,g4"
+   ],
+   [
+    "132e34",
+    52.7,
+    0.0,
+    "st g4,1a81a0 <_rw_scalestep>"
+   ],
+   [
+    "132e3c",
+    52.7,
+    0.0,
+    "st g4,0x14(g7)"
+   ],
+   [
+    "132e40",
+    52.7,
+    0.0,
+    "b 132278 <_doom_nlL80>"
+   ],
+   [
+    "132e44",
+    64.6,
+    14.8,
+    "ldq 0x40(fp),g8"
+   ],
+   [
+    "132e48",
+    64.6,
+    0.0,
+    "ret"
+   ]
+  ],
+  "_R_DrawMaskedColumn": [
+   [
+    "133560",
+    141.1,
+    121.7,
+    "ldob (g0),g5"
+   ],
+   [
+    "133564",
+    141.1,
+    0.7,
+    "ld 17dcd4 <_dc_texturemid>,r5"
+   ],
+   [
+    "13356c",
+    141.1,
+    0.0,
+    "shlo 24,g5,g5"
+   ],
+   [
+    "133570",
+    141.1,
+    0.0,
+    "mov g0,r4"
+   ],
+   [
+    "133574",
+    141.1,
+    0.0,
+    "lda ff000000 <_end+0xfee33680>,g4"
+   ],
+   [
+    "13357c",
+    141.1,
+    0.0,
+    "cmpobe g4,g5,1336a0 <_doom_nlL95>"
+   ],
+   [
+    "133580",
+    141.1,
+    0.0,
+    "mov g5,g6"
+   ],
+   [
+    "133584",
+    315.9,
+    3.0,
+    "ld 1a8480 <_spryscale>,g5"
+   ],
+   [
+    "13358c",
+    315.9,
+    0.0,
+    "shro 24,g6,g6"
+   ],
+   [
+    "133590",
+    315.9,
+    76.7,
+    "ldob 0x1(r4),g4"
+   ],
+   [
+    "133594",
+    315.9,
+    0.0,
+    "mulo g5,g6,g6"
+   ],
+   [
+    "133598",
+    315.9,
+    1.3,
+    "ld 17dcd0 <_dc_x>,g1"
+   ],
+   [
+    "1335a0",
+    315.9,
+    3.4,
+    "ld 1a8484 <_mceilingclip>,g0"
+   ],
+   [
+    "1335a8",
+    315.9,
+    0.0,
+    "mulo g5,g4,g5"
+   ],
+   [
+    "1335ac",
+    315.9,
+    1.5,
+    "ld 1a8714 <_sprtopscreen>,g4"
+   ],
+   [
+    "1335b4",
+    315.9,
+    0.0,
+    "addo g6,g4,g4"
+   ],
+   [
+    "1335b8",
+    315.9,
+    0.0,
+    "lda ffffffff <_end+0xffe3367f>(g4)[g5],g7"
+   ],
+   [
+    "1335c0",
+    315.9,
+    0.0,
+    "lda ffff <_I_InitTimidityConfig-0xf0001>(g4),g4"
+   ],
+   [
+    "1335c8",
+    315.9,
+    0.0,
+    "shri 16,g7,g7"
+   ],
+   [
+    "1335cc",
+    315.9,
+    0.0,
+    "shri 16,g4,g6"
+   ],
+   [
+    "1335d0",
+    315.9,
+    0.0,
+    "st g7,17dcc8 <_dc_yh>"
+   ],
+   [
+    "1335d8",
+    315.9,
+    13.6,
+    "ld 1aa8e4 <_mfloorclip>,g4"
+   ],
+   [
+    "1335e0",
+    315.9,
+    0.0,
+    "st g6,17ee6c <_dc_yl>"
+   ],
+   [
+    "1335e8",
+    315.9,
+    29.4,
+    "ldis (g4)[g1*2],g5"
+   ],
+   [
+    "1335ec",
+    315.9,
+    0.0,
+    "subo 1,g5,g4"
+   ],
+   [
+    "1335f0",
+    315.9,
+    0.0,
+    "cmpibg g5,g7,1335fc <_doom_nlL90>"
+   ],
+   [
+    "1335f4",
+    96.3,
+    0.0,
+    "st g4,17dcc8 <_dc_yh>"
+   ],
+   [
+    "1335fc",
+    315.9,
+    36.8,
+    "ldis (g0)[g1*2],g4"
+   ],
+   [
+    "133600",
+    315.9,
+    0.9,
+    "ld 17dcc8 <_dc_yh>,g7"
+   ],
+   [
+    "133608",
+    315.9,
+    0.0,
+    "addo g4,1,g5"
+   ],
+   [
+    "13360c",
+    315.9,
+    0.0,
+    "cmpibl g4,g6,133618 <_doom_nlL91>"
+   ],
+   [
+    "133610",
+    18.7,
+    0.0,
+    "st g5,17ee6c <_dc_yl>"
+   ],
+   [
+    "133618",
+    315.9,
+    0.0,
+    "ld 17ee6c <_dc_yl>,g4"
+   ],
+   [
+    "133620",
+    315.9,
+    0.0,
+    "cmpibl g7,g4,133698 <_doom_nlL96>"
+   ],
+   [
+    "133624",
+    223.6,
+    5.1,
+    "ldob 0x1(r4),g5"
+   ],
+   [
+    "133628",
+    223.6,
+    0.0,
+    "addo r4,3,g6"
+   ],
+   [
+    "13362c",
+    223.6,
+    0.0,
+    "cmpobne 0,g5,13365c <_doom_nlL97>"
+   ],
+   [
+    "133630",
+    315.9,
+    0.0,
+    "shlo 24,g5,g4"
+   ],
+   [
+    "133634",
+    315.9,
+    0.0,
+    "shro 24,g4,g4"
+   ],
+   [
+    "133638",
+    315.9,
+    0.0,
+    "lda 4 <_I_InitTimidityConfig-0xffffc>(r4)[g4],r4"
+   ],
+   [
+    "133640",
+    315.9,
+    233.8,
+    "ldob (r4),g5"
+   ],
+   [
+    "133644",
+    315.9,
+    0.0,
+    "lda ff000000 <_end+0xfee33680>,g4"
+   ],
+   [
+    "13364c",
+    315.9,
+    0.0,
+    "shlo 24,g5,g5"
+   ],
+   [
+    "133650",
+    315.9,
+    0.0,
+    "mov g5,g6"
+   ],
+   [
+    "133654",
+    315.9,
+    0.0,
+    "cmpobne g4,g5,133584 <_doom_nlL93>"
+   ],
+   [
+    "133658",
+    141.1,
+    0.0,
+    "b 1336a0 <_doom_nlL95>"
+   ],
+   [
+    "13365c",
+    223.6,
+    0.0,
+    "st g6,17fea4 <_dc_source>"
+   ],
+   [
+    "133664",
+    223.6,
+    3.9,
+    "ldob (r4),g4"
+   ],
+   [
+    "133668",
+    223.6,
+    0.0,
+    "shlo 16,g4,g4"
+   ],
+   [
+    "13366c",
+    223.6,
+    0.0,
+    "subo g4,r5,g4"
+   ],
+   [
+    "133670",
+    223.6,
+    0.0,
+    "st g4,17dcd4 <_dc_texturemid>"
+   ],
+   [
+    "133678",
+    223.6,
+    0.6,
+    "ldob 0x1(r4),g5"
+   ],
+   [
+    "13367c",
+    223.6,
+    15.8,
+    "ld 187104 <_colfunc>,g4"
+   ],
+   [
+    "133684",
+    223.6,
+    0.0,
+    "st g5,17dcdc <_dc_postlength>"
+   ],
+   [
+    "13368c",
+    223.6,
+    0.0,
+    "callx (g4)"
+   ],
+   [
+    "133690",
+    223.6,
+    0.0,
+    "st g14,17dcdc <_dc_postlength>"
+   ],
+   [
+    "133698",
+    315.9,
+    10.1,
+    "ldob 0x1(r4),g5"
+   ],
+   [
+    "13369c",
+    315.9,
+    0.0,
+    "b 133630 <_doom_nlL92>"
+   ],
+   [
+    "1336a0",
+    141.1,
+    0.0,
+    "st r5,17dcd4 <_dc_texturemid>"
+   ],
+   [
+    "1336a8",
+    141.1,
+    0.0,
+    "ret"
+   ]
+  ],
+  "_R_MakeSpans": [
+   [
+    "131020",
+    950.0,
+    0.0,
+    "mov g0,r10"
+   ],
+   [
+    "131024",
+    950.0,
+    0.0,
+    "mov g2,r5"
+   ],
+   [
+    "131028",
+    950.0,
+    0.0,
+    "mov g3,r7"
+   ],
+   [
+    "13102c",
+    950.0,
+    0.0,
+    "mov g4,r8"
+   ],
+   [
+    "131030",
+    950.0,
+    0.0,
+    "mov g1,r4"
+   ],
+   [
+    "131034",
+    950.0,
+    0.0,
+    "cmpible g3,g1,131104 <_doom_nlL99>"
+   ],
+   [
+    "131038",
+    88.3,
+    0.0,
+    "cmpibl g2,g1,131104 <_doom_nlL99>"
+   ],
+   [
+    "13103c",
+    88.3,
+    0.0,
+    "addo g2,1,g4"
+   ],
+   [
+    "131040",
+    88.3,
+    0.0,
+    "lda 19c460 <_spanstart>[g1*4],r6"
+   ],
+   [
+    "131048",
+    88.3,
+    0.0,
+    "subo g1,g4,g5"
+   ],
+   [
+    "13104c",
+    88.3,
+    0.0,
+    "and 3,g5,g5"
+   ],
+   [
+    "131050",
+    88.3,
+    0.0,
+    "addo g1,1,g1"
+   ],
+   [
+    "131054",
+    88.3,
+    0.0,
+    "subo 1,g0,r9"
+   ],
+   [
+    "131058",
+    88.3,
+    0.0,
+    "cmpibg g4,g1,13137c <_doom_nlL198>"
+   ],
+   [
+    "13105c",
+    41.8,
+    16.0,
+    "ld (r6),g1"
+   ],
+   [
+    "131060",
+    41.8,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "131064",
+    41.8,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131068",
+    41.8,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "131070",
+    41.8,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "131074",
+    41.8,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "131078",
+    41.8,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "13107c",
+    28.4,
+    0.0,
+    "cmpibl r5,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "131080",
+    100.2,
+    55.2,
+    "ld (r6),g1"
+   ],
+   [
+    "131084",
+    100.2,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "131088",
+    100.2,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "13108c",
+    100.2,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "131094",
+    100.2,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "131098",
+    100.2,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "13109c",
+    100.2,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "1310a0",
+    100.2,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "1310a4",
+    100.2,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "1310a8",
+    85.6,
+    46.6,
+    "ld (r6),g1"
+   ],
+   [
+    "1310ac",
+    85.6,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1310b0",
+    85.6,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "1310b8",
+    85.6,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "1310bc",
+    85.6,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "1310c0",
+    85.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "1310c4",
+    85.6,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "1310c8",
+    83.6,
+    46.2,
+    "ld (r6),g1"
+   ],
+   [
+    "1310cc",
+    83.6,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1310d0",
+    83.6,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "1310d8",
+    83.6,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "1310dc",
+    83.6,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "1310e0",
+    83.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "1310e4",
+    83.6,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "1310e8",
+    82.5,
+    46.6,
+    "ld (r6),g1"
+   ],
+   [
+    "1310ec",
+    82.5,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1310f0",
+    82.5,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "1310f4",
+    82.5,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "1310fc",
+    82.5,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "131100",
+    81.8,
+    0.0,
+    "cmpibge r5,r4,131080 <_doom_nlL102>"
+   ],
+   [
+    "131104",
+    950.0,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131108",
+    167.8,
+    0.0,
+    "cmpibg r4,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "13110c",
+    78.9,
+    0.0,
+    "subo 1,r4,g5"
+   ],
+   [
+    "131110",
+    78.9,
+    0.0,
+    "subo r5,g5,g4"
+   ],
+   [
+    "131114",
+    78.9,
+    0.0,
+    "and 3,g4,g4"
+   ],
+   [
+    "131118",
+    78.9,
+    0.0,
+    "subo 1,r10,r9"
+   ],
+   [
+    "13111c",
+    78.9,
+    0.0,
+    "subo 1,r5,r6"
+   ],
+   [
+    "131120",
+    78.9,
+    0.0,
+    "cmpibl g5,r6,131328 <_doom_nlL199>"
+   ],
+   [
+    "131124",
+    24.9,
+    14.3,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "13112c",
+    24.9,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "131130",
+    24.9,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131134",
+    24.9,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "13113c",
+    24.9,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "131140",
+    24.9,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131144",
+    7.0,
+    0.0,
+    "cmpibg r4,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131148",
+    30.6,
+    17.3,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "131150",
+    30.6,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "131154",
+    30.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131158",
+    30.6,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "131160",
+    30.6,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "131164",
+    30.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131168",
+    30.6,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "13116c",
+    30.6,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131170",
+    11.7,
+    6.6,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "131178",
+    11.7,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "13117c",
+    11.7,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "131184",
+    11.7,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131188",
+    11.7,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "13118c",
+    11.7,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131190",
+    7.6,
+    3.8,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "131198",
+    7.6,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "13119c",
+    7.6,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "1311a4",
+    7.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "1311a8",
+    7.6,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "1311ac",
+    7.6,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "1311b0",
+    5.5,
+    2.4,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "1311b8",
+    5.5,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "1311bc",
+    5.5,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "1311c4",
+    5.5,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "1311c8",
+    4.6,
+    0.0,
+    "cmpible r4,r5,131148 <_doom_nlL107>"
+   ],
+   [
+    "1311cc",
+    950.0,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "1311d0",
+    92.5,
+    0.0,
+    "cmpibl r8,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "1311d4",
+    92.5,
+    0.0,
+    "addo r8,1,g5"
+   ],
+   [
+    "1311d8",
+    92.5,
+    0.0,
+    "subo r7,g5,g4"
+   ],
+   [
+    "1311dc",
+    92.5,
+    0.0,
+    "lda 19c460 <_spanstart>[r7*4],g6"
+   ],
+   [
+    "1311e4",
+    92.5,
+    0.0,
+    "and g4,3,g4"
+   ],
+   [
+    "1311e8",
+    92.5,
+    0.0,
+    "addo r7,1,g7"
+   ],
+   [
+    "1311ec",
+    92.5,
+    0.0,
+    "cmpibg g5,g7,1312f8 <_doom_nlL200>"
+   ],
+   [
+    "1311f0",
+    43.2,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "1311f4",
+    43.2,
+    0.0,
+    "addo r7,1,r7"
+   ],
+   [
+    "1311f8",
+    43.2,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "1311fc",
+    43.2,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131200",
+    28.9,
+    0.0,
+    "cmpibl r8,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131204",
+    112.7,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "131208",
+    112.7,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "13120c",
+    112.7,
+    0.0,
+    "addo r7,1,r7"
+   ],
+   [
+    "131210",
+    112.7,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131214",
+    97.5,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "131218",
+    97.5,
+    0.0,
+    "addo r7,1,r7"
+   ],
+   [
+    "13121c",
+    97.5,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "131220",
+    97.5,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131224",
+    95.3,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "131228",
+    95.3,
+    0.0,
+    "addo r7,1,r7"
+   ],
+   [
+    "13122c",
+    95.3,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "131230",
+    95.3,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131234",
+    93.8,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "131238",
+    93.8,
+    0.0,
+    "addo r7,1,r7"
+   ],
+   [
+    "13123c",
+    93.8,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "131240",
+    93.8,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131244",
+    93.0,
+    0.0,
+    "cmpibge r8,r7,131204 <_doom_nlL112>"
+   ],
+   [
+    "131248",
+    950.0,
+    0.0,
+    "cmpibge r5,r8,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "13124c",
+    107.0,
+    0.0,
+    "cmpibg r7,r8,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "131250",
+    37.2,
+    0.0,
+    "subo 1,r7,g5"
+   ],
+   [
+    "131254",
+    37.2,
+    0.0,
+    "subo r8,g5,g4"
+   ],
+   [
+    "131258",
+    37.2,
+    0.0,
+    "and 3,g4,g4"
+   ],
+   [
+    "13125c",
+    37.2,
+    0.0,
+    "subo 1,r8,g6"
+   ],
+   [
+    "131260",
+    37.2,
+    0.0,
+    "cmpibl g5,g6,1312c4 <_doom_nlL201>"
+   ],
+   [
+    "131264",
+    11.8,
+    0.0,
+    "st r10,19c460 <_spanstart>[r8*4]"
+   ],
+   [
+    "13126c",
+    11.8,
+    0.0,
+    "subo 1,r8,r8"
+   ],
+   [
+    "131270",
+    11.8,
+    0.0,
+    "cmpibge r5,r8,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "131274",
+    4.1,
+    0.0,
+    "cmpibg r7,r8,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "131278",
+    13.0,
+    0.0,
+    "mov r8,g4"
+   ],
+   [
+    "13127c",
+    18.1,
+    0.0,
+    "st r10,19c460 <_spanstart>[g4*4]"
+   ],
+   [
+    "131284",
+    18.1,
+    0.0,
+    "subo 1,g4,g5"
+   ],
+   [
+    "131288",
+    18.1,
+    0.0,
+    "subo 2,g4,g6"
+   ],
+   [
+    "13128c",
+    18.1,
+    0.0,
+    "subo 3,g4,g7"
+   ],
+   [
+    "131290",
+    18.1,
+    0.0,
+    "subo 4,g4,g4"
+   ],
+   [
+    "131294",
+    18.1,
+    0.0,
+    "cmpibge r5,g5,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "131298",
+    8.8,
+    0.0,
+    "st r10,19c460 <_spanstart>[g5*4]"
+   ],
+   [
+    "1312a0",
+    8.8,
+    0.0,
+    "cmpibge r5,g6,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "1312a4",
+    7.0,
+    0.0,
+    "st r10,19c460 <_spanstart>[g6*4]"
+   ],
+   [
+    "1312ac",
+    7.0,
+    0.0,
+    "cmpibge r5,g7,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "1312b0",
+    6.0,
+    0.0,
+    "st r10,19c460 <_spanstart>[g7*4]"
+   ],
+   [
+    "1312b8",
+    6.0,
+    0.0,
+    "cmpibge r5,g4,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "1312bc",
+    5.3,
+    0.0,
+    "cmpible r7,g4,13127c <_doom_nlL117>"
+   ],
+   [
+    "1312c0",
+    950.0,
+    0.0,
+    "ret"
+   ],
+   [
+    "1312c4",
+    37.0,
+    0.0,
+    "cmpobe 0,g4,131278 <_doom_nlL123>"
+   ],
+   [
+    "1312c8",
+    28.0,
+    0.0,
+    "cmpibl 2,g4,131264 <_doom_nlL124>"
+   ],
+   [
+    "1312cc",
+    19.5,
+    0.0,
+    "cmpibge 1,g4,1312e4 <_doom_nlL202>"
+   ],
+   [
+    "1312d0",
+    11.7,
+    0.0,
+    "st r10,19c460 <_spanstart>[r8*4]"
+   ],
+   [
+    "1312d8",
+    11.7,
+    0.0,
+    "subo 1,r8,r8"
+   ],
+   [
+    "1312dc",
+    11.7,
+    0.0,
+    "cmpibge r5,r8,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "1312e0",
+    3.0,
+    0.0,
+    "b 131264 <_doom_nlL124>"
+   ],
+   [
+    "1312e4",
+    9.8,
+    0.0,
+    "st r10,19c460 <_spanstart>[r8*4]"
+   ],
+   [
+    "1312ec",
+    9.8,
+    0.0,
+    "mov g6,r8"
+   ],
+   [
+    "1312f0",
+    9.8,
+    0.0,
+    "cmpibge r5,g6,1312c0 <_doom_nlL114>"
+   ],
+   [
+    "1312f4",
+    2.0,
+    0.0,
+    "b 1312d0 <_doom_nlL125>"
+   ],
+   [
+    "1312f8",
+    81.3,
+    0.0,
+    "cmpobe 0,g4,131204 <_doom_nlL112>"
+   ],
+   [
+    "1312fc",
+    61.8,
+    0.0,
+    "cmpibge 1,g4,1311f0 <_doom_nlL143>"
+   ],
+   [
+    "131300",
+    44.1,
+    0.0,
+    "cmpibge 2,g4,131314 <_doom_nlL144>"
+   ],
+   [
+    "131304",
+    20.5,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "131308",
+    20.5,
+    0.0,
+    "mov g7,r7"
+   ],
+   [
+    "13130c",
+    20.5,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "131310",
+    20.5,
+    0.0,
+    "cmpible r4,g7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131314",
+    30.3,
+    0.0,
+    "st r10,(g6)"
+   ],
+   [
+    "131318",
+    30.3,
+    0.0,
+    "addo r7,1,r7"
+   ],
+   [
+    "13131c",
+    30.3,
+    0.0,
+    "addo g6,4,g6"
+   ],
+   [
+    "131320",
+    30.3,
+    0.0,
+    "cmpible r4,r7,131248 <_doom_nlL109>"
+   ],
+   [
+    "131324",
+    14.3,
+    0.0,
+    "b 1311f0 <_doom_nlL143>"
+   ],
+   [
+    "131328",
+    78.5,
+    0.0,
+    "cmpobe 0,g4,131148 <_doom_nlL107>"
+   ],
+   [
+    "13132c",
+    59.4,
+    0.0,
+    "cmpibl 2,g4,131124 <_doom_nlL162>"
+   ],
+   [
+    "131330",
+    41.0,
+    0.0,
+    "cmpibge 1,g4,131358 <_doom_nlL203>"
+   ],
+   [
+    "131334",
+    25.4,
+    13.6,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "13133c",
+    25.4,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "131340",
+    25.4,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131344",
+    25.4,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "13134c",
+    25.4,
+    0.0,
+    "subo 1,r5,r5"
+   ],
+   [
+    "131350",
+    25.4,
+    0.0,
+    "cmpibge r8,r5,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131354",
+    6.1,
+    0.0,
+    "b 131124 <_doom_nlL162>"
+   ],
+   [
+    "131358",
+    19.6,
+    10.8,
+    "ld 19c460 <_spanstart>[r5*4],g1"
+   ],
+   [
+    "131360",
+    19.6,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "131364",
+    19.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131368",
+    19.6,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "131370",
+    19.6,
+    0.0,
+    "mov r6,r5"
+   ],
+   [
+    "131374",
+    19.6,
+    0.0,
+    "cmpibge r8,r6,1311cc <_doom_nlL104>"
+   ],
+   [
+    "131378",
+    4.0,
+    0.0,
+    "b 131334 <_doom_nlL163>"
+   ],
+   [
+    "13137c",
+    77.0,
+    0.0,
+    "cmpobe 0,g5,131080 <_doom_nlL102>"
+   ],
+   [
+    "131380",
+    58.1,
+    0.0,
+    "cmpibge 1,g5,13105c <_doom_nlL181>"
+   ],
+   [
+    "131384",
+    41.1,
+    0.0,
+    "cmpibge 2,g5,1313a8 <_doom_nlL182>"
+   ],
+   [
+    "131388",
+    19.6,
+    10.9,
+    "ld (r6),g1"
+   ],
+   [
+    "13138c",
+    19.6,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "131390",
+    19.6,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "131394",
+    19.6,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "13139c",
+    19.6,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1313a0",
+    19.6,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "1313a4",
+    19.6,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "1313a8",
+    27.8,
+    13.0,
+    "ld (r6),g1"
+   ],
+   [
+    "1313ac",
+    27.8,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "1313b0",
+    27.8,
+    0.0,
+    "mov r9,g2"
+   ],
+   [
+    "1313b4",
+    27.8,
+    0.0,
+    "callx 130990 <_R_MapPlane>"
+   ],
+   [
+    "1313bc",
+    27.8,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1313c0",
+    27.8,
+    0.0,
+    "addo r6,4,r6"
+   ],
+   [
+    "1313c4",
+    27.8,
+    0.0,
+    "cmpible r7,r4,131104 <_doom_nlL99>"
+   ],
+   [
+    "1313c8",
+    13.4,
+    0.0,
+    "b 13105c <_doom_nlL181>"
+   ]
+  ],
+  "_R_PlaneSpanLow": [
+   [
+    "12fa30",
+    566.4,
+    0.0,
+    "mov g0,r6"
+   ],
+   [
+    "12fa34",
+    566.4,
+    0.0,
+    "mov g3,r7"
+   ],
+   [
+    "12fa38",
+    566.4,
+    0.0,
+    "mov g1,r4"
+   ],
+   [
+    "12fa3c",
+    566.4,
+    0.0,
+    "mov g2,r5"
+   ],
+   [
+    "12fa40",
+    566.4,
+    0.0,
+    "movq g4,r8"
+   ],
+   [
+    "12fa44",
+    566.4,
+    0.0,
+    "lda 12f040 <_doom_nlLC2>,g0"
+   ],
+   [
+    "12fa4c",
+    566.4,
+    0.0,
+    "mov r6,g3"
+   ],
+   [
+    "12fa50",
+    566.4,
+    0.0,
+    "cmpibg g1,g2,12fa68 <_doom_nlL367>"
+   ],
+   [
+    "12fa54",
+    566.4,
+    0.0,
+    "cmpibg 0,g1,12fa68 <_doom_nlL367>"
+   ],
+   [
+    "12fa58",
+    566.4,
+    0.0,
+    "lda 0x13f,g4"
+   ],
+   [
+    "12fa5c",
+    566.4,
+    0.0,
+    "cmpibl g4,g2,12fa68 <_doom_nlL367>"
+   ],
+   [
+    "12fa60",
+    566.4,
+    0.0,
+    "shlo 3,25,g4"
+   ],
+   [
+    "12fa64",
+    566.4,
+    0.0,
+    "cmpobge g4,r6,12fa70 <_doom_nlL366>"
+   ],
+   [
+    "12fa70",
+    566.4,
+    0.0,
+    "shlo 10,r7,g3"
+   ],
+   [
+    "12fa74",
+    566.4,
+    0.0,
+    "shlo 10,r9,g4"
+   ],
+   [
+    "12fa78",
+    566.4,
+    0.0,
+    "shri 6,r10,g6"
+   ],
+   [
+    "12fa7c",
+    566.4,
+    0.0,
+    "lda ffff0000 <_end+0xffe23680>,g1"
+   ],
+   [
+    "12fa84",
+    566.4,
+    0.0,
+    "lda ffff <_I_InitTimidityConfig-0xf0001>,g2"
+   ],
+   [
+    "12fa8c",
+    566.4,
+    0.0,
+    "shri 6,r8,g7"
+   ],
+   [
+    "12fa90",
+    566.4,
+    0.0,
+    "and g6,g2,g6"
+   ],
+   [
+    "12fa94",
+    566.4,
+    0.0,
+    "and g4,g1,g4"
+   ],
+   [
+    "12fa98",
+    566.4,
+    0.0,
+    "and g3,g1,g3"
+   ],
+   [
+    "12fa9c",
+    566.4,
+    519.6,
+    "ld 17ee80 <_ylookup>[r6*4],g0"
+   ],
+   [
+    "12faa4",
+    566.4,
+    216.5,
+    "ld 17dce0 <_columnofs>[r4*8],g13"
+   ],
+   [
+    "12faac",
+    566.4,
+    0.0,
+    "and g7,g2,g7"
+   ],
+   [
+    "12fab0",
+    566.4,
+    0.0,
+    "subo r4,r5,g5"
+   ],
+   [
+    "12fab4",
+    566.4,
+    0.0,
+    "or g4,g6,g4"
+   ],
+   [
+    "12fab8",
+    566.4,
+    86.4,
+    "ld 17ee70 <_ds_source>,g1"
+   ],
+   [
+    "12fac0",
+    566.4,
+    0.0,
+    "or g3,g7,g3"
+   ],
+   [
+    "12fac4",
+    566.4,
+    0.0,
+    "addo g0,g13,g0"
+   ],
+   [
+    "12fac8",
+    566.4,
+    0.0,
+    "addo g5,1,g5"
+   ],
+   [
+    "12facc",
+    566.4,
+    0.0,
+    "mov r11,g2"
+   ],
+   [
+    "12fad0",
+    566.4,
+    0.0,
+    "mov 1,g6"
+   ],
+   [
+    "12fad4",
+    566.4,
+    0.0,
+    "bx 12df90 <_doom_span>"
+   ]
+  ],
+  "_R_WallColumnLow": [
+   [
+    "12f990",
+    339.0,
+    0.0,
+    "mov g0,r4"
+   ],
+   [
+    "12f994",
+    339.0,
+    0.0,
+    "mov g3,r7"
+   ],
+   [
+    "12f998",
+    339.0,
+    0.0,
+    "mov g1,r5"
+   ],
+   [
+    "12f99c",
+    339.0,
+    0.0,
+    "mov g4,r10"
+   ],
+   [
+    "12f9a0",
+    339.0,
+    0.0,
+    "mov g5,r8"
+   ],
+   [
+    "12f9a4",
+    339.0,
+    0.0,
+    "mov g6,r9"
+   ],
+   [
+    "12f9a8",
+    339.0,
+    0.0,
+    "subo g1,g2,r6"
+   ],
+   [
+    "12f9ac",
+    339.0,
+    0.0,
+    "lda 12e320 <_doom_nlLC0>,g0"
+   ],
+   [
+    "12f9b4",
+    339.0,
+    0.0,
+    "mov r4,g3"
+   ],
+   [
+    "12f9b8",
+    339.0,
+    0.0,
+    "cmpibg 0,r6,12fa28 <L361>"
+   ],
+   [
+    "12f9bc",
+    337.8,
+    0.0,
+    "lda 0x13f,g4"
+   ],
+   [
+    "12f9c0",
+    337.8,
+    0.0,
+    "cmpobl g4,r4,12f9d0 <_doom_nlL364>"
+   ],
+   [
+    "12f9c4",
+    337.8,
+    0.0,
+    "cmpibg 0,g1,12f9d0 <_doom_nlL364>"
+   ],
+   [
+    "12f9c8",
+    337.8,
+    0.0,
+    "lda 0xc7,g4"
+   ],
+   [
+    "12f9cc",
+    337.8,
+    0.0,
+    "cmpibge g4,g2,12f9d8 <L363>"
+   ],
+   [
+    "12f9d8",
+    337.8,
+    41.3,
+    "ld 187110 <_centery>,g4"
+   ],
+   [
+    "12f9e0",
+    337.8,
+    0.0,
+    "shlo 1,r4,r4"
+   ],
+   [
+    "12f9e4",
+    337.8,
+    0.0,
+    "subo g4,r5,g4"
+   ],
+   [
+    "12f9e8",
+    337.8,
+    0.0,
+    "mulo r7,g4,g4"
+   ],
+   [
+    "12f9ec",
+    337.8,
+    141.3,
+    "ld 17ee80 <_ylookup>[r5*4],g0"
+   ],
+   [
+    "12f9f4",
+    337.8,
+    325.6,
+    "ld 17dce4 <_columnofs+0x4>[r4*4],g1"
+   ],
+   [
+    "12f9fc",
+    337.8,
+    325.6,
+    "ld 17dce0 <_columnofs>[r4*4],g13"
+   ],
+   [
+    "12fa04",
+    337.8,
+    0.0,
+    "addo g0,g1,g1"
+   ],
+   [
+    "12fa08",
+    337.8,
+    0.0,
+    "addo r6,1,g6"
+   ],
+   [
+    "12fa0c",
+    337.8,
+    0.0,
+    "movl r8,g2"
+   ],
+   [
+    "12fa10",
+    337.8,
+    0.0,
+    "mov r7,g5"
+   ],
+   [
+    "12fa14",
+    337.8,
+    0.0,
+    "addo r10,g4,g4"
+   ],
+   [
+    "12fa18",
+    337.8,
+    0.0,
+    "mov 0,g7"
+   ],
+   [
+    "12fa1c",
+    337.8,
+    0.0,
+    "addo g0,g13,g0"
+   ],
+   [
+    "12fa20",
+    337.8,
+    0.0,
+    "bx 1502e0 <_doom_column_reg>"
+   ],
+   [
+    "12fa28",
+    1.2,
+    0.0,
+    "ret"
+   ]
+  ],
+  "_R_DrawPlanes": [
+   [
+    "131460",
+    1.0,
+    0.1,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "131468",
+    1.0,
+    0.0,
+    "lda 17ab40 <_drawsegs>,g5"
+   ],
+   [
+    "131470",
+    1.0,
+    0.0,
+    "subo g5,g4,g4"
+   ],
+   [
+    "131474",
+    1.0,
+    0.0,
+    "shri 4,g4,g4"
+   ],
+   [
+    "131478",
+    1.0,
+    0.0,
+    "lda aaaaaaab <_end+0xaa8de12b>,g5"
+   ],
+   [
+    "131480",
+    1.0,
+    0.0,
+    "mulo g4,g5,g1"
+   ],
+   [
+    "131484",
+    1.0,
+    0.0,
+    "setbit 8,0,g6"
+   ],
+   [
+    "131488",
+    1.0,
+    0.0,
+    "cmpibl g6,g1,131844 <_doom_nlL255>"
+   ],
+   [
+    "13148c",
+    1.0,
+    0.8,
+    "ld 19c780 <_lastvisplane>,g4"
+   ],
+   [
+    "131494",
+    1.0,
+    0.0,
+    "lda 187450 <_visplanes>,r4"
+   ],
+   [
+    "13149c",
+    1.0,
+    0.0,
+    "subo r4,g4,g4"
+   ],
+   [
+    "1314a0",
+    1.0,
+    0.0,
+    "shri 5,g4,g4"
+   ],
+   [
+    "1314a4",
+    1.0,
+    0.0,
+    "lda 3cf3cf3d <_end+0x3cd705bd>,g5"
+   ],
+   [
+    "1314ac",
+    1.0,
+    0.0,
+    "mulo g4,g5,g1"
+   ],
+   [
+    "1314b0",
+    1.0,
+    0.0,
+    "setbit 7,0,g6"
+   ],
+   [
+    "1314b4",
+    1.0,
+    0.0,
+    "cmpibl g6,g1,131830 <_doom_nlL256>"
+   ],
+   [
+    "1314b8",
+    1.0,
+    0.8,
+    "ld 187440 <_lastopening>,g4"
+   ],
+   [
+    "1314c0",
+    1.0,
+    0.0,
+    "lda 19d880 <_openings>,g5"
+   ],
+   [
+    "1314c8",
+    1.0,
+    0.0,
+    "subo g5,g4,g4"
+   ],
+   [
+    "1314cc",
+    1.0,
+    0.0,
+    "shri 1,g4,g1"
+   ],
+   [
+    "1314d0",
+    1.0,
+    0.0,
+    "shlo 12,5,g5"
+   ],
+   [
+    "1314d4",
+    1.0,
+    0.0,
+    "cmpibl g5,g1,13181c <_doom_nlL257>"
+   ],
+   [
+    "1314d8",
+    1.0,
+    0.0,
+    "ld 19c780 <_lastvisplane>,g4"
+   ],
+   [
+    "1314e0",
+    1.0,
+    0.0,
+    "mov r4,r7"
+   ],
+   [
+    "1314e4",
+    1.0,
+    0.0,
+    "cmpoble g4,r4,1314fc <_doom_nlL229>"
+   ],
+   [
+    "1314e8",
+    27.9,
+    27.6,
+    "ld 0xc(r7),g0"
+   ],
+   [
+    "1314ec",
+    27.9,
+    27.9,
+    "ld 0x10(r7),g7"
+   ],
+   [
+    "1314f0",
+    27.9,
+    0.0,
+    "cmpibge g7,g0,131500 <L258>"
+   ],
+   [
+    "1314f4",
+    27.9,
+    0.0,
+    "lda 0x2a0(r7),r7"
+   ],
+   [
+    "1314f8",
+    27.9,
+    0.0,
+    "cmpobg g4,r7,1314e8 <_doom_nlL227>"
+   ],
+   [
+    "1314fc",
+    1.0,
+    0.0,
+    "ret"
+   ],
+   [
+    "131500",
+    26.7,
+    25.9,
+    "ld 0x4(r7),g5"
+   ],
+   [
+    "131504",
+    26.7,
+    9.2,
+    "ld 1a81e4 <_skyflatnum>,g4"
+   ],
+   [
+    "13150c",
+    26.7,
+    0.0,
+    "cmpobne g4,g5,1315e4 <_doom_nlL213>"
+   ],
+   [
+    "131590",
+    26.7,
+    7.8,
+    "ld 19c780 <_lastvisplane>,g4"
+   ],
+   [
+    "131598",
+    26.7,
+    0.0,
+    "b 1314f4 <_doom_nlL210>"
+   ],
+   [
+    "1315e4",
+    26.7,
+    9.9,
+    "ld 17dc60 <_flattranslation>,g4"
+   ],
+   [
+    "1315ec",
+    26.7,
+    0.0,
+    "mov 1,g1"
+   ],
+   [
+    "1315f0",
+    26.7,
+    17.2,
+    "ld (g4)[g5*4],g5"
+   ],
+   [
+    "1315f4",
+    26.7,
+    10.6,
+    "ld 17dc84 <_firstflat>,g4"
+   ],
+   [
+    "1315fc",
+    26.7,
+    0.0,
+    "addo g5,g4,r9"
+   ],
+   [
+    "131600",
+    26.7,
+    0.0,
+    "mov r9,g0"
+   ],
+   [
+    "131604",
+    26.7,
+    0.0,
+    "callx 14dd40 <_W_CacheLumpNum>"
+   ],
+   [
+    "13160c",
+    26.7,
+    0.0,
+    "mov g0,g5"
+   ],
+   [
+    "131610",
+    26.7,
+    25.9,
+    "ld (r7),g0"
+   ],
+   [
+    "131614",
+    26.7,
+    8.8,
+    "ld 17fec0 <_viewz>,g4"
+   ],
+   [
+    "13161c",
+    26.7,
+    0.0,
+    "st g5,17ee70 <_ds_source>"
+   ],
+   [
+    "131624",
+    26.7,
+    0.0,
+    "subo g4,g0,g0"
+   ],
+   [
+    "131628",
+    26.7,
+    0.0,
+    "callx 1565e0 <_doom_nl_abs>"
+   ],
+   [
+    "131630",
+    26.7,
+    26.4,
+    "ld 0x8(r7),g4"
+   ],
+   [
+    "131634",
+    26.7,
+    9.6,
+    "ld 181ed0 <_extralight>,g5"
+   ],
+   [
+    "13163c",
+    26.7,
+    0.0,
+    "shri 4,g4,g4"
+   ],
+   [
+    "131640",
+    26.7,
+    0.0,
+    "st g0,19c450 <_planeheight>"
+   ],
+   [
+    "131648",
+    26.7,
+    0.0,
+    "addo g4,g5,g4"
+   ],
+   [
+    "13164c",
+    26.7,
+    0.0,
+    "cmpibge 15,g4,131654 <_doom_nlL220>"
+   ],
+   [
+    "131654",
+    26.7,
+    0.0,
+    "cmpibg 0,g4,131814 <L260>"
+   ],
+   [
+    "131658",
+    26.7,
+    0.0,
+    "shlo 9,g4,g4"
+   ],
+   [
+    "13165c",
+    26.7,
+    0.4,
+    "ld 0x10(r7),g7"
+   ],
+   [
+    "131660",
+    26.7,
+    3.5,
+    "ld 0xc(r7),g6"
+   ],
+   [
+    "131664",
+    26.7,
+    0.0,
+    "subo 1,0,g5"
+   ],
+   [
+    "131668",
+    26.7,
+    0.0,
+    "lda 17fed0 <_zlight>(g4),g4"
+   ],
+   [
+    "131670",
+    26.7,
+    0.0,
+    "stob g5,19 <_I_InitTimidityConfig-0xfffe7>(g7)[r7]"
+   ],
+   [
+    "131678",
+    26.7,
+    0.0,
+    "st g4,187444 <_planezlight>"
+   ],
+   [
+    "131680",
+    26.7,
+    0.0,
+    "stob g5,17 <_I_InitTimidityConfig-0xfffe9>(g6)[r7]"
+   ],
+   [
+    "131688",
+    26.7,
+    0.0,
+    "mov g6,r5"
+   ],
+   [
+    "13168c",
+    26.7,
+    0.0,
+    "addo g7,1,r6"
+   ],
+   [
+    "131690",
+    26.7,
+    0.0,
+    "cmpibl r6,g6,13179c <_doom_nlL233>"
+   ],
+   [
+    "131694",
+    26.7,
+    0.0,
+    "addo g7,2,g5"
+   ],
+   [
+    "131698",
+    26.7,
+    0.0,
+    "addo g6,r7,g6"
+   ],
+   [
+    "13169c",
+    26.7,
+    0.0,
+    "subo r5,g5,g4"
+   ],
+   [
+    "1316a0",
+    26.7,
+    0.0,
+    "lda 0x15c(g6),r4"
+   ],
+   [
+    "1316a4",
+    26.7,
+    0.0,
+    "and g4,3,g4"
+   ],
+   [
+    "1316a8",
+    26.7,
+    0.0,
+    "addo r5,1,r8"
+   ],
+   [
+    "1316ac",
+    26.7,
+    0.0,
+    "cmpibg g5,r8,1317ac <L261>"
+   ],
+   [
+    "1316b0",
+    20.8,
+    7.7,
+    "ldob fffffebb <_end+0xffe3353b>(r4),g1"
+   ],
+   [
+    "1316b8",
+    20.8,
+    7.6,
+    "ldob ffffffff <_end+0xffe3367f>(r4),g2"
+   ],
+   [
+    "1316c0",
+    20.8,
+    7.2,
+    "ldob fffffebc <_end+0xffe3353c>(r4),g3"
+   ],
+   [
+    "1316c8",
+    20.8,
+    7.2,
+    "ldob (r4),g4"
+   ],
+   [
+    "1316cc",
+    20.8,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "1316d0",
+    20.8,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "1316d8",
+    20.8,
+    0.0,
+    "addo r5,1,r5"
+   ],
+   [
+    "1316dc",
+    20.8,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1316e0",
+    20.8,
+    0.0,
+    "cmpibl r6,r5,13179c <_doom_nlL233>"
+   ],
+   [
+    "1316e4",
+    227.4,
+    15.4,
+    "ldob fffffebb <_end+0xffe3353b>(r4),g1"
+   ],
+   [
+    "1316ec",
+    227.4,
+    16.0,
+    "ldob ffffffff <_end+0xffe3367f>(r4),g2"
+   ],
+   [
+    "1316f4",
+    227.4,
+    28.1,
+    "ldob fffffebc <_end+0xffe3353c>(r4),g3"
+   ],
+   [
+    "1316fc",
+    227.4,
+    28.1,
+    "ldob (r4),g4"
+   ],
+   [
+    "131700",
+    227.4,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "131704",
+    227.4,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "13170c",
+    227.4,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "131710",
+    227.4,
+    10.2,
+    "ldob fffffebb <_end+0xffe3353b>(r4),g1"
+   ],
+   [
+    "131718",
+    227.4,
+    10.6,
+    "ldob ffffffff <_end+0xffe3367f>(r4),g2"
+   ],
+   [
+    "131720",
+    227.4,
+    28.6,
+    "ldob fffffebc <_end+0xffe3353c>(r4),g3"
+   ],
+   [
+    "131728",
+    227.4,
+    28.6,
+    "ldob (r4),g4"
+   ],
+   [
+    "13172c",
+    227.4,
+    0.0,
+    "addo r5,1,g0"
+   ],
+   [
+    "131730",
+    227.4,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "131738",
+    227.4,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "13173c",
+    227.4,
+    10.1,
+    "ldob fffffebb <_end+0xffe3353b>(r4),g1"
+   ],
+   [
+    "131744",
+    227.4,
+    10.0,
+    "ldob ffffffff <_end+0xffe3367f>(r4),g2"
+   ],
+   [
+    "13174c",
+    227.4,
+    25.6,
+    "ldob fffffebc <_end+0xffe3353c>(r4),g3"
+   ],
+   [
+    "131754",
+    227.4,
+    25.6,
+    "ldob (r4),g4"
+   ],
+   [
+    "131758",
+    227.4,
+    0.0,
+    "addo r5,2,g0"
+   ],
+   [
+    "13175c",
+    227.4,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "131764",
+    227.4,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "131768",
+    227.4,
+    9.9,
+    "ldob fffffebb <_end+0xffe3353b>(r4),g1"
+   ],
+   [
+    "131770",
+    227.4,
+    10.6,
+    "ldob ffffffff <_end+0xffe3367f>(r4),g2"
+   ],
+   [
+    "131778",
+    227.4,
+    145.1,
+    "ldob fffffebc <_end+0xffe3353c>(r4),g3"
+   ],
+   [
+    "131780",
+    227.4,
+    145.1,
+    "ldob (r4),g4"
+   ],
+   [
+    "131784",
+    227.4,
+    0.0,
+    "addo r5,3,g0"
+   ],
+   [
+    "131788",
+    227.4,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "131790",
+    227.4,
+    0.0,
+    "addo r5,4,r5"
+   ],
+   [
+    "131794",
+    227.4,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "131798",
+    227.4,
+    0.0,
+    "cmpibge r6,r5,1316e4 <_doom_nlL226>"
+   ],
+   [
+    "13179c",
+    26.7,
+    0.0,
+    "mov r9,g0"
+   ],
+   [
+    "1317a0",
+    26.7,
+    0.0,
+    "callx 14de60 <_W_ReleaseLumpNum>"
+   ],
+   [
+    "1317a8",
+    26.7,
+    0.0,
+    "b 131590 <_doom_nlL254>"
+   ],
+   [
+    "1317ac",
+    26.7,
+    0.0,
+    "cmpobe 0,g4,1316e4 <_doom_nlL226>"
+   ],
+   [
+    "1317b0",
+    20.8,
+    0.0,
+    "cmpibge 1,g4,1316b0 <_doom_nlL236>"
+   ],
+   [
+    "1317b4",
+    13.2,
+    0.0,
+    "cmpibl 2,g4,1317ec <_doom_nlL262>"
+   ],
+   [
+    "1317b8",
+    13.2,
+    6.7,
+    "ldob fffffebb <_end+0xffe3353b>(r4),g1"
+   ],
+   [
+    "1317c0",
+    13.2,
+    6.7,
+    "ldob ffffffff <_end+0xffe3367f>(r4),g2"
+   ],
+   [
+    "1317c8",
+    13.2,
+    3.8,
+    "ldob fffffebc <_end+0xffe3353c>(r4),g3"
+   ],
+   [
+    "1317d0",
+    13.2,
+    3.8,
+    "ldob (r4),g4"
+   ],
+   [
+    "1317d4",
+    13.2,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "1317d8",
+    13.2,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "1317e0",
+    13.2,
+    0.0,
+    "addo r5,1,r5"
+   ],
+   [
+    "1317e4",
+    13.2,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "1317e8",
+    13.2,
+    0.0,
+    "b 1316b0 <_doom_nlL236>"
+   ],
+   [
+    "1317ec",
+    6.6,
+    6.6,
+    "ldob (r4),g4"
+   ],
+   [
+    "1317f0",
+    6.6,
+    6.6,
+    "ldob 0x18(g6),g3"
+   ],
+   [
+    "1317f4",
+    6.6,
+    2.0,
+    "ldob 0x17(g6),g1"
+   ],
+   [
+    "1317f8",
+    6.6,
+    2.0,
+    "ldob 0x15b(g6),g2"
+   ],
+   [
+    "1317fc",
+    6.6,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "131800",
+    6.6,
+    0.0,
+    "callx 131020 <_R_MakeSpans>"
+   ],
+   [
+    "131808",
+    6.6,
+    0.0,
+    "mov r8,r5"
+   ],
+   [
+    "13180c",
+    6.6,
+    0.0,
+    "addo r4,1,r4"
+   ],
+   [
+    "131810",
+    6.6,
+    0.0,
+    "b 1317b8 <_doom_nlL237>"
+   ]
+  ],
+  "_R_DrawSprite": [
+   [
+    "1341b0",
+    14.2,
+    14.2,
+    "ld 0x8(g0),g1"
+   ],
+   [
+    "1341b4",
+    14.2,
+    14.2,
+    "ld 0xc(g0),g6"
+   ],
+   [
+    "1341b8",
+    14.2,
+    0.0,
+    "mov g0,r5"
+   ],
+   [
+    "1341bc",
+    14.2,
+    0.0,
+    "mov g1,g5"
+   ],
+   [
+    "1341c0",
+    14.2,
+    0.0,
+    "cmpibl g6,g1,134444 <_doom_nlL286>"
+   ],
+   [
+    "1341c4",
+    13.9,
+    0.0,
+    "shlo 1,g1,g4"
+   ],
+   [
+    "1341c8",
+    13.9,
+    0.0,
+    "lda 17512c <_cliptop>,r10"
+   ],
+   [
+    "1341d0",
+    13.9,
+    0.0,
+    "lda 174eac <_clipbot>,r9"
+   ],
+   [
+    "1341d8",
+    13.9,
+    0.0,
+    "addo g4,r10,g5"
+   ],
+   [
+    "1341dc",
+    13.9,
+    0.0,
+    "subo 2,0,g7"
+   ],
+   [
+    "1341e0",
+    13.9,
+    0.0,
+    "addo g4,r9,g4"
+   ],
+   [
+    "1341e4",
+    68.3,
+    0.0,
+    "stos g7,(g5)"
+   ],
+   [
+    "1341e8",
+    68.3,
+    0.0,
+    "stos g7,(g4)"
+   ],
+   [
+    "1341ec",
+    68.3,
+    0.0,
+    "ld 0xc(r5),g6"
+   ],
+   [
+    "1341f0",
+    68.3,
+    0.0,
+    "addo g1,1,g1"
+   ],
+   [
+    "1341f4",
+    68.3,
+    0.0,
+    "addo g5,2,g5"
+   ],
+   [
+    "1341f8",
+    68.3,
+    0.0,
+    "addo g4,2,g4"
+   ],
+   [
+    "1341fc",
+    68.3,
+    0.0,
+    "cmpibge g6,g1,1341e4 <_doom_nlL227>"
+   ],
+   [
+    "134204",
+    14.2,
+    8.9,
+    "ld 17dc50 <_ds_p>,g4"
+   ],
+   [
+    "13420c",
+    14.2,
+    0.0,
+    "lda 17ab40 <_drawsegs>,r8"
+   ],
+   [
+    "134214",
+    14.2,
+    0.0,
+    "lda ffffffd0 <_end+0xffe33650>(g4),r4"
+   ],
+   [
+    "13421c",
+    14.2,
+    0.0,
+    "cmpobg r8,r4,134234 <_doom_nlL278>"
+   ],
+   [
+    "134220",
+    1093.9,
+    297.9,
+    "ld 0x4(r4),g1"
+   ],
+   [
+    "134224",
+    1093.9,
+    0.0,
+    "cmpibge g6,g1,134298 <L291>"
+   ],
+   [
+    "134228",
+    1093.9,
+    0.0,
+    "lda ffffffd0 <_end+0xffe33650>(r4),r4"
+   ],
+   [
+    "134230",
+    1093.9,
+    0.0,
+    "cmpoble r8,r4,134220 <_doom_nlL267>"
+   ],
+   [
+    "134234",
+    14.2,
+    0.0,
+    "mov g5,g1"
+   ],
+   [
+    "134238",
+    14.2,
+    0.0,
+    "cmpibl g6,g5,134458 <_doom_nlL285>"
+   ],
+   [
+    "13423c",
+    13.9,
+    0.0,
+    "shlo 1,g5,g4"
+   ],
+   [
+    "134240",
+    13.9,
+    6.5,
+    "ldos 17ee60 <_viewheight>,g0"
+   ],
+   [
+    "134248",
+    13.9,
+    0.0,
+    "lda 174eac <_clipbot>(g4),g6"
+   ],
+   [
+    "134250",
+    13.9,
+    0.0,
+    "lda 17512c <_cliptop>(g4),g5"
+   ],
+   [
+    "134258",
+    13.9,
+    0.0,
+    "subo 2,0,g7"
+   ],
+   [
+    "13425c",
+    13.9,
+    0.0,
+    "subo 1,0,g2"
+   ],
+   [
+    "134260",
+    68.3,
+    8.4,
+    "ldis (g6),g4"
+   ],
+   [
+    "134264",
+    68.3,
+    0.0,
+    "addo g1,1,g1"
+   ],
+   [
+    "134268",
+    68.3,
+    0.0,
+    "cmpobe g7,g4,134290 <_doom_nlL292>"
+   ],
+   [
+    "13426c",
+    68.3,
+    11.7,
+    "ldis (g5),g4"
+   ],
+   [
+    "134270",
+    68.3,
+    0.0,
+    "addo g6,2,g6"
+   ],
+   [
+    "134274",
+    68.3,
+    0.0,
+    "cmpobe g7,g4,134288 <_doom_nlL293>"
+   ],
+   [
+    "134278",
+    68.3,
+    2.2,
+    "ld 0xc(r5),g4"
+   ],
+   [
+    "13427c",
+    68.3,
+    0.0,
+    "addo g5,2,g5"
+   ],
+   [
+    "134280",
+    68.3,
+    0.0,
+    "cmpibge g4,g1,134260 <_doom_nlL274>"
+   ],
+   [
+    "134284",
+    13.9,
+    0.0,
+    "b 134458 <_doom_nlL285>"
+   ],
+   [
+    "134288",
+    47.9,
+    0.0,
+    "stos g2,(g5)"
+   ],
+   [
+    "13428c",
+    47.9,
+    0.0,
+    "b 134278 <_doom_nlL270>"
+   ],
+   [
+    "134290",
+    32.3,
+    0.0,
+    "stos g0,(g6)"
+   ],
+   [
+    "134294",
+    32.3,
+    0.0,
+    "b 13426c <_doom_nlL272>"
+   ],
+   [
+    "134298",
+    646.0,
+    205.4,
+    "ld 0x8(r4),g2"
+   ],
+   [
+    "13429c",
+    646.0,
+    0.0,
+    "cmpibg g5,g2,134228 <_doom_nlL230>"
+   ],
+   [
+    "1342a0",
+    132.8,
+    82.7,
+    "ld 0x18(r4),g7"
+   ],
+   [
+    "1342a4",
+    132.8,
+    0.0,
+    "cmpobne 0,g7,1342b0 <_doom_nlL232>"
+   ],
+   [
+    "1342a8",
+    53.9,
+    39.9,
+    "ld 0x2c(r4),g4"
+   ],
+   [
+    "1342ac",
+    53.9,
+    0.0,
+    "cmpobe 0,g4,134228 <_doom_nlL230>"
+   ],
+   [
+    "1342b0",
+    79.0,
+    0.0,
+    "mov g1,r7"
+   ],
+   [
+    "1342b4",
+    79.0,
+    0.0,
+    "cmpible g5,g1,1342bc <_doom_nlL234>"
+   ],
+   [
+    "1342b8",
+    43.8,
+    0.0,
+    "mov g5,r7"
+   ],
+   [
+    "1342bc",
+    79.0,
+    0.0,
+    "mov g2,r6"
+   ],
+   [
+    "1342c0",
+    79.0,
+    0.0,
+    "cmpibge g6,g2,1342c8 <_doom_nlL235>"
+   ],
+   [
+    "1342c4",
+    47.2,
+    0.0,
+    "mov g6,r6"
+   ],
+   [
+    "1342c8",
+    79.0,
+    51.8,
+    "ld 0x10(r4),g4"
+   ],
+   [
+    "1342cc",
+    79.0,
+    52.0,
+    "ld 0xc(r4),g5"
+   ],
+   [
+    "1342d0",
+    79.0,
+    0.0,
+    "mov g4,g6"
+   ],
+   [
+    "1342d4",
+    79.0,
+    0.0,
+    "cmpibl g4,g5,1342e0 <_doom_nlL237>"
+   ],
+   [
+    "1342d8",
+    51.6,
+    0.0,
+    "mov g5,g6"
+   ],
+   [
+    "1342dc",
+    51.6,
+    0.0,
+    "mov g4,g5"
+   ],
+   [
+    "1342e0",
+    79.0,
+    17.1,
+    "ld 0x24(r5),g4"
+   ],
+   [
+    "1342e4",
+    79.0,
+    0.0,
+    "cmpible g4,g5,134314 <_doom_nlL294>"
+   ],
+   [
+    "1342e8",
+    39.9,
+    31.3,
+    "ld 0x2c(r4),g4"
+   ],
+   [
+    "1342ec",
+    39.9,
+    0.0,
+    "cmpobne 0,g4,1342fc <L295>"
+   ],
+   [
+    "1342f0",
+    79.0,
+    7.2,
+    "ld 0x8(r5),g5"
+   ],
+   [
+    "1342f4",
+    79.0,
+    7.9,
+    "ld 0xc(r5),g6"
+   ],
+   [
+    "1342f8",
+    79.0,
+    0.0,
+    "b 134228 <_doom_nlL230>"
+   ],
+   [
+    "1342fc",
+    3.6,
+    0.0,
+    "mov r7,g1"
+   ],
+   [
+    "134300",
+    3.6,
+    0.0,
+    "mov r6,g2"
+   ],
+   [
+    "134304",
+    3.6,
+    0.0,
+    "mov r4,g0"
+   ],
+   [
+    "134308",
+    3.6,
+    0.0,
+    "callx 131860 <_R_RenderMaskedSegRange>"
+   ],
+   [
+    "134310",
+    3.6,
+    0.0,
+    "b 1342f0 <L290>"
+   ],
+   [
+    "134314",
+    40.8,
+    0.0,
+    "cmpibg g4,g6,134424 <_doom_nlL296>"
+   ],
+   [
+    "134318",
+    39.1,
+    17.3,
+    "ld 0x18(r5),g5"
+   ],
+   [
+    "13431c",
+    39.1,
+    23.0,
+    "ld 0x1c(r4),g4"
+   ],
+   [
+    "134320",
+    39.1,
+    0.0,
+    "mov g7,g6"
+   ],
+   [
+    "134324",
+    39.1,
+    0.0,
+    "cmpibg g4,g5,13432c <_doom_nlL241>"
+   ],
+   [
+    "134328",
+    5.0,
+    0.0,
+    "andnot 1,g7,g6"
+   ],
+   [
+    "13432c",
+    39.1,
+    15.9,
+    "ld 0x1c(r5),g5"
+   ],
+   [
+    "134330",
+    39.1,
+    29.7,
+    "ld 0x20(r4),g4"
+   ],
+   [
+    "134334",
+    39.1,
+    0.0,
+    "cmpibl g4,g5,13433c <_doom_nlL242>"
+   ],
+   [
+    "134338",
+    25.9,
+    0.0,
+    "andnot 2,g6,g6"
+   ],
+   [
+    "13433c",
+    39.1,
+    0.0,
+    "cmpobe 1,g6,1343e8 <L297>"
+   ],
+   [
+    "134340",
+    27.8,
+    0.0,
+    "cmpobe 2,g6,1343ac <_doom_nlL298>"
+   ],
+   [
+    "134344",
+    27.6,
+    0.0,
+    "cmpobne 3,g6,1342f0 <L290>"
+   ],
+   [
+    "134348",
+    9.3,
+    0.0,
+    "mov r7,g1"
+   ],
+   [
+    "13434c",
+    9.3,
+    0.0,
+    "cmpibl r6,r7,1342f0 <L290>"
+   ],
+   [
+    "134350",
+    9.1,
+    0.0,
+    "shlo 1,r7,g4"
+   ],
+   [
+    "134354",
+    9.1,
+    0.0,
+    "subo 2,0,g0"
+   ],
+   [
+    "134358",
+    9.1,
+    0.0,
+    "lda 174eac <_clipbot>(g4),g7"
+   ],
+   [
+    "134360",
+    9.1,
+    0.0,
+    "lda 17512c <_cliptop>(g4),g6"
+   ],
+   [
+    "134368",
+    20.6,
+    8.1,
+    "ldis (g7),g4"
+   ],
+   [
+    "13436c",
+    20.6,
+    0.0,
+    "cmpobe g0,g4,13439c <_doom_nlL299>"
+   ],
+   [
+    "134370",
+    20.6,
+    8.2,
+    "ldis (g6),g4"
+   ],
+   [
+    "134374",
+    20.6,
+    0.0,
+    "addo g7,2,g7"
+   ],
+   [
+    "134378",
+    20.6,
+    0.0,
+    "cmpobe g0,g4,13438c <_doom_nlL300>"
+   ],
+   [
+    "13437c",
+    20.6,
+    0.0,
+    "addo g1,1,g1"
+   ],
+   [
+    "134380",
+    20.6,
+    0.0,
+    "addo g6,2,g6"
+   ],
+   [
+    "134384",
+    20.6,
+    0.0,
+    "cmpibge r6,g1,134368 <_doom_nlL266>"
+   ],
+   [
+    "134388",
+    9.1,
+    0.0,
+    "b 1342f0 <L290>"
+   ],
+   [
+    "13438c",
+    20.4,
+    7.9,
+    "ld 0x24(r4),g4"
+   ],
+   [
+    "134390",
+    20.4,
+    13.4,
+    "ldos (g4)[g1*2],g5"
+   ],
+   [
+    "134394",
+    20.4,
+    0.0,
+    "stos g5,(g6)"
+   ],
+   [
+    "134398",
+    20.4,
+    0.0,
+    "b 13437c <_doom_nlL262>"
+   ],
+   [
+    "13439c",
+    20.4,
+    7.9,
+    "ld 0x28(r4),g4"
+   ],
+   [
+    "1343a0",
+    20.4,
+    13.5,
+    "ldos (g4)[g1*2],g5"
+   ],
+   [
+    "1343a4",
+    20.4,
+    0.0,
+    "stos g5,(g7)"
+   ],
+   [
+    "1343a8",
+    20.4,
+    0.0,
+    "b 134370 <L264>"
+   ],
+   [
+    "1343e8",
+    11.3,
+    0.0,
+    "mov r7,g1"
+   ],
+   [
+    "1343ec",
+    11.3,
+    0.0,
+    "cmpibl r6,r7,1342f0 <L290>"
+   ],
+   [
+    "1343f0",
+    11.0,
+    0.0,
+    "lda 174eac <_clipbot>[r7*2],g6"
+   ],
+   [
+    "1343f8",
+    11.0,
+    0.0,
+    "subo 2,0,g7"
+   ],
+   [
+    "1343fc",
+    29.0,
+    5.7,
+    "ldis (g6),g4"
+   ],
+   [
+    "134400",
+    29.0,
+    0.0,
+    "cmpobe g7,g4,134414 <_doom_nlL302>"
+   ],
+   [
+    "134404",
+    29.0,
+    0.0,
+    "addo g1,1,g1"
+   ],
+   [
+    "134408",
+    29.0,
+    0.0,
+    "addo g6,2,g6"
+   ],
+   [
+    "13440c",
+    29.0,
+    0.0,
+    "cmpibge r6,g1,1343fc <_doom_nlL249>"
+   ],
+   [
+    "134410",
+    11.0,
+    0.0,
+    "b 1342f0 <L290>"
+   ],
+   [
+    "134414",
+    15.7,
+    4.6,
+    "ld 0x28(r4),g4"
+   ],
+   [
+    "134418",
+    15.7,
+    10.0,
+    "ldos (g4)[g1*2],g5"
+   ],
+   [
+    "13441c",
+    15.7,
+    0.0,
+    "stos g5,(g6)"
+   ],
+   [
+    "134420",
+    15.7,
+    0.0,
+    "b 134404 <_doom_nlL246>"
+   ],
+   [
+    "134424",
+    3.6,
+    2.7,
+    "ld 0x10(r5),g0"
+   ],
+   [
+    "134428",
+    3.6,
+    2.7,
+    "ld 0x14(r5),g1"
+   ],
+   [
+    "13442c",
+    3.6,
+    2.8,
+    "ld (r4),g2"
+   ],
+   [
+    "134430",
+    3.6,
+    0.0,
+    "callx 12fc20 <_R_PointOnSegSide>"
+   ],
+   [
+    "134438",
+    3.6,
+    0.0,
+    "cmpobe 0,g0,1342e8 <_doom_nlL239>"
+   ],
+   [
+    "13443c",
+    1.8,
+    0.0,
+    "ld 0x18(r4),g7"
+   ],
+   [
+    "134440",
+    1.8,
+    0.0,
+    "b 134318 <_doom_nlL238>"
+   ],
+   [
+    "134458",
+    14.2,
+    0.0,
+    "st r9,1aa8e4 <_mfloorclip>"
+   ],
+   [
+    "134460",
+    14.2,
+    0.0,
+    "st r10,1a8484 <_mceilingclip>"
+   ],
+   [
+    "134468",
+    14.2,
+    1.5,
+    "ld 0x8(r5),g1"
+   ],
+   [
+    "13446c",
+    14.2,
+    0.0,
+    "ld 0xc(r5),g2"
+   ],
+   [
+    "134470",
+    14.2,
+    0.0,
+    "mov r5,g0"
+   ],
+   [
+    "134474",
+    14.2,
+    0.0,
+    "bx 1336e0 <_R_DrawVisSprite>"
+   ]
+  ],
+  "_R_GetColumn": [
+   [
+    "12ced0",
+    370.7,
+    34.6,
+    "ld 17dc80 <_texturecolumnlump>,g5"
+   ],
+   [
+    "12ced8",
+    370.7,
+    86.4,
+    "ld 17dc54 <_texturewidthmask>,g4"
+   ],
+   [
+    "12cee0",
+    370.7,
+    49.2,
+    "ld (g5)[g0*4],g2"
+   ],
+   [
+    "12cee4",
+    370.7,
+    46.4,
+    "ld 17dc7c <_texturecolumnofs>,g6"
+   ],
+   [
+    "12ceec",
+    370.7,
+    77.2,
+    "ld (g4)[g0*4],g7"
+   ],
+   [
+    "12cef0",
+    370.7,
+    43.4,
+    "ld (g6)[g0*4],g5"
+   ],
+   [
+    "12cef4",
+    370.7,
+    0.0,
+    "and g1,g7,g4"
+   ],
+   [
+    "12cef8",
+    370.7,
+    328.2,
+    "ldos (g5)[g4*2],r5"
+   ],
+   [
+    "12cefc",
+    370.7,
+    0.0,
+    "mov g0,r4"
+   ],
+   [
+    "12cf00",
+    370.7,
+    233.5,
+    "ldis (g2)[g4*2],g4"
+   ],
+   [
+    "12cf04",
+    370.7,
+    0.0,
+    "mov 8,g1"
+   ],
+   [
+    "12cf08",
+    370.7,
+    0.0,
+    "cmpibge 0,g4,12cf20 <_doom_nlL79>"
+   ],
+   [
+    "12cf0c",
+    242.4,
+    0.0,
+    "mov g4,g0"
+   ],
+   [
+    "12cf10",
+    242.4,
+    0.0,
+    "callx 14dd40 <_W_CacheLumpNum>"
+   ],
+   [
+    "12cf18",
+    242.4,
+    0.0,
+    "addo g0,r5,g0"
+   ],
+   [
+    "12cf1c",
+    242.4,
+    0.0,
+    "ret"
+   ],
+   [
+    "12cf20",
+    128.3,
+    10.9,
+    "ld 17dc90 <_texturecomposite>,g5"
+   ],
+   [
+    "12cf28",
+    128.3,
+    7.9,
+    "ld (g5)[g0*4],g4"
+   ],
+   [
+    "12cf2c",
+    128.3,
+    0.0,
+    "cmpobe 0,g4,12cf3c <_doom_nlL81>"
+   ],
+   [
+    "12cf30",
+    128.3,
+    0.0,
+    "ld (g5)[r4*4],g4"
+   ],
+   [
+    "12cf34",
+    128.3,
+    0.0,
+    "addo r5,g4,g0"
+   ],
+   [
+    "12cf38",
+    128.3,
+    0.0,
+    "ret"
+   ]
+  ]
+ }
+}

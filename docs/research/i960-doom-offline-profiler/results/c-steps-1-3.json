@@ -1,0 +1,234 @@
+{
+ "date": "2026-11-29",
+ "walk": "168 frames, 8 warm-up, pinned WAD, Jx cache model, --pin-stack",
+ "stack_penalty": "27 cycles per stack load at 10 ns, added to the model as if the stack is uncached",
+ "variants": {
+  "a0-v40": {
+   "label": "v40: all earlier prototypes",
+   "image_sha256": "6e6f95ab0c97ca5086dc7b6781f9ba4da9d9150961e15e8e00d3441f2745a636",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 648719.8,
+    "loads": 137805.6,
+    "stores": 44455.2,
+    "pin_loads": 10316.5,
+    "pin_stores": 2686.5,
+    "dmiss_rd": 40288.2,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.65,
+    35.09
+   ],
+   "model_ms_stack_uncached": [
+    33.43,
+    37.88
+   ]
+  },
+  "a1-carried": {
+   "label": "v41: v40 + DOOM_SEGLOOP_KEEP=",
+   "image_sha256": "d6bba730a0b8ca78b79cb7e798144da7655d2f2a687903947f934f2410c4237e",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 646346.8,
+    "loads": 137404.4,
+    "stores": 41949.5,
+    "pin_loads": 278.9,
+    "pin_stores": 180.8,
+    "dmiss_rd": 41535.9,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.78,
+    34.98
+   ],
+   "model_ms_stack_uncached": [
+    30.86,
+    35.05
+   ]
+  },
+  "b1-view": {
+   "label": "v41 + DOOM_TABLE_LAYOUT=view",
+   "image_sha256": "4928f5b58c9cde2cc5c7bf2cd04d074945deb7d5e228da291ac0fb9dd0c1c9e2",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 648043.8,
+    "loads": 136162.3,
+    "stores": 41949.5,
+    "pin_loads": 278.9,
+    "pin_stores": 180.8,
+    "dmiss_rd": 39084.2,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.05,
+    34.24
+   ],
+   "model_ms_stack_uncached": [
+    30.12,
+    34.32
+   ]
+  },
+  "b2-sincos": {
+   "label": "v41 + DOOM_TABLE_LAYOUT=sincos",
+   "image_sha256": "64ae2fe17502474a23405cc07dcf58ffd374803c90269f8e02583c94b82b1800",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 643515.0,
+    "loads": 136838.1,
+    "stores": 41949.6,
+    "pin_loads": 278.9,
+    "pin_stores": 180.8,
+    "dmiss_rd": 39651.5,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.2,
+    34.4
+   ],
+   "model_ms_stack_uncached": [
+    30.28,
+    34.47
+   ]
+  },
+  "b3-pcache": {
+   "label": "v41 + DOOM_TABLE_LAYOUT=pcache",
+   "image_sha256": "96ac642b2851d31e551e5b7f9aeb7489f5a6632ffccb7be75c23c247e1d5b2ed",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 646810.3,
+    "loads": 136503.5,
+    "stores": 41949.5,
+    "pin_loads": 278.9,
+    "pin_stores": 180.8,
+    "dmiss_rd": 40219.4,
+    "calls": 6368.1
+   },
+   "model_ms": [
+    30.37,
+    34.56
+   ],
+   "model_ms_stack_uncached": [
+    30.44,
+    34.64
+   ]
+  },
+  "b4-flags": {
+   "label": "v41 + DOOM_SEGLOOP_SPLIT=flags",
+   "image_sha256": "ce2ad8cac19f91cc27a698a0d0de50b7e705be6add0874f0a189dfba1b35489e",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 644801.2,
+    "loads": 134796.1,
+    "stores": 42577.9,
+    "pin_loads": 1341.0,
+    "pin_stores": 809.1,
+    "dmiss_rd": 40712.8,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.4,
+    34.66
+   ],
+   "model_ms_stack_uncached": [
+    30.76,
+    35.02
+   ]
+  },
+  "b5-split": {
+   "label": "v41 + DOOM_SEGLOOP_SPLIT=split",
+   "image_sha256": "aab57f44477603a153cb14eb2438f6f4818429c468c6ad8e8f5699d080306b88",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 645139.5,
+    "loads": 136601.9,
+    "stores": 42014.1,
+    "pin_loads": 343.5,
+    "pin_stores": 245.3,
+    "dmiss_rd": 40513.1,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.43,
+    34.63
+   ],
+   "model_ms_stack_uncached": [
+    30.53,
+    34.73
+   ]
+  },
+  "b6-both": {
+   "label": "v41 + DOOM_SEGLOOP_SPLIT=1",
+   "image_sha256": "b8863784b4cc3841f00a2c71426d20bd0abeddfb74c929e9be1d1ee02278f28e",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 644620.6,
+    "loads": 134871.2,
+    "stores": 42454.5,
+    "pin_loads": 2283.1,
+    "pin_stores": 685.8,
+    "dmiss_rd": 40775.1,
+    "calls": 6369.1
+   },
+   "model_ms": [
+    30.41,
+    34.65
+   ],
+   "model_ms_stack_uncached": [
+    31.02,
+    35.27
+   ]
+  },
+  "v43": {
+   "label": "v43: v41 + DOOM_TABLE_LAYOUT=1 + DOOM_SEGLOOP_SPLIT=split",
+   "image_sha256": "09d7e9a832620673aa1dac2b1fbece86f7816464cb46ea7689b133f25d1d95f8",
+   "frames_equal_host_native_168": true,
+   "per_frame": {
+    "steps": 646733.8,
+    "loads": 133892.6,
+    "stores": 42014.1,
+    "pin_loads": 343.5,
+    "pin_stores": 245.3,
+    "dmiss_rd": 36790.7,
+    "calls": 6368.1
+   },
+   "model_ms": [
+    29.25,
+    33.46
+   ],
+   "model_ms_stack_uncached": [
+    29.35,
+    33.55
+   ]
+  }
+ },
+ "v43_tests": {
+  "i960_frames_vs_host_native": {
+   "walk1": "168/168",
+   "walk2": "400/400",
+   "walk3": "2000/2000"
+  },
+  "host32_build_with_options_vs_host_reference": {
+   "walk1": "168/168",
+   "walk2": "400/400",
+   "walk3": "2000/2000"
+  },
+  "high_detail_vs_host_reference": "168/168",
+  "flat_planes_toggled_vs_baseline_flat_build": "168/168",
+  "stock_compiler_v43_vs_stock_compiler_v41": "168/168",
+  "default_build_text_data_identical_to_unpatched": true,
+  "pack_engine": {
+   "memory_bytes": 841776,
+   "file_bytes": 453352,
+   "linker_match": true
+  },
+  "admit_play_pingpong": "pass",
+  "cc_hazard_scan_hits": 0,
+  "rejected": "first sincos form used a 64 KiB static table: memory 907,216 bytes, admit.py refuses above 900,000; table moved to the zone",
+  "not_run": [
+   "sanitizer build",
+   "emulator",
+   "card"
+  ]
+ }
+}
