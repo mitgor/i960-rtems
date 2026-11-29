@@ -44,9 +44,9 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
-   With every prototype and flag together (v35, section 6.11) a frame has 49% fewer
-   stores, 45% fewer calls, 18% fewer instructions and 17% fewer loads, with frames
-   identical to host-native on all three walks. The model gives 32.9–37.7 ms against
+   With every prototype and flag together (v37, section 6.11) a frame has 49% fewer
+   stores, 45% fewer calls, 23% fewer instructions and 17% fewer loads, with frames
+   identical to host-native on all three walks. The model gives 32.4–37.3 ms against
    40.1–49.5 ms. Read misses fall only 4%, and they are the largest single cost.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
@@ -89,7 +89,7 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | Runtime API | A `doom_runtime_checkpoint` structure whose callbacks (`allocate`, `release`, `ticks_ms`, `read`, `owner`, `wait_ms`, `stopping`, `mark`) are host hooks. No libc is emulated. |
 | Clock | Virtual: `wait_ms(n)` advances time by `n`. The host-native harness uses the same rule. |
 | Input | A key script delivered through `mark(101)`: forward from frame 12, turns at frames 40, 80 and 118 ([`tools/keys.txt`](tools/keys.txt)). |
-| WAD | `freedoom1.wad` from the Ubuntu package `freedoom_0.13.0-1`, sha256 `5920dd3f…dc8cd`. **This is not the project's pinned file** (sha256 `7323bcc1…e703d` from `freedoom-0.13.0.zip`), which is not in the repository. |
+| WAD | `freedoom1.wad` from the Ubuntu package `freedoom_0.13.0-1`, sha256 `5920dd3f…dc8cd`. This is not the project's pinned file (sha256 `7323bcc1…e703d` from `freedoom-0.13.0.zip`). The main runs were repeated with the pinned file and give the same frames and the same per-frame counts (section 3.4). |
 | Window | 168 frames; counters cover frames 9–168. Start-up (140.7 million instructions before the first frame) is excluded. |
 
 ### 2.2 Tools
@@ -150,7 +150,7 @@ Options are environment variables read by `game/doom/build.py`:
 | --- | --- |
 | `DOOM_BASE_OPT`, `DOOM_HOT_OPT`, `DOOM_PS_OPT`, `DOOM_MFLAGS`, `DOOM_DEFS` | Optimization level for the engine, for the hot files, for `r_point_side.c`; extra `-m` flags; extra `-D` flags. |
 | `DOOM_DEFS=-DDOOM_COLUMN_PAIR` | Paired 16-bit column stores (section 6.6). |
-| `DOOM_DEFS=-DDOOM_SPAN_ALIGN` | Span alignment (section 6.11). |
+| `DOOM_DEFS=-DDOOM_SPAN_ALIGN -DDOOM_SPAN_LOWLOOP` | Span alignment and the dedicated low-detail span loop (section 6.11). |
 | `DOOM_COLUMN_REGARGS=1` with `-DDOOM_COLUMN_REGARGS` | Column arguments in registers (section 6.7). |
 | `DOOM_SEGLOOP_LOCALS=1` | Wall-loop locals (section 6.7). |
 | `DOOM_DIRECT_ARGS=1` (needs the two above) | Wall and span parameters as arguments (section 6.11). |
@@ -246,7 +246,7 @@ automap. The host-native run produces 1,249 distinct frames
 | --- | ---: |
 | Stock compiler | 634 |
 | Patched compiler, current flags | 2,000 |
-| Patched compiler, all prototypes and the `bal` rewrite (v33 and v35) | 2,000 |
+| Patched compiler, all prototypes and the `bal` rewrite (v33, v35 and v37) | 2,000 |
 
 ### 3.3 High detail
 
@@ -266,8 +266,29 @@ In high detail the all-prototype build executes 1,013,090 instructions per frame
 against 1,234,110 (−18%), with 20% fewer stores and 37% fewer calls; the model gives
 51.4–61.3 ms against 58.3–70.7 ms.
 
-Not shown: that a card built with the patched compiler behaves the same. The WAD used
-here is also not the pinned one.
+Not shown: that a card built with the patched compiler behaves the same.
+
+### 3.4 Repeat with the pinned WAD
+
+The pinned `freedoom-0.13.0.zip` (sha256 `3f9b264f…88f59`, the hash `run_profiles.py`
+checks) was downloaded from the Freedoom release page late in this work. Its
+`freedoom1.wad` is four bytes shorter than Ubuntu's build. Repeating the main runs with
+it ([`results/pinned-wad.json`](results/pinned-wad.json)):
+
+- Every frame hash equals the earlier run with Ubuntu's file, for the stock build, the
+  patched build and the full prototype build (v37), on the 168-frame and 400-frame walks
+  and the static view.
+- Per-frame counts in the measured window are identical to the last digit (848,277
+  instructions for the patched build, 656,723 for v37).
+- Patched and v37 frames equal host-native on 168/168 and 400/400. The stock build
+  matches on 75/168 and 24/400, with the same four pixels differing from frame 1.
+- Start-up differs slightly: 74,110,179 instructions and 5,043 reads of 4 KiB before
+  the first frame, against 74,104,560 and 5,045 with Ubuntu's file.
+- Over 64 frames of the static view the pinned file gives 5,045 reads (two more arrive
+  after the first frame). That is exactly the count the repository records for the
+  card's 64-frame baseline.
+
+So the results in this document hold for the pinned WAD.
 
 ## 4. Where the frame time goes
 
@@ -355,7 +376,7 @@ cache; the model treats every load as a miss there.
   cost about twice as much as sequential ones.
 - Flat planes are overestimated by about 2 ms.
 - The card figures are from `CLAUDE.md` and the clip-copy and flat-plane evidence
-  (10 ms clock, averaged). The WAD here is Ubuntu's build, not the pinned file.
+  (10 ms clock, averaged). The static view gives the same frames and counts with the pinned WAD.
 - An unconstrained least-squares refit on these seven rows is ill-conditioned (it
   gives negative costs), so the `cache_bench` values are kept.
 
@@ -714,7 +735,7 @@ the compiler document.
 
 ### 6.11 More store and call reductions
 
-Six further prototypes, each with identical frames on the walks
+Seven further prototypes, each with identical frames on the walks
 ([`results/store-and-call-reduction.json`](results/store-and-call-reduction.json)):
 
 **Span alignment** ([`tools/span-align.patch`](tools/span-align.patch)). In low detail a
@@ -754,23 +775,31 @@ prototype calls direct-argument versions instead; every other column and span fu
 keeps the global protocol. This removes 6,700 loads, 7,100 stores and 1,600 read
 misses per frame.
 
-**Everything together** (v35): the compiler with all three fixes, unrolling, `-O2`
-everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
-register-passed column arguments, wall-loop locals, direct wall and span arguments,
-inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
-[`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable image.
+**Dedicated low-detail span loop** (`-DDOOM_SPAN_LOWLOOP`, in
+[`tools/span-align.patch`](tools/span-align.patch)). The compiled span loop tests the
+detail mode and the destination alignment for every pixel pair and packs the two
+pixels with six instructions. A separate loop for the aligned low-detail case drops
+both tests and packs with four. `doom_span` falls from about 194,000 to 157,000
+instructions per frame. It passes `render/test_span.c` under sanitizers.
 
-| Per frame (walk) | Baseline (v1) | Everything (v35) | Change |
+**Everything together** (v37): the compiler with all three fixes, unrolling, `-O2`
+everywhere, fast memory, paired column stores, span alignment and the low-detail span
+loop, aligned visplanes, register-passed column arguments, wall-loop locals, direct
+wall and span arguments, inline `FixedMul`, the status-bar change, and the `bal`
+rewrite applied by [`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable
+image.
+
+| Per frame (walk) | Baseline (v1) | Everything (v37) | Change |
 | --- | ---: | ---: | ---: |
-| Instructions | 848,277 | 693,391 | −18% |
+| Instructions | 848,277 | 656,723 | −23% |
 | Loads | 170,844 | 141,806 | −17% |
 | Stores | 94,209 | 48,455 | −49% |
 | Byte and 16-bit stores | 56,061 | 18,520 | −67% |
 | Calls | 11,478 | 6,368 | −45% |
 | Taken branches | 76,589 | 46,133 | −40% |
-| Read misses | 46,495 | 44,417 | −4% |
-| Model, walk | 40.1–49.5 ms | 32.9–37.7 ms | −18% to −24% |
-| Model, static start view | 50.3–62.2 ms | 41.1–47.0 ms | −18% to −24% |
+| Read misses | 46,495 | 44,642 | −4% |
+| Model, walk | 40.1–49.5 ms | 32.4–37.3 ms | −19% to −25% |
+| Model, static start view | 50.3–62.2 ms | 40.7–46.6 ms | −19% to −25% |
 
 - Frames are identical to host-native on all three walks (168, 400 and 2,000 frames).
 - The host-native engine built with the same source prototypes also renders the same
@@ -785,7 +814,16 @@ inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
 - `bal_rewrite.py` removes the relocation entries of the rewritten displacement words.
   The project's `runtime/platform/pack_engine.py` accepts the rewritten object
   unchanged: 13,013 relocations instead of 13,408, with its three-address cross-check
-  passing. The unrewritten prototype image packs as well. Admission was not run.
+  passing. The unrewritten prototype image packs as well.
+- The project's `runtime/engine/admit.py --play` also completes on the rewritten image
+  and writes `engine_identity.h`, the manifest, the template and the relocation table
+  (memory 837,984 bytes, admission storage 890,036 bytes). This is offline packaging
+  only; the manifest says `executed_on_card: false`.
+- The prototypes work with optional flat planes. A `--runtime-flat` build with every
+  prototype gives the same 168 frames as the baseline `--runtime-flat` build on a walk
+  that toggles F6 twice. Per frame it runs 562,416 instructions, 124,304 loads and
+  48,025 stores instead of 725,643, 150,850 and 86,479; the model gives 28.7–33.5 ms
+  instead of 35.2–43.9 ms ([`results/flat-and-admission.json`](results/flat-and-admission.json)).
 
 ### 6.12 Do narrow stores cost more? An ECC question
 
@@ -865,8 +903,9 @@ cache and from search results for the instruction cache.
   manual. With 16-byte line fills instead, the model gives 25,023 misses per frame and
   34.3–43.7 ms. Letting stores validate cached words changes misses by about 1%
   ([`results/cache-model-sensitivity.json`](results/cache-model-sensitivity.json)).
-- **The WAD is not the pinned file.** Absolute counts will differ slightly with the
-  pinned WAD.
+- **Most runs used Ubuntu's WAD build.** The main runs were repeated with the pinned
+  file and are identical in frames and per-frame counts (section 3.4); the others were not
+  repeated.
 - **Three workloads, one level.** A 160-frame walk for the counts, and a 400-frame walk
   with firing and a 2,000-frame random play-through for frame equality, all in E1M1. Identical frames across variants do not prove
   the variants are correct elsewhere.
@@ -933,4 +972,5 @@ It is packaged to run on the card with little work, but **has not run on a card*
    leaf-return fix if a `bal` rewrite tool is written.
 8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
-9. **Rerun this analysis with the pinned WAD** and with the high-detail build.
+9. **Repeat the remaining runs with the pinned WAD** (high detail, the 2,000-frame walk,
+   PGO). The main runs are done (section 3.4).

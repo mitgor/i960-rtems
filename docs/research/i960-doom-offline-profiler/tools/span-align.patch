@@ -1,6 +1,6 @@
 --- a/game/doom/render/span.h	2026-11-28 20:37:43.406081232 +0000
-+++ b/game/doom/render/span.h	2026-11-29 08:19:36.321751828 +0000
-@@ -5,6 +5,16 @@
++++ b/game/doom/render/span.h	2026-11-29 11:46:14.986335453 +0000
+@@ -5,6 +5,29 @@
  static void doom_span(unsigned char *dst,const unsigned char *src,
   const unsigned char *map,unsigned pos,unsigned step,unsigned count,unsigned low)
  {
@@ -12,6 +12,19 @@
 +  unsigned a=map[src[(pos>>26)|((pos>>4)&4032u)]];
 +  *(unsigned short*)dst=(unsigned short)(a*0x101u);
 +  dst+=2;pos+=step;count--;
++ }
++#endif
++#ifdef DOOM_SPAN_LOWLOOP
++ /* Dedicated loop for low detail once dst is word aligned: no per-pair mode or alignment
++  * test, and (a|b<<16)*0x101 packed as t|(t<<8). Same samples in the same order. */
++ if(low&&!((unsigned long)dst&3u)){
++  while(count>=2){
++   unsigned p1=pos+step;
++   unsigned t=map[src[(pos>>26)|((pos>>4)&4032u)]];
++   t|=(unsigned)map[src[(p1>>26)|((p1>>4)&4032u)]]<<16;
++   *(unsigned*)dst=t|(t<<8);
++   dst+=4;pos=p1+step;count-=2;
++  }
 + }
 +#endif
  #ifdef DOOM_SPAN_FOUR
