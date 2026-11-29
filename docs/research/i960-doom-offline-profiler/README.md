@@ -89,7 +89,7 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | Runtime API | A `doom_runtime_checkpoint` structure whose callbacks (`allocate`, `release`, `ticks_ms`, `read`, `owner`, `wait_ms`, `stopping`, `mark`) are host hooks. No libc is emulated. |
 | Clock | Virtual: `wait_ms(n)` advances time by `n`. The host-native harness uses the same rule. |
 | Input | A key script delivered through `mark(101)`: forward from frame 12, turns at frames 40, 80 and 118 ([`tools/keys.txt`](tools/keys.txt)). |
-| WAD | `freedoom1.wad` from the Ubuntu package `freedoom_0.13.0-1`, sha256 `5920dd3f…dc8cd`. **This is not the project's pinned file** (sha256 `7323bcc1…e703d` from `freedoom-0.13.0.zip`), which is not in the repository. |
+| WAD | `freedoom1.wad` from the Ubuntu package `freedoom_0.13.0-1`, sha256 `5920dd3f…dc8cd`. This is not the project's pinned file (sha256 `7323bcc1…e703d` from `freedoom-0.13.0.zip`). The main runs were repeated with the pinned file and give the same frames and the same per-frame counts (section 3.4). |
 | Window | 168 frames; counters cover frames 9–168. Start-up (140.7 million instructions before the first frame) is excluded. |
 
 ### 2.2 Tools
@@ -266,8 +266,29 @@ In high detail the all-prototype build executes 1,013,090 instructions per frame
 against 1,234,110 (−18%), with 20% fewer stores and 37% fewer calls; the model gives
 51.4–61.3 ms against 58.3–70.7 ms.
 
-Not shown: that a card built with the patched compiler behaves the same. The WAD used
-here is also not the pinned one.
+Not shown: that a card built with the patched compiler behaves the same.
+
+### 3.4 Repeat with the pinned WAD
+
+The pinned `freedoom-0.13.0.zip` (sha256 `3f9b264f…88f59`, the hash `run_profiles.py`
+checks) was downloaded from the Freedoom release page late in this work. Its
+`freedoom1.wad` is four bytes shorter than Ubuntu's build. Repeating the main runs with
+it ([`results/pinned-wad.json`](results/pinned-wad.json)):
+
+- Every frame hash equals the earlier run with Ubuntu's file, for the stock build, the
+  patched build and the full prototype build (v37), on the 168-frame and 400-frame walks
+  and the static view.
+- Per-frame counts in the measured window are identical to the last digit (848,277
+  instructions for the patched build, 656,723 for v37).
+- Patched and v37 frames equal host-native on 168/168 and 400/400. The stock build
+  matches on 75/168 and 24/400, with the same four pixels differing from frame 1.
+- Start-up differs slightly: 74,110,179 instructions and 5,043 reads of 4 KiB before
+  the first frame, against 74,104,560 and 5,045 with Ubuntu's file.
+- Over 64 frames of the static view the pinned file gives 5,045 reads (two more arrive
+  after the first frame). That is exactly the count the repository records for the
+  card's 64-frame baseline.
+
+So the results in this document hold for the pinned WAD.
 
 ## 4. Where the frame time goes
 
@@ -355,7 +376,7 @@ cache; the model treats every load as a miss there.
   cost about twice as much as sequential ones.
 - Flat planes are overestimated by about 2 ms.
 - The card figures are from `CLAUDE.md` and the clip-copy and flat-plane evidence
-  (10 ms clock, averaged). The WAD here is Ubuntu's build, not the pinned file.
+  (10 ms clock, averaged). The static view gives the same frames and counts with the pinned WAD.
 - An unconstrained least-squares refit on these seven rows is ill-conditioned (it
   gives negative costs), so the `cache_bench` values are kept.
 
@@ -882,8 +903,9 @@ cache and from search results for the instruction cache.
   manual. With 16-byte line fills instead, the model gives 25,023 misses per frame and
   34.3–43.7 ms. Letting stores validate cached words changes misses by about 1%
   ([`results/cache-model-sensitivity.json`](results/cache-model-sensitivity.json)).
-- **The WAD is not the pinned file.** Absolute counts will differ slightly with the
-  pinned WAD.
+- **Most runs used Ubuntu's WAD build.** The main runs were repeated with the pinned
+  file and are identical in frames and per-frame counts (section 3.4); the others were not
+  repeated.
 - **Three workloads, one level.** A 160-frame walk for the counts, and a 400-frame walk
   with firing and a 2,000-frame random play-through for frame equality, all in E1M1. Identical frames across variants do not prove
   the variants are correct elsewhere.
@@ -950,4 +972,5 @@ It is packaged to run on the card with little work, but **has not run on a card*
    leaf-return fix if a `bal` rewrite tool is written.
 8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
-9. **Rerun this analysis with the pinned WAD** and with the high-detail build.
+9. **Repeat the remaining runs with the pinned WAD** (high detail, the 2,000-frame walk,
+   PGO). The main runs are done (section 3.4).

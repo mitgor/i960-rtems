@@ -1,0 +1,56 @@
+{
+ "pinned_zip_sha256": "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59",
+ "freedoom1_sha256": "7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d",
+ "walk1_168": {
+  "host_identical": {
+   "stock": 75,
+   "patched": 168,
+   "v37": 168
+  },
+  "hashes_equal_ubuntu_run": true,
+  "per_frame_patched": {
+   "instr": 848277,
+   "loads": 170844,
+   "stores": 94209,
+   "read_miss": 46495
+  },
+  "per_frame_v37": {
+   "instr": 656723,
+   "loads": 141806,
+   "stores": 48455,
+   "read_miss": 44642
+  }
+ },
+ "walk2_400": {
+  "host_identical": {
+   "stock": 24,
+   "patched": 400,
+   "v37": 400
+  },
+  "hashes_equal_ubuntu_run": true
+ },
+ "static_view": {
+  "hashes_equal_ubuntu_run": true,
+  "model_ms": [
+   50.3,
+   62.2
+  ]
+ },
+ "startup_4k": {
+  "pinned": {
+   "instr": 74110179,
+   "reads": 5043,
+   "bytes": 15016644
+  },
+  "ubuntu": {
+   "instr": 74104560,
+   "reads": 5045
+  },
+  "card_reads": 5045
+ },
+ "static_64_frames_4k": {
+  "reads": 5045,
+  "bytes": 15024836,
+  "card_reads_64_frame_baseline": 5045
+ }
+}
