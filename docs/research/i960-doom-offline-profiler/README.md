@@ -773,6 +773,9 @@ inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
 | Model, static start view | 50.3–62.2 ms | 41.1–47.0 ms | −18% to −24% |
 
 - Frames are identical to host-native on all three walks (168, 400 and 2,000 frames).
+- The host-native engine built with the same source prototypes also renders the same
+  2,000 frames as the unmodified host-native engine, so the changes are equivalent in
+  C and not only as compiled for the i960.
 - The span and column prototypes also pass the project's `render/test_span.c` and a new
   randomized comparison of 400,000 column jobs
   ([`tools/column_prototype_test.c`](tools/column_prototype_test.c)), both under
