@@ -6,6 +6,8 @@ The downloadable manuals and source projects identified in [the research report]
 
 The [local library README](/Users/mit/Documents/i960-research-library/README.md) describes the layout. The [per-file inventory](/Users/mit/Documents/i960-research-library/metadata/library-inventory.json) records 206 files, 682,783,951 bytes, SHA-256 for every file, and its source where known. The acquisition logs in the same `metadata/` directory record attempted URLs and failures. Large archives live outside Git; the repository already contains RTEMS 4.6.6, newlib 1.11.0, GCC 3.3.6 and binutils 2.27 source archives.
 
+Updateable Git clones were added separately; see [the repository clone index](I960-REPOSITORY-CLONES-20261129.md). The file and byte counts above describe the original download set, before those clones.
+
 ## Acquired
 
 | Group | Result |
