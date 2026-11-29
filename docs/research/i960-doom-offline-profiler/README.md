@@ -248,6 +248,7 @@ automap. The host-native run produces 1,249 distinct frames
 | Stock compiler | 634 |
 | Patched compiler, current flags | 2,000 |
 | Patched compiler, all prototypes and the `bal` rewrite (v33, v35 and v37) | 2,000 |
+| The same plus the four-word screen copy, with and without column prefetch (section 6.14) | 2,000 |
 
 ### 3.3 High detail
 
@@ -378,6 +379,11 @@ cache; the model treats every load as a miss there.
 - Flat planes are overestimated by about 2 ms.
 - The card figures are from `CLAUDE.md` and the clip-copy and flat-plane evidence
   (10 ms clock, averaged). The static view gives the same frames and counts with the pinned WAD.
+- **A change the card found to be worthless is also worthless in the model.** The card
+  measured `--fast-clip-copy` at 27.5 ms for walls with and without it. The model gives
+  23.0–29.5 ms with it against 23.2–29.7 ms without: 0.2 ms, below the card's
+  resolution ([`results/clip-copy-check.json`](results/clip-copy-check.json)).
+- The card's two screen copies are a further check (section 6.14).
 - An unconstrained least-squares refit on these seven rows is ill-conditioned (it
   gives negative costs), so the `cache_bench` values are kept.
 
@@ -1012,6 +1018,9 @@ It is packaged to run on the card with little work, but **has not run on a card*
 
 ## 10. Follow-ups, in order
 
+[CARD-SESSION-PLAN.md](CARD-SESSION-PLAN.md) turns this list into five proposed card
+sessions with builds, expected results and decision rules.
+
 1. **Card run with the patched compiler**, play build unchanged otherwise. Expect the
    four pixels to disappear. This is also the first card validation of the compiler fix.
 2. **Read the ECC control register `0x1534` once** (read-only), and
@@ -1030,3 +1039,5 @@ It is packaged to run on the card with little work, but **has not run on a card*
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
 9. **Repeat the remaining runs with the pinned WAD** (high detail, the 2,000-frame walk,
    PGO). The main runs are done (section 3.4).
+10. **Run calibration cases 26–30** with the rest of `calib2.h`; they decide the four-word
+    copy and the column prefetch (section 6.14).

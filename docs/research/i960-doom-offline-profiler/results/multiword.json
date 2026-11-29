@@ -68,5 +68,16 @@
   "cases": 31,
   "end_to_end_records": 33,
   "matching": 33
+ },
+ "long_walks": {
+  "quad_copy": {
+   "walk2_400": 400,
+   "walk3_2000": 2000
+  },
+  "quad_copy_and_prefetch": {
+   "walk2_400": 400,
+   "walk3_2000": 2000
+  },
+  "reference": "host-native"
  }
 }

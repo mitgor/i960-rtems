@@ -1,0 +1,36 @@
+{
+ "view": "static start view, frames 12-31",
+ "card_walls_ms": {
+  "without": 27.5,
+  "with_fast_clip_copy": 27.5
+ },
+ "model": {
+  "without": {
+   "walls_ms": [
+    23.2,
+    29.7
+   ],
+   "frame_ms": [
+    50.48,
+    62.44
+   ],
+   "instr": 1058534,
+   "loads": 217903,
+   "stores": 119601
+  },
+  "with_fast_clip_copy": {
+   "walls_ms": [
+    23.03,
+    29.49
+   ],
+   "frame_ms": [
+    50.22,
+    62.15
+   ],
+   "instr": 1054249,
+   "loads": 217508,
+   "stores": 119206
+  }
+ },
+ "frames_identical": true
+}

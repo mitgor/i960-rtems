@@ -1,6 +1,6 @@
 ## OFFLINE DOOM PROFILER AND COMPILER/MEMORY FINDINGS — 2026-11-29 (offline only)
 
-Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optimization or compiler work. **Nothing here has run on a card.**
+Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optimization or compiler work. `CARD-SESSION-PLAN.md` beside it proposes the card sessions that would test these findings. **Nothing here has run on a card.**
 - **Tool:** the linked AcceleRAID play image (`doom-platform.o`) runs in an interpreter through the project's runtime API. It gives exact per-function instruction, load, store, call and cache-miss counts. A 168-frame walk takes about 15 s under PyPy. Most runs used Ubuntu's Freedoom 0.13.0 build; the main runs repeated with the pinned WAD give identical frames and per-frame counts, and 5,045 reads over 64 frames as on the card.
 - **Pixel differences explained:** patched-compiler i960 frames equal host-native frames (168/168). The stock compiler gives the four known differing pixels at (140–141, 91–92); the patched `r_main.o` (`R_PointOnSegSide`) alone removes them.
 - **Gameplay also diverges with the stock compiler:** on a 400-frame walk with firing, patched builds equal host-native on all frames; the stock build matches on 24. Patched `r_main.o`, `p_maputl.o` and `p_sight.o` together restore every frame.
