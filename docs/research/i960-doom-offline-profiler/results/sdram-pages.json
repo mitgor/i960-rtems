@@ -224,5 +224,16 @@
    "sub_word_stores": 18520,
    "instr": 660302
   }
+ },
+ "stack": {
+  "note": "loads and stores to the stack per frame; on the card the stack is in the RTEMS workspace at c0730000, outside every data-cache template",
+  "v1": {
+   "loads": 5467,
+   "stores": 5052
+  },
+  "v40": {
+   "loads": 10316,
+   "stores": 2686
+  }
  }
 }

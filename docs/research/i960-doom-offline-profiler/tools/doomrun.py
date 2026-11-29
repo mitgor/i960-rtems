@@ -29,6 +29,7 @@ p.add_argument('--sdram', action='store_true', help='count SDRAM page misses: on
 p.add_argument('--sdram-offset', type=lambda x: int(x, 0), default=0x100000, help='address that maps to the start of a leaf')
 p.add_argument('--sdram-leaf', type=int, default=22)
 p.add_argument('--sdram-layout', default='', help='leaf per category instead of by address, e.g. code=0,static=0,stack=0,heap=0,screen=1,slot=1 (set at the first frame)')
+p.add_argument('--pin-stack', action='store_true', help='treat the stack as outside the data cache and count its loads and stores (window keys pin_loads, pin_stores)')
 p.add_argument('--poke', default='', help='preset 32-bit words before the run, ADDR=VALUE,... (to stand in for device registers)')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
 p.add_argument('--phase-functions', action='store_true', help='attribute instruction and miss counts to functions separately per render phase (slower)')
@@ -86,7 +87,7 @@ def h_one(c): ret(c, 1)
 def h_zero(c): ret(c, 0)
 def h_wait(c): state['ms'] += c.r[16]; ret(c, 0)
 def snapshot(c):
-    return dict(pg_rd=c.pg_rd, pg_wr=c.pg_wr, pg_if=c.pg_if, bus_rd=c.bus_rd, bus_wr=c.bus_wr, bus_if=c.bus_if, stores_sub=c.stores_sub, stores_far=c.stores_far, taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
+    return dict(pin_loads=c.pin_loads, pin_stores=c.pin_stores, pg_rd=c.pg_rd, pg_wr=c.pg_wr, pg_if=c.pg_if, bus_rd=c.bus_rd, bus_wr=c.bus_wr, bus_if=c.bus_if, stores_sub=c.stores_sub, stores_far=c.stores_far, taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
                 dmiss_wr=c.dmiss_wr, rc_spill=c.rc_spill, rc_fill=c.rc_fill)
 def h_mark(c):
     stage = c.r[16]
@@ -189,6 +190,8 @@ cpu.r[16] = API; cpu.r[1] = STACK; cpu.r[31] = STACK - 64
 dsyms = sorted((v, n) for v, t, n in syms if t in 'dDbBcCrR' and not n.startswith(('L', '.')))
 dsize = {n: (dsyms[i + 1][0] - v if i + 1 < len(dsyms) else 4) for i, (v, n) in enumerate(dsyms)}
 pinned_syms = []
+if a.pin_stack:
+    for l in range((STACK - (1 << 20)) >> 4, (STACK + 65536) >> 4): cpu.pinned[l] = 1
 if a.pin:
     for n in open(a.pin).read().split():
         if n in sym:
