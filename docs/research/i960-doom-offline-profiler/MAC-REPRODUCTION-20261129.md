@@ -67,3 +67,14 @@ The final image saves 11.5–17.9 modeled milliseconds per frame against the bas
 The pinned-WAD 168-frame walk reproduced the reported stack loads/stores per frame (frames 9–168): 5,467/5,052 for the three-patch baseline and 10,316/2,686 for the optimized quad-copy image. Each image also completed the seeded 2,000-frame walk through the compiled arena-stack trampoline. Every frame hash matched its previous direct-entry replay.
 
 With both stock and patched GCC, both libc variants passed 11,212 cases each. The 64-frame trampoline test preserved frame hashes and both guards, with a 2,688-byte deepest frame. Synthetic depths 600 and 5,000 triggered the expected overflow stop. Both kernel builds passed all 12 modeled register checks for cache configuration and BIU prefetch. These runs exercise compiled routines. Full RTEMS interrupt and STOP/rearm behavior and the frame-time benefit still need measurement. Logs and long-walk receipts are in the local scratch directory `kexp.EqRngE` and `var/kernel-target-replay.log`.
+
+### Estimated gain from caching the Doom stack
+
+On the 168-frame walk, the Jx cache model counted about 5 stack read misses per frame for the baseline and 310 for the quad-copy build. At 100 MHz, converting an uncached load (35 cycles) to a cache hit (8 cycles) saves 0.27 µs in the card-fitted model. Applying that saving to the stack loads that hit gives:
+
+| Build | Estimated direct stack-load saving per frame |
+| --- | ---: |
+| Three-patch baseline | (5,467 − 5) × 0.27 µs ≈ 1.47 ms |
+| Optimized quad-copy | (10,316 − 310) × 0.27 µs ≈ 2.70 ms |
+
+At an illustrative starting rate of 18 card FPS, those savings would give 18.5 and 18.9 FPS respectively if other frame costs stay fixed. Cache evictions from relocating the stack can change the net gain. The earlier stationary-scene forecast of 22.6–26.5 card FPS already assumes a cached stack.
