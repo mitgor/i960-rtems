@@ -33,6 +33,7 @@ class CPU:
         self.dtag = [-1] * 4096
         self.dval = [0] * 4096
         self.word_valid = True             # a miss validates only the accessed word
+        self.multi_valid = False           # ldl/ldt/ldq validate every word they read (within one line)
         self.store_valid = False           # a store to a matching line validates its word
         self.dmiss_line = 0
         self.dline = [0] * (mem_size >> 4)   # read misses per 16-byte data line
@@ -84,7 +85,7 @@ class CPU:
         cc = self.cc; ip = entry; steps = self.steps; limit = steps + max_steps
         cache = self.cache; dtag = self.dtag; dmask = self.dc_lines - 1; dmiss = self.dmiss
         itag0 = self.itag0; itag1 = self.itag1; ilru = self.ilru; imask = self.ic_sets - 1; lastiline = -1
-        rc_n = self.rc_n; dval = self.dval; word_valid = self.word_valid; store_valid = self.store_valid; watch = self.watch; dline = self.dline; pinned = self.pinned
+        rc_n = self.rc_n; dval = self.dval; word_valid = self.word_valid; store_valid = self.store_valid; multi_valid = self.multi_valid; watch = self.watch; dline = self.dline; pinned = self.pinned
         try:
             while True:
                 if ip >= hook_base:
@@ -186,9 +187,10 @@ class CPU:
                                 elif store_valid: dval[s] |= wb
                             else:
                                 self.loads += 1
+                                if multi_valid and op >= 0x98: wb = (3 if op == 0x98 else (7 if op == 0xa0 else 15)) << ((addr >> 2) & 3) & 15
                                 if dtag[s] != dl:
                                     self.dmiss_line += 1; self.dmiss_rd += 1; dtag[s] = dl; dval[s] = wb if word_valid else 15; dmiss[ci] += 1; dline[dl] += 1
-                                elif not dval[s] & wb:
+                                elif dval[s] & wb != wb:
                                     self.dmiss_rd += 1; dval[s] |= wb; dmiss[ci] += 1; dline[dl] += 1
                         if op == 0x90:
                             r[reg] = mem[addr] | (mem[addr + 1] << 8) | (mem[addr + 2] << 16) | (mem[addr + 3] << 24)

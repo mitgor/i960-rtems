@@ -15,6 +15,8 @@
  * whether a store narrower than the memory data path costs more (as it would if ECC makes
  * it a read-modify-write). ldq/stq need a 16-byte
  * aligned address, so `buf` must be 16-byte aligned.
+ * Cases 26-28 show whether ldq/ldl validate all their words in the data cache (if so, one
+ * ldq can stand in for four word misses). Cases 29-30 time a four-word against a one-word copy.
  * Expected instruction counts per case are in calib2-counts.json (from the interpreter).
  */
 #ifndef I960_CALIB2_H
@@ -23,7 +25,7 @@
 #define C2_STEPS 1048576u   /* iterations per case; use 4194304u on a card with a 10 ms clock */
 #endif
 #define C2_BYTES 131072u
-#define C2_CASES 26u
+#define C2_CASES 31u
 #ifdef __i960__
 #define C2_LOOP(body) __asm__ volatile( \
     "mov 0,r4\n mov %1,r5\n mov 0,r6\n mov 0,r7\n mov %2,r14\n lda 255,r12\n lda 65535,r13\n" \
@@ -62,6 +64,13 @@ static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps)
     case 23: C2_LOOP("stq r8,(r5)[r6*1]\n lda 16(r6),r6\n and r6,r13,r6"); break;                 /* four-word stores (stq), sequential over 64 KiB */
     case 24: C2_LOOP("stl r8,(r5)[r6*1]\n lda 8(r6),r6\n and r6,r13,r6"); break;                  /* two-word stores (stl), sequential over 64 KiB */
     case 25: C2_LOOP("stob r4,(r5)[r6*1]\n lda 1(r6),r6\n and r6,r13,r6"); break;                 /* byte stores, sequential over 64 KiB */
+    /* 26-28: does a multi-word load validate its other words in the data cache? Compare 26 with 21 and 27, and 28 with 20. */
+    case 26: C2_LOOP("ldq (r5)[r6*1],r8\n ld 4(r5)[r6*1],r9\n addo r7,r9,r7\n ld 8(r5)[r6*1],r9\n addo r7,r9,r7\n ld 12(r5)[r6*1],r9\n addo r7,r9,r7\n lda 16(r6),r6\n and r6,r13,r6"); break; /* ldq, then the three other words of the line */
+    case 27: C2_LOOP("ld (r5)[r6*1],r8\n ld 4(r5)[r6*1],r9\n addo r7,r9,r7\n ld 8(r5)[r6*1],r9\n addo r7,r9,r7\n ld 12(r5)[r6*1],r9\n addo r7,r9,r7\n lda 16(r6),r6\n and r6,r13,r6"); break;  /* the same with a single-word first load */
+    case 28: C2_LOOP("ldl (r5)[r6*1],r8\n ld 4(r5)[r6*1],r9\n addo r7,r9,r7\n lda 8(r6),r6\n and r6,r13,r6"); break; /* ldl, then its second word */
+    /* 29-30: copy from the lower to the upper 64 KiB with four-word and with single-word accesses. */
+    case 29: C2_LOOP("ldq (r5)[r6*1],r8\n lda 0x10000(r5),r10\n stq r8,(r10)[r6*1]\n lda 16(r6),r6\n and r6,r13,r6"); break;
+    case 30: C2_LOOP("ld (r5)[r6*1],r8\n lda 0x10000(r5),r10\n st r8,(r10)[r6*1]\n lda 4(r6),r6\n and r6,r13,r6"); break;
     }
     return h;
 }

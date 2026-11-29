@@ -1,0 +1,72 @@
+{
+ "card_screen_copy": {
+  "copy_h": {
+   "ms": 6.5,
+   "iterations": 4000,
+   "cycles_per_ld_st_pair": 39.4,
+   "model_ms": [
+    6.9,
+    8.5
+   ]
+  },
+  "wide_h": {
+   "ms": 3.0,
+   "iterations": 2000,
+   "cycles_per_ldl_stl_pair": 36.3,
+   "model_ms": [
+    3.5,
+    4.3
+   ]
+  },
+  "cache_bench_case5_cycles_per_pair": 52.0
+ },
+ "walk": "168 frames, pinned WAD, all frames identical to v37 and host-native",
+ "per_frame": {
+  "v37": {
+   "instr": 656723,
+   "loads": 141806,
+   "stores": 48455,
+   "read_miss": 44642,
+   "model_ms": [
+    32.4,
+    37.3
+   ]
+  },
+  "v37_quad_copy": {
+   "instr": 648720,
+   "loads": 137806,
+   "stores": 44455,
+   "read_miss": 40451,
+   "model_ms": [
+    30.7,
+    35.1
+   ],
+   "column_read_miss": 6059
+  },
+  "plus_prefetch_ldq_validates_1_word": {
+   "instr": 660302,
+   "loads": 139464,
+   "read_miss": 40803,
+   "model_ms": [
+    31.1,
+    35.5
+   ],
+   "column_read_miss": 6438
+  },
+  "plus_prefetch_ldq_validates_4_words": {
+   "instr": 660302,
+   "loads": 139464,
+   "read_miss": 36615,
+   "model_ms": [
+    29.9,
+    34.4
+   ],
+   "column_read_miss": 2763
+  }
+ },
+ "calib2": {
+  "cases": 31,
+  "end_to_end_records": 33,
+  "matching": 33
+ }
+}

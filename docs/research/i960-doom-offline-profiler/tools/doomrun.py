@@ -23,6 +23,7 @@ p.add_argument('--max-read', type=int, default=65536, help='runtime API max_read
 p.add_argument('--bal-rewrite', action='store_true', help='rewrite callx to leaf procedures into bal to their .lf entry (needs the leaf-return compiler fix)')
 p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
+p.add_argument('--multi-valid', action='store_true', help='ldl/ldt/ldq validate all the words they read in the data cache')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
 p.add_argument('--phase-functions', action='store_true', help='attribute instruction and miss counts to functions separately per render phase (slower)')
 p.add_argument('--trailers', default=None, help='write the 512-byte frame trailer (offset 65024) of every frame to this JSON file')
@@ -154,7 +155,7 @@ owned = [0x3252444f, 0x00020001, 144, 15, H(4), H(5), H(6), 0]
 chk = [H(7), 0, 0, 0]
 for i, v in enumerate(io + owned + chk): cpu.wr32(API + 4 * i, v)
 cpu.dc_lines = a.dcache_lines; cpu.ic_sets = a.icache_sets
-cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid
+cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid; cpu.multi_valid = a.multi_valid
 cpu.mmio = lambda addr: 0
 if a.warm == 0:
     state['base'] = snapshot(cpu); state['base_depth'] = 0; cpu.cache = a.cache; phase['last'] = pstate(cpu)
@@ -240,7 +241,7 @@ out = dict(status=status, frames=state['frames'], warm=a.warm, window_frames=nfr
            per_frame_window={k: v / nfr for k, v in win.items()}, max_depth=cpu.maxdepth,
            startup_steps=state['per_frame'][0]['steps'] if state['per_frame'] else None,
            wad_reads=state['reads'], wad_bytes=state['read_bytes'], guest_heap=state['heap'] - HEAP, allocs=len(state['allocs']),
-           cache_model=dict(enabled=a.cache, line_fill=a.line_fill, store_valid=a.store_valid, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
+           cache_model=dict(enabled=a.cache, line_fill=a.line_fill, store_valid=a.store_valid, multi_valid=a.multi_valid, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
            per_frame=state['per_frame'], functions=res[:120], host_seconds=time.time() - state['t0'],
            image_sha256=hashlib.sha256(open(a.image, 'rb').read()).hexdigest(), wad_sha256=hashlib.sha256(wad).hexdigest())
 # attribute data-cache read misses to data symbols and regions
