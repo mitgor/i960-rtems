@@ -268,6 +268,11 @@ In high detail the all-prototype build executes 1,013,090 instructions per frame
 against 1,234,110 (−18%), with 20% fewer stores and 37% fewer calls; the model gives
 51.4–61.3 ms against 58.3–70.7 ms.
 
+A later high-detail build with every prototype to date (v37's set plus the four-word
+screen copy and the column prefetch of section 6.14), run with the pinned WAD, also
+equals host-native on 168/168 frames: 1,033,526 instructions, 96,710 stores and 9,000
+calls per frame, model 50.4–60.1 ms.
+
 Not shown: that a card built with the patched compiler behaves the same.
 
 ### 3.4 Repeat with the pinned WAD
