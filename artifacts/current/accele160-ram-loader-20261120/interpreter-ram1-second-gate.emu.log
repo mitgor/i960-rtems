@@ -1,0 +1,243 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint config-retry released cycle=1355953 ip=c000a190 ebcr=0048
+checkpoint context-restore address=c001dd50 pfp=c001b090 sp=c001b110 target-rip=c00150f0
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0013f20 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0013f20 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint context-restore address=c001dfa0 pfp=00000000 sp=c001dc30 target-rip=c0010020
+checkpoint frame ip=c0010320 pfp=c001b090 sp=c001b110 rip=c0010338 fp=c001b0d0 depth=6
+checkpoint context-after-ret ip=c0010324 rip=c0010338 fp=c001b0d0 pfp=c001b090
+checkpoint firmware-path-count menu=0 mu-setup=0 mu-mask-set=0 mu-mask-clear=0 init-entry=0 board-callback=0 mu-init=0
+checkpoint config-retry-summary released=1 ebcr=0048 release-cycle=1355953 release-ip=c000a190 pci-reg-writes=55
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=4000000 reason=budget ip=c00101bc
+checkpoint bridge-ready path=/var/folders/zd/49wccq6x4nj75cmwv7d1dksr0000gn/T/accele160-ram1-qbfxox23/bridge.sock
+checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=0 enabled=0
+checkpoint bridge-step count=1000000 ip=c0010070 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010068 count=1154
+checkpoint bridge-sample ip=c0010070 count=1153
+checkpoint bridge-sample ip=c0010074 count=868
+checkpoint bridge-sample ip=c001006c count=867
+checkpoint bridge-sample ip=c0010060 count=864
+checkpoint bridge-sample ip=c0010280 count=290
+checkpoint bridge-step count=1000000 ip=c00102a0 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010070 count=1178
+checkpoint bridge-sample ip=c0010068 count=1177
+checkpoint bridge-sample ip=c0010060 count=886
+checkpoint bridge-sample ip=c001006c count=884
+checkpoint bridge-sample ip=c0010074 count=882
+checkpoint bridge-sample ip=c0010638 count=296
+checkpoint bridge-step count=1000000 ip=c00101b8 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010060 count=1107
+checkpoint bridge-sample ip=c001006c count=1106
+checkpoint bridge-sample ip=c0010074 count=1106
+checkpoint bridge-sample ip=c0010070 count=865
+checkpoint bridge-sample ip=c0010068 count=862
+checkpoint bridge-sample ip=c0010238 count=263
+checkpoint bridge-step count=1000000 ip=c0010060 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010068 count=1080
+checkpoint bridge-sample ip=c0010070 count=1078
+checkpoint bridge-sample ip=c001006c count=839
+checkpoint bridge-sample ip=c0010060 count=839
+checkpoint bridge-sample ip=c0010074 count=839
+checkpoint bridge-sample ip=c00102b8 count=256
+checkpoint bridge-step count=1000000 ip=c001006c fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010710 count=588
+checkpoint bridge-sample ip=c0010700 count=588
+checkpoint bridge-sample ip=c0010704 count=585
+checkpoint bridge-sample ip=c00106fc count=585
+checkpoint bridge-sample ip=c00106f0 count=585
+checkpoint bridge-sample ip=c001070c count=585
+checkpoint bridge-step count=1000000 ip=c0010688 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010068 count=1148
+checkpoint bridge-sample ip=c0010070 count=1148
+checkpoint bridge-sample ip=c001006c count=914
+checkpoint bridge-sample ip=c0010074 count=914
+checkpoint bridge-sample ip=c0010060 count=913
+checkpoint bridge-sample ip=c00106d0 count=266

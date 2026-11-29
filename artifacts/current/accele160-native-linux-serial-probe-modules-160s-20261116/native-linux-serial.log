@@ -1,0 +1,80 @@
+
+ISOLINUX 6.04 6.04-pre1  Copyright (C) 1994-2015 H. Peter Anvin et al
+boot: [?7h
+
+Welcome to Alpine Linux 3.24
+Kernel 6.18.60-0-virt on x86_64 (/dev/ttyS0)
+
+localhost login: root
+Welcome to Alpine!
+
+The Alpine Wiki contains a large amount of how-to guides and general
+information about administrating Alpine systems.
+See <https://wiki.alpinelinux.org/>.
+
+You can setup the system with the command: setup-alpine
+
+You may change this message by editing /etc/motd.
+
+localhost:~# printf '__ACCELE_PROBE_BEGIN__\n'
+__ACCELE_PROBE_BEGIN__
+localhost:~# uname -a
+Linux localhost 6.18.60-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 07:26:31 x86_64 Linux
+localhost:~# [6nlspci -nn -k 2>&1
+-sh: lspci: not found
+localhost:~# [6nbusybox lspci -nn 2>&1
+lspci: applet not found
+localhost:~# [6nfor d in /sys/bus/pci/devices/*; do [ "$(cat "$d/vendor")" = "0x106
+9" ] && echo "$d device=$(cat "$d/device") driver=$(readlink "$d/driver" 2>/dev/
+null)"; done
+/sys/bus/pci/devices/0000:00:05.1 device=0x0050 driver=
+localhost:~# [6nlsmod 2>&1
+Module                  Size  Used by    Not tainted
+af_packet              69632  0 
+mousedev               28672  0 
+psmouse                61440  0 
+i2c_piix4              32768  0 
+i2c_smbus              20480  1 i2c_piix4
+e1000                 180224  0 
+bochs                  24576  0 
+drm_client_lib         12288  1 bochs
+drm_shmem_helper       36864  2 bochs
+syscopyarea            12288  1 drm_shmem_helper
+sysfillrect            12288  1 drm_shmem_helper
+sysimgblt              12288  1 drm_shmem_helper
+fb_sys_fops            16384  1 drm_shmem_helper
+drm_kms_helper        258048  3 bochs,drm_client_lib,drm_shmem_helper
+drm                   790528  5 bochs,drm_client_lib,drm_shmem_helper,drm_kms_helper
+drm_panel_orientation_quirks    32768  1 drm
+fb                    131072 72 drm_shmem_helper,drm_kms_helper
+i2c_core              122880  4 psmouse,i2c_piix4,i2c_smbus,drm
+evdev                  32768  0 
+qemu_fw_cfg            20480  0 
+floppy                 98304  0 
+button                 28672  0 
+isofs                  57344  1 
+sr_mod                 28672  1 
+cdrom                  81920  2 isofs,sr_mod
+ata_generic            12288  0 
+usb_storage            86016  0 
+usbcore               413696  1 usb_storage
+usb_common             16384  1 usbcore
+sd_mod                 65536  0 
+squashfs               86016  1 
+loop                   45056  2 
+localhost:~# [6nfind /lib/modules -iname '*myrs*' 2>&1
+localhost:~# [6nmodprobe -n -v myrs 2>&1
+modprobe: unrecognized option: n
+BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+localhost:~# [6n

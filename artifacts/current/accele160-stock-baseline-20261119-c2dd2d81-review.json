@@ -1,0 +1,27 @@
+{
+  "gate": "PASS",
+  "ebcr": {
+    "0000:37:04.0": {
+      "available": true,
+      "raw": "0x0348",
+      "config_cycle_retry_set": false,
+      "low_byte_equals_stock_write_0x48": true
+    },
+    "0000:37:09.0": {
+      "available": true,
+      "raw": "0x0348",
+      "config_cycle_retry_set": false,
+      "low_byte_equals_stock_write_0x48": true
+    }
+  },
+  "ebcr_measured_on_both_bridges": true,
+  "boot_id": "c2dd2d81-3241-43a7-913d-333f97ce9cab",
+  "spare_bdf": "0000:37:04.1",
+  "original_bdf": "0000:37:09.1",
+  "findings": [],
+  "manual_slot_and_bios_photo_required": true,
+  "mu_registers_observed": false,
+  "option_rom_executed_during_post_observed": false,
+  "readimage_approved_by_this_review": false,
+  "native_firmware_cold_boot_tested": false
+}

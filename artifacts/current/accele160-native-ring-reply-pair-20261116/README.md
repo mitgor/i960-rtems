@@ -1,0 +1,5 @@
+# Paired native first-ring reply in model memory
+
+`receipt.json` compares the feature-gated native first-ring reply image with the earlier read-only observer image under the same opt-in QEMU/i960 DMA1 model. The observer leaves its 64-byte command slot, first status entry, output buffer, and outbound MU pending. The reply image reads the exact guest slot, composes 1004 bytes, uses a bounded DMA1 descriptor to write the registered model output window, clears the model slot, writes the first status entry, and raises outbound bit 2.
+
+The [native output](native-output-1004.bin) is byte-for-byte equal to the [captured stock output](../accele160-stock-ring-dma1-completion-20261116/model-first-output-1004.bin), SHA-256 `a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8`. The [native status](native-status-8.bin) matches stock bytes `01 00 00 00 ec ff ff ff` (ID 1, status 0, sense length 0, residual -20). QEMU did not copy these model windows to the Linux guest in this gate. This is offline model evidence only and does not justify flashing.

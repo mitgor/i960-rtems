@@ -1,0 +1,23 @@
+{
+  "files": {
+    "rtems/accele160/native_rom/app.c": "a0afc495771dddd05410f6ff8bbe19f0a2649dcc7e4dafed7632f583a48d0018",
+    "rtems/accele160/native_rom/build.sh": "b77a8e427edcc086beab85ae36de44d4ea7784f8ccbe80f633ed4168045b904f",
+    "rtems/accele160/native_rom/host_mailbox.c": "4b47d173f9403d4f0e6480bb327a517ad575ad618892c1ff56a9a02232cb7b41",
+    "rtems/accele160/native_rom/host_mailbox.h": "5b9701e5fc0fc30c103530d493b61c2a3ca36be66bcb4622a3e42fb8972ed9d5",
+    "rtems/accele160/native_rom/controller_info.c": "262f9ef561419c86d8b38b597f05076ea0425138c2433a3327a4fbc005a20091",
+    "rtems/accele160/native_rom/controller_info.h": "f87b713370b54a9e3dd897e6745f3fd12542f3a3b0fbf6935e500a16dad0b0f3",
+    "rtems/accele160/native_rom/stage2.c": "4accc712d80bf11a4979c36446096f5d2fc37d96682a97f1f4ef09114702df65",
+    "rtems/accele160/native_rom/stage2_start.S": "ad1e24f1ff5a55afd6b9526121d3f01dfa0ab1e3dfee4f6f5964af68699dd591",
+    "rtems/accele160/native_rom/start.S": "4ec09cec9bb9f3139fab17af943988c02b038721562bfd35aec1d823faf6ce32",
+    "rtems/accele160/native_rom/link.ld": "6e3b4576d1d4c0e013367e27f3a2ae2e097f79259e440f31131f85763863bffd",
+    "rtems/accele160/native_rom/stage2.ld": "6e56b561f1cb934c9a1899ca4c7c9f13c636c2a8ad652af73afa2a23aef483c3",
+    "rtems/accele160/native_rom/pack.py": "efe94b6dca8c14056590979121412fd2aca0b16d9f668fb670380f2279e04430",
+    "rtems/accele160/native_rom/test_ring_followup.c": "1749969885436307d003b02da36e0c114f921eb86f2d8bab5eaed865b2f4d535"
+  },
+  "matching_setup_fixture_sha256": "ff2d5237cb3c5095e54b6cc7005f68f543bc756b7b401816217f4b0b46f0b091",
+  "slot1_fixture_sha256": "9c140ec18d60c37080701d541548981e88547422e5c3ae381ee6f7dff90d942e",
+  "slot2_fixture_sha256": "ba0cde08a619e7ee37550924b41f0b30a9f6215c159f24924d445f0a50773c9e",
+  "build_rtems_sha256": "16571880f48504a482faa0d340acb96d4f82e204f41adc3cee483735807bb677",
+  "packed_image_sha256": "af8dfafec237da6023d542527b8048d50b21a2943acdebfc194f97d1596892b5",
+  "scope": "offline source and fixture snapshot; no physical card test"
+}

@@ -1,0 +1,27 @@
+{
+  "raw_words": [
+    "0x32544753",
+    "0x00002000",
+    "0x00004050",
+    "0x9d078dd0",
+    "0x00000040",
+    "0x00000000",
+    "0x00000001",
+    "0x50415353",
+    "0x00000000",
+    "0x30545348",
+    "0x00000107",
+    "0x00000107",
+    "0x00000003",
+    "0x00000007",
+    "0xffffffff",
+    "0x00000007"
+  ],
+  "host_snapshot_marker": true,
+  "bridge_pci_command": "0x00000107",
+  "raid_pci_command": "0x00000107",
+  "inbound_doorbell": "0x00000003",
+  "inbound_status": "0x00000007",
+  "inbound_mask": "0xffffffff",
+  "ready_flags": "0x00000007"
+}

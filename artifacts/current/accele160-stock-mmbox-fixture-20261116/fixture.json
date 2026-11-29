@@ -1,0 +1,100 @@
+{
+  "scope": "saved stock i960/QEMU and Debian myrs guest, exploratory model",
+  "physical_card_tested": false,
+  "safe_to_flash": false,
+  "observed": {
+    "setup_request_file": "set-mem-mbox-stock-request.bin",
+    "setup_request_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+    "control_setup_differing_offsets": [
+      25,
+      41
+    ],
+    "setup_request": {
+      "id": 1,
+      "opcode": 32,
+      "control": 64,
+      "ioctl": 142,
+      "cmd_ring_size_kib": 32,
+      "status_ring_size_kib": 4,
+      "health_size_kib": 1,
+      "health_dma": 102342656,
+      "cmd_ring_dma": 104071168,
+      "status_ring_dma": 102338560
+    },
+    "first_slot_file": "first-command-slot.bin",
+    "first_slot_sha256": "99417e5c16863b97091f2716cc632ce51762e227c826d593bec2608cbfe13343",
+    "first_slot": {
+      "id": 1,
+      "opcode": 32,
+      "control": 80,
+      "transfer_bytes": 1004,
+      "ioctl": 1,
+      "output_dma": 101828608,
+      "output_bytes": 1004
+    },
+    "control_slot_file": "control-command-slot.bin",
+    "control_slot_sha256": "d99a3e346e2ea91dc193ce94c3e99fdbf52cbbeb994513fcfa3af62c7e0c2ae0",
+    "control_differing_offsets": [
+      33
+    ],
+    "object_file": "stock-mailbox-object.bin",
+    "object_sha256": "b105897f855f4b65469f867ec4ec0c4dd8aeb1ac89a2fca7ecaff768b79b65e4",
+    "object_root": 3226003200,
+    "object_fields": {
+      "+0x00": 32768,
+      "+0x04": 4096,
+      "+0x08": 1024,
+      "+0x0c": 104071168,
+      "+0x10": 0,
+      "+0x14": 32767,
+      "+0x18": 4294934528,
+      "+0x1c": 102338560,
+      "+0x20": 0,
+      "+0x24": 4095,
+      "+0x28": 4294963200,
+      "+0x2c": 102342656,
+      "+0x30": 0,
+      "+0x34": 104071168,
+      "+0x38": 0,
+      "+0x3c": 102338560,
+      "+0x40": 0,
+      "+0x44": 102342656,
+      "+0x48": 0,
+      "+0x4c": 3221546592,
+      "+0x50": 3221551696,
+      "+0x54": 3221552368,
+      "+0x58": 3221548128,
+      "+0x5c": 3221653200,
+      "+0x60": 0,
+      "+0x64": 0,
+      "+0x68": 0
+    },
+    "bit4_latch_result": "ring scanner c004fa50 entered once in first million instructions",
+    "no_latch_result": "same MU dispatcher window, zero ring scanner entries",
+    "status_entry_bytes_observed": null,
+    "output_1004_bytes_observed": null,
+    "health_buffer_bytes_observed": null
+  },
+  "schema_from_saved_linux_source_and_stock_disassembly": {
+    "status_entry_bytes": 8,
+    "status_entry_layout": {
+      "id_u16_le": [
+        0,
+        1
+      ],
+      "status_u8": 2,
+      "sense_len_u8": 3,
+      "residual_s32_le": [
+        4,
+        7
+      ]
+    },
+    "status_entries": 512,
+    "command_entry_bytes": 64,
+    "command_entries": 512,
+    "status_ODB_bit": 2,
+    "driver_source_sha256": "22df649eaea262c4baa149aa803ea395b89b629395445d4e09014e823a8a0aa2",
+    "driver_header_sha256": "4e6b8d12cee6a289c2deab6d2e57d44b7fbe902dc5cee59c2a44385d729b8924",
+    "source_is_same_as_debian_module": "not byte-verified"
+  }
+}

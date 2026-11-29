@@ -1,0 +1,9 @@
+preboot=PASS request_index=001e response_index=000f mu_mask=fffffffb cpu=00000006
+Traceback (most recent call last):
+  File "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/test_preboot_card.py", line 378, in <module>
+    main()
+    ~~~~^^
+  File "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/test_preboot_card.py", line 359, in main
+    assert irq_log.count('routed-interrupt pin=7 vector=62') == 5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

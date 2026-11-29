@@ -1,0 +1,27 @@
+{
+  "boot_id": "bca564a0-7488-4425-84d6-70de12e76904",
+  "card": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": "myrsread"
+  },
+  "original_card": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "present": false,
+    "ids": null,
+    "driver": null
+  },
+  "stock_sha256": "1ee91ea1c172069dd0c98ec68fdf7ebae45e7477466f90b94e36e160f20f3f65",
+  "candidate_sha256": "4cdfbf29ea7fddb8b667bc3eddd7efa43e95d160df4fcbd51070a974c00edc5b",
+  "flash_module_sha256": "bf7352f069a3dec363743a4c92b1e093e849c5a6525ec607c04338c308deca90",
+  "stage_dir": "/home/mit/i960-pci-release-20261119/slot5-stage",
+  "readback_dir": "/home/mit/i960-pci-release-20261119/slot5-stage-readback",
+  "command": "FLASHIMAGE 0x2e selector 9 zero DMA"
+}

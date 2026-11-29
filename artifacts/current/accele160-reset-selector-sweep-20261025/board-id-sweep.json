@@ -1,0 +1,626 @@
+{
+  "image_sha256": "6f16d71310d75937b5f3961b1faae81eab3258a29371c8505d788c50c545e3bd",
+  "model": "exploratory reset-byte override",
+  "rows": [
+    {
+      "board_id": 0,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 1,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 2,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 3,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 4,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 5,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 6,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 7,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 8,
+      "returncode": 0,
+      "report": null,
+      "stop_cycle": 3000000,
+      "stop_reason": "budget",
+      "stop_ip": "feffc26c",
+      "first_unmodeled_read": "e0400000",
+      "passed": false
+    },
+    {
+      "board_id": 9,
+      "returncode": 0,
+      "report": null,
+      "stop_cycle": 3000000,
+      "stop_reason": "budget",
+      "stop_ip": "feffc26c",
+      "first_unmodeled_read": "e0400000",
+      "passed": false
+    },
+    {
+      "board_id": 10,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 11,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 1608278,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 12,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 13,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 14,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 15,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 16,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 17,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 18,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 19,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 20,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 21,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 22,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 23,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 24,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 25,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 26,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 27,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 28,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 29,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 30,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    },
+    {
+      "board_id": 31,
+      "returncode": 1,
+      "report": [
+        "32544753",
+        "00002000",
+        "00003de0",
+        "cd5e027e",
+        "00000040",
+        "00000000",
+        "00000001",
+        "50415353",
+        "00000000"
+      ],
+      "stop_cycle": 485824,
+      "stop_reason": "self-loop",
+      "stop_ip": "c0010030",
+      "first_unmodeled_read": "e0400000",
+      "passed": true
+    }
+  ]
+}

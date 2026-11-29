@@ -1,0 +1,803 @@
+Archive member included to satisfy reference by file (symbol)
+
+/scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o)
+                              /scratch/build/app.o (_rtems_task_create)
+/scratch/rtems/net/librtems-bounded.a(rtems_tasksetpriority.o)
+                              /scratch/build/app.o (_rtems_task_set_priority)
+/scratch/rtems/net/librtems-bounded.a(rtems_taskstart.o)
+                              /scratch/build/app.o (_rtems_task_start)
+/scratch/rtems/net/librtems-bounded.a(rtems_tasksuspend.o)
+                              /scratch/build/app.o (_rtems_task_suspend)
+/scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o)
+                              /scratch/build/app.o (_rtems_task_wake_after)
+/scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+                              /scratch/build/app.o (_rtems_initialize_executive)
+/scratch/rtems/net/librtems-bounded.a(sapi_extension.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Extension_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(sapi_io.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__IO_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__RTEMS_API_Initialize)
+/scratch/rtems/net/librtems-bounded.a(cpu_cpu.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__CPU_Initialize)
+/scratch/rtems/net/librtems-bounded.a(score_apiext.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__API_extensions_Initialization)
+/scratch/rtems/net/librtems-bounded.a(score_chain.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Chain_Append)
+/scratch/rtems/net/librtems-bounded.a(score_coretod.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__TOD_Handler_initialization)
+/scratch/rtems/net/librtems-bounded.a(score_coretodtickle.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_coretod.o) (__TOD_Tickle)
+/scratch/rtems/net/librtems-bounded.a(score_interr.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Internal_error_Occurred)
+/scratch/rtems/net/librtems-bounded.a(score_isr.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__ISR_Handler_initialization)
+/scratch/rtems/net/librtems-bounded.a(score_object.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Objects_Handler_initialization)
+/scratch/rtems/net/librtems-bounded.a(score_objectallocate.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o) (__Objects_Allocate)
+/scratch/rtems/net/librtems-bounded.a(score_objectextendinformation.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_objectallocate.o) (__Objects_Extend_information)
+/scratch/rtems/net/librtems-bounded.a(score_objectfree.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o) (__Objects_Free)
+/scratch/rtems/net/librtems-bounded.a(score_objectget.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_tasksetpriority.o) (__Objects_Get)
+/scratch/rtems/net/librtems-bounded.a(score_objectinitializeinformation.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_extension.o) (__Objects_Initialize_information)
+/scratch/rtems/net/librtems-bounded.a(score_objectshrinkinformation.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_objectfree.o) (__Objects_Shrink_information)
+/scratch/rtems/net/librtems-bounded.a(score_thread.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Thread_Handler_initialization)
+/scratch/rtems/net/librtems-bounded.a(score_threadchangepriority.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_tasksetpriority.o) (__Thread_Change_priority)
+/scratch/rtems/net/librtems-bounded.a(score_threadcreateidle.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Thread_Create_idle)
+/scratch/rtems/net/librtems-bounded.a(score_threaddelayended.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o) (__Thread_Delay_ended)
+/scratch/rtems/net/librtems-bounded.a(score_threaddispatch.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o) (__Thread_Enable_dispatch)
+/scratch/rtems/net/librtems-bounded.a(score_threadidlebody.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadcreateidle.o) (__Thread_Idle_body)
+/scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o) (__Thread_Initialize)
+/scratch/rtems/net/librtems-bounded.a(score_threadsetpriority.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadchangepriority.o) (__Thread_Set_priority)
+/scratch/rtems/net/librtems-bounded.a(score_threadsetstate.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o) (__Thread_Set_state)
+/scratch/rtems/net/librtems-bounded.a(score_threadsettransient.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadchangepriority.o) (__Thread_Set_transient)
+/scratch/rtems/net/librtems-bounded.a(score_threadstackallocate.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o) (__Thread_Stack_Allocate)
+/scratch/rtems/net/librtems-bounded.a(score_threadstackfree.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o) (__Thread_Stack_Free)
+/scratch/rtems/net/librtems-bounded.a(score_threadstart.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskstart.o) (__Thread_Start)
+/scratch/rtems/net/librtems-bounded.a(score_threadstartmultitasking.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Thread_Start_multitasking)
+/scratch/rtems/net/librtems-bounded.a(score_threadsuspend.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_tasksuspend.o) (__Thread_Suspend)
+/scratch/rtems/net/librtems-bounded.a(score_threadyieldprocessor.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o) (__Thread_Yield_processor)
+/scratch/rtems/net/librtems-bounded.a(score_userext.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o) (__User_extensions_Thread_create)
+/scratch/rtems/net/librtems-bounded.a(score_watchdog.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Watchdog_Handler_initialization)
+/scratch/rtems/net/librtems-bounded.a(score_watchdoginsert.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o) (__Watchdog_Insert)
+/scratch/rtems/net/librtems-bounded.a(score_watchdogtickle.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_coretodtickle.o) (__Watchdog_Tickle)
+/scratch/rtems/net/librtems-bounded.a(score_wkspace.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Workspace_Handler_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_dpmem.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Dual_ported_memory_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_event.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Event_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_intr.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Interrupt_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_msg.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Message_queue_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_part.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Partition_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_ratemon.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Rate_monotonic_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_region.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Region_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_rtemstimer.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Timer_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_sem.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Semaphore_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_signal.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__Signal_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(rtems_tasks.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o) (__RTEMS_tasks_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(sapi_debug.o)
+                              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o) (__Debug_Manager_initialization)
+/scratch/rtems/net/librtems-bounded.a(score_coremutex.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_region.o) (__CORE_mutex_Initialize)
+/scratch/rtems/net/librtems-bounded.a(score_heap.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_wkspace.o) (__Heap_Initialize)
+/scratch/rtems/net/librtems-bounded.a(score_heapallocate.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_objectextendinformation.o) (__Heap_Allocate)
+/scratch/rtems/net/librtems-bounded.a(score_heapfree.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_objectextendinformation.o) (__Heap_Free)
+/scratch/rtems/net/librtems-bounded.a(score_threadclearstate.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threaddelayended.o) (__Thread_Clear_state)
+/scratch/rtems/net/librtems-bounded.a(score_threadloadenv.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadstart.o) (__Thread_Load_environment)
+/scratch/rtems/net/librtems-bounded.a(score_threadq.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_coremutex.o) (__Thread_queue_Initialize)
+/scratch/rtems/net/librtems-bounded.a(score_threadready.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadstart.o) (__Thread_Ready)
+/scratch/rtems/net/librtems-bounded.a(score_watchdogremove.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_watchdogtickle.o) (__Watchdog_Remove)
+/scratch/rtems/net/librtems-bounded.a(rtems_taskinitusers.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_tasks.o) (__RTEMS_tasks_Initialize_user_tasks)
+/scratch/rtems/net/librtems-bounded.a(rtems_taskmode.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_tasks.o) (_rtems_task_mode)
+/scratch/rtems/net/librtems-bounded.a(score_threadevaluatemode.o)
+                              /scratch/rtems/net/librtems-bounded.a(rtems_taskmode.o) (__Thread_Evaluate_mode)
+/scratch/rtems/net/librtems-bounded.a(score_threadhandler.o)
+                              /scratch/rtems/net/librtems-bounded.a(score_threadloadenv.o) (__Thread_Handler)
+
+Allocating common symbols
+Common symbol       size              file
+
+__Watchdog_Sync_level
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__RTEMS_tasks_Number_of_initialization_tasks
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Context_Switch_necessary
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__CPU_Interrupt_stack_low
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Ticks_per_timeslice
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Maximum_extensions
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Internal_Objects  0xc               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__API_Mutex_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Debug_Level       0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__IO_Number_of_devices
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__IO_Number_of_drivers
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Dual_ported_memory_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Configuration_Table
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__CPU_Interrupt_stack_high
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__RTEMS_tasks_User_initialization_tasks
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Region_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__TOD_Seconds_since_epoch
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__User_extensions_Switches_list
+                    0x10              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Timer_Server      0x4               /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__TOD_Is_set        0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__RTEMS_tasks_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__ISR_Nest_level    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_BSP_context
+                    0x30              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__User_extensions_List
+                    0x10              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__IO_Driver_address_table
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Partition_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Timer_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Watchdog_Seconds_chain
+                    0x10              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__TOD_Ticks_per_second
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Do_post_task_switch_extension
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__IO_Driver_name_table
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_libc_reent
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__ISR_Vector_table  0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Ready_chain
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+_Internal_errors_What_happened
+                    0x10              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__RTEMS_Allocator_Mutex
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Event_Sync_state  0x4               /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__API_extensions_List
+                    0x10              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Priority_Major_bit_map
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Watchdog_Ticks_since_boot
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Extension_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__CPU_Table         0x30              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Semaphore_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__System_state_Is_multiprocessing
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__ISR_Signals_to_thread_executing
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Rate_monotonic_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Watchdog_Ticks_chain
+                    0x10              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Executing  0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Watchdog_Sync_count
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Configuration_MP_table
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Objects_Maximum_nodes
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__RTEMS_Objects     0x28              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Thread_Heir       0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Priority_Bit_map  0x40              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Message_queue_Information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+__Thread_Internal_information
+                    0x60              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+_rtems_ada_self     0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Dispatch_disable_level
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__TOD_Microseconds_per_tick
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__System_state_Current
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Objects_Local_node
+                    0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Workspace_Area    0x20              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Objects_Information_table
+                    0x14              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__TOD_Current       0x20              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__TOD_Seconds_watchdog
+                    0x30              /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+__Thread_Idle       0x4               /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x00000000c0010000                . = 0xc0010000
+
+.text           0x00000000c0010000     0x57a0
+ *(.entry)
+ .entry         0x00000000c0010000       0x24 /scratch/build/start.o
+                0x00000000c0010000                _start
+ *(.text*)
+ .text          0x00000000c0010024       0x10 /scratch/build/start.o
+                0x00000000c0010024                _native_park
+ *fill*         0x00000000c0010034        0xc 
+ .text          0x00000000c0010040      0x620 /scratch/build/app.o
+                0x00000000c0010330                _bounded_fatal
+                0x00000000c0010590                __ISR_Handler
+                0x00000000c00105a0                __CPU_ISR_install_raw_handler
+                0x00000000c00105c0                _native_main
+ .text          0x00000000c0010660       0xd0 /scratch/build/host_startup.o
+                0x00000000c0010660                _accele160_sample_host_startup
+ .text          0x00000000c0010730      0xb50 /scratch/build/updater.o
+                0x00000000c0010ad0                _accele160_sha256
+                0x00000000c0010cb0                _accele160_fnv32
+                0x00000000c0010cb8                accele160_fnv32.lf
+                0x00000000c0010d50                _accele160_update_begin
+                0x00000000c0010e30                _accele160_update_chunk
+                0x00000000c0010f10                _accele160_update_seal
+                0x00000000c0011010                _accele160_update_abort
+                0x00000000c0011018                accele160_update_abort.lf
+                0x00000000c0011070                _accele160_update_apply
+ .text          0x00000000c0011280      0x1d0 /scratch/build/updater_service.o
+                0x00000000c0011280                _accele160_update_service_init
+                0x00000000c0011288                accele160_update_service_init.lf
+                0x00000000c00112e0                _accele160_update_service_poll
+ .text          0x00000000c0011450      0x3a0 /scratch/build/flash_writer.o
+                0x00000000c00114e0                _accele160_s3_probe
+                0x00000000c00115e0                _accele160_s3_write_block
+ .text          0x00000000c00117f0      0x1f0 /scratch/build/flash_backend.o
+                0x00000000c00118e0                _accele160_flash_backend_write_block
+ .text          0x00000000c00119e0      0x260 /scratch/build/ram_loader.o
+                0x00000000c00119e0                _accele160_ram_begin
+                0x00000000c0011a70                _accele160_ram_chunk
+                0x00000000c0011b10                _accele160_ram_seal
+                0x00000000c0011ba0                _accele160_ram_entry
+                0x00000000c0011ba8                accele160_ram_entry.lf
+                0x00000000c0011bf0                _accele160_ram_abort
+                0x00000000c0011bf8                accele160_ram_abort.lf
+ .text          0x00000000c0011c40      0x1d0 /scratch/build/ram_service.o
+                0x00000000c0011c40                _accele160_ram_service_init
+                0x00000000c0011c48                accele160_ram_service_init.lf
+                0x00000000c0011ca0                _accele160_ram_service_poll
+ .text          0x00000000c0011e10       0x40 /scratch/rtems/net/context.o
+                0x00000000c0011e10                __CPU_Context_switch
+                0x00000000c0011e44                __CPU_Context_restore
+                0x00000000c0011e4c                __CPU_Context_restore_fp
+                0x00000000c0011e4c                __CPU_Context_save_fp
+ .text          0x00000000c0011e50      0x190 /scratch/rtems/net/libc.o
+                0x00000000c0011e50                _memset
+                0x00000000c0011e58                memset.lf
+                0x00000000c0011e90                _memcpy
+                0x00000000c0011e98                memcpy.lf
+                0x00000000c0011ee0                _memcmp
+                0x00000000c0011ee8                memcmp.lf
+                0x00000000c0011f30                _strlen
+                0x00000000c0011f38                strlen.lf
+                0x00000000c0011f60                _strcmp
+                0x00000000c0011f68                strcmp.lf
+                0x00000000c0011fb0                _memmove
+ .text          0x00000000c0011fe0      0x120 /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o)
+                0x00000000c0011fe0                _rtems_task_create
+ .text          0x00000000c0012100      0x120 /scratch/rtems/net/librtems-bounded.a(rtems_tasksetpriority.o)
+                0x00000000c0012100                _rtems_task_set_priority
+ .text          0x00000000c0012220      0x100 /scratch/rtems/net/librtems-bounded.a(rtems_taskstart.o)
+                0x00000000c0012220                _rtems_task_start
+ .text          0x00000000c0012320       0xe0 /scratch/rtems/net/librtems-bounded.a(rtems_tasksuspend.o)
+                0x00000000c0012320                _rtems_task_suspend
+ .text          0x00000000c0012400       0x90 /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o)
+                0x00000000c0012400                _rtems_task_wake_after
+ .text          0x00000000c0012490      0x430 /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+                0x00000000c0012490                __TOD_Days_per_month
+                0x00000000c00124f8                __TOD_Days_to_date
+                0x00000000c001252c                __TOD_Days_since_last_leap_year
+                0x00000000c0012540                __Copyright_Notice
+                0x00000000c0012590                __Initialization_Default_multiprocessing_table
+                0x00000000c00125b0                _rtems_initialize_executive
+                0x00000000c00125d0                _rtems_initialize_executive_early
+                0x00000000c0012850                _rtems_initialize_executive_late
+                0x00000000c0012880                _rtems_shutdown_executive
+ .text          0x00000000c00128c0       0x30 /scratch/rtems/net/librtems-bounded.a(sapi_extension.o)
+                0x00000000c00128c0                __Extension_Manager_initialization
+ .text          0x00000000c00128f0      0x3a0 /scratch/rtems/net/librtems-bounded.a(sapi_io.o)
+                0x00000000c00128f0                __IO_Manager_initialization
+                0x00000000c00129c0                __IO_Initialize_all_drivers
+                0x00000000c0012a00                _rtems_io_register_driver
+                0x00000000c0012ad0                _rtems_io_unregister_driver
+                0x00000000c0012b10                _rtems_io_initialize
+                0x00000000c0012b50                _rtems_io_open
+                0x00000000c0012b90                _rtems_io_close
+                0x00000000c0012bd0                _rtems_io_read
+                0x00000000c0012c10                _rtems_io_write
+                0x00000000c0012c50                _rtems_io_control
+ .text          0x00000000c0012c90       0xa0 /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+                0x00000000c0012c90                __RTEMS_API_Initialize
+ .text          0x00000000c0012d30       0xa0 /scratch/rtems/net/librtems-bounded.a(cpu_cpu.o)
+                0x00000000c0012d30                __CPU_Initialize
+                0x00000000c0012d50                __CPU_ISR_Get_level
+                0x00000000c0012d58                _CPU_ISR_Get_level.lf
+                0x00000000c0012d80                __CPU_ISR_install_vector
+ .text          0x00000000c0012dd0       0xf0 /scratch/rtems/net/librtems-bounded.a(score_apiext.o)
+                0x00000000c0012dd0                __API_extensions_Initialization
+                0x00000000c0012dd8                _API_extensions_Initialization.lf
+                0x00000000c0012e00                __API_extensions_Add
+                0x00000000c0012e20                __API_extensions_Run_predriver
+                0x00000000c0012e50                __API_extensions_Run_postdriver
+                0x00000000c0012e80                __API_extensions_Run_postswitch
+ .text          0x00000000c0012ec0      0x160 /scratch/rtems/net/librtems-bounded.a(score_chain.o)
+                0x00000000c0012ec0                __Chain_Initialize
+                0x00000000c0012ec8                _Chain_Initialize.lf
+                0x00000000c0012f10                __Chain_Get
+                0x00000000c0012f18                _Chain_Get.lf
+                0x00000000c0012f60                __Chain_Append
+                0x00000000c0012f68                _Chain_Append.lf
+                0x00000000c0012fa0                __Chain_Extract
+                0x00000000c0012fa8                _Chain_Extract.lf
+                0x00000000c0012fe0                __Chain_Insert
+                0x00000000c0012fe8                _Chain_Insert.lf
+ .text          0x00000000c0013020       0xc0 /scratch/rtems/net/librtems-bounded.a(score_coretod.o)
+                0x00000000c0013020                __TOD_Handler_initialization
+ .text          0x00000000c00130e0      0x130 /scratch/rtems/net/librtems-bounded.a(score_coretodtickle.o)
+                0x00000000c00130e0                __TOD_Tickle
+ .text          0x00000000c0013210       0x40 /scratch/rtems/net/librtems-bounded.a(score_interr.o)
+                0x00000000c0013210                __Internal_error_Occurred
+ .text          0x00000000c0013250       0x30 /scratch/rtems/net/librtems-bounded.a(score_isr.o)
+                0x00000000c0013250                __ISR_Handler_initialization
+ .text          0x00000000c0013280       0x40 /scratch/rtems/net/librtems-bounded.a(score_object.o)
+                0x00000000c0013280                __Objects_Handler_initialization
+ .text          0x00000000c00132c0       0x80 /scratch/rtems/net/librtems-bounded.a(score_objectallocate.o)
+                0x00000000c00132c0                __Objects_Allocate
+ .text          0x00000000c0013340      0x2e0 /scratch/rtems/net/librtems-bounded.a(score_objectextendinformation.o)
+                0x00000000c0013340                __Objects_Extend_information
+ .text          0x00000000c0013620       0x70 /scratch/rtems/net/librtems-bounded.a(score_objectfree.o)
+                0x00000000c0013620                __Objects_Free
+ .text          0x00000000c0013690       0x70 /scratch/rtems/net/librtems-bounded.a(score_objectget.o)
+                0x00000000c0013690                __Objects_Get
+ .text          0x00000000c0013700       0xc0 /scratch/rtems/net/librtems-bounded.a(score_objectinitializeinformation.o)
+                0x00000000c0013700                __Objects_Initialize_information
+ .text          0x00000000c00137c0       0xd0 /scratch/rtems/net/librtems-bounded.a(score_objectshrinkinformation.o)
+                0x00000000c00137c0                __Objects_Shrink_information
+ .text          0x00000000c0013890       0xe0 /scratch/rtems/net/librtems-bounded.a(score_thread.o)
+                0x00000000c0013890                __Thread_Handler_initialization
+ .text          0x00000000c0013970      0x130 /scratch/rtems/net/librtems-bounded.a(score_threadchangepriority.o)
+                0x00000000c0013970                __Thread_Change_priority
+ .text          0x00000000c0013aa0       0xd0 /scratch/rtems/net/librtems-bounded.a(score_threadcreateidle.o)
+                0x00000000c0013ab0                __Thread_Create_idle
+ .text          0x00000000c0013b70       0xc0 /scratch/rtems/net/librtems-bounded.a(score_threaddelayended.o)
+                0x00000000c0013b70                __Thread_Delay_ended
+ .text          0x00000000c0013c30      0x160 /scratch/rtems/net/librtems-bounded.a(score_threaddispatch.o)
+                0x00000000c0013c30                __Thread_Enable_dispatch
+                0x00000000c0013c60                __Thread_Dispatch
+ .text          0x00000000c0013d90       0x20 /scratch/rtems/net/librtems-bounded.a(score_threadidlebody.o)
+                0x00000000c0013d90                __Thread_Idle_body
+                0x00000000c0013d98                _Thread_Idle_body.lf
+ .text          0x00000000c0013db0      0x190 /scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o)
+                0x00000000c0013db0                __Thread_Initialize
+ .text          0x00000000c0013f40       0x70 /scratch/rtems/net/librtems-bounded.a(score_threadsetpriority.o)
+                0x00000000c0013f40                __Thread_Set_priority
+                0x00000000c0013f48                _Thread_Set_priority.lf
+ .text          0x00000000c0013fb0      0x110 /scratch/rtems/net/librtems-bounded.a(score_threadsetstate.o)
+                0x00000000c0013fb0                __Thread_Set_state
+ .text          0x00000000c00140c0       0xa0 /scratch/rtems/net/librtems-bounded.a(score_threadsettransient.o)
+                0x00000000c00140c0                __Thread_Set_transient
+                0x00000000c00140c8                _Thread_Set_transient.lf
+ .text          0x00000000c0014160       0x60 /scratch/rtems/net/librtems-bounded.a(score_threadstackallocate.o)
+                0x00000000c0014160                __Thread_Stack_Allocate
+ .text          0x00000000c00141c0       0x40 /scratch/rtems/net/librtems-bounded.a(score_threadstackfree.o)
+                0x00000000c00141c0                __Thread_Stack_Free
+ .text          0x00000000c0014200       0x50 /scratch/rtems/net/librtems-bounded.a(score_threadstart.o)
+                0x00000000c0014200                __Thread_Start
+ .text          0x00000000c0014250       0x40 /scratch/rtems/net/librtems-bounded.a(score_threadstartmultitasking.o)
+                0x00000000c0014250                __Thread_Start_multitasking
+ .text          0x00000000c0014290      0x140 /scratch/rtems/net/librtems-bounded.a(score_threadsuspend.o)
+                0x00000000c0014290                __Thread_Suspend
+                0x00000000c0014298                _Thread_Suspend.lf
+ .text          0x00000000c00143d0       0xb0 /scratch/rtems/net/librtems-bounded.a(score_threadyieldprocessor.o)
+                0x00000000c00143d0                __Thread_Yield_processor
+                0x00000000c00143d8                _Thread_Yield_processor.lf
+ .text          0x00000000c0014480      0x1e0 /scratch/rtems/net/librtems-bounded.a(score_userext.o)
+                0x00000000c0014480                __User_extensions_Thread_create
+                0x00000000c00144d0                __User_extensions_Thread_delete
+                0x00000000c0014510                __User_extensions_Thread_start
+                0x00000000c0014550                __User_extensions_Thread_restart
+                0x00000000c0014590                __User_extensions_Thread_begin
+                0x00000000c00145d0                __User_extensions_Thread_exitted
+                0x00000000c0014610                __User_extensions_Fatal
+ .text          0x00000000c0014660       0x60 /scratch/rtems/net/librtems-bounded.a(score_watchdog.o)
+                0x00000000c0014660                __Watchdog_Handler_initialization
+                0x00000000c0014668                _Watchdog_Handler_initialization.lf
+ .text          0x00000000c00146c0      0x100 /scratch/rtems/net/librtems-bounded.a(score_watchdoginsert.o)
+                0x00000000c00146c0                __Watchdog_Insert
+ .text          0x00000000c00147c0       0x80 /scratch/rtems/net/librtems-bounded.a(score_watchdogtickle.o)
+                0x00000000c00147c0                __Watchdog_Tickle
+ .text          0x00000000c0014840       0xd0 /scratch/rtems/net/librtems-bounded.a(score_wkspace.o)
+                0x00000000c0014840                __Workspace_Handler_initialization
+                0x00000000c00148d0                __Workspace_Allocate_or_fatal_error
+ .text          0x00000000c0014910       0x30 /scratch/rtems/net/librtems-bounded.a(rtems_dpmem.o)
+                0x00000000c0014910                __Dual_ported_memory_Manager_initialization
+ .text          0x00000000c0014940       0x20 /scratch/rtems/net/librtems-bounded.a(rtems_event.o)
+                0x00000000c0014940                __Event_Manager_initialization
+                0x00000000c0014948                _Event_Manager_initialization.lf
+ .text          0x00000000c0014960       0x20 /scratch/rtems/net/librtems-bounded.a(rtems_intr.o)
+                0x00000000c0014960                __Interrupt_Manager_initialization
+                0x00000000c0014968                _Interrupt_Manager_initialization.lf
+ .text          0x00000000c0014980       0x30 /scratch/rtems/net/librtems-bounded.a(rtems_msg.o)
+                0x00000000c0014980                __Message_queue_Manager_initialization
+ .text          0x00000000c00149b0       0x30 /scratch/rtems/net/librtems-bounded.a(rtems_part.o)
+                0x00000000c00149b0                __Partition_Manager_initialization
+ .text          0x00000000c00149e0       0x30 /scratch/rtems/net/librtems-bounded.a(rtems_ratemon.o)
+                0x00000000c00149e0                __Rate_monotonic_Manager_initialization
+ .text          0x00000000c0014a10       0xb0 /scratch/rtems/net/librtems-bounded.a(rtems_region.o)
+                0x00000000c0014a10                __Region_Manager_initialization
+ .text          0x00000000c0014ac0       0x40 /scratch/rtems/net/librtems-bounded.a(rtems_rtemstimer.o)
+                0x00000000c0014ac0                __Timer_Manager_initialization
+ .text          0x00000000c0014b00       0x30 /scratch/rtems/net/librtems-bounded.a(rtems_sem.o)
+                0x00000000c0014b00                __Semaphore_Manager_initialization
+ .text          0x00000000c0014b30       0x20 /scratch/rtems/net/librtems-bounded.a(rtems_signal.o)
+                0x00000000c0014b30                __Signal_Manager_initialization
+                0x00000000c0014b38                _Signal_Manager_initialization.lf
+ .text          0x00000000c0014b50      0x2b0 /scratch/rtems/net/librtems-bounded.a(rtems_tasks.o)
+                0x00000000c0014b50                __RTEMS_tasks_Create_extension
+                0x00000000c0014bc0                __RTEMS_tasks_Start_extension
+                0x00000000c0014bc8                _RTEMS_tasks_Start_extension.lf
+                0x00000000c0014c00                __RTEMS_tasks_Delete_extension
+                0x00000000c0014c90                __RTEMS_tasks_Switch_extension
+                0x00000000c0014c98                _RTEMS_tasks_Switch_extension.lf
+                0x00000000c0014cf0                __RTEMS_tasks_Post_switch_extension
+                0x00000000c0014d70                __RTEMS_tasks_Manager_initialization
+ .text          0x00000000c0014e00       0xa0 /scratch/rtems/net/librtems-bounded.a(sapi_debug.o)
+                0x00000000c0014e00                __Debug_Manager_initialization
+                0x00000000c0014e10                _rtems_debug_enable
+                0x00000000c0014e18                rtems_debug_enable.lf
+                0x00000000c0014e40                _rtems_debug_disable
+                0x00000000c0014e48                rtems_debug_disable.lf
+                0x00000000c0014e70                __Debug_Is_enabled
+                0x00000000c0014e78                _Debug_Is_enabled.lf
+ .text          0x00000000c0014ea0       0x80 /scratch/rtems/net/librtems-bounded.a(score_coremutex.o)
+                0x00000000c0014ea0                __CORE_mutex_Initialize
+ .text          0x00000000c0014f20       0x70 /scratch/rtems/net/librtems-bounded.a(score_heap.o)
+                0x00000000c0014f20                __Heap_Initialize
+ .text          0x00000000c0014f90       0xd0 /scratch/rtems/net/librtems-bounded.a(score_heapallocate.o)
+                0x00000000c0014f90                __Heap_Allocate
+ .text          0x00000000c0015060      0x130 /scratch/rtems/net/librtems-bounded.a(score_heapfree.o)
+                0x00000000c0015060                __Heap_Free
+ .text          0x00000000c0015190       0xd0 /scratch/rtems/net/librtems-bounded.a(score_threadclearstate.o)
+                0x00000000c0015190                __Thread_Clear_state
+ .text          0x00000000c0015260       0x80 /scratch/rtems/net/librtems-bounded.a(score_threadloadenv.o)
+                0x00000000c0015260                __Thread_Load_environment
+                0x00000000c0015268                _Thread_Load_environment.lf
+ .text          0x00000000c00152e0       0x70 /scratch/rtems/net/librtems-bounded.a(score_threadq.o)
+                0x00000000c00152e0                __Thread_queue_Initialize
+                0x00000000c00152e8                _Thread_queue_Initialize.lf
+ .text          0x00000000c0015350       0xf0 /scratch/rtems/net/librtems-bounded.a(score_threadready.o)
+                0x00000000c0015350                __Thread_Ready
+                0x00000000c0015358                _Thread_Ready.lf
+ .text          0x00000000c0015440       0xa0 /scratch/rtems/net/librtems-bounded.a(score_watchdogremove.o)
+                0x00000000c0015440                __Watchdog_Remove
+                0x00000000c0015448                _Watchdog_Remove.lf
+ .text          0x00000000c00154e0       0xb0 /scratch/rtems/net/librtems-bounded.a(rtems_taskinitusers.o)
+                0x00000000c00154e0                __RTEMS_tasks_Initialize_user_tasks
+ .text          0x00000000c0015590      0x110 /scratch/rtems/net/librtems-bounded.a(rtems_taskmode.o)
+                0x00000000c0015590                _rtems_task_mode
+ .text          0x00000000c00156a0       0x60 /scratch/rtems/net/librtems-bounded.a(score_threadevaluatemode.o)
+                0x00000000c00156a0                __Thread_Evaluate_mode
+                0x00000000c00156a8                _Thread_Evaluate_mode.lf
+ .text          0x00000000c0015700       0xa0 /scratch/rtems/net/librtems-bounded.a(score_threadhandler.o)
+                0x00000000c0015700                __Thread_Handler
+ *(.rodata*)
+                0x00000000c00157a0                . = ALIGN (0x10)
+
+.data           0x00000000c00157a0      0x170
+ *(.data*)
+ .data          0x00000000c00157a0        0x0 /scratch/build/start.o
+ .data          0x00000000c00157a0       0xc0 /scratch/build/app.o
+ .data          0x00000000c0015860        0x0 /scratch/build/host_startup.o
+ .data          0x00000000c0015860        0x0 /scratch/build/updater.o
+ .data          0x00000000c0015860        0x0 /scratch/build/updater_service.o
+ .data          0x00000000c0015860        0x0 /scratch/build/flash_writer.o
+ .data          0x00000000c0015860       0x20 /scratch/build/flash_backend.o
+                0x00000000c0015860                _accele160_flash_backend
+ .data          0x00000000c0015880        0x0 /scratch/build/ram_loader.o
+ .data          0x00000000c0015880        0x0 /scratch/build/ram_service.o
+ .data          0x00000000c0015880       0x18 /scratch/rtems/net/context.o
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/libc.o
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_tasksetpriority.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskstart.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_tasksuspend.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_extension.o)
+ .data          0x00000000c0015898        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_io.o)
+ .data          0x00000000c0015898       0x10 /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+                0x00000000c0015898                __Status_Object_name_errors_to_status
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(cpu_cpu.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_apiext.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_chain.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_coretod.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_coretodtickle.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_interr.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_isr.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_object.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectallocate.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectextendinformation.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectfree.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectget.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectinitializeinformation.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectshrinkinformation.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_thread.o)
+ .data          0x00000000c00158a8        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadchangepriority.o)
+ .data          0x00000000c00158a8        0x4 /scratch/rtems/net/librtems-bounded.a(score_threadcreateidle.o)
+                0x00000000c00158a8                __Thread_Idle_name
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threaddelayended.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threaddispatch.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadidlebody.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsetpriority.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsetstate.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsettransient.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstackallocate.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstackfree.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstart.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstartmultitasking.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsuspend.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadyieldprocessor.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_userext.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdog.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdoginsert.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdogtickle.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(score_wkspace.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_dpmem.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_event.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_intr.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_msg.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_part.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_ratemon.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_region.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_rtemstimer.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_sem.o)
+ .data          0x00000000c00158ac        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_signal.o)
+ *fill*         0x00000000c00158ac        0x4 
+ .data          0x00000000c00158b0       0x60 /scratch/rtems/net/librtems-bounded.a(rtems_tasks.o)
+                0x00000000c00158b0                __RTEMS_tasks_API_extensions
+                0x00000000c00158d0                __RTEMS_tasks_User_extensions
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_debug.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_coremutex.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_heap.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_heapallocate.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_heapfree.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadclearstate.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadloadenv.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadq.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadready.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdogremove.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskinitusers.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskmode.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadevaluatemode.o)
+ .data          0x00000000c0015910        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadhandler.o)
+                0x00000000c0015910                . = ALIGN (0x10)
+                0x00000000c0015910                __bss_start = .
+
+.bss            0x00000000c0015910     0xa800
+ *(.bss*)
+ .bss           0x00000000c0015910        0x0 /scratch/build/start.o
+ .bss           0x00000000c0015910     0xa0c0 /scratch/build/app.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/host_startup.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/updater.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/updater_service.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/flash_writer.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/flash_backend.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/ram_loader.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/build/ram_service.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/context.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/libc.o
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskcreate.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_tasksetpriority.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskstart.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_tasksuspend.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskwakeafter.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_extension.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_io.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(cpu_cpu.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_apiext.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_chain.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_coretod.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_coretodtickle.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_interr.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_isr.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_object.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectallocate.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectextendinformation.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectfree.o)
+ .bss           0x00000000c001f9d0        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectget.o)
+ .bss           0x00000000c001f9d0        0x4 /scratch/rtems/net/librtems-bounded.a(score_objectinitializeinformation.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_objectshrinkinformation.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_thread.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadchangepriority.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadcreateidle.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threaddelayended.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threaddispatch.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadidlebody.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadinitialize.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsetpriority.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsetstate.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsettransient.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstackallocate.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstackfree.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstart.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadstartmultitasking.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadsuspend.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadyieldprocessor.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_userext.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdog.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdoginsert.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdogtickle.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_wkspace.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_dpmem.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_event.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_intr.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_msg.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_part.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_ratemon.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_region.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_rtemstimer.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_sem.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_signal.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_tasks.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(sapi_debug.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_coremutex.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_heap.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_heapallocate.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_heapfree.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadclearstate.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadloadenv.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadq.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadready.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_watchdogremove.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskinitusers.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(rtems_taskmode.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadevaluatemode.o)
+ .bss           0x00000000c001f9d4        0x0 /scratch/rtems/net/librtems-bounded.a(score_threadhandler.o)
+ *(COMMON)
+ *fill*         0x00000000c001f9d4        0xc 
+ COMMON         0x00000000c001f9e0      0x3b4 /scratch/rtems/net/librtems-bounded.a(sapi_exinit.o)
+                0x00000000c001f9e0                __Watchdog_Sync_level
+                0x00000000c001f9e4                __Context_Switch_necessary
+                0x00000000c001f9e8                __CPU_Interrupt_stack_low
+                0x00000000c001f9ec                __Thread_Ticks_per_timeslice
+                0x00000000c001f9f0                __Thread_Maximum_extensions
+                0x00000000c001fa00                __Internal_Objects
+                0x00000000c001fa10                __API_Mutex_Information
+                0x00000000c001fa70                __Debug_Level
+                0x00000000c001fa74                __IO_Number_of_devices
+                0x00000000c001fa78                __IO_Number_of_drivers
+                0x00000000c001fa7c                __Configuration_Table
+                0x00000000c001fa80                __CPU_Interrupt_stack_high
+                0x00000000c001fa84                __TOD_Seconds_since_epoch
+                0x00000000c001fa90                __User_extensions_Switches_list
+                0x00000000c001faa0                __TOD_Is_set
+                0x00000000c001faa4                __ISR_Nest_level
+                0x00000000c001fab0                __Thread_BSP_context
+                0x00000000c001fae0                __User_extensions_List
+                0x00000000c001faf0                __IO_Driver_address_table
+                0x00000000c001fb00                __Watchdog_Seconds_chain
+                0x00000000c001fb10                __TOD_Ticks_per_second
+                0x00000000c001fb14                __Thread_Do_post_task_switch_extension
+                0x00000000c001fb18                __IO_Driver_name_table
+                0x00000000c001fb1c                __Thread_libc_reent
+                0x00000000c001fb20                __ISR_Vector_table
+                0x00000000c001fb24                __Thread_Ready_chain
+                0x00000000c001fb30                _Internal_errors_What_happened
+                0x00000000c001fb40                __RTEMS_Allocator_Mutex
+                0x00000000c001fb50                __API_extensions_List
+                0x00000000c001fb60                __Priority_Major_bit_map
+                0x00000000c001fb64                __Watchdog_Ticks_since_boot
+                0x00000000c001fb70                __Extension_Information
+                0x00000000c001fbd0                __CPU_Table
+                0x00000000c001fc00                __System_state_Is_multiprocessing
+                0x00000000c001fc04                __ISR_Signals_to_thread_executing
+                0x00000000c001fc10                __Watchdog_Ticks_chain
+                0x00000000c001fc20                __Thread_Executing
+                0x00000000c001fc24                __Watchdog_Sync_count
+                0x00000000c001fc28                __Configuration_MP_table
+                0x00000000c001fc2c                __Objects_Maximum_nodes
+                0x00000000c001fc30                __Thread_Heir
+                0x00000000c001fc40                __Priority_Bit_map
+                0x00000000c001fc80                __Thread_Internal_information
+                0x00000000c001fce0                _rtems_ada_self
+                0x00000000c001fce4                __Thread_Dispatch_disable_level
+                0x00000000c001fce8                __TOD_Microseconds_per_tick
+                0x00000000c001fcec                __System_state_Current
+                0x00000000c001fcf0                __Objects_Local_node
+                0x00000000c001fd00                __Workspace_Area
+                0x00000000c001fd20                __Objects_Information_table
+                0x00000000c001fd40                __TOD_Current
+                0x00000000c001fd60                __TOD_Seconds_watchdog
+                0x00000000c001fd90                __Thread_Idle
+ *fill*         0x00000000c001fd94        0xc 
+ COMMON         0x00000000c001fda0      0x370 /scratch/rtems/net/librtems-bounded.a(sapi_rtemsapi.o)
+                0x00000000c001fda0                __RTEMS_tasks_Number_of_initialization_tasks
+                0x00000000c001fdb0                __Dual_ported_memory_Information
+                0x00000000c001fe10                __RTEMS_tasks_User_initialization_tasks
+                0x00000000c001fe20                __Region_Information
+                0x00000000c001fe80                __Timer_Server
+                0x00000000c001fe90                __RTEMS_tasks_Information
+                0x00000000c001fef0                __Partition_Information
+                0x00000000c001ff50                __Timer_Information
+                0x00000000c001ffb0                __Event_Sync_state
+                0x00000000c001ffc0                __Semaphore_Information
+                0x00000000c0020020                __Rate_monotonic_Information
+                0x00000000c0020080                __RTEMS_Objects
+                0x00000000c00200b0                __Message_queue_Information
+                0x00000000c0020110                . = ALIGN (0x10)
+                0x00000000c0020110                __bss_end = .
+                0x0000000000000001                ASSERT ((__bss_end <= 0xc003e000), RTEMS image overlaps native entry stack)
+LOAD /scratch/build/start.o
+LOAD /scratch/build/app.o
+LOAD /scratch/build/host_startup.o
+LOAD /scratch/build/updater.o
+LOAD /scratch/build/updater_service.o
+LOAD /scratch/build/flash_writer.o
+LOAD /scratch/build/flash_backend.o
+LOAD /scratch/build/ram_loader.o
+LOAD /scratch/build/ram_service.o
+LOAD /scratch/rtems/net/context.o
+LOAD /scratch/rtems/net/libc.o
+LOAD /scratch/rtems/net/librtems-bounded.a
+OUTPUT(/scratch/build/rtems.elf elf32-i960)

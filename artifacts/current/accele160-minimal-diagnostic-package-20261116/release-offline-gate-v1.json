@@ -1,0 +1,44 @@
+{
+  "gate": "PASS",
+  "scope": "saved package, marker and direct i960 receipts",
+  "passive_image_sha256": "bd0c204c5f12b049a78258dc3db1c6a049d458504ff1ed61bfb0c20043f01a97",
+  "service_image_sha256": "126e7aaf4efd78e833a18e4d55b1c7c04daa1a928505dd33b61de22dd77eb6e3",
+  "emulator_sha256": "5dd82d7c6c759c87e1e70a370adfdc54ddc98a6a1464c13dc6da0561db5d875d",
+  "passive_marker_sequence": [
+    {
+      "cycles": 1485706,
+      "marker": "30544e45"
+    },
+    {
+      "cycles": 1485711,
+      "marker": "31544e45"
+    },
+    {
+      "cycles": 1600000,
+      "marker": "5254454d"
+    },
+    {
+      "cycles": 1700000,
+      "marker": "50415353"
+    }
+  ],
+  "service_marker_sequence": [
+    {
+      "cycles": 1535710,
+      "marker": "30544e45"
+    },
+    {
+      "cycles": 1535715,
+      "marker": "31544e45"
+    },
+    {
+      "cycles": 1700000,
+      "marker": "50415353"
+    }
+  ],
+  "old_service_entry_markers_absent": true,
+  "service_direct_valid": true,
+  "service_direct_malformed_rejected": true,
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

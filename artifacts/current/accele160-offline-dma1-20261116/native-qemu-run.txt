@@ -1,0 +1,21 @@
+exit=0
+stdout=                  jne      0xcc17e\n\n----------------",
+    "0x000cc0b5:  fb                       sti      \n\n----------------",
+    "0x000cc0b6:  fa                       cli      \n\n----------------",
+    "0x000cc0b7:  66 8b c3                 movl     %ebx, %eax\n0x000cc0ba:  e8 99 0f                 callw    0xcd056\n\n----------------",
+    "0x000cc0bd:  77 e8                    ja       0xcc0a7\n\n----------------",
+    "0x000cc0a7:  fb                       sti      \n\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08\nServicing hardware INT=0x08"
+  ],
+  "stderr_tail": [
+    "accele160 bar0 R offset=0x002c size=1 value=0x00",
+    "accele160 bar0 R offset=0x002e size=1 value=0x00",
+    "accele160 bar0 R offset=0x002c size=1 value=0x00",
+    "accele160 bar0 R offset=0x002e size=1 value=0x00",
+    "accele160 bar0 R offset=0x002c size=1 value=0x00",
+    "accele160 bar0 R offset=0x002e size=1 value=0x00",
+    "accele160 bar0 trace-limit=4096 reached",
+    "qemu-system-x86_64: terminating on signal 15 from pid 76937 (<unknown process>)"
+  ]
+}
+
+stderr=

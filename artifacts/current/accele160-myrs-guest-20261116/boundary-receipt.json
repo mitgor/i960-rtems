@@ -1,0 +1,132 @@
+{
+  "gate": "OBSERVATION_ONLY",
+  "kernel": "Debian 6.1.0-55-amd64",
+  "driver": "myrs.ko",
+  "physical_card_tested": false,
+  "safe_to_flash": false,
+  "native": {
+    "requests": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "fifth_completed": true,
+    "sixth_request_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+    "myrs_insmod_finished": false,
+    "guest_probe_end": false,
+    "sixth_id": 1,
+    "sixth_ioctl": 142,
+    "sixth_control": 64,
+    "cmd_ring_dma": 104071168,
+    "status_ring_dma": 102338560,
+    "health_dma": 102342656
+  },
+  "stock_guarded": {
+    "requests": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "fifth_completed": true,
+    "sixth_request_sha256": "1b5023014d6b95f5328e4b35615d3ab66bb62488294bf85a8b7c9f95ba1efd73",
+    "myrs_insmod_finished": false,
+    "guest_probe_end": false,
+    "sixth_id": 1,
+    "sixth_ioctl": 142,
+    "sixth_control": 64,
+    "cmd_ring_dma": 104071168,
+    "status_ring_dma": 102354944,
+    "health_dma": 102359040
+  },
+  "stock_trace": {
+    "requests": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "fifth_completed": true,
+    "sixth_request_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+    "myrs_insmod_finished": false,
+    "guest_probe_end": false,
+    "sixth_id": 1,
+    "sixth_ioctl": 142,
+    "sixth_control": 64,
+    "cmd_ring_dma": 104071168,
+    "status_ring_dma": 102338560,
+    "health_dma": 102342656,
+    "observation_lines": [
+      "accele160 EXPLORE set-mbox route=0xc0000408",
+      "accele160 EXPLORE set-mbox step=1 outbound=0x00000001 omr0=0x00000001 omr1=0x00000420"
+    ]
+  },
+  "stock_bridge": {
+    "requests": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "fifth_completed": true,
+    "sixth_request_sha256": "99461ec927c6f39052b8f09e5aae3c8512cbf80ea19b729e31003ccc1bffea11",
+    "myrs_insmod_finished": false,
+    "guest_probe_end": false,
+    "sixth_id": 1,
+    "sixth_ioctl": 142,
+    "sixth_control": 64,
+    "cmd_ring_dma": 104071168,
+    "status_ring_dma": 102350848,
+    "health_dma": 102354944,
+    "observation_lines": [
+      "accele160 EXPLORE set-mbox route=0xc0000408",
+      "accele160 EXPLORE set-mbox step=1 outbound=0x00000001 omr0=0x00000001 omr1=0x00000420"
+    ]
+  },
+  "stock_ring": {
+    "requests": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "fifth_completed": true,
+    "sixth_request_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+    "myrs_insmod_finished": false,
+    "guest_probe_end": false,
+    "sixth_id": 1,
+    "sixth_ioctl": 142,
+    "sixth_control": 64,
+    "cmd_ring_dma": 104071168,
+    "status_ring_dma": 102338560,
+    "health_dma": 102342656,
+    "observation_lines": [
+      "accele160 EXPLORE set-mbox route=0xc0000408",
+      "accele160 EXPLORE set-mbox step=1 outbound=0x00000001 omr0=0x00000001 omr1=0x00000420",
+      "accele160 EXPLORE memory-mailbox slot dma=0x0000000006340000 hex=01002050ec03000000000000000000000000000000010000000000000000000000c4110600000000ec0300000000000000000000000000000000000000000000",
+      "accele160 EXPLORE memory-mailbox i960 inbound=0x00000002 mask=0x00000007 outbound=0x00000000 cpu=0x00000106"
+    ],
+    "first_memory_mailbox": {
+      "raw_sha256": "468554a1ad5b5d23e14f67ddf0f08f8cfff598803d9ee7b8aee6c6b6fc0e8f68",
+      "file": "stock-ring-observe-50s/first-memory-mailbox-slot.bin",
+      "id": 1,
+      "opcode": 32,
+      "control": 80,
+      "transfer_bytes": 1004,
+      "ioctl": 1,
+      "output_dma": 101827584,
+      "output_bytes": 1004
+    }
+  }
+}

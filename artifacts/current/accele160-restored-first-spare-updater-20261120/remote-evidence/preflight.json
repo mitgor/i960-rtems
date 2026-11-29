@@ -1,0 +1,28 @@
+{
+  "bdf": "0000:37:09.1",
+  "boot_id": "0f1b655e-cd23-4ecc-a0c2-a0657097b970",
+  "card": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": "myrsread"
+  },
+  "candidate_sha256": "17804234a6198963753674e4c6b074777a95c7fbab717e5d914d5376ad54dc29",
+  "stock_sha256": "fadd2b0f6ed9bb88d7c846edd235e5e222cbe3a990b694115c5fa66170e7a816",
+  "stock_reads": [
+    "/home/mit/i960-restored-return-20261120/read-0",
+    "/home/mit/i960-restored-return-20261120/read-1"
+  ],
+  "reader_module_sha256": [
+    "e199134ddf539ed8c651393494278ed23be29a9fbd922445270f91f4cc6515a1",
+    "e199134ddf539ed8c651393494278ed23be29a9fbd922445270f91f4cc6515a1"
+  ],
+  "read_only_preflight": true,
+  "storeimage_issued": false,
+  "flashimage_issued": false
+}

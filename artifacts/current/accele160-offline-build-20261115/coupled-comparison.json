@@ -1,0 +1,259 @@
+{
+  "gate": "INCONCLUSIVE",
+  "stock_image_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "candidate_image_sha256": "da6969a3987df6cb6798fc2e0ca338c9e42f9796705bd5f7e07d03809c648231",
+  "identity": {
+    "option_rom_sha256": {
+      "stock": "96d5d8996099ad587533f50caebe18c0211eb4a555f17027a75763f4e633b47a",
+      "candidate": "96d5d8996099ad587533f50caebe18c0211eb4a555f17027a75763f4e633b47a"
+    },
+    "pci_identity": {
+      "stock": "1069:0050",
+      "candidate": "1069:0050"
+    },
+    "pci_revision": {
+      "stock": "02",
+      "candidate": "02"
+    },
+    "option_rom_guest_base": {
+      "stock": "0xcb000",
+      "candidate": "0xcb000"
+    }
+  },
+  "differences": {
+    "rom_streams": {
+      "first_config_accesses": {
+        "stock_observed": 32,
+        "candidate_observed": 32,
+        "first_difference": null
+      },
+      "first_bar_accesses": {
+        "stock_observed": 32,
+        "candidate_observed": 32,
+        "first_difference": null
+      },
+      "mailbox_bytes_hex": {
+        "stock_observed": 1,
+        "candidate_observed": 1,
+        "first_difference": null
+      },
+      "mailbox_submissions": {
+        "stock_observed": 1,
+        "candidate_observed": 1,
+        "first_difference": null
+      },
+      "extended_config_accesses": {
+        "stock_observed": 0,
+        "candidate_observed": 0,
+        "first_difference": null
+      },
+      "first_rom_blocks": {
+        "stock_observed": 16,
+        "candidate_observed": 16,
+        "first_difference": null
+      }
+    },
+    "emulator_events": {
+      "stock_observed": 8,
+      "candidate_observed": 9,
+      "first_difference": {
+        "index": 0,
+        "stock": "checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=6 enabled=1",
+        "candidate": "checkpoint native-report 32544753 00002000 00003f40 b85a6d28 00000040 00000000 00000001 50415353 00000000 30545348 00000000 00000000 00000000 00000000 ffffffff 00000000"
+      }
+    },
+    "bridge_step_fields": {
+      "first_difference": {
+        "index": 0,
+        "fields": {
+          "board-callback": {
+            "stock": "1",
+            "candidate": "0"
+          },
+          "boot-marker": {
+            "stock": "1",
+            "candidate": "0"
+          },
+          "console-return": {
+            "stock": "1",
+            "candidate": "0"
+          },
+          "gate-exits": {
+            "stock": "1",
+            "candidate": "0"
+          },
+          "ip": {
+            "stock": "c001c1fc",
+            "candidate": "c0010030"
+          },
+          "next-stage": {
+            "stock": "1",
+            "candidate": "0"
+          }
+        }
+      },
+      "stock": [
+        {
+          "count": "1000000",
+          "ip": "c001c1fc",
+          "fault": "ffffffff",
+          "gate-loops": "0",
+          "gate-exits": "1",
+          "unmask": "0",
+          "command-dispatch": "0",
+          "mu-setup": "0",
+          "mu-poll": "0",
+          "mu-dispatch": "0",
+          "mu-receive": "0",
+          "console-return": "1",
+          "boot-marker": "1",
+          "next-wait": "0",
+          "next-stage": "1",
+          "init-entry": "0",
+          "board-callback": "1",
+          "mu-init": "0",
+          "startup-monitor-init": "0",
+          "startup-monitor-tick": "0",
+          "isp-service": "0",
+          "isp-response-worker": "0",
+          "isp-status-entry": "0",
+          "scan-init": "0",
+          "scan-tick": "0",
+          "controller-scan-tick": "0",
+          "scan-worker-schedule": "0",
+          "qlogic-discovery": "0",
+          "qlogic-setup": "0",
+          "qlogic-delay": "0",
+          "qlogic-delay-calls": "0",
+          "isp-mailbox-completions": "0",
+          "timer0-events": "0",
+          "timer0-interrupts": "0",
+          "priority-changes": "0",
+          "below8-transitions": "0"
+        },
+        {
+          "count": "0",
+          "ip": "c001c1fc",
+          "fault": "ffffffff",
+          "gate-loops": "0",
+          "gate-exits": "0",
+          "unmask": "0",
+          "command-dispatch": "0",
+          "mu-setup": "0",
+          "mu-poll": "0",
+          "mu-dispatch": "0",
+          "mu-receive": "0",
+          "console-return": "0",
+          "boot-marker": "0",
+          "next-wait": "0",
+          "next-stage": "0",
+          "init-entry": "0",
+          "board-callback": "0",
+          "mu-init": "0",
+          "startup-monitor-init": "0",
+          "startup-monitor-tick": "0",
+          "isp-service": "0",
+          "isp-response-worker": "0",
+          "isp-status-entry": "0",
+          "scan-init": "0",
+          "scan-tick": "0",
+          "controller-scan-tick": "0",
+          "scan-worker-schedule": "0",
+          "qlogic-discovery": "0",
+          "qlogic-setup": "0",
+          "qlogic-delay": "0",
+          "qlogic-delay-calls": "0",
+          "isp-mailbox-completions": "0",
+          "timer0-events": "0",
+          "timer0-interrupts": "0",
+          "priority-changes": "0",
+          "below8-transitions": "0"
+        }
+      ],
+      "candidate": [
+        {
+          "count": "1000000",
+          "ip": "c0010030",
+          "fault": "ffffffff",
+          "gate-loops": "0",
+          "gate-exits": "0",
+          "unmask": "0",
+          "command-dispatch": "0",
+          "mu-setup": "0",
+          "mu-poll": "0",
+          "mu-dispatch": "0",
+          "mu-receive": "0",
+          "console-return": "0",
+          "boot-marker": "0",
+          "next-wait": "0",
+          "next-stage": "0",
+          "init-entry": "0",
+          "board-callback": "0",
+          "mu-init": "0",
+          "startup-monitor-init": "0",
+          "startup-monitor-tick": "0",
+          "isp-service": "0",
+          "isp-response-worker": "0",
+          "isp-status-entry": "0",
+          "scan-init": "0",
+          "scan-tick": "0",
+          "controller-scan-tick": "0",
+          "scan-worker-schedule": "0",
+          "qlogic-discovery": "0",
+          "qlogic-setup": "0",
+          "qlogic-delay": "0",
+          "qlogic-delay-calls": "0",
+          "isp-mailbox-completions": "0",
+          "timer0-events": "0",
+          "timer0-interrupts": "0",
+          "priority-changes": "0",
+          "below8-transitions": "0"
+        },
+        {
+          "count": "0",
+          "ip": "c0010030",
+          "fault": "ffffffff",
+          "gate-loops": "0",
+          "gate-exits": "0",
+          "unmask": "0",
+          "command-dispatch": "0",
+          "mu-setup": "0",
+          "mu-poll": "0",
+          "mu-dispatch": "0",
+          "mu-receive": "0",
+          "console-return": "0",
+          "boot-marker": "0",
+          "next-wait": "0",
+          "next-stage": "0",
+          "init-entry": "0",
+          "board-callback": "0",
+          "mu-init": "0",
+          "startup-monitor-init": "0",
+          "startup-monitor-tick": "0",
+          "isp-service": "0",
+          "isp-response-worker": "0",
+          "isp-status-entry": "0",
+          "scan-init": "0",
+          "scan-tick": "0",
+          "controller-scan-tick": "0",
+          "scan-worker-schedule": "0",
+          "qlogic-discovery": "0",
+          "qlogic-setup": "0",
+          "qlogic-delay": "0",
+          "qlogic-delay-calls": "0",
+          "isp-mailbox-completions": "0",
+          "timer0-events": "0",
+          "timer0-interrupts": "0",
+          "priority-changes": "0",
+          "below8-transitions": "0"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "BAR trace capped: equality covers only the saved prefix",
+    "ROM block digests differ; inspect scheduling and trace lengths",
+    "stock controller command completion is not demonstrated",
+    "SeaBIOS/QEMU is not the HP Z400 BIOS or physical card timing"
+  ]
+}

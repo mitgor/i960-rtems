@@ -1,0 +1,266 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint crc-memory ip=c000a7f0 accumulator=ffffffff
+checkpoint huffman-count generated=00000040 required=00000040
+checkpoint huffman-count generated=00000040 required=00000040
+checkpoint crc-memory ip=c000a7f4 accumulator=c986d843
+checkpoint crc-memory ip=c000a810 accumulator=26c5222e
+checkpoint loader-checksum computed=d93addd1 stored=d93addd1
+checkpoint stock-runtime-entry cycle=48565709 ip=c004cf70
+checkpoint firmware-path-count menu=0 mu-setup=0 mu-mask-set=0 mu-mask-clear=0 init-entry=0 board-callback=0 mu-init=0
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=60000000 reason=budget ip=c0050560
+checkpoint bridge-ready path=/tmp/accele160-rom-coupled-o27ruuta/bridge.sock
+checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=12 enabled=1
+checkpoint host-pci-command local=00001004 value=00000103
+checkpoint host-pci-command local=00001204 value=00000103
+checkpoint host-pci-command local=00001204 value=00000107
+checkpoint host-pci-command local=00001004 value=00000107
+checkpoint exploratory-host-doorbell bits=00000002 state=00000002
+checkpoint post-gate ip=c0052e3c
+checkpoint post-gate ip=c0052e44
+checkpoint post-gate ip=c000a370
+checkpoint post-gate ip=c000a374
+checkpoint post-gate ip=c000a378
+checkpoint post-gate ip=c000a37c
+checkpoint post-gate ip=c000a380
+checkpoint post-gate ip=c000a384
+checkpoint post-gate ip=c000a388
+checkpoint post-gate ip=c000a38c
+checkpoint post-gate ip=c000a390
+checkpoint post-gate ip=c000a394
+checkpoint post-gate ip=c000a398
+checkpoint post-gate ip=c000a39c
+checkpoint post-gate ip=c000a3a0
+checkpoint post-gate ip=c000a3a4
+checkpoint post-gate ip=c000a3a8
+checkpoint post-gate ip=c000a3ac
+checkpoint post-gate ip=c000a3b0
+checkpoint post-gate ip=c000a3b4
+checkpoint post-gate ip=c000a3b8
+checkpoint post-gate ip=c000a3bc
+checkpoint post-gate ip=c000a3c0
+checkpoint post-gate ip=c000a3c4
+checkpoint post-gate ip=c000a3c8
+checkpoint post-gate ip=c000a3cc
+checkpoint post-gate ip=c000a3d0
+checkpoint post-gate ip=c000a3d8
+checkpoint post-gate ip=c000a3dc
+checkpoint post-gate ip=c000a3e0
+checkpoint post-gate ip=c000a240
+checkpoint post-gate ip=c000a3e4
+checkpoint board-mode flags=00 object=c048b520
+checkpoint board-callback object=c048b520 target=c0054580
+checkpoint init-progress ip=c004d710
+checkpoint init-progress ip=c004d720
+checkpoint bridge-step count=1000000 ip=c001c1f8 fault=ffffffff gate-loops=0 gate-exits=1 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=1 boot-marker=1 next-wait=0 next-stage=1 init-entry=0 board-callback=1 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c001c1f4 count=1243
+checkpoint bridge-sample ip=c001c1f8 count=1242
+checkpoint bridge-sample ip=c001c1e8 count=1218
+checkpoint bridge-sample ip=c001c1ec count=1218
+checkpoint bridge-sample ip=c001c1f0 count=1218
+checkpoint bridge-sample ip=c001c1fc count=1217
+checkpoint mailbox-submission dma=000000000009f120 id=007f opcode=20 ioctl=01 completion=unmodeled
+checkpoint mailbox-bytes 7f0020100002000096f309000000000000000040400100000000000000000000e0f3090000000000000200000000000000000000000000000000000000000000
+checkpoint bridge-step count=0 ip=c001c1f8 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint init-progress ip=c004d728
+checkpoint init-progress ip=c004d730
+checkpoint bridge-step count=1000000 ip=c00348d8 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c001c1f8 count=1894
+checkpoint bridge-sample ip=c001c1f4 count=1893
+checkpoint bridge-sample ip=c001c200 count=1855
+checkpoint bridge-sample ip=c001c1fc count=1855
+checkpoint bridge-sample ip=c001c1f0 count=1854
+checkpoint bridge-sample ip=c001c1e8 count=1854
+checkpoint init-progress ip=c004d740
+checkpoint calibrated-delay caller=c006b1a0 units=0000000a
+checkpoint isp-hccr command=1000 mailbox0=0 isr=0 semaphore=0
+checkpoint calibrated-delay caller=c006b1b8 units=0000000a
+checkpoint isp-hccr command=3000 mailbox0=0 isr=0 semaphore=0
+checkpoint calibrated-delay caller=c006b1d0 units=0000000a
+checkpoint isp-hccr command=2000 mailbox0=0 isr=0 semaphore=0
+checkpoint calibrated-delay caller=c006b1e8 units=0000000a
+checkpoint calibrated-delay caller=c006b204 units=0000000a
+checkpoint calibrated-delay caller=c006b21c units=0000000a
+checkpoint calibrated-delay caller=c006b22c units=0000000a
+checkpoint calibrated-delay caller=c006b240 units=0000000a
+checkpoint isp-hccr command=3000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=2000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=3000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint bridge-step count=1000000 ip=c006bc64 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=81 qlogic-delay-calls=9 isp-mailbox-completions=5830 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c006bebc count=365
+checkpoint bridge-sample ip=c006bed4 count=365
+checkpoint bridge-sample ip=c006be0c count=365
+checkpoint bridge-sample ip=c006bc3c count=365
+checkpoint bridge-sample ip=c006c58c count=365
+checkpoint bridge-sample ip=c006bc78 count=365
+checkpoint delay-caller ip=c006b240 count=1
+checkpoint delay-caller ip=c006b22c count=1
+checkpoint delay-caller ip=c006b21c count=1
+checkpoint delay-caller ip=c006b1e8 count=1
+checkpoint delay-caller ip=c006b204 count=1
+checkpoint delay-caller ip=c006b1d0 count=1
+checkpoint delay-caller ip=c006b254 count=1
+checkpoint delay-caller ip=c006b1b8 count=1
+checkpoint delay-caller ip=c006b1a0 count=1
+checkpoint bridge-step count=1000000 ip=c006c3f0 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=8621 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c006bccc count=539
+checkpoint bridge-sample ip=c006c1f0 count=539
+checkpoint bridge-sample ip=c006bea8 count=539
+checkpoint bridge-sample ip=c006bc64 count=539
+checkpoint bridge-sample ip=c006bc88 count=539
+checkpoint bridge-sample ip=c0050500 count=539
+checkpoint bridge-step count=1000000 ip=c006be1c fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=8621 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c006c58c count=539
+checkpoint bridge-sample ip=c006bdfc count=539
+checkpoint bridge-sample ip=c006c5b0 count=539
+checkpoint bridge-sample ip=c006c3dc count=539
+checkpoint bridge-sample ip=c006c5ac count=539
+checkpoint bridge-sample ip=c006bebc count=539
+checkpoint bridge-step count=1000000 ip=c006beac fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=8629 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c006bc50 count=495
+checkpoint bridge-sample ip=c006bc78 count=494
+checkpoint bridge-sample ip=c006bdc4 count=494
+checkpoint bridge-sample ip=c006bd8c count=494
+checkpoint bridge-sample ip=c006bea8 count=494
+checkpoint bridge-sample ip=c006be1c count=494
+checkpoint bridge-step count=1000000 ip=c006bd90 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=8695 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c006c3f0 count=136
+checkpoint bridge-sample ip=c006c5e4 count=136
+checkpoint bridge-sample ip=c006bc88 count=136
+checkpoint bridge-sample ip=c006c5f4 count=136
+checkpoint bridge-sample ip=c006be04 count=136
+checkpoint bridge-sample ip=c006c3f8 count=136
+checkpoint bridge-step count=1000000 ip=c006c5d0 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=8696 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c006bc80 count=136
+checkpoint bridge-sample ip=c006bc38 count=136
+checkpoint bridge-sample ip=c006c1f4 count=136
+checkpoint bridge-sample ip=c006c5ec count=136
+checkpoint bridge-sample ip=c006bdfc count=136
+checkpoint bridge-sample ip=c006c3f0 count=136
+checkpoint bridge-step count=1000000 ip=c006be98 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=8696 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c006c3dc count=136
+checkpoint bridge-sample ip=c006bc84 count=136
+checkpoint bridge-sample ip=c006beac count=136
+checkpoint bridge-sample ip=c006be30 count=136
+checkpoint bridge-sample ip=c006bc34 count=136
+checkpoint bridge-sample ip=c006c620 count=136
+checkpoint isp-load-call caller=c006c784 args=c00021e0 mb1=1000 mb2=fe60 mb3=0df0 mb4=0020
+checkpoint isp-execute-ack-stub image=isp1216-10.01 firmware-executed=0
+checkpoint isp-about-ack-stub version=10.01 firmware-executed=0
+checkpoint isp-queue-ack-stub kind=request bus=fe600df0 entries=100 firmware-executed=0 iocbs-processed=0
+checkpoint isp-queue-ack-stub kind=response bus=fe604df0 entries=80 firmware-executed=0 iocbs-processed=0
+checkpoint isp-retry-ack-stub retry=0 delay=2 firmware-executed=0 iocbs-processed=0
+checkpoint isp-reset-delay-ack-stub mb1=1 mb2=1 firmware-executed=0 iocbs-processed=0
+checkpoint isp-active-negation-ack-stub mb1=30 mb2=30 firmware-executed=0 iocbs-processed=0
+checkpoint isp-feature-ack-stub mb1=16 mb2=30 semantics=unknown firmware-executed=0 iocbs-processed=0
+checkpoint isp-status-call caller=c006d340 args=c00021e0 output=c00021f0 input-count=00000001 output-count=00000003
+checkpoint isp-status-zero-hypothesis mb1=0 mb2=0 measured=0 firmware-executed=0 iocbs-processed=0
+checkpoint isp-unmodeled-command opcode=30 mb1=7 mb2=0 mb3=0 mb4=0 mb5=0 risc-sum16=5c34 loaded-end=4379 loaded-sum16=0
+checkpoint qlogic-mailbox-poll chip=8bf00000 hccr=0000 isr=0000 semaphore=0000 mailbox0=0030
+checkpoint bridge-step count=1000000 ip=c0050600 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=3439 qlogic-delay-calls=383 isp-mailbox-completions=3669 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c00505fc count=1236
+checkpoint bridge-sample ip=c0050604 count=1236
+checkpoint bridge-sample ip=c0050600 count=1235
+checkpoint bridge-sample ip=c006b580 count=1024
+checkpoint bridge-sample ip=c006b5bc count=623
+checkpoint bridge-sample ip=c006b538 count=256
+checkpoint delay-caller ip=c006bddc count=383
+checkpoint bridge-step count=1000000 ip=c00505fc fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050600 count=4563
+checkpoint bridge-sample ip=c00505fc count=4562
+checkpoint bridge-sample ip=c0050604 count=4561
+checkpoint bridge-sample ip=c00534cc count=199
+checkpoint bridge-sample ip=c00534c4 count=198
+checkpoint bridge-sample ip=c00505f4 count=198
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint bridge-step count=1000000 ip=c0050604 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c00505fc count=4562
+checkpoint bridge-sample ip=c0050604 count=4562
+checkpoint bridge-sample ip=c0050600 count=4561
+checkpoint bridge-sample ip=c0050608 count=199
+checkpoint bridge-sample ip=c00534d8 count=199
+checkpoint bridge-sample ip=c00534d4 count=199
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint bridge-step count=1000000 ip=c00505fc fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1411 isp-mailbox-completions=0 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050604 count=4563
+checkpoint bridge-sample ip=c0050600 count=4563
+checkpoint bridge-sample ip=c00505fc count=4561
+checkpoint bridge-sample ip=c00534cc count=199
+checkpoint bridge-sample ip=c00534d0 count=199
+checkpoint bridge-sample ip=c00534d4 count=198
+checkpoint delay-caller ip=c006bddc count=1411
+checkpoint bridge-step count=1000000 ip=c0050604 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c00505fc count=4564
+checkpoint bridge-sample ip=c0050600 count=4561
+checkpoint bridge-sample ip=c0050604 count=4560
+checkpoint bridge-sample ip=c00534d8 count=199
+checkpoint bridge-sample ip=c00534c4 count=199
+checkpoint bridge-sample ip=c00505f0 count=199
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint bridge-step count=1000000 ip=c00505fc fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1411 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050604 count=4563
+checkpoint bridge-sample ip=c0050600 count=4562
+checkpoint bridge-sample ip=c00505fc count=4561
+checkpoint bridge-sample ip=c00534d0 count=199
+checkpoint bridge-sample ip=c00534d4 count=199
+checkpoint bridge-sample ip=c00534cc count=198
+checkpoint delay-caller ip=c006bddc count=1411
+checkpoint bridge-step count=1000000 ip=c0050604 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c00505fc count=4562
+checkpoint bridge-sample ip=c0050600 count=4562
+checkpoint bridge-sample ip=c0050604 count=4561
+checkpoint bridge-sample ip=c00534c4 count=199
+checkpoint bridge-sample ip=c00505f4 count=199
+checkpoint bridge-sample ip=c00534cc count=198
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint bridge-step count=1000000 ip=c00505fc fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1411 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050604 count=4562
+checkpoint bridge-sample ip=c0050600 count=4562
+checkpoint bridge-sample ip=c00505fc count=4562
+checkpoint bridge-sample ip=c00534d0 count=199
+checkpoint bridge-sample ip=c00534d4 count=199
+checkpoint bridge-sample ip=c00534d8 count=199
+checkpoint delay-caller ip=c006bddc count=1411
+checkpoint bridge-step count=1000000 ip=c0050604 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050604 count=4563
+checkpoint bridge-sample ip=c00505fc count=4562
+checkpoint bridge-sample ip=c0050600 count=4561
+checkpoint bridge-sample ip=c00505f4 count=199
+checkpoint bridge-sample ip=c00534cc count=199
+checkpoint bridge-sample ip=c0050608 count=199
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint bridge-step count=1000000 ip=c00505fc fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1411 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050600 count=4563
+checkpoint bridge-sample ip=c0050604 count=4562
+checkpoint bridge-sample ip=c00505fc count=4561
+checkpoint bridge-sample ip=c00534d4 count=199
+checkpoint bridge-sample ip=c00505f0 count=199
+checkpoint bridge-sample ip=c00534c4 count=199
+checkpoint delay-caller ip=c006bddc count=1411
+checkpoint bridge-step count=1000000 ip=c0050604 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint bridge-sample ip=c00505fc count=4563
+checkpoint bridge-sample ip=c0050600 count=4562
+checkpoint bridge-sample ip=c0050604 count=4561
+checkpoint bridge-sample ip=c00534d0 count=199
+checkpoint bridge-sample ip=c0050608 count=199
+checkpoint bridge-sample ip=c00534d8 count=199
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint bridge-step count=1000000 ip=c0050600 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12694 qlogic-delay-calls=1410 isp-mailbox-completions=0 timer0-events=1 timer0-interrupts=0
+checkpoint bridge-sample ip=c0050604 count=4563
+checkpoint bridge-sample ip=c00505fc count=4561
+checkpoint bridge-sample ip=c0050600 count=4561
+checkpoint bridge-sample ip=c00505f0 count=199
+checkpoint bridge-sample ip=c00534cc count=199
+checkpoint bridge-sample ip=c00534c4 count=198
+checkpoint delay-caller ip=c006bddc count=1410

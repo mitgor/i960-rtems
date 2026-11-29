@@ -1,0 +1,36 @@
+{
+  "scope": "exploratory stock i960 replay of second spare; synthetic absent-device ISP statuses and forced vector sources",
+  "stock_image_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "request": {
+    "mailbox_sha256": "d03eb1b43395dd4bd04b93a57559e1e907245bad20ee69f3291ad6c5e006184c",
+    "mailbox_hex": "7f0020100002000096f309000000000000000040400100000000000000000000e0f3090000000000000200000000000000000000000000000000000000000000",
+    "id": 127,
+    "opcode": 32,
+    "control": 16,
+    "transfer_bytes": 512,
+    "ioctl": 1,
+    "sg0_dma": 652256,
+    "sg0_bytes": 512
+  },
+  "response_file": "stock-get-ctlr-info-reply.bin",
+  "response_size": 512,
+  "response_sha256": "f6c00df3cd9e814b19876281d2f01623c9d4d6237325b9be502ace2258bda822",
+  "response_product_bytes_0x20_0x2f": "AcceleRAID 160  ",
+  "response_serial_bytes_0x60_0x6a": "10112504772",
+  "descriptor_words": [
+    "00000000",
+    "0009f3e0",
+    "00000000",
+    "c060c300",
+    "00000200",
+    "0000003f"
+  ],
+  "mu_completion": {
+    "outbound_message0": "0000007f",
+    "outbound_message1": "fffffe00",
+    "outbound_doorbell": "00000001"
+  },
+  "host_dma_matches_local_reply": true,
+  "physical_card_response_measured": false,
+  "native_firmware_response_implemented": false
+}

@@ -1,0 +1,54 @@
+{
+  "gate": "PASS",
+  "old": {
+    "image_sha256": "c5abb70f781aa8d67fa57e0d49e10c74f90aa975b92c46b9d28cfcc1e356da1b",
+    "slots": [
+      {
+        "dma": "0x06340040",
+        "sha256": "e7ceec380fd06fecac73c2fe94a693d1a92738de7e0fbf77fce41fb92000a60b",
+        "id": 2,
+        "ioctl": 17,
+        "output_dma": "0x0619e000",
+        "length": 128
+      },
+      {
+        "dma": "0x06340080",
+        "sha256": "b3fc24cb68c11070aeaacc35428b5a8405772a4aa69f25091c62cc2d229a727b",
+        "id": 1,
+        "ioctl": 5,
+        "output_dma": "0x0500a400",
+        "length": 512
+      }
+    ],
+    "observed": false,
+    "new_ring_completion": false,
+    "myrs_probe_complete": false
+  },
+  "observer": {
+    "image_sha256": "af8dfafec237da6023d542527b8048d50b21a2943acdebfc194f97d1596892b5",
+    "slots": [
+      {
+        "dma": "0x06340040",
+        "sha256": "85b582eff8d125087c9793c6f76680ccca7643589553fec53b7d125e4a83dbd4",
+        "id": 2,
+        "ioctl": 17,
+        "output_dma": "0x0619d000",
+        "length": 128
+      },
+      {
+        "dma": "0x06340080",
+        "sha256": "eccbb2fa8536752b9da2c93ef2d461ede9192ed303480566b72cf28eee4c39d9",
+        "id": 1,
+        "ioctl": 5,
+        "output_dma": "0x0500a000",
+        "length": 512
+      }
+    ],
+    "observed": true,
+    "new_ring_completion": false,
+    "myrs_probe_complete": false
+  },
+  "scope": "two read-only native follow-up command observations",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

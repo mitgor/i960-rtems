@@ -75,3 +75,24 @@ module hashes. Do not replace a pinned module in place or relax those checks.
 The Doom manifest generator's optional admission-module argument binds the new
 binary and C source explicitly; its private-queue bundle is isolated from the
 ordinary launcher until final shutdown/reset qualification finishes.
+
+## Stock-monitor and reboot gate (2026-10-18)
+
+The admission worker now drains `myrs_monitor` on its private queue **before**
+submitting operation 13, without holding `dcmd_mutex` during the drain. This
+prevents stock monitoring from sending a command after exclusive RTEMS has
+replaced stock firmware. A returning payload resumes monitoring only after its
+real completion; retained exclusive RTEMS keeps it paused until reset.
+
+A reboot notifier rejects new admission submissions and prevents monitor
+restart during shutdown. It does not wait for, cancel or complete a submitted
+firmware command, and does not release any DMA or module pin. `submitted=0`
+with `status=-ESHUTDOWN` means shutdown won before mailbox submission, rather
+than a fabricated firmware response. Pending operations remain reset-only.
+
+Run `python3 host/accele160/ram_admit/test_shutdown.py` for the worker/notifier
+ordering tests. Physical-card results and isolated deployment are recorded in
+[controller-shutdown-safe-20261018](../../../artifacts/current/controller-shutdown-safe-20261018/README.md).
+Historical pinned modules and archived manifests remain unchanged; new bundles
+must explicitly pin the new module and source. Never issue manual stock
+controller/discovery requests while exclusive RTEMS owns the card.

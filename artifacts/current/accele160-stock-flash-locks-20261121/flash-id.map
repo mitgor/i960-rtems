@@ -1,0 +1,40 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x00000000c000f900                . = 0xc000f900
+
+.text           0x00000000c000f900      0x160
+ *(.entry)
+ .entry         0x00000000c000f900       0x18 /home/mit/i960-flash-locks-20261121/build/stock_flash_id_entry.o
+                0x00000000c000f900                stock_flash_id_entry
+ *(.text*)
+ .text          0x00000000c000f918        0x0 /home/mit/i960-flash-locks-20261121/build/stock_flash_id_entry.o
+ *fill*         0x00000000c000f918        0x8 
+ .text          0x00000000c000f920       0x50 /home/mit/i960-flash-locks-20261121/build/stock_flash_id.o
+                0x00000000c000f920                _stock_flash_id_main
+ .text          0x00000000c000f970       0xf0 /home/mit/i960-flash-locks-20261121/build/flash_identify_payload.o
+                0x00000000c000f970                _accele160_flash_identify_main
+ *(.rodata*)
+
+.data           0x00000000c000fa60        0x4
+ *(.data*)
+ .data          0x00000000c000fa60        0x0 /home/mit/i960-flash-locks-20261121/build/stock_flash_id_entry.o
+ .data          0x00000000c000fa60        0x0 /home/mit/i960-flash-locks-20261121/build/stock_flash_id.o
+ .data          0x00000000c000fa60        0x4 /home/mit/i960-flash-locks-20261121/build/flash_identify_payload.o
+
+.bss            0x00000000c000fa64        0x0
+ *(.bss*)
+ .bss           0x00000000c000fa64        0x0 /home/mit/i960-flash-locks-20261121/build/stock_flash_id_entry.o
+ .bss           0x00000000c000fa64        0x0 /home/mit/i960-flash-locks-20261121/build/stock_flash_id.o
+ .bss           0x00000000c000fa64        0x0 /home/mit/i960-flash-locks-20261121/build/flash_identify_payload.o
+ *(COMMON)
+                0x0000000000000001                ASSERT ((. <= 0xc000ff00), stock RAM flash-ID code exceeds reviewed slot)
+LOAD /home/mit/i960-flash-locks-20261121/build/stock_flash_id_entry.o
+LOAD /home/mit/i960-flash-locks-20261121/build/stock_flash_id.o
+LOAD /home/mit/i960-flash-locks-20261121/build/flash_identify_payload.o
+OUTPUT(/home/mit/i960-flash-locks-20261121/build/flash-id.elf elf32-i960)

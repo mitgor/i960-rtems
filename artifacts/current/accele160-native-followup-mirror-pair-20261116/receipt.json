@@ -1,0 +1,70 @@
+{
+  "gate": "PASS",
+  "observer": {
+    "image_sha256": "af8dfafec237da6023d542527b8048d50b21a2943acdebfc194f97d1596892b5",
+    "mirrored": [],
+    "myrs_probe_complete": false
+  },
+  "health": {
+    "image_sha256": "258999605cd9aae0baefd37cfb246607c36c5d47f1c9421ea7f05562569c7acd",
+    "mirrored": [
+      {
+        "event": 1,
+        "output_dma": "0x06138000",
+        "bytes": 128,
+        "sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+        "status_hex": "0200000000000000"
+      }
+    ],
+    "myrs_probe_complete": false
+  },
+  "pdev": {
+    "image_sha256": "176ae12cb7cb15f4dd69cf85601320827e6eb0a52b406eb23b8624966b4e9993",
+    "mirrored": [
+      {
+        "event": 1,
+        "output_dma": "0x0619d000",
+        "bytes": 128,
+        "sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+        "status_hex": "0200000000000000"
+      },
+      {
+        "event": 2,
+        "output_dma": "0x0500a600",
+        "bytes": 512,
+        "sha256": "9e17de7358c0c4cb07a8a7a511c00157a17a38656412e778b69a80ca6b501a41",
+        "status_hex": "0100000000000000"
+      }
+    ],
+    "myrs_probe_complete": false,
+    "next_boundary": {
+      "host_idb10_events": [
+        3,
+        4
+      ],
+      "model_i960_doorbell": false,
+      "model_completion": false,
+      "slots": [
+        {
+          "index": 3,
+          "dma": "0x063400c0",
+          "sha256": "99417e5c16863b97091f2716cc632ce51762e227c826d593bec2608cbfe13343",
+          "word0": "0x50200001",
+          "output_dma": "0x0611c800",
+          "length": 1004
+        },
+        {
+          "index": 4,
+          "dma": "0x06340100",
+          "sha256": "4918611d29a8d16195723805d46e982273d05d705cb4953493ea46412f5923d7",
+          "word0": "0x10020103",
+          "field_08_15": "0x0000000006181000",
+          "output_dma": "0x06188300",
+          "length": 36
+        }
+      ]
+    }
+  },
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

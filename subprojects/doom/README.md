@@ -7,6 +7,7 @@ engine executes on the card.
 
 - [Interactive browser build/run and controls](../../game/doom/play/README.md)
 - [Build and source pins](../../game/doom/README.md)
+- [Doom backlog](../../game/doom/BACKLOG.md)
 - [Runtime and libc](../../game/doom/runtime/README.md)
 - [RAM contract](../../game/doom/RAM-CONTRACT.md) and [OS integration plan](../../game/doom/OS-PLAN.md)
 - [Startup/visible-frame implementation](../../game/doom/runtime/startup/README.md)

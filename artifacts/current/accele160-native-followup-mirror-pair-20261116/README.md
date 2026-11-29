@@ -1,0 +1,9 @@
+# Native ring follow-up guest mirror (offline)
+
+`receipt.json` is the machine check for three Debian/QEMU replays under the opt-in native follow-up mirror. The old read-only observer image rejects both mirrors. The health-only image mirrors only the native-observed 128-byte IOCTL `0x11` output and successful ID 2 status. The full image mirrors that output and the native-observed 512-byte IOCTL `0x05` output with successful ID 1 status. Both accepted outputs match the independently captured stock bytes and require native DMA1 EOC, report state, direct status and slot writes, outbound doorbell `2`, dynamic guest DMA bounds, and zero guest destination preconditions.
+
+The full run then reaches [two further guest ring slots](../accele160-native-next-boundary-20261116/README.md). QEMU records these IDB `0x10` events without forwarding them to the i960 model or supplying a guest response. Linux prints `scsi host0: DAC960`, but the `myrs` module has no probe-end or successful `insmod` marker. This does not show a fully bound controller driver or a bootable storage device.
+
+Verifier: `python3 rtems/accele160/emulator/qemu/verify_native_followup_mirror.py --observer-run artifacts/current/accele160-native-followup-mirror-pair-20261116/observer --health-run artifacts/current/accele160-native-followup-mirror-pair-20261116/health --pdev-run artifacts/current/accele160-native-followup-mirror-pair-20261116/pdev-bounded --observer-image artifacts/current/accele160-native-ring-followup-observer-20261116/native-followup-observer-v2-second-spare.bin --health-image artifacts/current/accele160-native-ring-health-reply-20261116/native-health-reply-v2-second-spare.bin --pdev-image artifacts/current/accele160-native-ring-pdev-reply-20261116/native-pdev-reply-second-spare.bin --output /tmp/accele160-native-followup-mirror-recheck.json`.
+
+No physical card was tested; this result does not authorize a flash.

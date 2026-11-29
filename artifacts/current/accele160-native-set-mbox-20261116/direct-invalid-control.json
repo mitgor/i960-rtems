@@ -1,0 +1,9 @@
+{
+  "gate": "PASS",
+  "sixth_state": "rejected",
+  "sixth_request_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+  "image_sha256": "64f4b18a53b19c4b17cb50b9f2a4ee25354a3c624174f6882f60a4fa0b0c0f03",
+  "scope": "exploratory i960 emulator; no memory-ring DMA or completion",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

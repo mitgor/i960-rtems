@@ -1,0 +1,61 @@
+{
+  "conclusion": "stock IOCTL 0x2d reply exactly equals second spare flash bytes 0xe0000..0xe01ff",
+  "reply_sha256": "8978657e4604967cabee7fdc7e9a7aba918201648ba541a93726e18330f78803",
+  "second_spare_descriptor_sha256": "8978657e4604967cabee7fdc7e9a7aba918201648ba541a93726e18330f78803",
+  "first_spare_descriptor_sha256": "6723f7c31391d7c249f1e54825fc191370f5ea98fda01b6e3d7fcf7725fa174b",
+  "same_as_second_spare": true,
+  "same_as_first_spare": false,
+  "first_spare_difference_offsets": [
+    8,
+    52,
+    53,
+    54,
+    116,
+    117,
+    118,
+    180,
+    181,
+    182,
+    244,
+    245,
+    246,
+    308,
+    309,
+    310
+  ],
+  "signature_ascii": "XLYM",
+  "region_count": 5,
+  "regions": [
+    {
+      "index": 0,
+      "offset": 983040,
+      "size": 65536,
+      "selector": 1
+    },
+    {
+      "index": 1,
+      "offset": 262144,
+      "size": 524288,
+      "selector": 2
+    },
+    {
+      "index": 2,
+      "offset": 196608,
+      "size": 28672,
+      "selector": 3
+    },
+    {
+      "index": 3,
+      "offset": 0,
+      "size": 164575,
+      "selector": 4
+    },
+    {
+      "index": 4,
+      "offset": 786432,
+      "size": 64512,
+      "selector": 5
+    }
+  ],
+  "scope": "two saved card-specific stock reads and one synthetic stock ROM reply; not a physical IOCTL measurement"
+}

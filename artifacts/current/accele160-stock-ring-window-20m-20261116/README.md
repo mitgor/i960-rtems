@@ -1,0 +1,5 @@
+# Stock first ring, bounded 20M-step trace
+
+This run uses the stock image SHA-256 `0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943` and the saved Linux first GET_CTLR_INFO command shape. The QEMU bridge exposes only the first 64-byte command slot and bounded status/health/output windows to the i960 model. The stock firmware reads and clears the slot first word after IDB `0x10`. Over the subsequent 20 million steps, it writes no first status entry and no output bytes in those observed windows. The guest sees no completion. No response was inferred from the driver schema.
+
+The QEMU log records before/after guest and model snapshots; `emu.log` records the local bit-4 ring-scan checkpoint, step IP/fault, and peripheral counters. The paired machine check is `../accele160-first-ring-window-pair-20261116/receipt.json`. Subsequent static and trace work identifies a MU DMA1 end-of-chain wait after the slot copy. The next investigation is its actual descriptor and bounded host transfer before deriving any native ring response.

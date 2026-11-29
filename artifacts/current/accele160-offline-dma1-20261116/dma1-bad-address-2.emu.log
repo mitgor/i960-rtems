@@ -1,0 +1,77 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint init-tasks ip=c0013a50 count=00000000 table=00000000 heir=00000000 status=c001d310 id=00000000
+checkpoint init-tasks ip=c0013a70 count=00000000 table=00000000 heir=00000000 status=00000000 id=00000000
+checkpoint init-tasks ip=c00139f0 count=00000000 table=00000000 heir=00000000 status=c001d010 id=00000001
+checkpoint firmware-path-count menu=0 mu-setup=0 mu-mask-set=0 mu-mask-clear=0 init-entry=0 board-callback=0 mu-init=0
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=3000000 reason=budget ip=c0010350
+checkpoint bridge-ready path=/var/folders/zd/49wccq6x4nj75cmwv7d1dksr0000gn/T/accele160-native-monitor-imdze42k/bridge.sock
+checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=31 enabled=0
+checkpoint host-pci-command local=00001004 value=00000107
+checkpoint bridge-step count=100000 ip=c00109d8 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010360 count=96
+checkpoint bridge-sample ip=c001035c count=92
+checkpoint bridge-sample ip=c0010350 count=92
+checkpoint bridge-sample ip=c0010364 count=91
+checkpoint bridge-sample ip=c0010358 count=91
+checkpoint bridge-sample ip=c0010510 count=14
+checkpoint host-pci-command local=00001204 value=00000107
+checkpoint bridge-step count=100000 ip=c0010558 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010358 count=104
+checkpoint bridge-sample ip=c0010360 count=100
+checkpoint bridge-sample ip=c001035c count=78
+checkpoint bridge-sample ip=c0010364 count=78
+checkpoint bridge-sample ip=c0010350 count=75
+checkpoint bridge-sample ip=c00109d8 count=27
+checkpoint exploratory-host-doorbell bits=00000002 state=00000002
+checkpoint bridge-step count=100000 ip=c00105bc fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010350 count=87
+checkpoint bridge-sample ip=c0010358 count=86
+checkpoint bridge-sample ip=c0010364 count=86
+checkpoint bridge-sample ip=c0010360 count=86
+checkpoint bridge-sample ip=c001035c count=86
+checkpoint bridge-sample ip=c0010530 count=13
+checkpoint routed-interrupt pin=7 vector=00 ip=c00105bc ipnd=00000000 imsk=00000000 imap0=00004444 imap1=00006754 pirsr=00000000 isp-isr=0000 isp-sem=0000 priority=31
+checkpoint mailbox-submission dma=000000000009f120 id=007f opcode=20 ioctl=01 completion=unmodeled
+checkpoint mailbox-bytes 7f0020100002000096f309000000000000000040400100000000000000000000e1f3090000000000000200000000000000000000000000000000000000000000
+checkpoint exploratory-host-doorbell bits=00000001 state=00000003
+checkpoint mu-host-address-read address=0009f120 size=4 backed=1
+checkpoint mu-host-address-read address=0009f121 size=4 backed=1
+checkpoint mu-host-address-read address=0009f122 size=4 backed=1
+checkpoint mu-host-address-read address=0009f123 size=4 backed=1
+checkpoint mu-host-address-read address=0009f124 size=4 backed=1
+checkpoint mu-host-address-read address=0009f125 size=4 backed=1
+checkpoint mu-host-address-read address=0009f126 size=4 backed=1
+checkpoint mu-host-address-read address=0009f127 size=4 backed=1
+checkpoint mu-host-address-read address=0009f128 size=4 backed=1
+checkpoint mu-host-address-read address=0009f129 size=4 backed=1
+checkpoint mu-host-address-read address=0009f12a size=4 backed=1
+checkpoint mu-host-address-read address=0009f12b size=4 backed=1
+checkpoint mu-host-address-read address=0009f12c size=4 backed=1
+checkpoint mu-host-address-read address=0009f12d size=4 backed=1
+checkpoint mu-host-address-read address=0009f12e size=4 backed=1
+checkpoint mu-host-address-read address=0009f12f size=4 backed=1
+checkpoint mu-host-address-read address=0009f130 size=4 backed=1
+checkpoint mu-host-address-read address=0009f131 size=4 backed=1
+checkpoint mu-host-address-read address=0009f132 size=4 backed=1
+checkpoint mu-host-address-read address=0009f133 size=4 backed=1
+checkpoint mu-host-address-read address=0009f134 size=4 backed=1
+checkpoint mu-host-address-read address=0009f135 size=4 backed=1
+checkpoint mu-host-address-read address=0009f136 size=4 backed=1
+checkpoint mu-host-address-read address=0009f137 size=4 backed=1
+checkpoint mu-host-address-read address=0009f138 size=4 backed=1
+checkpoint mu-host-address-read address=0009f139 size=4 backed=1
+checkpoint mu-host-address-read address=0009f13a size=4 backed=1
+checkpoint mu-host-address-read address=0009f13b size=4 backed=1
+checkpoint mu-host-address-read address=0009f13c size=4 backed=1
+checkpoint mu-host-address-read address=0009f13d size=4 backed=1
+checkpoint mu-host-address-read address=0009f13e size=4 backed=1
+checkpoint mu-host-address-read address=0009f13f size=4 backed=1
+checkpoint bridge-step count=100000 ip=c00109c4 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010350 count=104
+checkpoint bridge-sample ip=c0010364 count=100
+checkpoint bridge-sample ip=c001035c count=100
+checkpoint bridge-sample ip=c0010360 count=78
+checkpoint bridge-sample ip=c0010358 count=75
+checkpoint bridge-sample ip=c00105bc count=27

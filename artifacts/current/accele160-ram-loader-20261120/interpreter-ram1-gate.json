@@ -1,0 +1,46 @@
+{
+  "gate": "native-ram1-first-payload",
+  "image_sha256": "07bfad66118fd51553f38afaaf469644dbc42045e85c04643e0c174a7795ad58",
+  "results": {
+    "before_begin": {
+      "status": 2,
+      "state": 0,
+      "next": 0,
+      "cycles": 1000000
+    },
+    "begin": {
+      "status": 0,
+      "state": 1,
+      "next": 0,
+      "cycles": 1000000
+    },
+    "bad_digest": {
+      "status": 4,
+      "state": 1,
+      "next": 0,
+      "cycles": 1000000
+    },
+    "chunk": {
+      "status": 0,
+      "state": 1,
+      "next": 1,
+      "cycles": 1000000
+    },
+    "seal": {
+      "status": 0,
+      "state": 2,
+      "next": 1,
+      "cycles": 1000000
+    },
+    "run": {
+      "status": 0,
+      "state": 3,
+      "next": 1,
+      "cycles": 1000000
+    }
+  },
+  "return_word": "0x9601abcd",
+  "flash_programmed": false,
+  "physical_card_tested": false,
+  "result": "PASS"
+}

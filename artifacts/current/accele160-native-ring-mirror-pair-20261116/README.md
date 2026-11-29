@@ -1,0 +1,5 @@
+# Strict native first-ring guest mirror
+
+`receipt.json` checks two QEMU runs with the separate opt-in guest mirror enabled. The old read-only observer image does not satisfy the mirror guard: no output or status is copied and the Linux driver stays at the first memory-ring command. The new reply image satisfies exact checks on the native report, guest and model slot addresses, 1004-byte output SHA-256, status words, and actual outbound bit 2. QEMU then copies the observed output and status to guest RAM, clears guest slot word 0, and raises PCI IRQ for the driver. It does not invent a storage device or any later command reply.
+
+Linux parses the controller information and registers `scsi host0: DAC960`. The `myrs` module load does **not** complete: neither `module=myrs insmod_status=0` nor `__MYRS_PROBE_END__` appears, and the probe summary reports `myrs_driver_bind: false`. The guest issues additional IDB `0x10` memory-ring requests that this first-slot model does not yet handle. This is the current offline boundary; no physical card was tested and the image is not approved for flash.

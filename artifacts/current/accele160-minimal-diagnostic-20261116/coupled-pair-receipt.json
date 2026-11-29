@@ -1,0 +1,87 @@
+{
+  "gate": "PASS",
+  "service": {
+    "image_sha256": "126e7aaf4efd78e833a18e4d55b1c7c04daa1a928505dd33b61de22dd77eb6e3",
+    "rom_mailbox_ioctls": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "mirrored": [
+      {
+        "slot": "slot0",
+        "bytes": 1004,
+        "sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+        "status_hex": "01000000ecffffff"
+      },
+      {
+        "slot": "slot1",
+        "bytes": 128,
+        "sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+        "status_hex": "0200000000000000"
+      },
+      {
+        "slot": "slot2",
+        "bytes": 512,
+        "sha256": "9e17de7358c0c4cb07a8a7a511c00157a17a38656412e778b69a80ca6b501a41",
+        "status_hex": "0100000000000000"
+      },
+      {
+        "slot": "slot3",
+        "bytes": 1004,
+        "sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+        "status_hex": "01000000ecffffff"
+      }
+    ],
+    "slot4_observed": true,
+    "slot4_completed": false,
+    "linux_reset_requested": true,
+    "myrs_probe_complete": false
+  },
+  "control": {
+    "image_sha256": "979dfe9a9330c1323e36d1cdb8b259d44e30dd129b4d12b386d2764a099507d9",
+    "rom_mailbox_ioctls": [
+      1,
+      17,
+      21,
+      208,
+      45,
+      142
+    ],
+    "mirrored": [
+      {
+        "slot": "slot0",
+        "bytes": 1004,
+        "sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+        "status_hex": "01000000ecffffff"
+      },
+      {
+        "slot": "slot1",
+        "bytes": 128,
+        "sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+        "status_hex": "0200000000000000"
+      },
+      {
+        "slot": "slot2",
+        "bytes": 512,
+        "sha256": "9e17de7358c0c4cb07a8a7a511c00157a17a38656412e778b69a80ca6b501a41",
+        "status_hex": "0100000000000000"
+      },
+      {
+        "slot": "slot3",
+        "bytes": 1004,
+        "sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+        "status_hex": "01000000ecffffff"
+      }
+    ],
+    "slot4_observed": true,
+    "slot4_completed": false,
+    "linux_reset_requested": true,
+    "myrs_probe_complete": false
+  },
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

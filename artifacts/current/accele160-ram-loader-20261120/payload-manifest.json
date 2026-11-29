@@ -1,0 +1,13 @@
+{
+  "format": "accele160-ram1-v1",
+  "load_address": "0xc0710000",
+  "entry_address": "0xc0710000",
+  "entry_offset": 0,
+  "image_bytes": 4096,
+  "chunk_bytes": 4096,
+  "sha256": "07bfad66118fd51553f38afaaf469644dbc42045e85c04643e0c174a7795ad58",
+  "chunks_fnv32": [
+    "0xcb3d8628"
+  ],
+  "flash_writes": 0
+}

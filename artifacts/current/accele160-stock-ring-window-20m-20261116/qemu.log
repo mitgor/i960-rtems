@@ -1,0 +1,349 @@
+accele160 pci-bridge-ready 8086:2962 rev=02
+accele160 pci-ready 1069:0050 rev=02 subsystem=1069:0054 bar0=8192 aperture=zero-initialized bridge=/private/var/folders/zd/49wccq6x4nj75cmwv7d1dksr0000gn/T/accele160-preboot-ywii8v1g/bridge.sock
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x0a size=2 value=0x0104
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x0a size=2 value=0x0104
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x00 size=4 value=0x00501069
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 config R offset=0x0e size=1 value=0x00
+accele160 config R offset=0x10 size=4 value=0x00000008
+accele160 config W offset=0x10 size=4 value=0xffffffff
+accele160 config R offset=0x10 size=4 value=0xffffe008
+accele160 config W offset=0x10 size=4 value=0x00000008
+accele160 config R offset=0x14 size=4 value=0x00000000
+accele160 config W offset=0x14 size=4 value=0xffffffff
+accele160 config R offset=0x14 size=4 value=0x00000000
+accele160 config W offset=0x14 size=4 value=0x00000000
+accele160 config R offset=0x18 size=4 value=0x00000000
+accele160 config W offset=0x18 size=4 value=0xffffffff
+accele160 config R offset=0x18 size=4 value=0x00000000
+accele160 config W offset=0x18 size=4 value=0x00000000
+accele160 config R offset=0x1c size=4 value=0x00000000
+accele160 config W offset=0x1c size=4 value=0xffffffff
+accele160 config R offset=0x1c size=4 value=0x00000000
+accele160 config W offset=0x1c size=4 value=0x00000000
+accele160 config R offset=0x20 size=4 value=0x00000000
+accele160 config W offset=0x20 size=4 value=0xffffffff
+accele160 config R offset=0x20 size=4 value=0x00000000
+accele160 config W offset=0x20 size=4 value=0x00000000
+accele160 config R offset=0x24 size=4 value=0x00000000
+accele160 config W offset=0x24 size=4 value=0xffffffff
+accele160 config R offset=0x24 size=4 value=0x00000000
+accele160 config W offset=0x24 size=4 value=0x00000000
+accele160 config R offset=0x30 size=4 value=0x00000000
+accele160 config W offset=0x30 size=4 value=0xfffff800
+accele160 config R offset=0x30 size=4 value=0xffff8000
+accele160 config W offset=0x30 size=4 value=0x00000000
+accele160 config W offset=0x30 size=4 value=0xfea70000
+accele160 config W offset=0x10 size=4 value=0xfe000000
+accele160 pci-command local=0x1004 value=0x0103
+accele160 config R offset=0x3d size=1 value=0x01
+accele160 config W offset=0x3c size=1 value=0x0a
+accele160 config R offset=0x04 size=2 value=0x0000
+accele160 config W offset=0x04 size=2 value=0x0103
+accele160 pci-command local=0x1204 value=0x0103
+accele160 config R offset=0x3d size=1 value=0x01
+accele160 config R offset=0x3c size=1 value=0x0a
+accele160 config R offset=0x30 size=4 value=0xfea70000
+accele160 config W offset=0x30 size=4 value=0xfffffffe
+accele160 config R offset=0x30 size=4 value=0xffff8000
+accele160 config W offset=0x30 size=4 value=0xfea70001
+accele160 config W offset=0x30 size=4 value=0xfea70000
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x00 size=4 value=0x00501069
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 config R offset=0x00 size=4 value=0x00501069
+accele160 config R offset=0x04 size=4 value=0x00000103
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 config R offset=0x0c size=4 value=0x00000000
+accele160 config R offset=0x10 size=4 value=0xfe000008
+accele160 config R offset=0x14 size=4 value=0x00000000
+accele160 config R offset=0x18 size=4 value=0x00000000
+accele160 config R offset=0x1c size=4 value=0x00000000
+accele160 config R offset=0x20 size=4 value=0x00000000
+accele160 config R offset=0x24 size=4 value=0x00000000
+accele160 config R offset=0x28 size=4 value=0x00000000
+accele160 config R offset=0x2c size=4 value=0x00541069
+accele160 config R offset=0x30 size=4 value=0xfea70000
+accele160 config R offset=0x34 size=4 value=0x00000000
+accele160 config R offset=0x38 size=4 value=0x00000000
+accele160 config R offset=0x3c size=4 value=0x0000010a
+accele160 config W offset=0x04 size=1 value=0x07
+accele160 pci-command local=0x1204 value=0x0107
+accele160 pci-command local=0x1004 value=0x0107
+accele160 config W offset=0x0d size=1 value=0x08
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 W offset=0x0010 size=4 value=0x00000000
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0018 size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 R offset=0x002e size=1 value=0x00
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x00
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 R offset=0x0020 size=4 value=0x00000000
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x00
+accele160 bar0 W offset=0x0010 size=4 value=0x0009f120
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0018 size=4 value=0x00000000
+accele160 bar0 W offset=0x001c size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x01
+accele160 lp mailbox submitted dma=0x000000000009f120 id=127 opcode=0x20 ioctl=0x01 pending=1
+accele160 lp mailbox bytes=7f0020100002000096f309000000000000000040400100000000000000000000e0f3090000000000000200000000000000000000000000000000000000000000
+accele160 EXPLORE stock firmware completion ioctl=0x01 id=127 status=0x0000 residual=0xfffffe00 dma=0x0009f3e0 bytes=512
+accele160 bar0 R offset=0x002e size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x01
+accele160 bar0 R offset=0x0018 size=4 value=0x0000007f
+accele160 bar0 W offset=0x002c size=1 value=0x01
+accele160 lp hardware mailbox status acknowledged
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 W offset=0x0034 size=1 value=0xfb
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x00
+accele160 bar0 W offset=0x0010 size=4 value=0x0009f120
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0018 size=4 value=0x00000000
+accele160 bar0 W offset=0x001c size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x01
+accele160 lp mailbox submitted dma=0x000000000009f120 id=127 opcode=0x20 ioctl=0x11 pending=1
+accele160 lp mailbox bytes=7f0020108000000096f309000000000000000040401100000000000000000000e0f3090000000000800000000000000000000000000000000000000000000000
+accele160 EXPLORE stock firmware completion ioctl=0x11 id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=128
+accele160 bar0 R offset=0x002e size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x01
+accele160 bar0 R offset=0x0018 size=4 value=0x0000007f
+accele160 bar0 W offset=0x002c size=1 value=0x01
+accele160 lp hardware mailbox status acknowledged
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 W offset=0x0034 size=1 value=0xfb
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x00
+accele160 bar0 W offset=0x0010 size=4 value=0x0009f120
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0018 size=4 value=0x00000000
+accele160 bar0 W offset=0x001c size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x01
+accele160 lp mailbox submitted dma=0x000000000009f120 id=127 opcode=0x20 ioctl=0x15 pending=1
+accele160 lp mailbox bytes=7f0020104000000096f309000000000000000040401500000000000000000000e0f3090000000000400000000000000000000000000000000000000000000000
+accele160 EXPLORE stock firmware completion ioctl=0x15 id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=64
+accele160 bar0 R offset=0x002e size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x01
+accele160 bar0 R offset=0x0018 size=4 value=0x0000007f
+accele160 bar0 W offset=0x002c size=1 value=0x01
+accele160 lp hardware mailbox status acknowledged
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 W offset=0x0034 size=1 value=0xfb
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x00
+accele160 bar0 W offset=0x0010 size=4 value=0x0009f120
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0018 size=4 value=0x00000000
+accele160 bar0 W offset=0x001c size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x01
+accele160 lp mailbox submitted dma=0x000000000009f120 id=127 opcode=0x20 ioctl=0xd0 pending=1
+accele160 lp mailbox bytes=7f0020108000000096f30900000000000000004040d000000000000000000000e0f3090000000000800000000000000000000000000000000000000000000000
+accele160 EXPLORE stock firmware completion ioctl=0xd0 id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=128
+accele160 bar0 R offset=0x002e size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x01
+accele160 bar0 R offset=0x0018 size=4 value=0x0000007f
+accele160 bar0 W offset=0x002c size=1 value=0x01
+accele160 lp hardware mailbox status acknowledged
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 W offset=0x0034 size=1 value=0xfb
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x00
+accele160 bar0 W offset=0x0010 size=4 value=0x0009f120
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0018 size=4 value=0x00000000
+accele160 bar0 W offset=0x001c size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x01
+accele160 lp mailbox submitted dma=0x000000000009f120 id=127 opcode=0x20 ioctl=0x2d pending=1
+accele160 lp mailbox bytes=7f0020100002000096f309000000000000000040402d0e000000000000000000e0f3090000000000000200000000000000000000000000000000000000000000
+accele160 EXPLORE stock firmware completion ioctl=0x2d id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=512
+accele160 bar0 R offset=0x002e size=1 value=0x00
+accele160 bar0 R offset=0x002c size=1 value=0x01
+accele160 bar0 R offset=0x0018 size=4 value=0x0000007f
+accele160 bar0 W offset=0x002c size=1 value=0x01
+accele160 lp hardware mailbox status acknowledged
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 W offset=0x0034 size=1 value=0xfb
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 config R offset=0x0e size=1 value=0x00
+accele160 config R offset=0x0a size=2 value=0x0104
+accele160 config R offset=0x00 size=2 value=0x1069
+accele160 config R offset=0x02 size=2 value=0x0050
+accele160 config R offset=0x0e size=1 value=0x00
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 config R offset=0x0e size=1 value=0x00
+accele160 pci-command local=0x1004 value=0x0507
+accele160 pci-command local=0x1004 value=0x0107
+accele160 pci-command local=0x1004 value=0x0104
+accele160 pci-command local=0x1004 value=0x0107
+accele160 pci-command local=0x1004 value=0x0104
+accele160 pci-command local=0x1004 value=0x0107
+accele160 pci-command local=0x1004 value=0x0104
+accele160 pci-command local=0x1004 value=0x0107
+accele160 config R offset=0x00 size=4 value=0x00501069
+accele160 config R offset=0x0e size=1 value=0x00
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x08 size=4 value=0x01040002
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0507
+accele160 pci-command local=0x1204 value=0x0507
+accele160 config R offset=0x04 size=2 value=0x0507
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x3d size=1 value=0x01
+accele160 config R offset=0x3c size=1 value=0x0a
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x10 size=4 value=0xfe000008
+accele160 config W offset=0x10 size=4 value=0xffffffff
+accele160 config R offset=0x10 size=4 value=0xffffe008
+accele160 config W offset=0x10 size=4 value=0xfe000008
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x14 size=4 value=0x00000000
+accele160 config W offset=0x14 size=4 value=0xffffffff
+accele160 config R offset=0x14 size=4 value=0x00000000
+accele160 config W offset=0x14 size=4 value=0x00000000
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x18 size=4 value=0x00000000
+accele160 config W offset=0x18 size=4 value=0xffffffff
+accele160 config R offset=0x18 size=4 value=0x00000000
+accele160 config W offset=0x18 size=4 value=0x00000000
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x1c size=4 value=0x00000000
+accele160 config W offset=0x1c size=4 value=0xffffffff
+accele160 config R offset=0x1c size=4 value=0x00000000
+accele160 config W offset=0x1c size=4 value=0x00000000
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x20 size=4 value=0x00000000
+accele160 config W offset=0x20 size=4 value=0xffffffff
+accele160 config R offset=0x20 size=4 value=0x00000000
+accele160 config W offset=0x20 size=4 value=0x00000000
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x24 size=4 value=0x00000000
+accele160 config W offset=0x24 size=4 value=0xffffffff
+accele160 config R offset=0x24 size=4 value=0x00000000
+accele160 config W offset=0x24 size=4 value=0x00000000
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config W offset=0x04 size=2 value=0x0104
+accele160 pci-command local=0x1204 value=0x0104
+accele160 config R offset=0x30 size=4 value=0xfea70000
+accele160 config W offset=0x30 size=4 value=0xfffff800
+accele160 config R offset=0x30 size=4 value=0xffff8000
+accele160 config W offset=0x30 size=4 value=0xfea70000
+accele160 config W offset=0x04 size=2 value=0x0107
+accele160 pci-command local=0x1204 value=0x0107
+accele160 config R offset=0x2c size=2 value=0x1069
+accele160 config R offset=0x2e size=2 value=0x0054
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x06 size=2 value=0x0000
+accele160 config R offset=0x0e size=1 value=0x00
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config R offset=0x0c size=1 value=0x00
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 config R offset=0x3d size=1 value=0x01
+accele160 config R offset=0x04 size=2 value=0x0107
+accele160 bar0 W offset=0x0034 size=1 value=0xff
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 R offset=0x0020 size=1 value=0x00
+accele160 bar0 W offset=0x0010 size=4 value=0x0619b000
+accele160 bar0 W offset=0x0014 size=4 value=0x00000000
+accele160 bar0 W offset=0x0020 size=1 value=0x01
+accele160 lp mailbox submitted dma=0x000000000619b000 id=1 opcode=0x20 ioctl=0x8e pending=1
+accele160 lp mailbox bytes=0100204020040000000000000000000000000000008e010000e0190600000000000034060000000000d019060000000000000000000000000000000000000000
+accele160 EXPLORE set-mbox route=0xc0000408
+accele160 EXPLORE set-mbox step=1 outbound=0x00000001 omr0=0x00000001 omr1=0x00000420
+accele160 EXPLORE stock set-mbox completion reflected from observed i960 registers
+accele160 bar0 R offset=0x002c size=1 value=0x01
+accele160 bar0 R offset=0x001a size=2 value=0x0000
+accele160 bar0 W offset=0x002c size=1 value=0x01
+accele160 lp hardware mailbox status acknowledged
+accele160 bar0 W offset=0x0020 size=1 value=0x02
+accele160 lp ack-status posted to i960 doorbell bit 1
+accele160 bar0 W offset=0x0034 size=1 value=0xfb
+accele160 bar0 W offset=0x0020 size=1 value=0x10
+accele160 EXPLORE memory-mailbox slot dma=0x0000000006340000 hex=01002050ec03000000000000000000000000000000010000000000000000000000d8110600000000ec0300000000000000000000000000000000000000000000
+accele160 EXPLORE memory-mailbox i960 inbound=0x00000002 mask=0x00000007 outbound=0x00000000 cpu=0x00000106
+accele160 EXPLORE ring guest phase=before-idb10 status=0000000000000000 health-first=0000000000000000 output-sha256=fa16c3b03c75c0d2a74b01ab8bd3806b53f82abc36bbcc29ae987898f56f5544
+accele160 EXPLORE ring model phase=before-idb10 slot-word0=0x50200001 status=0000000000000000 output-sha256=fa16c3b03c75c0d2a74b01ab8bd3806b53f82abc36bbcc29ae987898f56f5544
+accele160 EXPLORE mmbox-object phase=before-idb10 root=0xc048e700 +00=00008000 +04=00001000 +08=00000400 +0c=06340000 +10=00000000 +14=00007fff +18=ffff8000 +1c=0619d000 +20=00000000 +24=00000fff +28=fffff000 +2c=0619e000 +30=00000000 +34=06340000 +38=00000000 +3c=0619d000 +40=00000000 +44=0619e000 +48=00000000 +4c=c004e660 +50=c004fa50 +54=c004fcf0 +58=c004ec60 +5c=c00686d0 +60=00000000 +64=00000000 +68=00000000
+accele160 EXPLORE mmbox-idb10 mode=latch local=0x00000012 mask=0xfffffffb unmasked=0x00000004 route=0xc0000408
+accele160 EXPLORE mmbox-idb10 step=1 ip=0xc0050604 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=2 ip=0xc00505f0 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=3 ip=0xc00505fc local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=4 ip=0xc004f718 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=5 ip=0xc0050600 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=6 ip=0xc0050600 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=7 ip=0xc00534d4 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=8 ip=0xc0050604 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=9 ip=0xc004f760 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=10 ip=0xc00505fc local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=11 ip=0xc00505fc local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=12 ip=0xc00534d0 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=13 ip=0xc0050600 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=14 ip=0xc004f75c local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=15 ip=0xc0050604 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=16 ip=0xc0050604 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=17 ip=0xc00534cc local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=18 ip=0xc00505fc local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=19 ip=0xc004f758 local=0x00000000 status=0x00000003
+accele160 EXPLORE mmbox-idb10 step=20 ip=0xc0050600 local=0x00000000 status=0x00000003
+accele160 EXPLORE ring model phase=after-steps slot-word0=0x00000000 status=0000000000000000 output-sha256=fa16c3b03c75c0d2a74b01ab8bd3806b53f82abc36bbcc29ae987898f56f5544
+accele160 EXPLORE ring model output-hex=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+accele160 EXPLORE ring guest phase=after-steps status=0000000000000000 health-first=0000000000000000 output-sha256=fa16c3b03c75c0d2a74b01ab8bd3806b53f82abc36bbcc29ae987898f56f5544
+accele160 EXPLORE mmbox-object phase=after-steps root=0xc048e700 +00=00008000 +04=00001000 +08=00000400 +0c=06340040 +10=00000000 +14=00007fff +18=ffff8000 +1c=0619d000 +20=00000000 +24=00000fff +28=fffff000 +2c=0619e000 +30=00000000 +34=06340000 +38=00000000 +3c=0619d000 +40=00000000 +44=0619e000 +48=00000000 +4c=c004e660 +50=c004fa50 +54=c004fcf0 +58=c004ec60 +5c=c00686d0 +60=00000000 +64=00000000 +68=00000000
+qemu-system-x86_64: terminating on signal 15 from pid 60254 (<unknown process>)

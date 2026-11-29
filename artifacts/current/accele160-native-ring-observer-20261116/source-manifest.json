@@ -1,0 +1,18 @@
+{
+  "files": {
+    "rtems/accele160/native_rom/app.c": "8ed712790f304f3e74bda9617ecda03f128d98cdf689add302f9b3d9a1047ea3",
+    "rtems/accele160/native_rom/build.sh": "783c724d8ac7be828172e22454983bd26881a3f627844d13de91b30a86ecdf26",
+    "rtems/accele160/native_rom/host_mailbox.c": "9dd71f4676690eb086aebf9e54de5e47e38e90f4d4d140885be8c9251c2a2dde",
+    "rtems/accele160/native_rom/host_mailbox.h": "c88b6c57f8c5cf6f228206fe2ffc18dc8729098cc886ada3c9108004b46c90ae",
+    "rtems/accele160/native_rom/controller_info.c": "7fa933e0be9939ff58f54fd15ff5f2a2551cba19a68545f561a544b71bad91ad",
+    "rtems/accele160/native_rom/controller_info.h": "b86a269c7fb5092a5f6d88c0686c681f497029c09b99ad69eaa58a3eff818df1",
+    "rtems/accele160/native_rom/stage2.c": "4accc712d80bf11a4979c36446096f5d2fc37d96682a97f1f4ef09114702df65",
+    "rtems/accele160/native_rom/stage2_start.S": "ad1e24f1ff5a55afd6b9526121d3f01dfa0ab1e3dfee4f6f5964af68699dd591",
+    "rtems/accele160/native_rom/start.S": "4ec09cec9bb9f3139fab17af943988c02b038721562bfd35aec1d823faf6ce32",
+    "rtems/accele160/native_rom/link.ld": "6e3b4576d1d4c0e013367e27f3a2ae2e097f79259e440f31131f85763863bffd",
+    "rtems/accele160/native_rom/stage2.ld": "6e56b561f1cb934c9a1899ca4c7c9f13c636c2a8ad652af73afa2a23aef483c3",
+    "rtems/accele160/native_rom/pack.py": "efe94b6dca8c14056590979121412fd2aca0b16d9f668fb670380f2279e04430"
+  },
+  "scope": "local source snapshot, not independent toolchain validation",
+  "sha256": "344351dcfcb6001a7a16aac570ab3bf0b0e1d4792c7a576f11dc4a4d15e2bd0a"
+}

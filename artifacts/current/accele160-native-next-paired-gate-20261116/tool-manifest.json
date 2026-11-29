@@ -1,0 +1,26 @@
+{
+  "emu_source": {
+    "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/third_party/sim5/src/NativeCore.cc",
+    "sha256": "b49917c43fe7a6c44e3f1ddc0fa3ed1b7e33bcc5f65aa3f29a9eb74f726195de"
+  },
+  "qemu_source": {
+    "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/accele160.c",
+    "sha256": "baff989550c45a82c2a2f7e24a85b0a9c79f0e54c51aef7ae1c433f30bbfa2e6"
+  },
+  "bridge_runner": {
+    "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/run_pci_rom.py",
+    "sha256": "06f971714650405ef09eb79d75d2d231c3028e582cfa79ddffb5853ae9bbb4da"
+  },
+  "guest_runner": {
+    "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/test_native_card.py",
+    "sha256": "a5f72d53450bc31eba93768d06c8d7c4cb0ce6ff7670012d0481142aa034c9d2"
+  },
+  "verifier": {
+    "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/verify_next_ring_pair.py",
+    "sha256": "612c034ad72183c095b7db03cc5ae1f8875157072eeed7f931ca41c03772b731"
+  },
+  "stock_slot4_receipt": {
+    "path": "/Users/mit/Documents/!Projects/i960/artifacts/current/accele160-stock-next-static-20261116/slot4-isp-boundary-receipt.json",
+    "sha256": "a114cb3617a8934fb87b1a329d43c81075b92e0dd5cbf90afd8840fe1bda6693"
+  }
+}

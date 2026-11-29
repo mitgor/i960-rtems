@@ -1,0 +1,1362 @@
+[    0.000000] Linux version 6.8.0-138-generic (buildd@lcy02-amd64-008) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  (Ubuntu 6.8.0-138.138~22.04.1-generic 6.8.12)
+[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-6.8.0-138-generic root=UUID=9160544f-a439-4f43-8cdc-92441821adfb ro quiet splash vt.handoff=7
+[    0.000000] KERNEL supported cpus:
+[    0.000000]   Intel GenuineIntel
+[    0.000000]   AMD AuthenticAMD
+[    0.000000]   Hygon HygonGenuine
+[    0.000000]   Centaur CentaurHauls
+[    0.000000]   zhaoxin   Shanghai  
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x00000000000957ff] usable
+[    0.000000] BIOS-e820: [mem 0x0000000000095800-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000e8000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000defa57ff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000defa5800-0x00000000dfffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000f0000000-0x00000000f3ffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fec00000-0x00000000fed3ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fed45000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000061fffffff] usable
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 2.6 present.
+[    0.000000] DMI: Hewlett-Packard HP Z400 Workstation/0B4Ch, BIOS 786G3 v03.15 10/29/2010
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 3066.689 MHz processor
+[    0.003188] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.003192] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.003198] last_pfn = 0x620000 max_arch_pfn = 0x400000000
+[    0.003203] MTRR map: 7 entries (5 fixed + 2 variable; max 25), built from 10 variable MTRRs
+[    0.003206] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.004346] last_pfn = 0xdefa5 max_arch_pfn = 0x400000000
+[    0.011748] found SMP MP-table at [mem 0x000f9bf0-0x000f9bff]
+[    0.011768] Using GB pages for direct mapping
+[    0.012131] RAMDISK: [mem 0x2e515000-0x33281fff]
+[    0.012139] ACPI: Early table checksum verification disabled
+[    0.012143] ACPI: RSDP 0x00000000000E9010 000024 (v02 HPQOEM)
+[    0.012148] ACPI: XSDT 0x00000000DEFB88E8 00006C (v01 HPQOEM SLIC-WKS 20101029      00000000)
+[    0.012155] ACPI: FACP 0x00000000DEFB8A88 0000F4 (v03 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012161] ACPI BIOS Warning (bug): 32/64X length mismatch in FADT/Pm1aEventBlock: 32/16 (20230628/tbfadt-564)
+[    0.012165] ACPI BIOS Warning (bug): 32/64X length mismatch in FADT/Gpe0Block: 128/32 (20230628/tbfadt-564)
+[    0.012167] ACPI BIOS Warning (bug): Invalid length for FADT/Pm1aEventBlock: 16, using default 32 (20230628/tbfadt-669)
+[    0.012172] ACPI: DSDT 0x00000000DEFB90A3 00A2BD (v01 COMPAQ DSDT_PRJ 00000001 MSFT 0100000E)
+[    0.012176] ACPI: FACS 0x00000000DEFB8800 000040
+[    0.012180] ACPI: FACS 0x00000000DEFB8800 000040
+[    0.012184] ACPI: APIC 0x00000000DEFB8B7C 000108 (v01 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012188] ACPI: ASF! 0x00000000DEFB8C84 000063 (v32 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012193] ACPI: MCFG 0x00000000DEFB8CE7 00003C (v01 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012197] ACPI: TCPA 0x00000000DEFB8D23 000032 (v01 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012201] ACPI: SLIC 0x00000000DEFB8D55 000176 (v01 HPQOEM SLIC-WKS 00000001      00000000)
+[    0.012206] ACPI: HPET 0x00000000DEFB8ECB 000038 (v01 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012210] ACPI: DMAR 0x00000000DEFB8F03 000170 (v01 HPQOEM TYLSBURG 00000001      00000000)
+[    0.012215] ACPI: SSDT 0x00000000DEFC4A4F 003B10 (v01 INTEL  PPM RCM  80000001 INTL 20061109)
+[    0.012218] ACPI: Reserving FACP table memory at [mem 0xdefb8a88-0xdefb8b7b]
+[    0.012220] ACPI: Reserving DSDT table memory at [mem 0xdefb90a3-0xdefc335f]
+[    0.012221] ACPI: Reserving FACS table memory at [mem 0xdefb8800-0xdefb883f]
+[    0.012222] ACPI: Reserving FACS table memory at [mem 0xdefb8800-0xdefb883f]
+[    0.012224] ACPI: Reserving APIC table memory at [mem 0xdefb8b7c-0xdefb8c83]
+[    0.012225] ACPI: Reserving ASF! table memory at [mem 0xdefb8c84-0xdefb8ce6]
+[    0.012226] ACPI: Reserving MCFG table memory at [mem 0xdefb8ce7-0xdefb8d22]
+[    0.012228] ACPI: Reserving TCPA table memory at [mem 0xdefb8d23-0xdefb8d54]
+[    0.012229] ACPI: Reserving SLIC table memory at [mem 0xdefb8d55-0xdefb8eca]
+[    0.012230] ACPI: Reserving HPET table memory at [mem 0xdefb8ecb-0xdefb8f02]
+[    0.012231] ACPI: Reserving DMAR table memory at [mem 0xdefb8f03-0xdefb9072]
+[    0.012232] ACPI: Reserving SSDT table memory at [mem 0xdefc4a4f-0xdefc855e]
+[    0.012369] No NUMA configuration found
+[    0.012370] Faking a node at [mem 0x0000000000000000-0x000000061fffffff]
+[    0.012379] NODE_DATA(0) allocated [mem 0x61ffd5000-0x61fffffff]
+[    0.012661] Zone ranges:
+[    0.012662]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.012665]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.012667]   Normal   [mem 0x0000000100000000-0x000000061fffffff]
+[    0.012668]   Device   empty
+[    0.012670] Movable zone start for each node
+[    0.012672] Early memory node ranges
+[    0.012673]   node   0: [mem 0x0000000000001000-0x0000000000094fff]
+[    0.012675]   node   0: [mem 0x0000000000100000-0x00000000defa4fff]
+[    0.012677]   node   0: [mem 0x0000000100000000-0x000000061fffffff]
+[    0.012682] Initmem setup node 0 [mem 0x0000000000001000-0x000000061fffffff]
+[    0.012689] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.012716] On node 0, zone DMA: 107 pages in unavailable ranges
+[    0.077659] On node 0, zone Normal: 4187 pages in unavailable ranges
+[    0.077928] ACPI: PM-Timer IO Port: 0xf808
+[    0.077942] ACPI: LAPIC_NMI (acpi_id[0x01] high edge lint[0x1])
+[    0.077944] ACPI: LAPIC_NMI (acpi_id[0x02] high edge lint[0x1])
+[    0.077945] ACPI: LAPIC_NMI (acpi_id[0x03] high edge lint[0x1])
+[    0.077946] ACPI: LAPIC_NMI (acpi_id[0x04] high edge lint[0x1])
+[    0.077947] ACPI: LAPIC_NMI (acpi_id[0x05] high edge lint[0x1])
+[    0.077948] ACPI: LAPIC_NMI (acpi_id[0x06] high edge lint[0x1])
+[    0.077950] ACPI: LAPIC_NMI (acpi_id[0x07] high edge lint[0x1])
+[    0.077951] ACPI: LAPIC_NMI (acpi_id[0x08] high edge lint[0x1])
+[    0.077961] IOAPIC[0]: apic_id 1, version 32, address 0xfec00000, GSI 0-23
+[    0.077968] IOAPIC[1]: apic_id 2, version 32, address 0xfec10000, GSI 24-47
+[    0.077971] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.077973] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.077979] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.077981] ACPI: HPET id: 0x8086a301 base: 0xfed00000
+[    0.077986] smpboot: Allowing 12 CPUs, 0 hotplug CPUs
+[    0.077998] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.078000] PM: hibernation: Registered nosave memory: [mem 0x00095000-0x000fffff]
+[    0.078002] PM: hibernation: Registered nosave memory: [mem 0xdefa5000-0xffffffff]
+[    0.078005] [mem 0xe0000000-0xefffffff] available for PCI devices
+[    0.078006] Booting paravirtualized kernel on bare hardware
+[    0.078009] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.078017] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:12 nr_cpu_ids:12 nr_node_ids:1
+[    0.079469] percpu: Embedded 86 pages/cpu s229376 r8192 d114688 u524288
+[    0.079476] pcpu-alloc: s229376 r8192 d114688 u524288 alloc=1*2097152
+[    0.079479] pcpu-alloc: [0] 00 01 02 03 [0] 04 05 06 07 
+[    0.079487] pcpu-alloc: [0] 08 09 10 11 
+[    0.079507] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-6.8.0-138-generic root=UUID=9160544f-a439-4f43-8cdc-92441821adfb ro quiet splash vt.handoff=7
+[    0.079609] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.084449] Dentry cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+[    0.086874] Inode-cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.087107] Fallback order for Node 0: 0 
+[    0.087112] Built 1 zonelists, mobility grouping on.  Total pages: 6188774
+[    0.087113] Policy zone: Normal
+[    0.087123] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.087135] software IO TLB: area num 16.
+[    0.197835] Memory: 24504100K/25148644K available (22528K kernel code, 4438K rwdata, 14008K rodata, 4928K init, 4784K bss, 644284K reserved, 0K cma-reserved)
+[    0.237114] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=12, Nodes=1
+[    0.237233] Kernel/User page tables isolation: enabled
+[    0.237325] ftrace: allocating 58339 entries in 228 pages
+[    0.247275] ftrace: allocated 228 pages with 4 groups
+[    0.248134] Dynamic Preempt: voluntary
+[    0.248452] rcu: Preemptible hierarchical RCU implementation.
+[    0.248454] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=12.
+[    0.248456] 	Trampoline variant of Tasks RCU enabled.
+[    0.248457] 	Rude variant of Tasks RCU enabled.
+[    0.248457] 	Tracing variant of Tasks RCU enabled.
+[    0.248458] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.248459] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=12
+[    0.248484] RCU Tasks: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+[    0.248487] RCU Tasks Rude: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+[    0.248490] RCU Tasks Trace: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+[    0.253599] NR_IRQS: 524544, nr_irqs: 928, preallocated irqs: 16
+[    0.253840] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.253991] Console: colour dummy device 80x25
+[    0.253994] printk: legacy console [tty0] enabled
+[    0.254236] ACPI: Core revision 20230628
+[    0.254508] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 133484882848 ns
+[    0.254526] APIC: Switch to symmetric I/O mode setup
+[    0.254528] DMAR-IR: This system BIOS has enabled interrupt remapping
+               on a chipset that contains an erratum making that
+               feature unstable.  To maintain system stability
+               interrupt remapping is being disabled.  Please
+               contact your BIOS vendor for an update
+[    0.255058] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.259522] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2c345c12f17, max_idle_ns: 440795203757 ns
+[    0.259529] Calibrating delay loop (skipped), value calculated using timer frequency.. 6133.37 BogoMIPS (lpj=3066689)
+[    0.259549] CPU0: Thermal monitoring enabled (TM1)
+[    0.259574] process: using mwait in idle threads
+[    0.259578] Last level iTLB entries: 4KB 512, 2MB 7, 4MB 7
+[    0.259580] Last level dTLB entries: 4KB 512, 2MB 32, 4MB 32, 1GB 0
+[    0.259583] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.259586] Spectre V2 : Mitigation: Retpolines
+[    0.259587] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.259588] Spectre V2 : Enabling Restricted Speculation for firmware calls
+[    0.259590] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.259592] Spectre V2 : User space: Mitigation: STIBP via prctl
+[    0.259594] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.259596] MDS: Vulnerable: Clear CPU buffers attempted, no microcode
+[    0.259597] MMIO Stale Data: Unknown: No mitigations
+[    0.259600] x86/fpu: x87 FPU will use FXSAVE
+[    0.284257] Freeing SMP alternatives memory: 48K
+[    0.284264] pid_max: default: 32768 minimum: 301
+[    0.284970] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,integrity
+[    0.285188] landlock: Up and running.
+[    0.285189] Yama: becoming mindful.
+[    0.285295] AppArmor: AppArmor initialized
+[    0.285620] Mount-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.285677] Mountpoint-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.388776] smpboot: CPU0: Intel(R) Xeon(R) CPU           X5675  @ 3.07GHz (family: 0x6, model: 0x2c, stepping: 0x2)
+[    0.389081] Performance Events: PEBS fmt1+, Westmere events, 16-deep LBR, Intel PMU driver.
+[    0.389100] core: CPUID marked event: 'bus cycles' unavailable
+[    0.389102] ... version:                3
+[    0.389103] ... bit width:              48
+[    0.389104] ... generic registers:      4
+[    0.389104] ... value mask:             0000ffffffffffff
+[    0.389106] ... max period:             000000007fffffff
+[    0.389107] ... fixed-purpose events:   3
+[    0.389107] ... event mask:             000000070000000f
+[    0.389235] signal: max sigframe size: 1440
+[    0.389261] Estimated ratio of average max frequency by base frequency (times 1024): 1113
+[    0.392057] rcu: Hierarchical SRCU implementation.
+[    0.392061] rcu: 	Max phase no-delay instances is 400.
+[    0.393038] NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+[    0.393231] smp: Bringing up secondary CPUs ...
+[    0.393399] smpboot: x86: Booting SMP configuration:
+[    0.393401] .... node  #0, CPUs:        #1  #2  #3  #4  #5  #6  #7  #8  #9 #10 #11
+[    0.403677] Transient Scheduler Attacks: MDS CPU bug present and SMT on, data leak possible. See https://www.kernel.org/doc/html/latest/admin-guide/hw-vuln/mds.html for more details.
+[    0.408571] smp: Brought up 1 node, 12 CPUs
+[    0.408571] smpboot: Max logical packages: 1
+[    0.408571] smpboot: Total of 12 processors activated (73600.53 BogoMIPS)
+[    0.411891] devtmpfs: initialized
+[    0.411891] x86/mm: Memory block size: 128MB
+[    0.415142] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.415142] futex hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.415819] pinctrl core: initialized pinctrl subsystem
+[    0.415967] PM: RTC time: 18:31:52, date: 2026-11-19
+[    0.416870] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.417427] DMA: preallocated 4096 KiB GFP_KERNEL pool for atomic allocations
+[    0.417872] DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.418315] DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.418346] audit: initializing netlink subsys (disabled)
+[    0.418370] audit: type=2000 audit(1795113112.163:1): state=initialized audit_enabled=0 res=1
+[    0.418647] thermal_sys: Registered thermal governor 'fair_share'
+[    0.418650] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.418651] thermal_sys: Registered thermal governor 'step_wise'
+[    0.418652] thermal_sys: Registered thermal governor 'user_space'
+[    0.418653] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.418670] cpuidle: using governor ladder
+[    0.418675] cpuidle: using governor menu
+[    0.418744] ACPI FADT declares the system doesn't support PCIe ASPM, so disable it
+[    0.418746] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.419036] PCI: ECAM [mem 0xf0000000-0xf3ffffff] (base 0xf0000000) for domain 0000 [bus 00-3f]
+[    0.419042] PCI: ECAM [mem 0xf0000000-0xf3ffffff] reserved as E820 entry
+[    0.419052] PCI: Using configuration type 1 for base access
+[    0.419215] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.419222] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.419222] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.419222] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.419222] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.419713] ACPI: Added _OSI(Module Device)
+[    0.419713] ACPI: Added _OSI(Processor Device)
+[    0.419713] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.424707] ACPI: 2 ACPI AML tables successfully acquired and loaded
+[    0.452051] ACPI: _OSC evaluated successfully for all CPUs
+[    0.452158] ACPI: Interpreter enabled
+[    0.452179] ACPI: PM: (supports S0 S3 S4 S5)
+[    0.452181] ACPI: Using IOAPIC for interrupt routing
+[    0.452602] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.452604] PCI: Using E820 reservations for host bridge windows
+[    0.453520] ACPI: Enabled 10 GPEs in block 00 to 3F
+[    0.462288] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-3e])
+[    0.462296] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.462357] ACPI BIOS Error (bug): Failure creating named object [\_SB.PCI0._OSC.CAPD], AE_ALREADY_EXISTS (20230628/dsfield-184)
+[    0.462373] ACPI Error: AE_ALREADY_EXISTS, CreateBufferField failure (20230628/dswload2-477)
+
+[    0.462378] 
+               Initialized Local Variables for Method [_OSC]:
+[    0.462379]   Local0: (____ptrval____) <Obj>           Integer 0000000000000001
+[    0.462384]   Local1: (____ptrval____) <Obj>           Integer 0000000000000005
+
+[    0.462389] Initialized Arguments for Method [_OSC]:  (4 arguments defined for method invocation)
+[    0.462391]   Arg0:   (____ptrval____) <Obj>           Buffer(16) 5B 4D DB 33 F7 1F 1C 40
+[    0.462399]   Arg1:   (____ptrval____) <Obj>           Integer 0000000000000001
+[    0.462403]   Arg2:   (____ptrval____) <Obj>           Integer 0000000000000003
+[    0.462406]   Arg3:   (____ptrval____) <Obj>           Buffer(12) 01 00 00 00 9F 01 00 00
+
+[    0.462416] ACPI Error: Aborting method \_SB.PCI0._OSC due to previous error (AE_ALREADY_EXISTS) (20230628/psparse-529)
+[    0.462425] acpi PNP0A08:00: _OSC: OS requested [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    0.462428] acpi PNP0A08:00: _OSC: platform willing to grant [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    0.462430] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_ALREADY_EXISTS)
+[    0.462608] acpi PNP0A08:00: host bridge window expanded to [io  0x0000-0x03af window]; [io  0x0000-0x03af window] ignored
+[    0.462872] PCI host bridge to bus 0000:00
+[    0.462875] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.462877] pci_bus 0000:00: root bus resource [mem 0xe0000000-0xefffffff window]
+[    0.462879] pci_bus 0000:00: root bus resource [mem 0xfed00000-0xfed003ff window]
+[    0.462881] pci_bus 0000:00: root bus resource [mem 0xfed40000-0xfed44fff window]
+[    0.462882] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.462884] pci_bus 0000:00: root bus resource [io  0x0d00-0xefff window]
+[    0.462886] pci_bus 0000:00: root bus resource [bus 00-3e]
+[    0.462915] pci 0000:00:00.0: [8086:3405] type 00 class 0x060000 PCIe Root Port
+[    0.462944] pci 0000:00:00.0: enabling Extended Tags
+[    0.462985] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[    0.463074] pci 0000:00:01.0: [8086:3408] type 01 class 0x060400 PCIe Root Port
+[    0.463090] pci 0000:00:01.0: PCI bridge to [bus 03]
+[    0.463105] pci 0000:00:01.0: enabling Extended Tags
+[    0.463144] pci 0000:00:01.0: PME# supported from D0 D3hot D3cold
+[    0.463264] pci 0000:00:03.0: [8086:340a] type 01 class 0x060400 PCIe Root Port
+[    0.463280] pci 0000:00:03.0: PCI bridge to [bus 0f]
+[    0.463284] pci 0000:00:03.0:   bridge window [io  0xe000-0xefff]
+[    0.463287] pci 0000:00:03.0:   bridge window [mem 0xea000000-0xeb0fffff]
+[    0.463293] pci 0000:00:03.0:   bridge window [mem 0xe0000000-0xe9ffffff 64bit pref]
+[    0.463336] pci 0000:00:03.0: PME# supported from D0 D3hot D3cold
+[    0.463450] pci 0000:00:07.0: [8086:340e] type 01 class 0x060400 PCIe Root Port
+[    0.463466] pci 0000:00:07.0: PCI bridge to [bus 28]
+[    0.463481] pci 0000:00:07.0: enabling Extended Tags
+[    0.463519] pci 0000:00:07.0: PME# supported from D0 D3hot D3cold
+[    0.463636] pci 0000:00:10.0: [8086:3425] type 00 class 0x080000 conventional PCI endpoint
+[    0.463714] pci 0000:00:10.1: [8086:3426] type 00 class 0x080000 conventional PCI endpoint
+[    0.463787] pci 0000:00:11.0: [8086:3427] type 00 class 0x080000 conventional PCI endpoint
+[    0.463864] pci 0000:00:11.1: [8086:3428] type 00 class 0x080000 conventional PCI endpoint
+[    0.463946] pci 0000:00:14.0: [8086:342e] type 00 class 0x080000 PCIe Root Complex Integrated Endpoint
+[    0.464067] pci 0000:00:14.1: [8086:3422] type 00 class 0x080000 PCIe Root Complex Integrated Endpoint
+[    0.464161] pci 0000:00:14.2: [8086:3423] type 00 class 0x080000 PCIe Root Complex Integrated Endpoint
+[    0.464253] pci 0000:00:15.0: [8086:342f] type 00 class 0x080020 conventional PCI endpoint
+[    0.464333] pci 0000:00:1a.0: [8086:3a37] type 00 class 0x0c0300 conventional PCI endpoint
+[    0.464371] pci 0000:00:1a.0: BAR 4 [io  0xd000-0xd01f]
+[    0.464472] pci 0000:00:1a.1: [8086:3a38] type 00 class 0x0c0300 conventional PCI endpoint
+[    0.464510] pci 0000:00:1a.1: BAR 4 [io  0xd020-0xd03f]
+[    0.464620] pci 0000:00:1a.2: [8086:3a39] type 00 class 0x0c0300 conventional PCI endpoint
+[    0.464659] pci 0000:00:1a.2: BAR 4 [io  0xd040-0xd05f]
+[    0.464767] pci 0000:00:1a.7: [8086:3a3c] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.464806] pci 0000:00:1a.7: BAR 0 [mem 0xed004800-0xed004bff]
+[    0.464848] pci 0000:00:1a.7: PME# supported from D0 D3hot D3cold
+[    0.464953] pci 0000:00:1b.0: [8086:3a3e] type 00 class 0x040300 PCIe Root Complex Integrated Endpoint
+[    0.464986] pci 0000:00:1b.0: BAR 0 [mem 0xed000000-0xed003fff 64bit]
+[    0.465034] pci 0000:00:1b.0: PME# supported from D0 D3hot D3cold
+[    0.465117] pci 0000:00:1c.0: [8086:3a40] type 01 class 0x060400 PCIe Root Port
+[    0.465138] pci 0000:00:1c.0: PCI bridge to [bus 1c]
+[    0.465197] pci 0000:00:1c.0: PME# supported from D0 D3hot D3cold
+[    0.465312] pci 0000:00:1c.5: [8086:3a4a] type 01 class 0x060400 PCIe Root Port
+[    0.465333] pci 0000:00:1c.5: PCI bridge to [bus 01]
+[    0.465339] pci 0000:00:1c.5:   bridge window [mem 0xec000000-0xec0fffff]
+[    0.465395] pci 0000:00:1c.5: PME# supported from D0 D3hot D3cold
+[    0.465506] pci 0000:00:1d.0: [8086:3a34] type 00 class 0x0c0300 conventional PCI endpoint
+[    0.465552] pci 0000:00:1d.0: BAR 4 [io  0xd060-0xd07f]
+[    0.465665] pci 0000:00:1d.1: [8086:3a35] type 00 class 0x0c0300 conventional PCI endpoint
+[    0.465704] pci 0000:00:1d.1: BAR 4 [io  0xd080-0xd09f]
+[    0.465807] pci 0000:00:1d.2: [8086:3a36] type 00 class 0x0c0300 conventional PCI endpoint
+[    0.465846] pci 0000:00:1d.2: BAR 4 [io  0xd0a0-0xd0bf]
+[    0.465953] pci 0000:00:1d.7: [8086:3a3a] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.465993] pci 0000:00:1d.7: BAR 0 [mem 0xed004c00-0xed004fff]
+[    0.466035] pci 0000:00:1d.7: PME# supported from D0 D3hot D3cold
+[    0.466124] pci 0000:00:1e.0: [8086:244e] type 01 class 0x060401 conventional PCI bridge
+[    0.466145] pci 0000:00:1e.0: PCI bridge to [bus 37-39] (subtractive decode)
+[    0.466150] pci 0000:00:1e.0:   bridge window [mem 0xef000000-0xef0fffff]
+[    0.466159] pci 0000:00:1e.0:   bridge window [mem 0xee000000-0xee0fffff 64bit pref]
+[    0.466268] pci 0000:00:1f.0: [8086:3a16] type 00 class 0x060100 conventional PCI endpoint
+[    0.466329] pci 0000:00:1f.0: bridge window [io  0xf800-0xf87f]: can't claim; no compatible bridge window
+[    0.466334] pci 0000:00:1f.0: bridge window [io  0xfa00-0xfa3f]: can't claim; no compatible bridge window
+[    0.466337] pci 0000:00:1f.0: ICH7 LPC Generic IO decode 1 PIO at 0400 (mask 007f)
+[    0.466340] pci 0000:00:1f.0: ICH7 LPC Generic IO decode 2 PIO at 0480 (mask 000f)
+[    0.466343] pci 0000:00:1f.0: ICH7 LPC Generic IO decode 3 PIO at 0cb0 (mask 000f)
+[    0.466464] pci 0000:00:1f.2: [8086:2822] type 00 class 0x010400 conventional PCI endpoint
+[    0.466494] pci 0000:00:1f.2: BAR 0 [io  0xd100-0xd107]
+[    0.466496] pci 0000:00:1f.2: BAR 1 [io  0xd110-0xd113]
+[    0.466499] pci 0000:00:1f.2: BAR 2 [io  0xd108-0xd10f]
+[    0.466501] pci 0000:00:1f.2: BAR 3 [io  0xd114-0xd117]
+[    0.466503] pci 0000:00:1f.2: BAR 4 [io  0xd0c0-0xd0df]
+[    0.466505] pci 0000:00:1f.2: BAR 5 [mem 0xed004000-0xed0047ff]
+[    0.466543] pci 0000:00:1f.2: PME# supported from D3hot
+[    0.466653] pci 0000:00:01.0: PCI bridge to [bus 03]
+[    0.466717] pci 0000:0f:00.0: [10de:1048] type 00 class 0x030000 PCIe Endpoint
+[    0.466745] pci 0000:0f:00.0: BAR 0 [mem 0xea000000-0xeaffffff]
+[    0.466748] pci 0000:0f:00.0: BAR 1 [mem 0xe0000000-0xe7ffffff 64bit pref]
+[    0.466751] pci 0000:0f:00.0: BAR 3 [mem 0xe8000000-0xe9ffffff 64bit pref]
+[    0.466753] pci 0000:0f:00.0: BAR 5 [io  0xe000-0xe07f]
+[    0.466756] pci 0000:0f:00.0: ROM [mem 0x00000000-0x0007ffff pref]
+[    0.466778] pci 0000:0f:00.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.466917] pci 0000:0f:00.1: [10de:0e08] type 00 class 0x040300 PCIe Endpoint
+[    0.466945] pci 0000:0f:00.1: BAR 0 [mem 0xeb000000-0xeb003fff]
+[    0.466955] pci 0000:0f:00.1: enabling Extended Tags
+[    0.467044] pci 0000:00:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
+[    0.469564] pci 0000:00:03.0: PCI bridge to [bus 0f]
+[    0.469646] pci 0000:00:07.0: PCI bridge to [bus 28]
+[    0.469698] pci 0000:00:1c.0: PCI bridge to [bus 1c]
+[    0.469777] pci 0000:01:00.0: [14e4:1684] type 00 class 0x020000 PCIe Endpoint
+[    0.469834] pci 0000:01:00.0: BAR 0 [mem 0xec000000-0xec00ffff 64bit]
+[    0.469851] pci 0000:01:00.0: enabling Extended Tags
+[    0.469956] pci 0000:01:00.0: PME# supported from D3hot D3cold
+[    0.470139] pci 0000:00:1c.5: PCI bridge to [bus 01]
+[    0.470162] pci_bus 0000:37: extended config space not accessible
+[    0.470217] pci 0000:37:04.0: [8086:2962] type 01 class 0x060400 conventional PCI bridge
+[    0.470253] pci 0000:37:04.0: PCI bridge to [bus 38]
+[    0.470350] pci 0000:37:04.1: [1069:0050] type 00 class 0x010400 conventional PCI endpoint
+[    0.470406] pci 0000:37:04.1: BAR 0 [mem 0xee000000-0xee001fff pref]
+[    0.470416] pci 0000:37:04.1: ROM [mem 0x00000000-0x00007fff pref]
+[    0.470508] pci 0000:37:05.0: [11c1:5811] type 00 class 0x0c0010 conventional PCI endpoint
+[    0.470552] pci 0000:37:05.0: BAR 0 [mem 0xef000000-0xef000fff]
+[    0.470588] pci 0000:37:05.0: supports D1 D2
+[    0.470589] pci 0000:37:05.0: PME# supported from D0 D1 D2 D3hot
+[    0.470652] pci 0000:37:09.0: [8086:2962] type 01 class 0x060400 conventional PCI bridge
+[    0.470688] pci 0000:37:09.0: PCI bridge to [bus 39]
+[    0.470784] pci 0000:37:09.1: [1069:0050] type 00 class 0x010400 conventional PCI endpoint
+[    0.470840] pci 0000:37:09.1: BAR 0 [mem 0xee002000-0xee003fff pref]
+[    0.470850] pci 0000:37:09.1: ROM [mem 0x00000000-0x00007fff pref]
+[    0.470956] pci 0000:00:1e.0: PCI bridge to [bus 37-39] (subtractive decode)
+[    0.470965] pci 0000:00:1e.0:   bridge window [mem 0x000a0000-0x000bffff window] (subtractive decode)
+[    0.470967] pci 0000:00:1e.0:   bridge window [mem 0xe0000000-0xefffffff window] (subtractive decode)
+[    0.470969] pci 0000:00:1e.0:   bridge window [mem 0xfed00000-0xfed003ff window] (subtractive decode)
+[    0.470970] pci 0000:00:1e.0:   bridge window [mem 0xfed40000-0xfed44fff window] (subtractive decode)
+[    0.470972] pci 0000:00:1e.0:   bridge window [io  0x0000-0x0cf7 window] (subtractive decode)
+[    0.470973] pci 0000:00:1e.0:   bridge window [io  0x0d00-0xefff window] (subtractive decode)
+[    0.470985] pci_bus 0000:38: extended config space not accessible
+[    0.471041] pci 0000:37:04.0: PCI bridge to [bus 38]
+[    0.471062] pci_bus 0000:39: extended config space not accessible
+[    0.471113] pci 0000:37:09.0: PCI bridge to [bus 39]
+[    0.472271] ACPI: PCI: Interrupt link LNKA configured for IRQ 5
+[    0.472337] ACPI: PCI: Interrupt link LNKB configured for IRQ 7
+[    0.472400] ACPI: PCI: Interrupt link LNKC configured for IRQ 5
+[    0.472463] ACPI: PCI: Interrupt link LNKD configured for IRQ 3
+[    0.472530] ACPI: PCI: Interrupt link LNKE configured for IRQ 3
+[    0.472597] ACPI: PCI: Interrupt link LNKF configured for IRQ 5
+[    0.472660] ACPI: PCI: Interrupt link LNKG configured for IRQ 3
+[    0.472722] ACPI: PCI: Interrupt link LNKH configured for IRQ 0
+[    0.472724] ACPI: PCI: Interrupt link LNKH disabled
+[    0.472822] ACPI: PCI Root Bridge [NHL1] (domain 0000 [bus 3f])
+[    0.472828] acpi PNP0A08:02: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.472833] acpi PNP0A08:02: _OSC: OS requested [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    0.472835] acpi PNP0A08:02: _OSC: platform willing to grant [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    0.472837] acpi PNP0A08:02: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+[    0.472896] PCI host bridge to bus 0000:3f
+[    0.472899] pci_bus 0000:3f: root bus resource [bus 3f]
+[    0.472907] pci 0000:3f:00.0: [8086:2c70] type 00 class 0x060000 conventional PCI endpoint
+[    0.472956] pci 0000:3f:00.1: [8086:2d81] type 00 class 0x060000 conventional PCI endpoint
+[    0.473005] pci 0000:3f:02.0: [8086:2d90] type 00 class 0x060000 conventional PCI endpoint
+[    0.473048] pci 0000:3f:02.1: [8086:2d91] type 00 class 0x060000 conventional PCI endpoint
+[    0.473092] pci 0000:3f:02.2: [8086:2d92] type 00 class 0x060000 conventional PCI endpoint
+[    0.473137] pci 0000:3f:02.3: [8086:2d93] type 00 class 0x060000 conventional PCI endpoint
+[    0.473186] pci 0000:3f:02.4: [8086:2d94] type 00 class 0x060000 conventional PCI endpoint
+[    0.473231] pci 0000:3f:02.5: [8086:2d95] type 00 class 0x060000 conventional PCI endpoint
+[    0.473280] pci 0000:3f:03.0: [8086:2d98] type 00 class 0x060000 conventional PCI endpoint
+[    0.473324] pci 0000:3f:03.1: [8086:2d99] type 00 class 0x060000 conventional PCI endpoint
+[    0.473369] pci 0000:3f:03.2: [8086:2d9a] type 00 class 0x060000 conventional PCI endpoint
+[    0.473413] pci 0000:3f:03.4: [8086:2d9c] type 00 class 0x060000 conventional PCI endpoint
+[    0.473459] pci 0000:3f:04.0: [8086:2da0] type 00 class 0x060000 conventional PCI endpoint
+[    0.473503] pci 0000:3f:04.1: [8086:2da1] type 00 class 0x060000 conventional PCI endpoint
+[    0.473559] pci 0000:3f:04.2: [8086:2da2] type 00 class 0x060000 conventional PCI endpoint
+[    0.473607] pci 0000:3f:04.3: [8086:2da3] type 00 class 0x060000 conventional PCI endpoint
+[    0.473655] pci 0000:3f:05.0: [8086:2da8] type 00 class 0x060000 conventional PCI endpoint
+[    0.473702] pci 0000:3f:05.1: [8086:2da9] type 00 class 0x060000 conventional PCI endpoint
+[    0.473745] pci 0000:3f:05.2: [8086:2daa] type 00 class 0x060000 conventional PCI endpoint
+[    0.473790] pci 0000:3f:05.3: [8086:2dab] type 00 class 0x060000 conventional PCI endpoint
+[    0.473837] pci 0000:3f:06.0: [8086:2db0] type 00 class 0x060000 conventional PCI endpoint
+[    0.473881] pci 0000:3f:06.1: [8086:2db1] type 00 class 0x060000 conventional PCI endpoint
+[    0.473930] pci 0000:3f:06.2: [8086:2db2] type 00 class 0x060000 conventional PCI endpoint
+[    0.473977] pci 0000:3f:06.3: [8086:2db3] type 00 class 0x060000 conventional PCI endpoint
+[    0.474550] iommu: Default domain type: Translated
+[    0.474550] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.474807] SCSI subsystem initialized
+[    0.474817] libata version 3.00 loaded.
+[    0.474817] ACPI: bus type USB registered
+[    0.474817] usbcore: registered new interface driver usbfs
+[    0.474817] usbcore: registered new interface driver hub
+[    0.474817] usbcore: registered new device driver usb
+[    0.474817] pps_core: LinuxPPS API ver. 1 registered
+[    0.474817] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.474817] PTP clock support registered
+[    0.474817] EDAC MC: Ver: 3.0.0
+[    0.475813] NetLabel: Initializing
+[    0.475815] NetLabel:  domain hash size = 128
+[    0.475815] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.475815] NetLabel:  unlabeled traffic allowed by default
+[    0.475815] mctp: management component transport protocol core
+[    0.475815] NET: Registered PF_MCTP protocol family
+[    0.475815] PCI: Using ACPI for IRQ routing
+[    0.476781] PCI: pci_cache_line_size set to 64 bytes
+[    0.476859] e820: reserve RAM buffer [mem 0x00095800-0x0009ffff]
+[    0.476861] e820: reserve RAM buffer [mem 0xdefa5800-0xdfffffff]
+[    0.476882] pci 0000:0f:00.0: vgaarb: setting as boot VGA device
+[    0.476882] pci 0000:0f:00.0: vgaarb: bridge control possible
+[    0.476882] pci 0000:0f:00.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.476882] vgaarb: loaded
+[    0.476882] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0, 0
+[    0.476882] hpet0: 4 comparators, 64-bit 14.318180 MHz counter
+[    0.478560] clocksource: Switched to clocksource tsc-early
+[    0.479680] VFS: Disk quotas dquot_6.6.0
+[    0.479732] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.479951] AppArmor: AppArmor Filesystem Enabled
+[    0.479969] pnp: PnP ACPI init
+[    0.480322] pnp 00:03: [dma 2]
+[    0.480653] system 00:05: [io  0x0400-0x041f] has been reserved
+[    0.480657] system 00:05: [io  0x0420-0x043f] has been reserved
+[    0.480659] system 00:05: [io  0x0440-0x045f] has been reserved
+[    0.480660] system 00:05: [io  0x0460-0x047f] has been reserved
+[    0.480662] system 00:05: [io  0x0480-0x048f] has been reserved
+[    0.480664] system 00:05: [io  0xf800-0xf81f] has been reserved
+[    0.480665] system 00:05: [io  0xf820-0xf83f] has been reserved
+[    0.480667] system 00:05: [io  0xf840-0xf85f] has been reserved
+[    0.480668] system 00:05: [io  0xf860-0xf87f] has been reserved
+[    0.480670] system 00:05: [io  0xfa00-0xfa3f] has been reserved
+[    0.480672] system 00:05: [io  0xfc00-0xfc7f] has been reserved
+[    0.480673] system 00:05: [io  0xfc80-0xfcff] has been reserved
+[    0.480675] system 00:05: [io  0xfe00-0xfe7f] has been reserved
+[    0.480676] system 00:05: [io  0xfe80-0xfeff] has been reserved
+[    0.480751] system 00:06: [io  0x04d0-0x04d1] has been reserved
+[    0.480755] system 00:06: [io  0x4700-0x470b] has been reserved
+[    0.481120] pnp 00:07: disabling [mem 0x000da000-0x000e7fff] because it overlaps 0000:0f:00.0 BAR 6 [mem 0x000c0000-0x000dffff]
+[    0.481152] system 00:07: [mem 0x00000000-0x0009ffff] could not be reserved
+[    0.481154] system 00:07: [mem 0x00100000-0xdfffffff] could not be reserved
+[    0.481156] system 00:07: [mem 0x000e8000-0x000fffff] could not be reserved
+[    0.481158] system 00:07: [mem 0xfec01000-0xfecfffff] could not be reserved
+[    0.481160] system 00:07: [mem 0xfed00000-0xfed3ffff] could not be reserved
+[    0.481162] system 00:07: [mem 0xfed40000-0xffffffff] could not be reserved
+[    0.481163] system 00:07: [mem 0xf0000000-0xf3ffffff] has been reserved
+[    0.481177] pnp: PnP ACPI: found 8 devices
+[    0.487451] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.487668] NET: Registered PF_INET protocol family
+[    0.487914] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.507351] tcp_listen_portaddr_hash hash table entries: 16384 (order: 6, 262144 bytes, linear)
+[    0.507406] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.507629] TCP established hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.508120] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.508371] TCP: Hash tables configured (established 262144 bind 65536)
+[    0.508595] MPTCP token hash table entries: 32768 (order: 8, 786432 bytes, linear)
+[    0.508729] UDP hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.508846] UDP-Lite hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.508983] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.508991] NET: Registered PF_XDP protocol family
+[    0.509006] pci 0000:00:1c.0: bridge window [io  0x1000-0x0fff] to [bus 1c] add_size 1000
+[    0.509010] pci 0000:00:1c.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 1c] add_size 200000 add_align 100000
+[    0.509013] pci 0000:00:1c.0: bridge window [mem 0x00100000-0x000fffff] to [bus 1c] add_size 200000 add_align 100000
+[    0.509015] pci 0000:00:1c.5: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
+[    0.509018] pci 0000:00:1c.5: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01] add_size 200000 add_align 100000
+[    0.509036] pci 0000:00:1f.0: BAR 13: [io  size 0x0080] has bogus alignment
+[    0.509039] pci 0000:00:1f.0: BAR 14: [io  size 0x0040] has bogus alignment
+[    0.509044] pci 0000:00:1c.0: bridge window [mem 0xeb100000-0xeb2fffff]: assigned
+[    0.509048] pci 0000:00:1c.0: bridge window [mem 0xeb300000-0xeb4fffff 64bit pref]: assigned
+[    0.509051] pci 0000:00:1c.5: bridge window [mem 0xeb500000-0xeb6fffff 64bit pref]: assigned
+[    0.509054] pci 0000:00:1c.0: bridge window [io  0x1000-0x1fff]: assigned
+[    0.509056] pci 0000:00:1c.5: bridge window [io  0x2000-0x2fff]: assigned
+[    0.509059] pci 0000:00:01.0: PCI bridge to [bus 03]
+[    0.509067] pci 0000:00:03.0: PCI bridge to [bus 0f]
+[    0.509069] pci 0000:00:03.0:   bridge window [io  0xe000-0xefff]
+[    0.509073] pci 0000:00:03.0:   bridge window [mem 0xea000000-0xeb0fffff]
+[    0.509075] pci 0000:00:03.0:   bridge window [mem 0xe0000000-0xe9ffffff 64bit pref]
+[    0.509079] pci 0000:00:07.0: PCI bridge to [bus 28]
+[    0.509087] pci 0000:00:1c.0: PCI bridge to [bus 1c]
+[    0.509089] pci 0000:00:1c.0:   bridge window [io  0x1000-0x1fff]
+[    0.509092] pci 0000:00:1c.0:   bridge window [mem 0xeb100000-0xeb2fffff]
+[    0.509095] pci 0000:00:1c.0:   bridge window [mem 0xeb300000-0xeb4fffff 64bit pref]
+[    0.509100] pci 0000:00:1c.5: PCI bridge to [bus 01]
+[    0.509103] pci 0000:00:1c.5:   bridge window [io  0x2000-0x2fff]
+[    0.509106] pci 0000:00:1c.5:   bridge window [mem 0xec000000-0xec0fffff]
+[    0.509109] pci 0000:00:1c.5:   bridge window [mem 0xeb500000-0xeb6fffff 64bit pref]
+[    0.509116] pci 0000:37:04.1: ROM [mem 0xef008000-0xef00ffff pref]: assigned
+[    0.509119] pci 0000:37:09.1: ROM [mem 0xef010000-0xef017fff pref]: assigned
+[    0.509120] pci 0000:37:04.0: PCI bridge to [bus 38]
+[    0.509135] pci 0000:37:09.0: PCI bridge to [bus 39]
+[    0.509150] pci 0000:00:1e.0: PCI bridge to [bus 37-39]
+[    0.509153] pci 0000:00:1e.0:   bridge window [mem 0xef000000-0xef0fffff]
+[    0.509156] pci 0000:00:1e.0:   bridge window [mem 0xee000000-0xee0fffff 64bit pref]
+[    0.509162] pci_bus 0000:00: resource 4 [mem 0x000a0000-0x000bffff window]
+[    0.509163] pci_bus 0000:00: resource 5 [mem 0xe0000000-0xefffffff window]
+[    0.509165] pci_bus 0000:00: resource 6 [mem 0xfed00000-0xfed003ff window]
+[    0.509167] pci_bus 0000:00: resource 7 [mem 0xfed40000-0xfed44fff window]
+[    0.509168] pci_bus 0000:00: resource 8 [io  0x0000-0x0cf7 window]
+[    0.509170] pci_bus 0000:00: resource 9 [io  0x0d00-0xefff window]
+[    0.509171] pci_bus 0000:0f: resource 0 [io  0xe000-0xefff]
+[    0.509173] pci_bus 0000:0f: resource 1 [mem 0xea000000-0xeb0fffff]
+[    0.509174] pci_bus 0000:0f: resource 2 [mem 0xe0000000-0xe9ffffff 64bit pref]
+[    0.509176] pci_bus 0000:1c: resource 0 [io  0x1000-0x1fff]
+[    0.509178] pci_bus 0000:1c: resource 1 [mem 0xeb100000-0xeb2fffff]
+[    0.509179] pci_bus 0000:1c: resource 2 [mem 0xeb300000-0xeb4fffff 64bit pref]
+[    0.509181] pci_bus 0000:01: resource 0 [io  0x2000-0x2fff]
+[    0.509182] pci_bus 0000:01: resource 1 [mem 0xec000000-0xec0fffff]
+[    0.509184] pci_bus 0000:01: resource 2 [mem 0xeb500000-0xeb6fffff 64bit pref]
+[    0.509186] pci_bus 0000:37: resource 1 [mem 0xef000000-0xef0fffff]
+[    0.509187] pci_bus 0000:37: resource 2 [mem 0xee000000-0xee0fffff 64bit pref]
+[    0.509189] pci_bus 0000:37: resource 4 [mem 0x000a0000-0x000bffff window]
+[    0.509190] pci_bus 0000:37: resource 5 [mem 0xe0000000-0xefffffff window]
+[    0.509192] pci_bus 0000:37: resource 6 [mem 0xfed00000-0xfed003ff window]
+[    0.509193] pci_bus 0000:37: resource 7 [mem 0xfed40000-0xfed44fff window]
+[    0.509195] pci_bus 0000:37: resource 8 [io  0x0000-0x0cf7 window]
+[    0.509196] pci_bus 0000:37: resource 9 [io  0x0d00-0xefff window]
+[    0.511301] pci 0000:0f:00.1: extending delay after power-on from D3hot to 20 msec
+[    0.511339] pci 0000:0f:00.1: D0 power state depends on 0000:0f:00.0
+[    0.511395] PCI: CLS 64 bytes, default 64
+[    0.511436] DMAR: Host address width 39
+[    0.511438] DMAR: DRHD base: 0x000000fed90000 flags: 0x1
+[    0.511447] DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap c90780106f0462 ecap f02076
+[    0.511450] DMAR: RMRR base: 0x000000defd0000 end: 0x000000defd0fff
+[    0.511452] DMAR: RMRR base: 0x000000defd1000 end: 0x000000defd1fff
+[    0.511453] DMAR: RMRR base: 0x000000defd2000 end: 0x000000defd2fff
+[    0.511454] DMAR: RMRR base: 0x000000defd3000 end: 0x000000defd3fff
+[    0.511455] DMAR: RMRR base: 0x000000defd4000 end: 0x000000defd4fff
+[    0.511456] DMAR: RMRR base: 0x000000defd5000 end: 0x000000defd5fff
+[    0.511457] DMAR: RMRR base: 0x000000defd6000 end: 0x000000defd6fff
+[    0.511458] DMAR: RMRR base: 0x000000defd7000 end: 0x000000defd7fff
+[    0.511460] DMAR: ATSR flags: 0x0
+[    0.511479] DMAR: No SATC found
+[    0.511484] DMAR: dmar0: Using Queued invalidation
+[    0.511491] Trying to unpack rootfs image as initramfs...
+[    0.511580] pci 0000:00:00.0: Adding to iommu group 0
+[    0.511597] pci 0000:00:01.0: Adding to iommu group 1
+[    0.511616] pci 0000:00:03.0: Adding to iommu group 2
+[    0.511631] pci 0000:00:07.0: Adding to iommu group 3
+[    0.511664] pci 0000:00:10.0: Adding to iommu group 4
+[    0.511678] pci 0000:00:10.1: Adding to iommu group 4
+[    0.511713] pci 0000:00:11.0: Adding to iommu group 5
+[    0.511728] pci 0000:00:11.1: Adding to iommu group 5
+[    0.511743] pci 0000:00:14.0: Adding to iommu group 6
+[    0.511758] pci 0000:00:14.1: Adding to iommu group 7
+[    0.511776] pci 0000:00:14.2: Adding to iommu group 8
+[    0.511800] pci 0000:00:15.0: Adding to iommu group 9
+[    0.511848] pci 0000:00:1a.0: Adding to iommu group 10
+[    0.511863] pci 0000:00:1a.1: Adding to iommu group 10
+[    0.511881] pci 0000:00:1a.2: Adding to iommu group 10
+[    0.511896] pci 0000:00:1a.7: Adding to iommu group 10
+[    0.511911] pci 0000:00:1b.0: Adding to iommu group 11
+[    0.511943] pci 0000:00:1c.0: Adding to iommu group 12
+[    0.511960] pci 0000:00:1c.5: Adding to iommu group 12
+[    0.512010] pci 0000:00:1d.0: Adding to iommu group 13
+[    0.512032] pci 0000:00:1d.1: Adding to iommu group 13
+[    0.512051] pci 0000:00:1d.2: Adding to iommu group 13
+[    0.512067] pci 0000:00:1d.7: Adding to iommu group 13
+[    0.512083] pci 0000:00:1e.0: Adding to iommu group 14
+[    0.512117] pci 0000:00:1f.0: Adding to iommu group 15
+[    0.512135] pci 0000:00:1f.2: Adding to iommu group 15
+[    0.512167] pci 0000:0f:00.0: Adding to iommu group 16
+[    0.512184] pci 0000:0f:00.1: Adding to iommu group 16
+[    0.512189] pci 0000:01:00.0: Adding to iommu group 12
+[    0.512196] pci 0000:37:04.0: Adding to iommu group 14
+[    0.512200] pci 0000:37:04.1: Adding to iommu group 14
+[    0.512205] pci 0000:37:05.0: Adding to iommu group 14
+[    0.512209] pci 0000:37:09.0: Adding to iommu group 14
+[    0.512214] pci 0000:37:09.1: Adding to iommu group 14
+[    0.512245] pci 0000:3f:00.0: Adding to iommu group 17
+[    0.512266] pci 0000:3f:00.1: Adding to iommu group 17
+[    0.512335] pci 0000:3f:02.0: Adding to iommu group 18
+[    0.512354] pci 0000:3f:02.1: Adding to iommu group 18
+[    0.512372] pci 0000:3f:02.2: Adding to iommu group 18
+[    0.512394] pci 0000:3f:02.3: Adding to iommu group 18
+[    0.512415] pci 0000:3f:02.4: Adding to iommu group 18
+[    0.512436] pci 0000:3f:02.5: Adding to iommu group 18
+[    0.512485] pci 0000:3f:03.0: Adding to iommu group 19
+[    0.512504] pci 0000:3f:03.1: Adding to iommu group 19
+[    0.512523] pci 0000:3f:03.2: Adding to iommu group 19
+[    0.512542] pci 0000:3f:03.4: Adding to iommu group 19
+[    0.512593] pci 0000:3f:04.0: Adding to iommu group 20
+[    0.512614] pci 0000:3f:04.1: Adding to iommu group 20
+[    0.512633] pci 0000:3f:04.2: Adding to iommu group 20
+[    0.512653] pci 0000:3f:04.3: Adding to iommu group 20
+[    0.512701] pci 0000:3f:05.0: Adding to iommu group 21
+[    0.512721] pci 0000:3f:05.1: Adding to iommu group 21
+[    0.512744] pci 0000:3f:05.2: Adding to iommu group 21
+[    0.512764] pci 0000:3f:05.3: Adding to iommu group 21
+[    0.512812] pci 0000:3f:06.0: Adding to iommu group 22
+[    0.512834] pci 0000:3f:06.1: Adding to iommu group 22
+[    0.512854] pci 0000:3f:06.2: Adding to iommu group 22
+[    0.512875] pci 0000:3f:06.3: Adding to iommu group 22
+[    0.515726] DMAR: Intel(R) Virtualization Technology for Directed I/O
+[    0.515732] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.515733] software IO TLB: mapped [mem 0x00000000dafa5000-0x00000000defa5000] (64MB)
+[    0.518454] Initialise system trusted keyrings
+[    0.518471] Key type blacklist registered
+[    0.518540] workingset: timestamp_bits=36 max_order=23 bucket_order=0
+[    0.518556] zbud: loaded
+[    0.520000] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.520611] fuse: init (API version 7.39)
+[    0.520863] integrity: Platform Keyring initialized
+[    0.520870] integrity: Machine keyring initialized
+[    0.535285] Key type asymmetric registered
+[    0.535289] Asymmetric key parser 'x509' registered
+[    0.535319] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[    0.535394] io scheduler mq-deadline registered
+[    0.536282] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    0.536412] Monitor-Mwait will be used to enter C-1 state
+[    0.536424] Monitor-Mwait will be used to enter C-2 state
+[    0.536432] Monitor-Mwait will be used to enter C-3 state
+[    0.536438] ACPI: \_PR_.CPU0: Found 3 idle states
+[    0.537291] input: Power Button as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0C:00/input/input0
+[    0.537350] ACPI: button: Power Button [PBTN]
+[    0.537386] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input1
+[    0.537429] ACPI: button: Power Button [PWRF]
+[    0.540234] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    0.543103] Linux agpgart interface v0.103
+[    0.547266] loop: module loaded
+[    0.547730] ACPI: bus type drm_connector registered
+[    0.547999] tun: Universal TUN/TAP device driver, 1.6
+[    0.548083] PPP generic driver version 2.4.2
+[    0.548520] uhci_hcd 0000:00:1a.0: UHCI Host Controller
+[    0.548527] uhci_hcd 0000:00:1a.0: new USB bus registered, assigned bus number 1
+[    0.548535] uhci_hcd 0000:00:1a.0: detected 2 ports
+[    0.548562] uhci_hcd 0000:00:1a.0: irq 20, io port 0x0000d000
+[    0.548651] usb usb1: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+[    0.548655] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.548656] usb usb1: Product: UHCI Host Controller
+[    0.548658] usb usb1: Manufacturer: Linux 6.8.0-138-generic uhci_hcd
+[    0.548659] usb usb1: SerialNumber: 0000:00:1a.0
+[    0.548825] hub 1-0:1.0: USB hub found
+[    0.548836] hub 1-0:1.0: 2 ports detected
+[    0.549143] ehci-pci 0000:00:1a.7: EHCI Host Controller
+[    0.549156] ehci-pci 0000:00:1a.7: new USB bus registered, assigned bus number 2
+[    0.549175] ehci-pci 0000:00:1a.7: debug port 1
+[    0.553146] ehci-pci 0000:00:1a.7: irq 22, io mem 0xed004800
+[    0.560184] ehci-pci 0000:00:1a.7: USB 2.0 started, EHCI 1.00
+[    0.560754] usb usb2: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+[    0.560759] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.560761] usb usb2: Product: EHCI Host Controller
+[    0.560763] usb usb2: Manufacturer: Linux 6.8.0-138-generic ehci_hcd
+[    0.560764] usb usb2: SerialNumber: 0000:00:1a.7
+[    0.561093] hub 2-0:1.0: USB hub found
+[    0.561128] hub 2-0:1.0: 6 ports detected
+[    0.583165] hub 1-0:1.0: USB hub found
+[    0.583225] hub 1-0:1.0: 2 ports detected
+[    0.583612] ehci-pci 0000:00:1d.7: EHCI Host Controller
+[    0.583626] ehci-pci 0000:00:1d.7: new USB bus registered, assigned bus number 3
+[    0.583641] ehci-pci 0000:00:1d.7: debug port 1
+[    0.587619] ehci-pci 0000:00:1d.7: irq 20, io mem 0xed004c00
+[    0.594178] ehci-pci 0000:00:1d.7: USB 2.0 started, EHCI 1.00
+[    0.594325] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+[    0.594328] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.594330] usb usb3: Product: EHCI Host Controller
+[    0.594332] usb usb3: Manufacturer: Linux 6.8.0-138-generic ehci_hcd
+[    0.594333] usb usb3: SerialNumber: 0000:00:1d.7
+[    0.594569] hub 3-0:1.0: USB hub found
+[    0.594598] hub 3-0:1.0: 6 ports detected
+[    0.594813] uhci_hcd 0000:00:1a.1: UHCI Host Controller
+[    0.594822] uhci_hcd 0000:00:1a.1: new USB bus registered, assigned bus number 4
+[    0.594831] uhci_hcd 0000:00:1a.1: detected 2 ports
+[    0.594866] uhci_hcd 0000:00:1a.1: irq 21, io port 0x0000d020
+[    0.594938] usb usb4: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+[    0.594941] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.594942] usb usb4: Product: UHCI Host Controller
+[    0.594944] usb usb4: Manufacturer: Linux 6.8.0-138-generic uhci_hcd
+[    0.594945] usb usb4: SerialNumber: 0000:00:1a.1
+[    0.595065] hub 4-0:1.0: USB hub found
+[    0.595074] hub 4-0:1.0: 2 ports detected
+[    0.595367] uhci_hcd 0000:00:1a.2: UHCI Host Controller
+[    0.595373] uhci_hcd 0000:00:1a.2: new USB bus registered, assigned bus number 5
+[    0.595378] uhci_hcd 0000:00:1a.2: detected 2 ports
+[    0.595395] uhci_hcd 0000:00:1a.2: irq 22, io port 0x0000d040
+[    0.595450] usb usb5: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+[    0.595453] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.595454] usb usb5: Product: UHCI Host Controller
+[    0.595455] usb usb5: Manufacturer: Linux 6.8.0-138-generic uhci_hcd
+[    0.595457] usb usb5: SerialNumber: 0000:00:1a.2
+[    0.595559] hub 5-0:1.0: USB hub found
+[    0.595567] hub 5-0:1.0: 2 ports detected
+[    0.595796] uhci_hcd 0000:00:1d.0: UHCI Host Controller
+[    0.595801] uhci_hcd 0000:00:1d.0: new USB bus registered, assigned bus number 6
+[    0.595807] uhci_hcd 0000:00:1d.0: detected 2 ports
+[    0.595823] uhci_hcd 0000:00:1d.0: irq 20, io port 0x0000d060
+[    0.595878] usb usb6: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+[    0.595881] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.595883] usb usb6: Product: UHCI Host Controller
+[    0.595884] usb usb6: Manufacturer: Linux 6.8.0-138-generic uhci_hcd
+[    0.595885] usb usb6: SerialNumber: 0000:00:1d.0
+[    0.595992] hub 6-0:1.0: USB hub found
+[    0.595999] hub 6-0:1.0: 2 ports detected
+[    0.596249] uhci_hcd 0000:00:1d.1: UHCI Host Controller
+[    0.596255] uhci_hcd 0000:00:1d.1: new USB bus registered, assigned bus number 7
+[    0.596268] uhci_hcd 0000:00:1d.1: detected 2 ports
+[    0.596284] uhci_hcd 0000:00:1d.1: irq 21, io port 0x0000d080
+[    0.596341] usb usb7: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+[    0.596344] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.596346] usb usb7: Product: UHCI Host Controller
+[    0.596347] usb usb7: Manufacturer: Linux 6.8.0-138-generic uhci_hcd
+[    0.596349] usb usb7: SerialNumber: 0000:00:1d.1
+[    0.596454] hub 7-0:1.0: USB hub found
+[    0.596462] hub 7-0:1.0: 2 ports detected
+[    0.596698] uhci_hcd 0000:00:1d.2: UHCI Host Controller
+[    0.596703] uhci_hcd 0000:00:1d.2: new USB bus registered, assigned bus number 8
+[    0.596709] uhci_hcd 0000:00:1d.2: detected 2 ports
+[    0.596726] uhci_hcd 0000:00:1d.2: irq 22, io port 0x0000d0a0
+[    0.596781] usb usb8: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+[    0.596784] usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.596786] usb usb8: Product: UHCI Host Controller
+[    0.596787] usb usb8: Manufacturer: Linux 6.8.0-138-generic uhci_hcd
+[    0.596789] usb usb8: SerialNumber: 0000:00:1d.2
+[    0.596895] hub 8-0:1.0: USB hub found
+[    0.596903] hub 8-0:1.0: 2 ports detected
+[    0.597088] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f0e:PS2M] at 0x60,0x64 irq 1,12
+[    0.599666] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.599673] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.599945] mousedev: PS/2 mouse device common for all mice
+[    0.600188] rtc_cmos 00:00: RTC can wake from S4
+[    0.600444] rtc_cmos 00:00: registered as rtc0
+[    0.600474] rtc_cmos 00:00: setting system clock to 2026-11-19T18:31:52 UTC (1795113112)
+[    0.600506] rtc_cmos 00:00: alarms up to one month, y3k, 114 bytes nvram, hpet irqs
+[    0.600519] i2c_dev: i2c /dev entries driver
+[    0.601201] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    0.601237] device-mapper: uevent: version 1.0.3
+[    0.601317] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    0.601322] intel_pstate: CPU model not supported
+[    0.601824] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.601828] Relocating firmware framebuffer to offset 0x0000000001000000[d] within [mem 0xe8000000-0xe9ffffff flags 0x14220c]
+[    0.602048] [drm] Initialized simpledrm 1.0.0 20200625 for simple-framebuffer.0 on minor 0
+[    0.602353] fbcon: Deferring console take-over
+[    0.602355] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.602443] drop_monitor: Initializing network drop monitor service
+[    0.602705] NET: Registered PF_INET6 protocol family
+[    0.624540] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+[    0.832174] usb 3-1: new high-speed USB device number 2 using ehci-pci
+[    0.960968] usb 3-1: New USB device found, idVendor=0bda, idProduct=1a2b, bcdDevice= 2.00
+[    0.960976] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    0.960978] usb 3-1: Product: DISK
+[    0.960980] usb 3-1: Manufacturer: Realtek
+[    0.985835] Freeing initrd memory: 79284K
+[    0.993608] Segment Routing with IPv6
+[    0.993641] In-situ OAM (IOAM) with IPv6
+[    0.993699] NET: Registered PF_PACKET protocol family
+[    0.994062] Key type dns_resolver registered
+[    0.997088] ENERGY_PERF_BIAS: Set to 'normal', was 'performance'
+[    0.998313] microcode: Current revision: 0x0000001f
+[    0.998316] microcode: Updated early from: 0x00000013
+[    0.999349] IPI shorthand broadcast: enabled
+[    1.001614] sched_clock: Marking stable (1000456645, 657746)->(1029210865, -28096474)
+[    1.002052] registered taskstats version 1
+[    1.004327] Loading compiled-in X.509 certificates
+[    1.005542] Loaded X.509 cert 'Build time autogenerated kernel key: 03c33e7a3eb9f1bb240db7665813fa030f4400ba'
+[    1.006308] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+[    1.007076] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+[    1.007836] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+[    1.008602] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+[    1.008604] blacklist: Loading compiled-in revocation X.509 certificates
+[    1.008633] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+[    1.008660] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+[    1.008685] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+[    1.008706] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+[    1.008726] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+[    1.008748] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+[    1.008769] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+[    1.008790] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+[    1.013878] Key type .fscrypt registered
+[    1.013880] Key type fscrypt-provisioning registered
+[    1.033996] Key type encrypted registered
+[    1.034015] AppArmor: AppArmor sha256 policy hashing enabled
+[    1.034033] ima: No TPM chip found, activating TPM-bypass!
+[    1.034048] Loading compiled-in module X.509 certificates
+[    1.034839] Loaded X.509 cert 'Build time autogenerated kernel key: 03c33e7a3eb9f1bb240db7665813fa030f4400ba'
+[    1.034843] ima: Allocated hash algorithm: sha256
+[    1.034855] ima: No architecture policies found
+[    1.034866] evm: Initialising EVM extended attributes:
+[    1.034867] evm: security.selinux
+[    1.034868] evm: security.SMACK64
+[    1.034869] evm: security.SMACK64EXEC
+[    1.034870] evm: security.SMACK64TRANSMUTE
+[    1.034870] evm: security.SMACK64MMAP
+[    1.034871] evm: security.apparmor
+[    1.034872] evm: security.ima
+[    1.034873] evm: security.capability
+[    1.034874] evm: HMAC attrs: 0x1
+[    1.035264] PM:   Magic number: 2:846:544
+[    1.035291] tty ttyS20: hash matches
+[    1.047700] RAS: Correctable Errors collector initialized.
+[    1.047839] clk: Disabling unused clocks
+[    1.050888] Freeing unused decrypted memory: 2028K
+[    1.051911] Freeing unused kernel image (initmem) memory: 4928K
+[    1.052049] Write protecting the kernel read-only data: 36864k
+[    1.052700] Freeing unused kernel image (rodata/data gap) memory: 328K
+[    1.116419] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    1.116422] x86/mm: Checking user space page tables
+[    1.171078] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    1.171084] Run /init as init process
+[    1.171085]   with arguments:
+[    1.171087]     /init
+[    1.171088]     splash
+[    1.171089]   with environment:
+[    1.171090]     HOME=/
+[    1.171091]     TERM=linux
+[    1.309375] usb-storage 3-1:1.0: USB Mass Storage device detected
+[    1.309523] usb-storage 3-1:1.0: device ignored
+[    1.309702] FDC 0 is a post-1991 82077
+[    1.310180] ahci 0000:00:1f.2: version 3.0
+[    1.310844] ahci 0000:00:1f.2: controller can't do SNTF, turning off CAP_SNTF
+[    1.311055] ahci 0000:00:1f.2: AHCI 0001.0200 32 slots 6 ports 3 Gbps 0x3f impl RAID mode
+[    1.311060] ahci 0000:00:1f.2: flags: 64bit ncq pm led clo pmp pio slum part ccc sxs 
+[    1.312329] scsi host1: ahci
+[    1.314332] scsi host2: ahci
+[    1.314603] scsi host3: ahci
+[    1.314936] scsi host4: ahci
+[    1.315172] scsi host5: ahci
+[    1.315389] scsi host6: ahci
+[    1.315519] ata1: SATA max UDMA/133 abar m2048@0xed004000 port 0xed004100 irq 28 lpm-pol 0
+[    1.315523] ata2: SATA max UDMA/133 abar m2048@0xed004000 port 0xed004180 irq 28 lpm-pol 0
+[    1.315525] ata3: SATA max UDMA/133 abar m2048@0xed004000 port 0xed004200 irq 28 lpm-pol 0
+[    1.315529] ata4: SATA max UDMA/133 abar m2048@0xed004000 port 0xed004280 irq 28 lpm-pol 0
+[    1.315531] ata5: SATA max UDMA/133 abar m2048@0xed004000 port 0xed004300 irq 28 lpm-pol 0
+[    1.315534] ata6: SATA max UDMA/133 abar m2048@0xed004000 port 0xed004380 irq 28 lpm-pol 0
+[    1.326947] usbcore: registered new interface driver usb-storage
+[    1.327775] tg3 0000:01:00.0 eth0: Tigon3 [partno(BCM95754) rev 5784100] (PCI Express) MAC address 64:31:50:2f:77:13
+[    1.327780] tg3 0000:01:00.0 eth0: attached PHY is 5784 (10/100/1000Base-T Ethernet) (WireSpeed[1], EEE[0])
+[    1.327783] tg3 0000:01:00.0 eth0: RXcsums[1] LinkChgREG[0] MIirq[0] ASF[0] TSOcap[1]
+[    1.327785] tg3 0000:01:00.0 eth0: dma_rwctrl[76180000] dma_mask[64-bit]
+[    1.350507] gpio_ich gpio_ich.2.auto: GPIO from 512 to 572
+[    1.380808] firewire_ohci 0000:37:05.0: added OHCI v1.0 device as card 0, 8 IR + 8 IT contexts, quirks 0x0
+[    1.565737] tsc: Refined TSC clocksource calibration: 3066.665 MHz
+[    1.565749] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2c3445a6fe6, max_idle_ns: 440795322833 ns
+[    1.565880] clocksource: Switched to clocksource tsc
+[    1.620517] ata3: SATA link down (SStatus 0 SControl 300)
+[    1.620554] ata4: SATA link down (SStatus 0 SControl 300)
+[    1.628246] ata6: SATA link down (SStatus 0 SControl 300)
+[    1.628273] ata5: SATA link down (SStatus 0 SControl 300)
+[    1.781759] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    1.781786] ata2: SATA link up 3.0 Gbps (SStatus 123 SControl 300)
+[    1.782882] ata2.00: ATA-9: ST1000DM003-1CH162, CC47, max UDMA/133
+[    1.783135] ata2.00: 1953525168 sectors, multi 0: LBA48 NCQ (depth 32), AA
+[    1.784322] ata2.00: configured for UDMA/133
+[    1.785976] ata1.00: ATAPI: hp      DVD-RAM GH60L, RD01, max UDMA/100
+[    1.790862] ata1.00: configured for UDMA/100
+[    1.803539] scsi 1:0:0:0: CD-ROM            hp       DVD-RAM GH60L    RD01 PQ: 0 ANSI: 5
+[    1.842275] sr 1:0:0:0: [sr0] scsi3-mmc drive: 40x/40x writer dvd-ram cd/rw xa/form2 cdda tray
+[    1.846783] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    1.865993] sr 1:0:0:0: Attached scsi CD-ROM sr0
+[    1.866279] sr 1:0:0:0: Attached scsi generic sg0 type 5
+[    1.866756] scsi 2:0:0:0: Direct-Access     ATA      ST1000DM003-1CH1 CC47 PQ: 0 ANSI: 5
+[    1.867365] sd 2:0:0:0: [sda] 1953525168 512-byte logical blocks: (1.00 TB/932 GiB)
+[    1.867369] sd 2:0:0:0: Attached scsi generic sg1 type 0
+[    1.867375] sd 2:0:0:0: [sda] 4096-byte physical blocks
+[    1.867404] sd 2:0:0:0: [sda] Write Protect is off
+[    1.867419] sd 2:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[    1.867458] sd 2:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    1.867523] sd 2:0:0:0: [sda] Preferred minimum I/O size 4096 bytes
+[    1.886046] firewire_core 0000:37:05.0: created device fw0: GUID 0060b000007778f7, S400
+[    1.894440]  sda: sda1 sda2 < sda5 sda6 >
+[    1.895388] sd 2:0:0:0: [sda] Attached SCSI disk
+[    1.898597] usbcore: registered new interface driver uas
+[    1.912692] tg3 0000:01:00.0 enp1s0: renamed from eth0
+[    2.502895] fbcon: Taking over console
+[    2.504074] Console: switching to colour frame buffer device 80x30
+[    2.604089] EXT4-fs (sda6): mounted filesystem 9160544f-a439-4f43-8cdc-92441821adfb ro with ordered data mode. Quota mode: none.
+[    3.234761] random: crng init done
+[    3.952687] systemd[1]: Inserted module 'autofs4'
+[    4.146006] systemd[1]: systemd 249.11-0ubuntu3.23 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    4.146227] systemd[1]: Detected architecture x86-64.
+[    4.176202] systemd[1]: Hostname set to <mit-HP-Z400-Workstation>.
+[    5.919628] systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+[    6.248043] systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+[    7.263033] systemd[1]: Queued start job for default target Graphical Interface.
+[    7.274806] systemd[1]: Created slice Slice /system/modprobe.
+[    7.275358] systemd[1]: Created slice User and Session Slice.
+[    7.275513] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    7.275895] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    7.276070] systemd[1]: Reached target Slice Units.
+[    7.276119] systemd[1]: Reached target Mounting snaps.
+[    7.276179] systemd[1]: Reached target Local Verity Protected Volumes.
+[    7.283151] systemd[1]: Listening on RPCbind Server Activation Socket.
+[    7.283503] systemd[1]: Listening on Syslog Socket.
+[    7.283746] systemd[1]: Listening on fsck to fsckd communication Socket.
+[    7.283884] systemd[1]: Listening on initctl Compatibility Named Pipe.
+[    7.284305] systemd[1]: Listening on Journal Audit Socket.
+[    7.284529] systemd[1]: Listening on Journal Socket (/dev/log).
+[    7.284820] systemd[1]: Listening on Journal Socket.
+[    7.294429] systemd[1]: Listening on udev Control Socket.
+[    7.294651] systemd[1]: Listening on udev Kernel Socket.
+[    7.303967] systemd[1]: Mounting Huge Pages File System...
+[    7.305578] systemd[1]: Mounting POSIX Message Queue File System...
+[    7.307028] systemd[1]: Mounting NFSD configuration filesystem...
+[    7.309138] systemd[1]: Mounting Kernel Debug File System...
+[    7.310668] systemd[1]: Mounting Kernel Trace File System...
+[    7.313942] systemd[1]: Starting Journal Service...
+[    7.314120] systemd[1]: Condition check resulted in Kernel Module supporting RPCSEC_GSS being skipped.
+[    7.315457] systemd[1]: Starting Set the console keyboard layout...
+[    7.317239] systemd[1]: Starting Create List of Static Device Nodes...
+[    7.318501] systemd[1]: Starting Load Kernel Module configfs...
+[    7.319677] systemd[1]: Starting Load Kernel Module drm...
+[    7.320856] systemd[1]: Starting Load Kernel Module efi_pstore...
+[    7.322047] systemd[1]: Starting Load Kernel Module fuse...
+[    7.322368] systemd[1]: Condition check resulted in File System Check on Root Device being skipped.
+[    7.390996] systemd[1]: Starting Load Kernel Modules...
+[    7.392320] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    7.393638] systemd[1]: Starting Coldplug All udev Devices...
+[    7.396170] systemd[1]: Mounted Huge Pages File System.
+[    7.396345] systemd[1]: Mounted POSIX Message Queue File System.
+[    7.396513] systemd[1]: Mounted Kernel Debug File System.
+[    7.396669] systemd[1]: Mounted Kernel Trace File System.
+[    7.397052] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    7.397443] systemd[1]: Finished Load Kernel Module configfs.
+[    7.397933] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    7.398298] systemd[1]: Finished Load Kernel Module drm.
+[    7.398735] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    7.399101] systemd[1]: Finished Load Kernel Module fuse.
+[    7.400361] systemd[1]: Mounting FUSE Control File System...
+[    7.401485] systemd[1]: Mounting Kernel Configuration File System...
+[    7.403114] systemd[1]: Mounted FUSE Control File System.
+[    7.403952] systemd[1]: Mounted Kernel Configuration File System.
+[    7.449499] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    7.449882] systemd[1]: Finished Load Kernel Module efi_pstore.
+[    7.467598] systemd[1]: Finished Create List of Static Device Nodes.
+[    7.534193] systemd[1]: Started Journal Service.
+[    7.627305] aic_load_fw: loading out-of-tree module taints kernel.
+[    7.627317] aic_load_fw: module verification failed: signature and/or required key missing - tainting kernel
+[    7.632896] aic_bluetooth_mod_init 
+[    7.632898] RELEASE DATE:2023_0207_1053 
+[    7.632927] usbcore: registered new interface driver aic_load_fw
+[    7.644165] RPC: Registered named UNIX socket transport module.
+[    7.644170] RPC: Registered udp transport module.
+[    7.644172] RPC: Registered tcp transport module.
+[    7.644174] RPC: Registered tcp-with-tls transport module.
+[    7.644175] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    7.695277] EXT4-fs (sda6): re-mounted 9160544f-a439-4f43-8cdc-92441821adfb r/w.
+[    7.778485] systemd-journald[343]: Received client request to flush runtime journal.
+[    7.866668] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    7.867095] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    7.867345] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    8.160024] usbcore: registered new interface driver aic8800_fdrv
+[    8.820658] lp: driver loaded but no devices found
+[    8.860278] ppdev: user-space parallel port driver
+[    9.365639] loop0: detected capacity change from 0 to 8
+[    9.365740] loop1: detected capacity change from 0 to 213384
+[    9.378009] loop2: detected capacity change from 0 to 215440
+[    9.451984] loop3: detected capacity change from 0 to 113384
+[    9.485387] loop4: detected capacity change from 0 to 113672
+[    9.487929] loop5: detected capacity change from 0 to 130552
+[    9.558500] loop6: detected capacity change from 0 to 130632
+[    9.684622] loop7: detected capacity change from 0 to 151328
+[    9.768871] loop8: detected capacity change from 0 to 151512
+[    9.833184] loop9: detected capacity change from 0 to 136784
+[   14.506903] set_capacity_and_notify: 13 callbacks suppressed
+[   14.506908] loop23: detected capacity change from 0 to 284192
+[   14.531492] loop24: detected capacity change from 0 to 284584
+[   14.738966] loop25: detected capacity change from 0 to 823256
+[   14.741065] loop26: detected capacity change from 0 to 424736
+[   14.796183] loop27: detected capacity change from 0 to 91008
+[   14.966181] loop28: detected capacity change from 0 to 91568
+[   15.032813] loop29: detected capacity change from 0 to 1136
+[   15.203442] loop30: detected capacity change from 0 to 1656
+[   15.320881] loop31: detected capacity change from 0 to 657616
+[   15.441468] loop32: detected capacity change from 0 to 542272
+[   17.235408] EDAC MC0: Giving out device to module i7core_edac.c controller i7 core #0: DEV 0000:3f:03.0 (INTERRUPT)
+[   17.235433] EDAC PCI0: Giving out device to module i7core_edac controller EDAC PCI controller: DEV 0000:3f:03.0 (POLLED)
+[   17.235451] EDAC i7core: Driver loaded, 1 memory controller(s) found.
+[   17.350609] cryptd: max_cpu_qlen set to 1000
+[   17.420510] SSE version of gcm_enc/dec engaged.
+[   17.429912] IPMI message handler: version 39.2
+[   17.481808] ipmi device interface
+[   18.002545] snd_hda_intel 0000:0f:00.1: Disabling MSI
+[   18.002560] snd_hda_intel 0000:0f:00.1: Handle vga_switcheroo audio client
+[   18.038630] hp_bioscfg: Unable to set BIOS settings on HP systems
+[   18.046074] input: HP WMI hotkeys as /devices/virtual/input/input5
+[   18.455944] input: HDA NVidia HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:03.0/0000:0f:00.1/sound/card1/input6
+[   18.456117] input: HDA NVidia HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:03.0/0000:0f:00.1/sound/card1/input7
+[   19.269973] nvidia: module license 'NVIDIA' taints kernel.
+[   19.269983] Disabling lock debugging due to kernel taint
+[   19.269989] nvidia: module license taints kernel.
+[   19.286566] ------------[ cut here ]------------
+[   19.286573] WARNING: CPU: 1 PID: 436 at arch/x86/kernel/alternative.c:830 patch_retpoline+0x1f8/0x240
+[   19.286587] Modules linked in: snd_hda_codec_hdmi sha1_ssse3 input_leds hp_wmi snd_hda_intel snd_seq_midi snd_seq_midi_event snd_intel_dspcfg snd_intel_sdw_acpi snd_hda_codec wmi_bmof firmware_attributes_class sparse_keymap serio_raw snd_rawmidi snd_seq ipmi_devintf snd_hda_core snd_seq_device snd_hwdep ipmi_msghandler snd_pcm aesni_intel video snd_timer crypto_simd cryptd snd intel_cstate soundcore platform_profile i7core_edac mac_hid sch_fq_codel msr parport_pc ppdev lp parport aic8800_fdrv(OE) nfsd auth_rpcgss cfg80211 nfs_acl lockd grace aic_load_fw(OE) sunrpc efi_pstore ip_tables x_tables autofs4 uas gpio_ich crc32_pclmul firewire_ohci psmouse ahci firewire_core usb_storage libahci lpc_ich tg3 crc_itu_t wmi floppy
+[   19.286688] CPU: 1 PID: 436 Comm: systemd-udevd Tainted: P          IOE      6.8.0-138-generic #138~22.04.1-Ubuntu
+[   19.286693] Hardware name: Hewlett-Packard HP Z400 Workstation/0B4Ch, BIOS 786G3 v03.15 10/29/2010
+[   19.286696] RIP: 0010:patch_retpoline+0x1f8/0x240
+[   19.286702] Code: d2 31 c9 31 f6 31 ff 45 31 c0 45 31 c9 45 31 d2 45 31 db c3 cc cc cc cc 4d 01 cb 83 fa 07 7e 2c b9 e0 ff ff ff e9 7b ff ff ff <0f> 0b b8 ff ff ff ff 31 d2 31 c9 31 f6 31 ff 45 31 c0 45 31 c9 45
+[   19.286706] RSP: 0018:ffffd01100d236d8 EFLAGS: 00010212
+[   19.286710] RAX: 0000000000001043 RBX: ffffffffc0b3105b RCX: 0000000000000000
+[   19.286713] RDX: 00000000001b770c RSI: ffffd01100d23708 RDI: ffffffffc0b3105b
+[   19.286716] RBP: ffffd01100d237b8 R08: 0000000000000000 R09: ffffd01100d23778
+[   19.286719] R10: 0000000000000000 R11: 0000000000000000 R12: ffffd01100d23708
+[   19.286721] R13: 0000000000000000 R14: ffffffffc1a5ba20 R15: ffffffffc1a5b9e8
+[   19.286724] FS:  0000766002a4d8c0(0000) GS:ffff891bc7880000(0000) knlGS:0000000000000000
+[   19.286727] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   19.286730] CR2: 00005e44e8b90990 CR3: 000000010c7fa001 CR4: 00000000000206f0
+[   19.286734] Call Trace:
+[   19.286736]  <TASK>
+[   19.286739]  ? apply_retpolines+0x6a/0x340
+[   19.286746]  ? find_symbol+0x35/0x160
+[   19.286762]  module_finalize+0x1c0/0x360
+[   19.286772]  post_relocation+0xbb/0x100
+[   19.286778]  load_module+0x55a/0xc80
+[   19.286783]  ? security_kernel_post_read_file+0x75/0x90
+[   19.286789]  ? kernel_read_file+0x2b0/0x330
+[   19.286795]  init_module_from_file+0x96/0x100
+[   19.286799]  ? init_module_from_file+0x96/0x100
+[   19.286806]  idempotent_init_module+0x11c/0x310
+[   19.286813]  __x64_sys_finit_module+0x64/0xd0
+[   19.286818]  x64_sys_call+0x15ed/0x2480
+[   19.286824]  do_syscall_64+0x89/0x180
+[   19.286830]  ? ksys_mmap_pgoff+0x120/0x270
+[   19.286835]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   19.286840]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   19.286846]  ? do_syscall_64+0x95/0x180
+[   19.286849]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   19.286853]  ? do_syscall_64+0x95/0x180
+[   19.286857]  ? do_syscall_64+0x95/0x180
+[   19.286861]  ? arch_exit_to_user_mode_prepare.constprop.0+0x97/0xe0
+[   19.286865]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   19.286870]  ? do_syscall_64+0x95/0x180
+[   19.286875]  ? putname+0x5b/0x80
+[   19.286882]  ? do_sys_openat2+0x9f/0xe0
+[   19.286890]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   19.286894]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   19.286899]  ? do_syscall_64+0x95/0x180
+[   19.286902]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   19.286907]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   19.286911]  ? do_syscall_64+0x95/0x180
+[   19.286914]  ? do_syscall_64+0x95/0x180
+[   19.286918]  ? __flush_smp_call_function_queue+0xa2/0x450
+[   19.286926]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   19.286931]  ? irqentry_exit_to_user_mode+0x38/0x1e0
+[   19.286935]  ? irqentry_exit+0x43/0x50
+[   19.286939]  entry_SYSCALL_64_after_hwframe+0x78/0x80
+[   19.286946] RIP: 0033:0x76600291e9dd
+[   19.286960] Code: 5b 41 5c c3 66 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d 23 b4 0f 00 f7 d8 64 89 01 48
+[   19.286963] RSP: 002b:00007ffc6b64ac08 EFLAGS: 00000246 ORIG_RAX: 0000000000000139
+[   19.286967] RAX: ffffffffffffffda RBX: 00005e44e8b80970 RCX: 000076600291e9dd
+[   19.286970] RDX: 0000000000000000 RSI: 0000766002bb0441 RDI: 0000000000000011
+[   19.286973] RBP: 0000000000020000 R08: 0000000000000000 R09: 0000000000000002
+[   19.286975] R10: 0000000000000011 R11: 0000000000000246 R12: 0000766002bb0441
+[   19.286978] R13: 00005e44e8a47e70 R14: 00005e44e8b90230 R15: 00005e44e8b85e50
+[   19.286983]  </TASK>
+[   19.286985] ---[ end trace 0000000000000000 ]---
+[   19.368569] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+[   19.369120] nvidia 0000:0f:00.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   19.369233] NVRM: loading NVIDIA UNIX x86_64 Kernel Module  390.157  Wed Oct 12 09:19:07 UTC 2022 (using threaded interrupts)
+[   20.275466] nvidia-modeset: Loading NVIDIA Kernel Mode Setting Driver for UNIX platforms  390.157  Wed Oct 12 09:15:25 UTC 2022
+[   20.311719] snd_hda_codec_realtek hdaudioC0D0: ALC262: SKU not ready 0x411111f0
+[   20.312114] snd_hda_codec_realtek hdaudioC0D0: autoconfig for ALC262: line_outs=1 (0x15/0x0/0x0/0x0/0x0) type:line
+[   20.312119] snd_hda_codec_realtek hdaudioC0D0:    speaker_outs=1 (0x16/0x0/0x0/0x0/0x0)
+[   20.312123] snd_hda_codec_realtek hdaudioC0D0:    hp_outs=1 (0x1b/0x0/0x0/0x0/0x0)
+[   20.312126] snd_hda_codec_realtek hdaudioC0D0:    mono: mono_out=0x0
+[   20.312128] snd_hda_codec_realtek hdaudioC0D0:    inputs:
+[   20.312131] snd_hda_codec_realtek hdaudioC0D0:      Rear Mic=0x18
+[   20.312133] snd_hda_codec_realtek hdaudioC0D0:      Front Mic=0x19
+[   20.312135] snd_hda_codec_realtek hdaudioC0D0:      Line=0x1a
+[   20.326707] input: HDA Intel Rear Mic as /devices/pci0000:00/0000:00:1b.0/sound/card0/input8
+[   20.326867] input: HDA Intel Front Mic as /devices/pci0000:00/0000:00:1b.0/sound/card0/input9
+[   20.327077] input: HDA Intel Line as /devices/pci0000:00/0000:00:1b.0/sound/card0/input10
+[   20.327318] input: HDA Intel Line Out as /devices/pci0000:00/0000:00:1b.0/sound/card0/input11
+[   20.327562] input: HDA Intel Front Headphone as /devices/pci0000:00/0000:00:1b.0/sound/card0/input12
+[   20.588696] [drm] [nvidia-drm] [GPU ID 0x00000f00] Loading driver
+[   20.588703] [drm] Initialized nvidia-drm 0.0.0 20160202 for 0000:0f:00.0 on minor 1
+[   21.571713] kvm_intel: VM_EXIT_LOAD_IA32_PERF_GLOBAL_CTRL does not work properly. Using workaround
+[   22.097014] nvidia-uvm: Loaded the UVM driver in 8 mode, major device number 238
+[   22.668202] Adding 2097148k swap on /dev/sda5.  Priority:-2 extents:1 across:2097148k 
+[   23.981714] WARNING: Flushing system-wide workqueues will be prohibited in near future.
+[   23.981717] CPU: 0 PID: 683 Comm: nvidia-smi Tainted: P        W IOE      6.8.0-138-generic #138~22.04.1-Ubuntu
+[   23.981720] Hardware name: Hewlett-Packard HP Z400 Workstation/0B4Ch, BIOS 786G3 v03.15 10/29/2010
+[   23.981722] Call Trace:
+[   23.981724]  <TASK>
+[   23.981726]  dump_stack_lvl+0x76/0xa0
+[   23.981733]  dump_stack+0x10/0x20
+[   23.981735]  __warn_flushing_systemwide_wq+0x1a/0x30
+[   23.981742]  os_flush_work_queue+0x59/0x80 [nvidia]
+[   23.982087]  rm_disable_adapter+0x52/0xd0 [nvidia]
+[   23.982411] WARNING: kernel stack frame pointer at 000000007f5de6f6 in nvidia-smi:683 has bad value 000000002b0df118
+[   23.982414] unwind stack type:0 next_sp:0000000000000000 mask:0x2 graph_idx:0
+[   23.982415] 00000000785aace2: ffffd011014a7a88 (0xffffd011014a7a88)
+[   23.982428] 00000000f80d33fe: ffffffffbc25ca68 (__show_trace_log_lvl+0x268/0x400)
+[   23.982432] 000000000ad0e9a2: ffffffffbdd9a701 (kallsyms_seqs_of_names+0x9cba9/0xb6248)
+[   23.982436] 000000002cac31b2: ffff8916d7b70000 (0xffff8916d7b70000)
+[   23.982439] 00000000be76530c: ffffffffbde20f78 (SIGMA2+0x6cd78/0x14ade0)
+[   23.982442] 00000000a59b228d: ffffd011014a7af8 (0xffffd011014a7af8)
+[   23.982445] 00000000c7257870: 00000000cbdcd000 (0xcbdcd000)
+[   23.982448] 0000000038617343: 0000000000000002 (0x2)
+[   23.982451] 00000000248281ce: 0000000000000001 (0x1)
+[   23.982453] 00000000e33d2e4f: ffffd011014a4000 (0xffffd011014a4000)
+[   23.982456] 00000000e038a12a: ffffd011014a8000 (0xffffd011014a8000)
+[   23.982459] 000000008fe86075: 0000000000000000 ...
+[   23.982460] 000000002086d4e2: ffffd011014a4000 (0xffffd011014a4000)
+[   23.982463] 00000000b39b684f: ffffd011014a8000 (0xffffd011014a8000)
+[   23.982465] 0000000096346c32: 0000000000000000 ...
+[   23.982466] 000000007903b754: 0000000000000002 (0x2)
+[   23.982469] 00000000d7f8b41f: ffff8916d7b70000 (0xffff8916d7b70000)
+[   23.982472] 00000000b86b6b4d: 0000000000000000 ...
+[   23.982472] 0000000018068bd1: 0000000000000001 (0x1)
+[   23.982475] 00000000f8e4a4a5: ffffd011014a7af0 (0xffffd011014a7af0)
+[   23.982478] 00000000559437bc: ffffd011014a7988 (0xffffd011014a7988)
+[   23.982481] 000000002ab83d24: ffffffffc1200302 (rm_disable_adapter+0x52/0xd0 [nvidia])
+[   23.982805] 00000000998cd9b5: 0000000000000000 ...
+[   23.982805] 000000003b7079c7: 3574b3b84e1f7000 (0x3574b3b84e1f7000)
+[   23.982810] 00000000c9176990: 0000000000000246 (0x246)
+[   23.982813] 000000000d4e5289: ffffffffbde20f78 (SIGMA2+0x6cd78/0x14ade0)
+[   23.982816] 000000008f72652e: ffffd011014a7bc8 (0xffffd011014a7bc8)
+[   23.982819] 0000000057b03b9b: ffff8916cbdcd000 (0xffff8916cbdcd000)
+[   23.982821] 00000000a46b5a38: ffff8916cbdcd480 (0xffff8916cbdcd480)
+[   23.982824] 000000009c384e60: ffffd011014a7a98 (0xffffd011014a7a98)
+[   23.982827] 000000009109b89b: ffffffffbc25cd58 (show_stack+0x58/0x70)
+[   23.982829] 0000000009c87216: ffffd011014a7ab8 (0xffffd011014a7ab8)
+[   23.982832] 00000000d182c212: ffffffffbd385e06 (dump_stack_lvl+0x76/0xa0)
+[   23.982835] 00000000b05b694d: ffff8916cf45b000 (0xffff8916cf45b000)
+[   23.982838] 00000000c4494e7a: 0000000000000001 (0x1)
+[   23.982841] 00000000ea55616b: ffffd011014a7ac8 (0xffffd011014a7ac8)
+[   23.982844] 00000000a4154cf4: ffffffffbd385e50 (dump_stack+0x10/0x20)
+[   23.982846] 0000000057a640ae: ffffd011014a7ad8 (0xffffd011014a7ad8)
+[   23.982849] 00000000e94cbc77: ffffffffbc32e9aa (__warn_flushing_systemwide_wq+0x1a/0x30)
+[   23.982853] 00000000b39e8018: ffffd011014a7af0 (0xffffd011014a7af0)
+[   23.982855] 00000000fbbd0357: ffffffffc0b41d99 (os_flush_work_queue+0x59/0x80 [nvidia])
+[   23.983093] 0000000072488878: 00000000c1181b17 (0xc1181b17)
+[   23.983097] 000000007f5de6f6: ffff8916cf45e000 (0xffff8916cf45e000)
+[   23.983100] 0000000008199cbe: ffffffffc1200302 (rm_disable_adapter+0x52/0xd0 [nvidia])
+[   23.983424] 0000000017147fab: 00000000000002ab (0x2ab)
+[   23.983429] 000000005fbe763b: ffffffff00000067 (0xffffffff00000067)
+[   23.983431] 00000000d8bccd41: 000f41ffa48056c0 (0xf41ffa48056c0)
+[   23.983434] 000000005ad95286: 000f42009b43b9c0 (0xf42009b43b9c0)
+[   23.983437] 000000000bbd31a2: 000f42009b43b9c0 (0xf42009b43b9c0)
+[   23.983440] 000000008671e442: 000f4200240e25c0 (0xf4200240e25c0)
+[   23.983442] 00000000c8152822: 0000000000000000 ...
+[   23.983443] 0000000071591787: 0000000000000200 (0x200)
+[   23.983446] 0000000030a19cd7: 0000002000000006 (0x2000000006)
+[   23.983449] 000000003315e917: 00000000000002ab (0x2ab)
+[   23.983451] 00000000a764272d: ffffd011005e3de0 (0xffffd011005e3de0)
+[   23.983454] 000000004a83cba5: 0000000000000000 ...
+[   23.983455] 000000006b77ed5b: 3574b3b84e1f7001 (0x3574b3b84e1f7001)
+[   23.983458] 000000000d9662c1: ffff8916cbdcd001 (0xffff8916cbdcd001)
+[   23.983460] 0000000001c43b9f: ffff8916cf45b000 (0xffff8916cf45b000)
+[   23.983463] 0000000022fe2d5a: ffff8916cbdcd000 (0xffff8916cbdcd000)
+[   23.983466] 000000009f1c27e7: ffff8916cbdcd000 (0xffff8916cbdcd000)
+[   23.983469] 00000000c2e158b7: ffff8916cf45b000 (0xffff8916cf45b000)
+[   23.983471] 00000000c1173c5b: ffff8916cf45b000 (0xffff8916cf45b000)
+[   23.983474] 000000005e92ee78: ffffffffc0b325ec (nv_shutdown_adapter+0x1c/0xb0 [nvidia])
+[   23.983706] 0000000093df0f89: ffff8916cbdcd000 (0xffff8916cbdcd000)
+[   23.983711] 00000000b1c17ce5: ffff8916cf45b000 (0xffff8916cf45b000)
+[   23.983714] 000000005130c39a: ffff8916cbdcd000 (0xffff8916cbdcd000)
+[   23.983716] 00000000e11df77b: ffffd011014a7c08 (0xffffd011014a7c08)
+[   23.983719] 00000000629660cd: ffffffffc0b32b88 (nv_close_device+0x138/0x230 [nvidia])
+[   23.983952] 000000005fe97cfd: ffffd011014a7be8 (0xffffd011014a7be8)
+[   23.983956] 00000000f2a233ed: ffff8916d5691600 (0xffff8916d5691600)
+[   23.983959] 0000000083cd9107: ffff8916cbdcd000 (0xffff8916cbdcd000)
+[   23.983962] 00000000d2ed1097: ffff8916c6c08b00 (0xffff8916c6c08b00)
+[   23.983965] 00000000aa24fd2e: ffff8916cf45b000 (0xffff8916cf45b000)
+[   23.983967] 0000000073b0fad4: ffff8916cbdcd480 (0xffff8916cbdcd480)
+[   23.983970] 000000004e20428e: ffffd011014a7c50 (0xffffd011014a7c50)
+[   23.983973] 0000000044f56dd1: ffffffffc0b37d81 (nvidia_close+0xd1/0x410 [nvidia])
+[   23.984206] 00000000329eeaeb: 0000000000000000 ...
+[   23.984207] 00000000af6a5f61: ffffffffc12292e0 (nv_frontend_fops+0x120/0xffffffffffffde40 [nvidia])
+[   23.984517] 00000000946eee10: ffff8916c990af00 (0xffff8916c990af00)
+[   23.984522] 0000000072922964: ffff8916c6c08b00 (0xffff8916c6c08b00)
+[   23.984524] 00000000ede637e8: ffff8916c9991e20 (0xffff8916c9991e20)
+[   23.984527] 0000000046464f5d: ffff8916d6b66780 (0xffff8916d6b66780)
+[   23.984530] 0000000091ce6eb1: ffffd011014a7c78 (0xffffd011014a7c78)
+[   23.984533] 000000006771eddf: ffffffffc0b314b7 (nvidia_frontend_close+0x47/0x80 [nvidia])
+[   23.984764] 000000004816b721: ffff8916c6c08b00 (0xffff8916c6c08b00)
+[   23.984768] 000000009a9cb5f7: 000000000008001b (0x8001b)
+[   23.984771] 00000000ec42b1e6: ffff8916c990af00 (0xffff8916c990af00)
+[   23.984774] 00000000ef9659fa: ffffd011014a7cb0 (0xffffd011014a7cb0)
+[   23.984777] 000000000af30173: ffffffffbc6f56d3 (__fput+0xa3/0x2e0)
+[   23.984781] 0000000067a5e3a4: 0000000000000000 ...
+[   23.984781] 00000000ff5ceec3: ffff8916c6c08b00 (0xffff8916c6c08b00)
+[   23.984784] 0000000027877be8: 0000000000000003 (0x3)
+[   23.984787] 00000000cec26d4a: 0000000000000000 ...
+[   23.984788] 00000000c2ab8ab8: ffffd011014a7cc0 (0xffffd011014a7cc0)
+[   23.984790] 00000000f556adf8: ffffffffbc6f59bc (__fput_sync+0x1c/0x30)
+[   23.984793] 00000000d47acaeb: ffffd011014a7ce0 (0xffffd011014a7ce0)
+[   23.984796] 0000000079efa186: ffffffffbc6ec26e (__x64_sys_close+0x3e/0x90)
+[   23.984799] 0000000051f4bb54: ffffd011014a7f58 (0xffffd011014a7f58)
+[   23.984802] 000000001ab9eb23: 0000000000000003 (0x3)
+[   23.984805] 00000000fdddf85f: ffffd011014a7cf0 (0xffffd011014a7cf0)
+[   23.984807] 0000000077937d90: ffffffffbc2072dd (x64_sys_call+0x19ad/0x2480)
+[   23.984811] 00000000533120c8: ffffd011014a7f48 (0xffffd011014a7f48)
+[   23.984814] 00000000c2bcac9f: ffffffffbd42b739 (do_syscall_64+0x89/0x180)
+[   23.984816] 00000000208036f1: ffff8916c6c08700 (0xffff8916c6c08700)
+[   23.984819] 00000000ecd4c2d4: 00000000c020462a (0xc020462a)
+[   23.984822] 00000000448da4a7: 00007fff1e3be190 (0x7fff1e3be190)
+[   23.984824] 00000000499947a9: ffffd011014a7d50 (0xffffd011014a7d50)
+[   23.984827] 000000006364d657: ffffd011014a7d38 (0xffffd011014a7d38)
+[   23.984830] 00000000495adb42: ffffffffbc3f648a (arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0)
+[   23.984834] 0000000004abc333: 0000000000000000 ...
+[   23.984835] 0000000086fb2a77: ffffd011014a7d60 (0xffffd011014a7d60)
+[   23.984837] 000000009d2d1ee0: ffffffffbd431ee3 (syscall_exit_to_user_mode+0x43/0x1e0)
+[   23.984841] 00000000324e6650: ffffd011014a7f58 (0xffffd011014a7f58)
+[   23.984844] 00000000139445be: 0000000000000010 (0x10)
+[   23.984846] 0000000079d84c9b: 0000000000000010 (0x10)
+[   23.984849] 00000000f8bd770d: ffffd011014a7f48 (0xffffd011014a7f48)
+[   23.984852] 000000008994d134: ffffffffbd42b745 (do_syscall_64+0x95/0x180)
+[   23.984853] 00000000805c97e4: ffffd011014a7dc8 (0xffffd011014a7dc8)
+[   23.984856] 000000003099903c: ffff8916c11fab00 (0xffff8916c11fab00)
+[   23.984859] 0000000028f1a6d7: fffff380c4047e80 (0xfffff380c4047e80)
+[   23.984862] 000000000ebd0f9b: fffff380c4047e80 (0xfffff380c4047e80)
+[   23.984864] 00000000cf0c153a: ffff8916c0215100 (0xffff8916c0215100)
+[   23.984867] 00000000ae8f3281: ffffffffbc6f5790 (__fput+0x160/0x2e0)
+[   23.984870] 00000000b18155e9: ffffd011014a7e00 (0xffffd011014a7e00)
+[   23.984873] 000000003c41ddc4: ffffffffbc6704ff (kmem_cache_free+0x36f/0x470)
+[   23.984876] 00000000d3aab88d: ffffd011014a7db0 (0xffffd011014a7db0)
+[   23.984878] 0000000031a7d823: 0000000000000000 ...
+[   23.984879] 00000000925a6d33: ffff8916c11fab00 (0xffff8916c11fab00)
+[   23.984882] 00000000e26bb0ac: 3574b3b84e1f7000 (0x3574b3b84e1f7000)
+[   23.984885] 00000000152531ff: ffff8916c9991e20 (0xffff8916c9991e20)
+[   23.984887] 00000000a9418978: ffff8916c11fab00 (0xffff8916c11fab00)
+[   23.984890] 0000000027ef2457: 0000000000000000 ...
+[   23.984891] 00000000a37fc350: ffff8916c990af00 (0xffff8916c990af00)
+[   23.984894] 0000000087274e67: ffff8916c9991e20 (0xffff8916c9991e20)
+[   23.984896] 0000000079f54887: ffff8916d6b66780 (0xffff8916d6b66780)
+[   23.984899] 00000000fecd0f96: ffffd011014a7e38 (0xffffd011014a7e38)
+[   23.984902] 00000000e022dfc9: ffffffffbc6f5790 (__fput+0x160/0x2e0)
+[   23.984904] 000000002be2f7f9: 0000000000000000 ...
+[   23.984905] 00000000e4461dd7: ffff8916c11fab00 (0xffff8916c11fab00)
+[   23.984908] 000000005615560e: 0000000000000003 (0x3)
+[   23.984910] 00000000e1d96aee: 0000000000000000 ...
+[   23.984911] 0000000064752bd5: ffffd011014a7e50 (0xffffd011014a7e50)
+[   23.984914] 00000000fa94b00b: ffffffffbc3f648a (arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0)
+[   23.984916] 0000000080624c7f: 0000000000000000 ...
+[   23.984917] 000000006ae1f8eb: ffffd011014a7e78 (0xffffd011014a7e78)
+[   23.984920] 00000000370febc2: ffffffffbd431ee3 (syscall_exit_to_user_mode+0x43/0x1e0)
+[   23.984922] 000000003af0a813: ffffd011014a7f58 (0xffffd011014a7f58)
+[   23.984925] 00000000a731c769: 0000000000000003 (0x3)
+[   23.984927] 000000004546a9c4: 0000000000000003 (0x3)
+[   23.984930] 00000000078c88ae: ffffd011014a7f48 (0xffffd011014a7f48)
+[   23.984933] 00000000d1a111ff: ffffffffbd42b745 (do_syscall_64+0x95/0x180)
+[   23.984934] 00000000817f0791: ffffd011014a7ea0 (0xffffd011014a7ea0)
+[   23.984937] 0000000010925c9c: ffffffffbc3f648a (arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0)
+[   23.984939] 00000000cafce88c: 0000000000000000 ...
+[   23.984940] 000000008a75579f: ffffd011014a7ec8 (0xffffd011014a7ec8)
+[   23.984943] 0000000013e936b9: ffffffffbd431ee3 (syscall_exit_to_user_mode+0x43/0x1e0)
+[   23.984945] 000000009cd464a2: ffffd011014a7f58 (0xffffd011014a7f58)
+[   23.984948] 00000000f3cfce34: 0000000000000010 (0x10)
+[   23.984950] 00000000f9874e6b: 0000000000000010 (0x10)
+[   23.984953] 0000000016f387f8: ffffd011014a7f48 (0xffffd011014a7f48)
+[   23.984956] 00000000e8bb46a8: ffffffffbd42b745 (do_syscall_64+0x95/0x180)
+[   23.984957] 000000004c5e372c: 0000000000000000 ...
+[   23.984958] 00000000f51b36ac: ffffd011014a7f08 (0xffffd011014a7f08)
+[   23.984961] 00000000d98e1825: ffffffffbd432188 (irqentry_exit_to_user_mode+0x38/0x1e0)
+[   23.984963] 000000006e16f905: ffffd011014a7f58 (0xffffd011014a7f58)
+[   23.984966] 00000000c193d488: 000000000045f608 (0x45f608)
+[   23.984968] 0000000096955cf3: 0000000000000004 (0x4)
+[   23.984971] 0000000079c783ee: ffffd011014a7f18 (0xffffd011014a7f18)
+[   23.984974] 00000000b14c725a: ffffffffbd432383 (irqentry_exit+0x43/0x50)
+[   23.984976] 00000000d101d4e2: ffffd011014a7f48 (0xffffd011014a7f48)
+[   23.984978] 00000000f0056dc7: ffffffffbd431aa4 (exc_page_fault+0x94/0x1b0)
+[   23.984980] 00000000c41fc2f7: 0000000000000000 ...
+[   23.984981] 000000007c9ca038: ffffffffbd600130 (entry_SYSCALL_64_after_hwframe+0x78/0x80)
+[   23.984985] 000000003c98cf90: 0000000000000000 ...
+[   23.984986] 00000000cf2c19b1: 00007bdf865d8680 (0x7bdf865d8680)
+[   23.984989] 000000005eefec2f: 00007bdf865d8680 (0x7bdf865d8680)
+[   23.984991] 000000007327585e: 0000000000000000 ...
+[   23.984992] 0000000028083525: 0000000000000004 (0x4)
+[   23.984995] 00000000566cb994: 0000000000000000 ...
+[   23.984995] 0000000077636bef: 0000000000000246 (0x246)
+[   23.984998] 0000000035eebb95: 0000000000000001 (0x1)
+[   23.985001] 00000000e2a12e4d: 00007fff1e3be1ac (0x7fff1e3be1ac)
+[   23.985003] 000000008b395bad: 0000000000000000 ...
+[   23.985004] 00000000251f47b8: ffffffffffffffda (0xffffffffffffffda)
+[   23.985008] 000000004765f3db: 00007bdf867150b7 (0x7bdf867150b7)
+[   23.985010] 0000000032bbbd8d: 0000000000000000 ...
+[   23.985011] 00000000041b6b76: 0000000000000004 (0x4)
+[   23.985014] 000000008f01586e: 0000000000000004 (0x4)
+[   23.985016] 0000000006d20fb9: 0000000000000003 (0x3)
+[   23.985019] 00000000ba0496b0: 00007bdf867150b7 (0x7bdf867150b7)
+[   23.985022] 0000000033dbeca2: 0000000000000033 (0x33)
+[   23.985024] 00000000db23c50a: 0000000000000246 (0x246)
+[   23.985027] 00000000ebc78563: 00007fff1e3bdff8 (0x7fff1e3bdff8)
+[   23.985030] 000000000141a53d: 000000000000002b (0x2b)
+[   23.985034]  ? nv_shutdown_adapter+0x1c/0xb0 [nvidia]
+[   23.985291]  ? nv_close_device+0x138/0x230 [nvidia]
+[   23.985524]  ? nvidia_close+0xd1/0x410 [nvidia]
+[   23.985759]  ? nvidia_frontend_close+0x47/0x80 [nvidia]
+[   23.985990]  ? __fput+0xa3/0x2e0
+[   23.985993]  ? __fput_sync+0x1c/0x30
+[   23.985996]  ? __x64_sys_close+0x3e/0x90
+[   23.985999]  ? x64_sys_call+0x19ad/0x2480
+[   23.986001]  ? do_syscall_64+0x89/0x180
+[   23.986004]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   23.986006]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   23.986009]  ? do_syscall_64+0x95/0x180
+[   23.986011]  ? __fput+0x160/0x2e0
+[   23.986013]  ? kmem_cache_free+0x36f/0x470
+[   23.986016]  ? __fput+0x160/0x2e0
+[   23.986019]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   23.986021]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   23.986023]  ? do_syscall_64+0x95/0x180
+[   23.986025]  ? arch_exit_to_user_mode_prepare.constprop.0+0x1a/0xe0
+[   23.986027]  ? syscall_exit_to_user_mode+0x43/0x1e0
+[   23.986030]  ? do_syscall_64+0x95/0x180
+[   23.986031]  ? irqentry_exit_to_user_mode+0x38/0x1e0
+[   23.986034]  ? irqentry_exit+0x43/0x50
+[   23.986035]  ? exc_page_fault+0x94/0x1b0
+[   23.986037]  ? entry_SYSCALL_64_after_hwframe+0x78/0x80
+[   23.986042]  </TASK>
+[   24.489859] audit: type=1400 audit(1795113136.388:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="libreoffice-senddoc" pid=731 comm="apparmor_parser"
+[   24.490969] audit: type=1400 audit(1795113136.389:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="nvidia_modprobe" pid=720 comm="apparmor_parser"
+[   24.490981] audit: type=1400 audit(1795113136.389:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="nvidia_modprobe//kmod" pid=720 comm="apparmor_parser"
+[   24.492731] audit: type=1400 audit(1795113136.391:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/bin/man" pid=726 comm="apparmor_parser"
+[   24.492745] audit: type=1400 audit(1795113136.391:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="man_filter" pid=726 comm="apparmor_parser"
+[   24.492752] audit: type=1400 audit(1795113136.391:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="man_groff" pid=726 comm="apparmor_parser"
+[   24.492852] audit: type=1400 audit(1795113136.391:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="libreoffice-oosplash" pid=730 comm="apparmor_parser"
+[   24.501625] audit: type=1400 audit(1795113136.399:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="lsb_release" pid=719 comm="apparmor_parser"
+[   24.528861] audit: type=1400 audit(1795113136.427:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ioq3ded" pid=728 comm="apparmor_parser"
+[   24.562690] audit: type=1400 audit(1795113136.460:11): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ioquake3" pid=729 comm="apparmor_parser"
+[   29.459391] usb 3-1: USB disconnect, device number 2
+[   29.795760] usb 3-1: new high-speed USB device number 3 using ehci-pci
+[   29.924983] usb 3-1: New USB device found, idVendor=0bda, idProduct=c811, bcdDevice= 2.00
+[   29.924992] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   29.924996] usb 3-1: Product: 802.11ac NIC
+[   29.924999] usb 3-1: Manufacturer: Realtek
+[   29.925002] usb 3-1: SerialNumber: 123456
+[   31.162120] rtw_8821cu 3-1:1.0: Firmware version 24.8.0, H2C version 12
+[   31.644691] usbcore: registered new interface driver rtw_8821cu
+[   31.810656] rtw_8821cu 3-1:1.0 wlx90de807d9b04: renamed from wlan0
+[   33.865368] kauditd_printk_skb: 66 callbacks suppressed
+[   33.865374] audit: type=1400 audit(1795113145.763:78): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=909 comm="cupsd" capability=12  capname="net_admin"
+[   38.134678] loop33: detected capacity change from 0 to 8
+[   41.326302] audit: type=1400 audit(1795113153.224:79): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1085 comm="apparmor_parser"
+[   43.215900] wlx90de807d9b04: authenticate with f0:09:0d:fa:3d:6f (local address=90:de:80:7d:9b:04)
+[   43.238374] wlx90de807d9b04: send auth to f0:09:0d:fa:3d:6f (try 1/3)
+[   43.241916] wlx90de807d9b04: authenticated
+[   43.242682] wlx90de807d9b04: associate with f0:09:0d:fa:3d:6f (try 1/3)
+[   43.255763] wlx90de807d9b04: RX AssocResp from f0:09:0d:fa:3d:6f (capab=0x1511 status=0 aid=1)
+[   43.279931] wlx90de807d9b04: associated
+[   43.624733] wlx90de807d9b04: Limiting TX power to 20 (23 - 3) dBm as advertised by f0:09:0d:fa:3d:6f
+[   47.280062] NFSD: Using nfsdcld client tracking operations.
+[   47.280069] NFSD: no clients to reclaim, skipping NFSv4 grace period (net f0000000)
+[   64.492416] rfkill: input handler disabled

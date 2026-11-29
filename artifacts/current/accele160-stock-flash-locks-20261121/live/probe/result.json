@@ -1,0 +1,25 @@
+{
+  "boot_id": "e56a1655-ee74-45d3-b844-07d66b52640b",
+  "status": {
+    "started": "1",
+    "done": "1",
+    "status": "2",
+    "residual": "0",
+    "bad_signature": "0",
+    "released": "0",
+    "mailbox": "0100204000000000000000000000000000000000008f010149393630712610160000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "identification": {
+    "magic": 826558803,
+    "manufacturer": 137,
+    "device": 166,
+    "master_lock": 0,
+    "all_block_locks": 0,
+    "array_byte": 80,
+    "return_code": 0,
+    "gate_before": 0,
+    "gate_after": 0
+  },
+  "expected_id_and_locks": true,
+  "flash_program_erase_commands": 0
+}

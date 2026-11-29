@@ -1,0 +1,64 @@
+{
+  "gate": "PASS",
+  "scope": "offline i960 model with explicit host writes",
+  "image_sha256": "f206f6deeb90537d484e23bb1a67260678ddd8687559cd837c6f3231bb2a97f5",
+  "mailbox_sha256": "d03eb1b43395dd4bd04b93a57559e1e907245bad20ee69f3291ad6c5e006184c",
+  "samples": {
+    "reset": {
+      "bridge": 0,
+      "raid": 0,
+      "doorbell": 0,
+      "status": 0,
+      "mask": 4294967295,
+      "ready": 0,
+      "sequence": 6,
+      "mailbox_pointer": 0
+    },
+    "bridge_only": {
+      "bridge": 263,
+      "raid": 0,
+      "doorbell": 0,
+      "status": 0,
+      "mask": 4294967295,
+      "ready": 1,
+      "sequence": 8,
+      "mailbox_pointer": 0
+    },
+    "both_pci": {
+      "bridge": 263,
+      "raid": 263,
+      "doorbell": 0,
+      "status": 0,
+      "mask": 4294967295,
+      "ready": 3,
+      "sequence": 10,
+      "mailbox_pointer": 0
+    },
+    "boot_doorbell": {
+      "bridge": 263,
+      "raid": 263,
+      "doorbell": 2,
+      "status": 4,
+      "mask": 4294967295,
+      "ready": 7,
+      "sequence": 12,
+      "mailbox_pointer": 0
+    },
+    "first_request": {
+      "bridge": 263,
+      "raid": 263,
+      "doorbell": 3,
+      "status": 7,
+      "mask": 4294967295,
+      "ready": 7,
+      "sequence": 16,
+      "mailbox_pointer": 651552
+    }
+  },
+  "emulator_log": "native-monitor-gate.emu.log",
+  "model_limits": [
+    "exploratory reset selector 11",
+    "host PCI and doorbell writes injected through local bridge",
+    "no DMA or command completion"
+  ]
+}

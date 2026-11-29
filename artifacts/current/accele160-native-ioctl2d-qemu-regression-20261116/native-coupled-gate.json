@@ -1,0 +1,14 @@
+{
+  "gate": "PASS",
+  "image_sha256": "7edd77dd64ae1188128586a34a3d1dcb5b5d139bf1a339f1b45008770eb6f1a0",
+  "first_mailbox_sha256": "d03eb1b43395dd4bd04b93a57559e1e907245bad20ee69f3291ad6c5e006184c",
+  "first_completion": "accele160 EXPLORE native firmware completion ioctl=0x01 id=127 status=0x0000 residual=0xfffffe00 dma=0x0009f3e0 bytes=512",
+  "next_ioctl": 45,
+  "second_reply_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+  "third_reply_sha256": "e689c461818280041fc66e1a6c232210e9a708652df996b6d04692036717825a",
+  "fourth_reply_sha256": "1d95c27f723ca58bd833bf6224c4eb5f23bb2a56113865febb0dc9c625fca276",
+  "fifth_reply_sha256": null,
+  "scope": "exploratory i960 model plus modified QEMU and SeaBIOS",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

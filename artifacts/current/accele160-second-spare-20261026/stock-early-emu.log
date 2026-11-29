@@ -1,0 +1,7 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint firmware-path-count menu=0 mu-setup=0 mu-mask-set=0 mu-mask-clear=0 init-entry=0 board-callback=0 mu-init=0
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=1608278 reason=budget ip=c000db18
+checkpoint bridge-ready path=/var/folders/zd/49wccq6x4nj75cmwv7d1dksr0000gn/T/accele160-stock-early-5uwqoidp/bridge.sock
+checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=0 enabled=0

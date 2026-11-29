@@ -1,0 +1,2 @@
+option_rom=PASS bridge_command=00000103 raid_command=00000103 doorbell=00000000 bar_accesses=0
+checkpoint bridge-step count=1000000 ip=c0010444 fault=ffffffff gate-loops=19608 gate-exits=0 unmask=0 boot-marker=0 next-wait=0 next-stage=0

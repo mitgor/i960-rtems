@@ -1,0 +1,28 @@
+{
+  "gate": "PASS",
+  "observer": {
+    "image_sha256": "f3e3768c2ba3c4132fb1a634007f6a838de6045be4539c1b7324979487a1702a",
+    "slot_dma": "0x0000000006340000",
+    "slot_sha256": "a15fb14d25bde49671e8e3110c8144d4c391e4359032d8738649ca648da70b65",
+    "model_status_words": "0000000000000000",
+    "model_output_sha256": "fa16c3b03c75c0d2a74b01ab8bd3806b53f82abc36bbcc29ae987898f56f5544",
+    "outbound": "0x00000000",
+    "dma1_copy_observed": false,
+    "guest_unchanged": true
+  },
+  "reply": {
+    "image_sha256": "c5abb70f781aa8d67fa57e0d49e10c74f90aa975b92c46b9d28cfcc1e356da1b",
+    "slot_dma": "0x0000000006340000",
+    "slot_sha256": "8cf9eef6ff40a1bdfa902fee72d46936275d92c621407a95ee87f5124e29adb3",
+    "model_status_words": "00000001ffffffec",
+    "model_output_sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+    "outbound": "0x00000002",
+    "dma1_copy_observed": true,
+    "guest_unchanged": true
+  },
+  "stock_output_equal": true,
+  "stock_status_bytes": "01000000ecffffff",
+  "scope": "opt-in native first-ring model reply, no guest mirroring",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

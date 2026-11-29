@@ -1,0 +1,26 @@
+{
+  "boot_id": "c2dd2d81-3241-43a7-913d-333f97ce9cab",
+  "target": "0000:37:04.1",
+  "peer": "0000:37:09.1",
+  "first_probe": {
+    "result": "Timeout waiting for Controller Initialisation",
+    "flash_commands_issued": 0
+  },
+  "read_only_lp_idb_before_retry": {
+    "target": "0x00",
+    "peer": "0x00"
+  },
+  "single_drivers_probe_retry": {
+    "result": "Failed to enable mailbox, status 2; driver reset controller and failed",
+    "target_lp_idb_after": "0xff",
+    "peer_lp_idb_after": "0x00",
+    "flash_commands_issued": 0
+  },
+  "target_function_pm_reset": {
+    "sysfs_exit": 0,
+    "target_lp_idb_after": "0xff",
+    "peer_lp_idb_after": "0x00",
+    "recovered": false
+  },
+  "disposition": "PC powered off. User offered to move stock second spare to Slot 5 and remove the former Slot 5 card. Cold, single-card bind required before any READIMAGE, STOREIMAGE or FLASHIMAGE."
+}

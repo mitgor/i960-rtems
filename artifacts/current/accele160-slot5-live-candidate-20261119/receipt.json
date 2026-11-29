@@ -1,0 +1,24 @@
+{
+  "stock_sha256": "1ee91ea1c172069dd0c98ec68fdf7ebae45e7477466f90b94e36e160f20f3f65",
+  "candidate_sha256": "4cdfbf29ea7fddb8b667bc3eddd7efa43e95d160df4fcbd51070a974c00edc5b",
+  "stage2_sha256": "e92ec1fb8a405a3d64f37f1a09227d593ecd84bc17151e5c935594212c0de0b1",
+  "rtems_sha256": "5aeb7a4bb994967106b3a65e9dd059cd7ff0128694079adf3e9dcb4c223708a4",
+  "stage2_size": 1536,
+  "rtems_size": 19424,
+  "stock_reset_block_unchanged": true,
+  "stock_x86_option_rom_unchanged": true,
+  "stock_diagnostics_and_descriptor_unchanged": true,
+  "physical_boot_tested": false,
+  "safe_to_flash": false,
+  "card_serial": "10112502260",
+  "boot_id": "bca564a0-7488-4425-84d6-70de12e76904",
+  "two_same_boot_stock_reads_equal": true,
+  "emulator_gate": "config-retry-gate.json",
+  "flash_status": {
+    "done": 1,
+    "status": 0,
+    "residual": 0,
+    "elapsed_ms": 35729
+  },
+  "post_cold_boot_tested": false
+}

@@ -1,0 +1,15 @@
+{
+  "first_report_checks": {
+    "report_marker": true,
+    "ebcr_matches_live_bridge": true,
+    "retry_clear": true,
+    "option_rom_hidden": true,
+    "rtems_stage_two": true,
+    "rtems_pass": true,
+    "later_bar_all_ff": true
+  },
+  "first_report_pass": true,
+  "later_endpoint_unresponsive": true,
+  "persistent_flash_readback_verified": false,
+  "interpretation": "Native PCI release and RTEMS PASS observed once after cold boot; the RAID endpoint later stopped responding. No durable service or stable PCI endpoint established."
+}

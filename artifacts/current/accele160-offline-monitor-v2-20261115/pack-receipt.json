@@ -1,0 +1,13 @@
+{
+  "stock_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "candidate_sha256": "f206f6deeb90537d484e23bb1a67260678ddd8687559cd837c6f3231bb2a97f5",
+  "stage2_sha256": "08d9866a472e5f13864faf121b5d457154f3c4f88352b2dae0df49720ed2b0af",
+  "rtems_sha256": "02c809aa9fb3f534db5325c72250a1d9e9dbccc6fe6b4fe6effd7aa46a5a27e8",
+  "stage2_size": 480,
+  "rtems_size": 16656,
+  "stock_reset_block_unchanged": true,
+  "stock_x86_option_rom_unchanged": true,
+  "stock_diagnostics_and_descriptor_unchanged": true,
+  "physical_boot_tested": false,
+  "safe_to_flash": false
+}

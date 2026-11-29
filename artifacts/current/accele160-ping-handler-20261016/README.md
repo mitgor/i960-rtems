@@ -1,5 +1,11 @@
 # AcceleRAID 160 bounded PING: offline image audit
 
+**Register-family correction (2026-10-25):** PCI device `1069:0050` takes
+Linux `myrs`'s DAC960 **LP** path, not GEM. The historical GEM attribution
+below is wrong. The LP mailbox publisher also copies words 1–15 before word
+0, so that ordering observation still applies, but the LP register offsets
+are BAR0 `0x10` (mailbox pointer), `0x20` (IDB) and `0x2c` (ODB).
+
 The [late-loader variant](../accele160-late-ping-20261016/README.md)
 supersedes this placement for future offline work: it installs the table entry
 after the loader's descriptor pass. This record remains reproducible evidence

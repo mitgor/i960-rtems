@@ -1,0 +1,14 @@
+{
+  "gate": "REVIEW_REQUIRED",
+  "boot_id": null,
+  "spare_bdf": "0000:37:04.1",
+  "original_bdf": "0000:37:09.1",
+  "findings": [
+    "boot ID missing"
+  ],
+  "manual_slot_and_bios_photo_required": true,
+  "mu_registers_observed": false,
+  "option_rom_executed_during_post_observed": false,
+  "readimage_approved_by_this_review": false,
+  "physical_card_tested": false
+}

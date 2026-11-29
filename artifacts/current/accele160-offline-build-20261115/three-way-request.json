@@ -1,0 +1,52 @@
+{
+  "result": "MATCHED_REQUEST_DIFFERENT_CONTROLLER_PROGRESS",
+  "scope": "five-second bounded QEMU ROM plus exploratory i960 replay",
+  "images": {
+    "stock": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+    "old_native": "32f86984f52183c392ceca34995609ddd07d050851bd0e735a5aff8f72d77976",
+    "new_native": "da6969a3987df6cb6798fc2e0ca338c9e42f9796705bd5f7e07d03809c648231"
+  },
+  "first_request": {
+    "mailbox_sha256": "d03eb1b43395dd4bd04b93a57559e1e907245bad20ee69f3291ad6c5e006184c",
+    "mailbox_hex": "7f0020100002000096f309000000000000000040400100000000000000000000e0f3090000000000000200000000000000000000000000000000000000000000",
+    "id": 127,
+    "opcode": 32,
+    "control": 16,
+    "transfer_bytes": 512,
+    "ioctl": 1,
+    "sg0_dma": 652256,
+    "sg0_bytes": 512
+  },
+  "identical_fields": [
+    "option_rom_sha256",
+    "pci_identity",
+    "pci_revision",
+    "first_config_accesses",
+    "first_bar_accesses",
+    "mailbox_bytes_hex",
+    "mailbox_requests",
+    "mailbox_submissions"
+  ],
+  "rom_block_counts": {
+    "stock": 231,
+    "old_native": 231,
+    "new_native": 231
+  },
+  "rom_block_digests": {
+    "stock": "d4ccf251e397bc36cb7f5d67010a266a10d3ea598c5553fb43a67c20f6b1ca34",
+    "old_native": "e29eb20e6fedd9cf5fbf3a6bb96e0e86bba136b472c1d037d86144765aa9b0cf",
+    "new_native": "e29eb20e6fedd9cf5fbf3a6bb96e0e86bba136b472c1d037d86144765aa9b0cf"
+  },
+  "controller_progress": {
+    "stock": "next startup stage",
+    "old_native": "RTEMS PASS then park",
+    "new_native": "RTEMS PASS/HST0 then park"
+  },
+  "completion_observed": false,
+  "bar_trace_limited": true,
+  "model_limits": [
+    "reset selector 11 is exploratory",
+    "QEMU SeaBIOS is not the HP Z400 BIOS",
+    "stock and native images do not complete this request in this bounded replay"
+  ]
+}

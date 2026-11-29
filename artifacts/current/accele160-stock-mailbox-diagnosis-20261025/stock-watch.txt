@@ -1,0 +1,36 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint crc-memory ip=c000a7f0 accumulator=ffffffff
+checkpoint huffman-count generated=00000040 required=00000040
+checkpoint huffman-count generated=00000040 required=00000040
+checkpoint crc-memory ip=c000a7f4 accumulator=c986d843
+checkpoint crc-memory ip=c000a810 accumulator=26c5222e
+checkpoint loader-checksum computed=d93addd1 stored=d93addd1
+checkpoint stock-runtime-entry cycle=48565709 ip=c004cf70
+checkpoint runtime-prompt cycle=49615182 rip=c000a3e4 fp=c00020c0 depth=3
+checkpoint runtime-callback cycle=49615184 ip=c00103fc context=c048b520 target=c0002080 callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-callback cycle=49615211 ip=c001042c context=c048b520 target=c0002080 callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-prompt cycle=49615233 rip=c0010430 fp=c00020c0 depth=3
+checkpoint runtime-callback cycle=49615235 ip=c00103fc context=c048b520 target=c0002080 callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-callback cycle=49615262 ip=c001042c context=c048b520 target=c0002080 callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-prompt cycle=49615284 rip=c0010430 fp=c00020c0 depth=3
+checkpoint runtime-callback cycle=49615286 ip=c00103fc context=c048b520 target=c0002080 callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-callback cycle=49615313 ip=c001042c context=c048b520 target=c0002080 callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-prompt cycle=49615335 rip=c0010430 fp=c00020c0 depth=3
+checkpoint mailbox-watch-count hardware-dispatch=0 hardware-receive=0 ring-poll=0 copy=0 completion=0
+checkpoint mailbox-state ip=c000a234 queue=c048e700 context=c048b520 ring-index=00000000 event=00000000
+checkpoint mailbox-pointers ring=00000000 ring-word=unavailable callback-a=c000a210 callback-b=c000a230
+checkpoint runtime-sample ip=c001044c count=15437
+checkpoint runtime-sample ip=c0010428 count=15437
+checkpoint runtime-sample ip=c0050584 count=15437
+checkpoint runtime-sample ip=c00103fc count=15437
+checkpoint runtime-sample ip=c00106bc count=15437
+checkpoint runtime-sample ip=c0010420 count=15437
+checkpoint runtime-sample ip=c0050580 count=15437
+checkpoint runtime-sample ip=c00103f8 count=15437
+checkpoint runtime-sample ip=c001041c count=15437
+checkpoint runtime-sample ip=c005057c count=15437
+checkpoint runtime-sample ip=c00103f0 count=15437
+checkpoint runtime-sample ip=c0010418 count=15437
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=100000000 reason=budget

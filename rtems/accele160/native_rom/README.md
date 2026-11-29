@@ -4,6 +4,45 @@ In the [firmware experiment names](../../../docs/hardware/ACCELE160-FIRMWARE-NAM
 the build without an on-card writer is **native firmware handler v1**. The
 proposed build with an on-card writer is **native firmware with flash tool**.
 
+## Opt-in native updater staging
+
+`ACCELE160_UPDATER_STAGING=1` adds a receive-and-seal service to the
+host-event observer. It uses the card-side admission core in `updater.c`, the
+two-page `UPD1` protocol in `updater_service.c`, and the host tools
+`host/accele160/flash/prepare_native_update.py` and
+`host/accele160/flash/stage_native_update.py`. Protocol version 2 also has an
+explicit RAM-session abort command and
+`host/accele160/flash/abort_native_update.py`. UPD1 command 5 now requests
+apply, but the ordinary build supplies no flash writer and returns
+`ACCELE160_UPDATE_NO_WRITER` without changing flash. The installed passive
+image also has no writer. An experimental build can link the Intel
+28F008S3 byte-command backend with `ACCELE160_FLASH_WRITER_EXPERIMENTAL=1`;
+this option requires `ACCELE160_UPDATER_STAGING=1`. It is **not** a qualified
+flash candidate: the card's flash write path, VPP, and write timing have not
+been measured. The experimental backend accepts only full 64 KiB blocks in
+`0x40000..0xbffff`, probes chip ID and locks before each block, checks status,
+and verifies erase and programmed bytes. An apply failure leaves the updater
+in state 4, which cannot be cleared in the same session. Offline tests cover
+the C writer against `s3_model.py` and the service's no-writer/apply states.
+The backend also sets `0xe0500000` bit 3 around each block, based on
+disassembly of two identical stock runtimes, and restores the preceding
+control byte afterward. UPD1 words 12–14 expose writer result, S3 status,
+and failure offset. Neither the gate's electrical effect nor direct readback
+behavior has been established on the card.
+After the block checks, apply hashes the entire 1 MiB flash again and requires
+an exact target match; the service test injects an out-of-block alias to check
+this failure path.
+The host `NativeStage.apply()` checks the writer capability, sealed state,
+sequence and both exact SHA-256 values before sending APPLY; no live CLI or
+qualified hardware procedure invokes it yet.
+If APPLY returns a failure, the host error includes UPD1 words 12–14 so the
+writer result, S3 status, and failing flash offset can be retained before
+power is removed. A timeout remains an uncertain outcome and is never retried
+automatically.
+Build results and
+physical limitations are recorded in
+`artifacts/current/accele160-native-updater-verified-20261120/README.md`.
+
 This directory starts the native firmware path. It does **not** initialize the
 80303 from reset yet: the original 64 KiB Mylex reset block still brings up
 DRAM and PCI, finds selector 2, checks its trailer and loader checksum, copies

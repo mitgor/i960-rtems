@@ -1,0 +1,16 @@
+37:09.1 RAID bus controller [0104]: Mylex Corporation AcceleRAID 352/170/160 support Device [1069:0050] (rev 02)
+	Subsystem: Mylex Corporation AcceleRAID 160 support Device [1069:0054]
+	Physical Slot: 5
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap+ 66MHz- UDF- FastB2B+ ParErr- DEVSEL=medium >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 32, Cache Line Size: 64 bytes
+	Interrupt: pin A routed to IRQ 21
+	IOMMU group: 14
+	Region 0: Memory at ee000000 (32-bit, prefetchable) [size=8K]
+	Expansion ROM at ef008000 [virtual] [disabled] [size=32K]
+	Capabilities: [80] Power Management version 2
+		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+	Kernel driver in use: myrsread
+	Kernel modules: myrs
+

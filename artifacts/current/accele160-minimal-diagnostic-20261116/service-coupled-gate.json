@@ -1,0 +1,17 @@
+{
+  "gate": "PASS",
+  "observer_image_sha256": "135c8be8b520ffc78a7459dc732a81aab1c4b1fef534187589c9c1e38e866b56",
+  "repeat_image_sha256": "126e7aaf4efd78e833a18e4d55b1c7c04daa1a928505dd33b61de22dd77eb6e3",
+  "emulator_sha256": "5dd82d7c6c759c87e1e70a370adfdc54ddc98a6a1464c13dc6da0561db5d875d",
+  "qemu_sha256": "81ecdc797a20cac2164a31d5f0a4029655bc807d38a4d3cae2248b544ce0754a",
+  "stock_positive_slot3_mirror": true,
+  "stock_mutated_prefill_rejected": true,
+  "observer_slot3_rejected": true,
+  "native_repeat_slot3_output_sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+  "native_repeat_slot3_status_hex": "01000000ecffffff",
+  "native_slot4_observed": true,
+  "native_slot4_completed": false,
+  "linux_probe_completed": false,
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

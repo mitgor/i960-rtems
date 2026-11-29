@@ -1,0 +1,14 @@
+{
+  "scope": "two matching exploratory stock i960/QEMU replays; synthetic absent-device ISP responses and forced vectors",
+  "stock_image_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "request_file": "stock-ioctl-d0-request.bin",
+  "request_sha256": "5445dc3f650b252022ed91f4b9b1ee88c2520df59f3358abf00d208bd8811e7c",
+  "reply_file": "stock-ioctl-d0.bin",
+  "reply_sha256": "1d95c27f723ca58bd833bf6224c4eb5f23bb2a56113865febb0dc9c625fca276",
+  "reply_bytes": 128,
+  "command_id": 127,
+  "ioctl": 208,
+  "output_bus_address": 652256,
+  "repeat_reply_matches": true,
+  "physical_card_response_measured": false
+}

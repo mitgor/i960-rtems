@@ -1,0 +1,49 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint frame ip=c0010d40 pfp=c0040000 sp=c0040080 rip=c0010508 fp=c0040040 depth=3
+checkpoint init-tasks ip=c0013a50 count=00000000 table=00000000 heir=00000000 status=c001a6d4 id=c0040154
+checkpoint init-tasks ip=c00139f0 count=00000000 table=c001c234 heir=00000000 status=c001aa98 id=c0040144
+checkpoint init-tasks ip=c0013a1c count=00000000 table=c001c234 heir=00000000 status=c001aa98 id=c0040144
+checkpoint init-tasks ip=c00139f0 count=00000000 table=c001c234 heir=00000000 status=c001a780 id=00000000
+checkpoint init-tasks ip=c0013a1c count=00000000 table=c001c234 heir=00000000 status=c001a780 id=00000000
+checkpoint init-tasks ip=c00139f0 count=00000000 table=c001c234 heir=00000000 status=c001a8f0 id=00000000
+checkpoint init-tasks ip=c0013a1c count=00000000 table=c001c234 heir=00000000 status=c001a8f0 id=00000000
+checkpoint firmware-path-count menu=0 mu-setup=0 mu-mask-set=0 mu-mask-clear=0 init-entry=0 board-callback=0 mu-init=0
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=3000000 reason=budget ip=c0010120
+checkpoint bridge-ready path=/var/folders/zd/49wccq6x4nj75cmwv7d1dksr0000gn/T/accele160-native-monitor-p990g1ag/bridge.sock
+checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=31 enabled=0
+checkpoint host-pci-command local=00001004 value=00000107
+checkpoint bridge-step count=100000 ip=c00104f4 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010050 count=93
+checkpoint bridge-sample ip=c001005c count=92
+checkpoint bridge-sample ip=c0010060 count=92
+checkpoint bridge-sample ip=c0010058 count=92
+checkpoint bridge-sample ip=c0010064 count=91
+checkpoint bridge-sample ip=c0010128 count=20
+checkpoint host-pci-command local=00001204 value=00000107
+checkpoint bridge-step count=100000 ip=c001012c fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c001005c count=143
+checkpoint bridge-sample ip=c00104cc count=142
+checkpoint bridge-sample ip=c0010060 count=142
+checkpoint bridge-sample ip=c00104ac count=142
+checkpoint bridge-sample ip=c001016c count=142
+checkpoint bridge-sample ip=c0010064 count=142
+checkpoint exploratory-host-doorbell bits=00000002 state=00000002
+checkpoint bridge-step count=100000 ip=c0010524 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010064 count=87
+checkpoint bridge-sample ip=c001005c count=86
+checkpoint bridge-sample ip=c0010060 count=86
+checkpoint bridge-sample ip=c0010050 count=85
+checkpoint bridge-sample ip=c0010058 count=85
+checkpoint bridge-sample ip=c0010510 count=18
+checkpoint mailbox-submission dma=000000000009f120 id=007f opcode=20 ioctl=01 completion=unmodeled
+checkpoint mailbox-bytes 7f0020100002000096f309000000000000000040400100000000000000000000e0f3090000000000000200000000000000000000000000000000000000000000
+checkpoint exploratory-host-doorbell bits=00000001 state=00000003
+checkpoint bridge-step count=100000 ip=c0010064 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0
+checkpoint bridge-sample ip=c0010060 count=86
+checkpoint bridge-sample ip=c001005c count=85
+checkpoint bridge-sample ip=c0010050 count=85
+checkpoint bridge-sample ip=c0010058 count=85
+checkpoint bridge-sample ip=c0010064 count=85
+checkpoint bridge-sample ip=c0010168 count=18

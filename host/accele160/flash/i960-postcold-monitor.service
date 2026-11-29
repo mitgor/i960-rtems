@@ -1,0 +1,11 @@
+[Unit]
+Description=Read-only AcceleRAID Slot 5 PCI response trace
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/mit/i960-pci-release-20261119/host/accele160/flash/monitor_postcold.py --out-dir /home/mit/i960-pci-release-20261119/postcold-monitor --seconds 360
+TimeoutStartSec=390
+
+[Install]
+WantedBy=multi-user.target

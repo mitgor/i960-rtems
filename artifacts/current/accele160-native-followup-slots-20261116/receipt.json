@@ -1,0 +1,26 @@
+{
+  "gate": "PASS",
+  "image_sha256": "c5abb70f781aa8d67fa57e0d49e10c74f90aa975b92c46b9d28cfcc1e356da1b",
+  "first": {
+    "dma": "0x06340040",
+    "sha256": "9c140ec18d60c37080701d541548981e88547422e5c3ae381ee6f7dff90d942e",
+    "id": 2,
+    "ioctl": 17,
+    "transfer_bytes": 128,
+    "output_dma": "0x0630e000"
+  },
+  "second": {
+    "dma": "0x06340080",
+    "sha256": "ba0cde08a619e7ee37550924b41f0b30a9f6215c159f24924d445f0a50773c9e",
+    "id": 1,
+    "ioctl": 5,
+    "transfer_bytes": 512,
+    "output_dma": "0x0500ae00"
+  },
+  "status_after_both": "0000000000000000",
+  "outbound_after_both": "0x00",
+  "myrs_probe_complete": false,
+  "scope": "read-only bounded follow-up guest ring capture",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

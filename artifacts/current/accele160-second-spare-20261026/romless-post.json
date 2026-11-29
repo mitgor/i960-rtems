@@ -1,0 +1,43 @@
+{
+  "source_image_sha256": "32f86984f52183c392ceca34995609ddd07d050851bd0e735a5aff8f72d77976",
+  "stock_option_rom_sha256": "96d5d8996099ad587533f50caebe18c0211eb4a555f17027a75763f4e633b47a",
+  "disabled_option_rom_sha256": "c668038992d8dc6d6093ebe0c3d3c94d55200b9163fe5d4d74efc44677cc4ee8",
+  "disabled_change": "flash offset 0x30000: 0x55 -> 0x00",
+  "seconds_per_run": 8.0,
+  "stock": {
+    "qemu_exit_code": 0,
+    "boot_sector_reached": false,
+    "mylex_mailbox_submitted": false,
+    "mylex_bar_accesses_logged": 4096,
+    "boot_sector_trace_seen": false,
+    "debug_tail": "r for: /rom@genroms/kvmvapic.bin\nSearching bootorder for: HALT\ndrive 0x000f6640: PCHS=2/16/63 translation=none LCHS=2/16/63 s=1\nRunning option rom at cb00:0003\n",
+    "stderr_tail": [
+      "accele160 bar0 R offset=0x0020 size=1 value=0x02",
+      "accele160 bar0 R offset=0x002e size=1 value=0x00",
+      "accele160 bar0 R offset=0x0020 size=1 value=0x02",
+      "accele160 bar0 R offset=0x002e size=1 value=0x00",
+      "accele160 bar0 R offset=0x0020 size=1 value=0x02",
+      "accele160 bar0 R offset=0x002e size=1 value=0x00",
+      "accele160 bar0 trace-limit=4096 reached",
+      "qemu-system-x86_64: terminating on signal 15 from pid 164295 (python3)"
+    ]
+  },
+  "disabled": {
+    "qemu_exit_code": 0,
+    "boot_sector_reached": true,
+    "mylex_mailbox_submitted": false,
+    "mylex_bar_accesses_logged": 0,
+    "boot_sector_trace_seen": true,
+    "debug_tail": "ED\n  5: 00000000fffc0000 - 0000000100000000 = 2 RESERVED\nenter handle_19:\n  NULL\nBooting from Hard Disk...\nBooting from 0000:7c00\nACCELE160_BOOT_SECTOR_REACHED\n",
+    "stderr_tail": [
+      "accele160 config R offset=0x3d size=1 value=0x01",
+      "accele160 config R offset=0x3c size=1 value=0x0a",
+      "accele160 config R offset=0x30 size=4 value=0xfea70000",
+      "accele160 config W offset=0x30 size=4 value=0xfffffffe",
+      "accele160 config R offset=0x30 size=4 value=0xffff8000",
+      "accele160 config W offset=0x30 size=4 value=0xfea70001",
+      "accele160 config W offset=0x30 size=4 value=0xfea70000",
+      "qemu-system-x86_64: terminating on signal 15 from pid 164295 (python3)"
+    ]
+  }
+}

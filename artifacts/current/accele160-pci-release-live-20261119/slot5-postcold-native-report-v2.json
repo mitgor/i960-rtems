@@ -1,0 +1,61 @@
+{
+  "boot_id": "0742b017-7afa-446a-b86f-5bfdba58d81c",
+  "flash_boot_id": "bca564a0-7488-4425-84d6-70de12e76904",
+  "target": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": null
+  },
+  "peer": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "present": false,
+    "ids": null,
+    "driver": null
+  },
+  "bridge_ebcr": 840,
+  "pci0_words": [
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff"
+  ],
+  "status_words": [
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff"
+  ],
+  "checks": {
+    "pci_release_marker": false,
+    "pci_release_value": false,
+    "option_rom_hidden": false,
+    "card_identity": false,
+    "rtems_stage_two": false,
+    "rtems_pass": false
+  },
+  "passed": false,
+  "flash_readback_performed": false
+}

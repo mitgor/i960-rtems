@@ -7,6 +7,7 @@
 #include <linux/debugfs.h>
 #include <linux/completion.h>
 #include <linux/workqueue.h>
+#include <linux/reboot.h>
 #include <linux/uaccess.h>
 #include <scsi/scsi_host.h>
 #include "myrs.h"
@@ -25,6 +26,7 @@ static struct work_struct work;
 static struct workqueue_struct *command_queue;
 static DEFINE_MUTEX(lock);
 static bool started, done, released;
+static bool shutting_down, monitor_paused, submitted;
 static int status = -1, residual = -1;
 static u8 request[64];
 
@@ -35,7 +37,26 @@ static void worker(struct work_struct *unused)
  DECLARE_COMPLETION_ONSTACK(completed);
  unsigned long flags;
  u8 *raw;
+ /* Drain stock monitoring while stock firmware still owns the controller.
+  * Never hold dcmd_mutex across this drain. Once operation 13 enters exclusive
+  * RTEMS, a new stock monitor request cannot complete. Keep this wait on our
+  * private queue too; a pre-existing firmware fault must not block system_wq.
+  */
+ cancel_delayed_work_sync(&cs->monitor_work);
+ mutex_lock(&lock);
+ monitor_paused = true;
+ mutex_unlock(&lock);
  mutex_lock(&cs->dcmd_mutex);
+ /* Serialize only the bounded mailbox submission with the reboot notifier;
+  * neither firmware waits nor the stock-monitor drain hold this mutex.
+  */
+ mutex_lock(&lock);
+ if (shutting_down) {
+  status = -ESHUTDOWN;
+  residual = 0;
+  mutex_unlock(&lock);
+  goto command_done;
+ }
  memset(&cmd->mbox, 0, sizeof(cmd->mbox));
  cmd->status = 0; cmd->residual = 0; cmd->sense_len = 0;
  cmd->mbox.common.id = MYRS_DCMD_TAG;
@@ -57,13 +78,40 @@ static void worker(struct work_struct *unused)
  if (++next > cs->last_cmd_mbox) next = cs->first_cmd_mbox;
  cs->next_cmd_mbox = next;
  spin_unlock_irqrestore(&cs->queue_lock, flags);
+ submitted = true;
+ mutex_unlock(&lock);
  wait_for_completion(&completed);
  spin_lock_irqsave(&cs->queue_lock, flags);
  status = cmd->status; residual = cmd->residual;
  spin_unlock_irqrestore(&cs->queue_lock, flags);
+command_done:
  mutex_unlock(&cs->dcmd_mutex);
- mutex_lock(&lock); done = true; mutex_unlock(&lock);
+ mutex_lock(&lock);
+ /* A genuinely returning payload hands control back to stock firmware.
+  * Exclusive RTEMS never reaches here: keep monitoring paused and all pins.
+  */
+ if (!shutting_down) {
+  queue_delayed_work(cs->work_q, &cs->monitor_work, 1);
+  monitor_paused = false;
+ }
+ done = true;
+ mutex_unlock(&lock);
 }
+
+static int admission_reboot(struct notifier_block *nb, unsigned long action,
+                             void *unused)
+{
+ /* No firmware command, workqueue drain or synthetic completion at shutdown.
+  * Retain outstanding command/module/DMA lifetimes until the machine resets.
+  */
+ mutex_lock(&lock);
+ shutting_down = true;
+ mutex_unlock(&lock);
+ return NOTIFY_DONE;
+}
+static struct notifier_block admission_reboot_notifier = {
+ .notifier_call = admission_reboot,
+};
 
 static ssize_t status_read(struct file *f, char __user *out,
                            size_t n, loff_t *pos)
@@ -71,8 +119,8 @@ static ssize_t status_read(struct file *f, char __user *out,
  char buf[280]; int len, i;
  mutex_lock(&lock);
  len = scnprintf(buf, sizeof(buf),
-  "started=%d done=%d status=%d residual=%d released=%d\n",
-  started, done, status, residual, released);
+  "started=%d done=%d status=%d residual=%d released=%d monitor_paused=%d shutting_down=%d submitted=%d\n",
+  started, done, status, residual, released, monitor_paused, shutting_down, submitted);
  if (done) {
   len += scnprintf(buf + len, sizeof(buf) - len, "mailbox=");
   for (i = 0; i < sizeof(request); ++i)
@@ -89,6 +137,7 @@ static ssize_t start_write(struct file *f, const char __user *in,
  if (n != 6 || copy_from_user(buf, in, n) || memcmp(buf, "probe\n", n))
   return -EINVAL;
  mutex_lock(&lock);
+ if (shutting_down) { mutex_unlock(&lock); return -ESHUTDOWN; }
  if (started) { mutex_unlock(&lock); return -EBUSY; }
  started = true;
  __module_get(THIS_MODULE);
@@ -120,6 +169,7 @@ static const struct file_operations release_ops = {
 static int __init init_ping(void)
 {
  unsigned int domain, bus, slot, fn; char tail;
+ int error;
  if (sscanf(bdf, "%x:%x:%x.%x%c", &domain, &bus, &slot, &fn, &tail) != 4 ||
      domain > 65535 || bus > 255 || slot > 31 || fn > 7) return -EINVAL;
  pdev = pci_get_domain_bus_and_slot(domain, bus, PCI_DEVFN(slot, fn));
@@ -140,9 +190,15 @@ static int __init init_ping(void)
  }
  command_queue = alloc_workqueue("accele_ram_admit", WQ_UNBOUND | WQ_MEM_RECLAIM, 1);
  if (!command_queue) { module_put(parent); pci_dev_put(pdev); return -ENOMEM; }
+ error = register_reboot_notifier(&admission_reboot_notifier);
+ if (error) {
+  destroy_workqueue(command_queue);
+  module_put(parent); pci_dev_put(pdev); return error;
+ }
  dir = debugfs_create_dir("accele-ram-admit", NULL);
  if (IS_ERR_OR_NULL(dir)) {
-  int error = dir ? PTR_ERR(dir) : -ENOMEM;
+  error = dir ? PTR_ERR(dir) : -ENOMEM;
+  unregister_reboot_notifier(&admission_reboot_notifier);
   destroy_workqueue(command_queue);
   module_put(parent); pci_dev_put(pdev); return error;
  }
@@ -155,6 +211,7 @@ wrong:
 }
 static void __exit stop_ping(void)
 {
+ unregister_reboot_notifier(&admission_reboot_notifier);
  if (started) flush_work(&work);
  destroy_workqueue(command_queue);
  debugfs_remove_recursive(dir);

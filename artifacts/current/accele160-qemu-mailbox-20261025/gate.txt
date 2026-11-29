@@ -1,0 +1,16 @@
+spare-stock:
+lp_submit=PASS id=1 opcode=20 ioctl=8e dma=00100000 idb_full=1 odb_status=0 completion=PENDING
+controller_received=PASS exact_64_bytes=PASS completion=UNMODELED
+
+exact-failed-spare-candidate:
+lp_submit=PASS id=1 opcode=20 ioctl=8e dma=00100000 idb_full=1 odb_status=0 completion=PENDING
+controller_received=PASS exact_64_bytes=PASS completion=UNMODELED
+
+regressions:
+pci_bar=PASS identity=1069:0050 size=8192 report=00000000 readback=12345678
+live_bridge=PASS report=00000000 piatvr=c0000000,c0001000,c0000000 alias=PASS
+live_bridge=PASS report=32544753 piatvr=c0000000,c0001000,c0000000 alias=PASS
+isa_probe=PASS chkbit cmpis cmpos cmpib cmpob scanbit spanbit
+stock_loader=PASS image=spare runtime_entry_cycle=48565709
+candidate_rtems=PASS image=spare worker_count=64 done=1 park_code=0
+stock_qemu_option_rom=PASS entry_executed=1 blocks=331 bar_accesses=0

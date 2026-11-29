@@ -1,0 +1,24 @@
+{
+  "boot_id": "40672c47-6cbd-423c-ac60-0c7e63f1bc30",
+  "services": [
+    "active",
+    "active",
+    "active"
+  ],
+  "debug_capture": false,
+  "frame_limit": 0,
+  "stream_status": {
+    "message": "Loading Doom on the card\u2026",
+    "frame": "",
+    "binary": true,
+    "stopped": false,
+    "run_id": 1,
+    "state": "running",
+    "flat_planes": 0,
+    "flat_switches": 0,
+    "keyboard_mode": "fifo",
+    "next_keyboard_mode": "fifo",
+    "keyboard_fifo": true,
+    "keyboard_stats": null
+  }
+}

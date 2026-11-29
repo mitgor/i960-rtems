@@ -1,0 +1,19 @@
+{
+  "boot_id": "d88ce117-c44b-434a-ada3-20e1823cbc54",
+  "pci_only_samples": 361,
+  "pci_only_uptime_range_s": [
+    31.76,
+    391.72
+  ],
+  "all_pci_only_samples_healthy": true,
+  "separated_native_report_pass": true,
+  "separated_post_read_pci_observation_s": [
+    45.001,
+    45.001
+  ],
+  "flash_offset_0x41000_matches_candidate_16_bytes": true,
+  "flash_offset_0x40000_not_reached_by_shifted_piatvr": true,
+  "piatvr_restored": true,
+  "full_1mib_flash_readback": false,
+  "native_in_system_flash_update_implemented": false
+}

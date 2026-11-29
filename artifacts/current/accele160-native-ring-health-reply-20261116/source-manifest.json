@@ -1,0 +1,24 @@
+{
+  "files": {
+    "rtems/accele160/native_rom/app.c": "3bd1634f58c61ad9d8ab52d96043d5fc086d25b3c54a9d8ad1847cb70e2222f7",
+    "rtems/accele160/native_rom/build.sh": "8b4dd280114316e9983457dfe0346599e22eb17b6c8f00c4a5ab06bf745f72fe",
+    "rtems/accele160/native_rom/host_mailbox.c": "4b47d173f9403d4f0e6480bb327a517ad575ad618892c1ff56a9a02232cb7b41",
+    "rtems/accele160/native_rom/host_mailbox.h": "5b9701e5fc0fc30c103530d493b61c2a3ca36be66bcb4622a3e42fb8972ed9d5",
+    "rtems/accele160/native_rom/controller_info.c": "0115b7671a81e957ac68e4220e6c9c6c107f8a94c9a77e1656a5fa23e616c8e6",
+    "rtems/accele160/native_rom/controller_info.h": "7ffb6fb115a87e6c1a9d97b04b90495fd1315e9cd1d45b8cbf078b5b4395e975",
+    "rtems/accele160/native_rom/stage2.c": "4accc712d80bf11a4979c36446096f5d2fc37d96682a97f1f4ef09114702df65",
+    "rtems/accele160/native_rom/stage2_start.S": "ad1e24f1ff5a55afd6b9526121d3f01dfa0ab1e3dfee4f6f5964af68699dd591",
+    "rtems/accele160/native_rom/start.S": "4ec09cec9bb9f3139fab17af943988c02b038721562bfd35aec1d823faf6ce32",
+    "rtems/accele160/native_rom/link.ld": "6e3b4576d1d4c0e013367e27f3a2ae2e097f79259e440f31131f85763863bffd",
+    "rtems/accele160/native_rom/stage2.ld": "6e56b561f1cb934c9a1899ca4c7c9f13c636c2a8ad652af73afa2a23aef483c3",
+    "rtems/accele160/native_rom/pack.py": "efe94b6dca8c14056590979121412fd2aca0b16d9f668fb670380f2279e04430",
+    "rtems/accele160/native_rom/test_ring_health_draft.c": "acd52c31dac5aa49b76c37bb2dca182521468be2305bbb2eb514d5e7505c1750",
+    "rtems/accele160/native_rom/test_ring_pdev_reply.c": "1b739a92a618cc0899b98e527e87ffbcded5ec9f1f7a82d88a93893fa6ed9181",
+    "rtems/accele160/emulator/test_native_set_mem_mbox_gate.py": "856ccf48d9024f6343637c1225f6b1227b828d519f3eb0ca878a6730847cd7c3"
+  },
+  "build_rtems_sha256": "63c803d071cdcaa26b7c1ddfb0129907ff68b3e70439a56088c28c9061b52fa9",
+  "packed_image_sha256": "258999605cd9aae0baefd37cfb246607c36c5d47f1c9421ea7f05562569c7acd",
+  "scope": "offline source snapshot; feature-gated model only",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

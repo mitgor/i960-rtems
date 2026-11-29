@@ -1,0 +1,16 @@
+{
+  "gate": "PASS",
+  "old": {
+    "image_sha256": "6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e",
+    "sixth_mailbox_sha256": "e0e2c77eb590dca0a9858263ef4bcaa1627f6e861f8d7f58eb1cde33e67f9a5d",
+    "sixth_state": "pending"
+  },
+  "new": {
+    "image_sha256": "64f4b18a53b19c4b17cb50b9f2a4ee25354a3c624174f6882f60a4fa0b0c0f03",
+    "sixth_mailbox_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+    "sixth_state": "completed"
+  },
+  "scope": "opt-in exploratory QEMU/i960 model",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

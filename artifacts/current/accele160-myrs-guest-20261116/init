@@ -1,0 +1,23 @@
+#!/bin/busybox sh
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox echo __MYRS_PROBE_BEGIN__
+/bin/busybox uname -a
+for module in scsi_common scsi_mod raid_class myrs; do
+    /bin/busybox insmod /lib/modules/$module.ko
+    code=$?
+    /bin/busybox echo "module=$module insmod_status=$code"
+done
+/bin/busybox echo __MYRS_PCI_DRIVER__
+for d in /sys/bus/pci/devices/*; do
+    if [ -f "$d/vendor" ] && [ "$(/bin/busybox cat "$d/vendor")" = 0x1069 ]; then
+        /bin/busybox echo "pci=$d device=$(/bin/busybox cat "$d/device") driver=$(/bin/busybox readlink "$d/driver")"
+    fi
+done
+/bin/busybox echo __MYRS_INTERRUPTS__
+/bin/busybox cat /proc/interrupts
+/bin/busybox echo __MYRS_DMESG__
+/bin/busybox dmesg | /bin/busybox tail -80
+/bin/busybox echo __MYRS_PROBE_END__
+while :; do /bin/busybox sleep 1; done

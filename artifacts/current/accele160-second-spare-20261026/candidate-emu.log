@@ -1,0 +1,26 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint init-tasks ip=c00139f0 count=00000001 table=c0013c90 heir=c001a828 status=c0013c90 id=00000001
+checkpoint init-tasks ip=c0013a1c count=00000001 table=c0013c90 heir=c001a828 status=00000000 id=0a010001
+checkpoint init-tasks ip=c0013a50 count=00000001 table=c0013c90 heir=c001a510 status=00000000 id=0a010001
+checkpoint init-tasks ip=c0013a70 count=00000001 table=c0013c90 heir=c001a510 status=00000001 id=0a010001
+checkpoint frame ip=c0010d40 pfp=c003ffc0 sp=c0040040 rip=c0010a98 fp=c0040000 depth=2
+checkpoint frame ip=c0012730 pfp=c0040000 sp=c0040080 rip=c0010d18 fp=c0040040 depth=3
+checkpoint context-save address=c001bed0 pfp=c0040000 sp=c0040080
+checkpoint context-restore address=c001a630 pfp=c0018b80 sp=c0018c00 target-rip=c0013bf0
+checkpoint frame ip=c0010320 pfp=c0018b80 sp=c0018c00 rip=c0010d18 fp=c0018bc0 depth=3
+checkpoint context-after-ret ip=c0013bf0 rip=c0013bf0 fp=c0018b80 pfp=00000000
+checkpoint context-save address=c001a630 pfp=c0018c60 sp=c0018ce0
+checkpoint context-restore address=c001a7a0 pfp=c0017ae0 sp=c0017b60 target-rip=c0013bf0
+checkpoint frame ip=c0010320 pfp=c0017ae0 sp=c0017b60 rip=c0012a20 fp=c0017b20 depth=6
+checkpoint context-after-ret ip=c0013bf0 rip=c0013bf0 fp=c0017ae0 pfp=00000000
+checkpoint context-save address=c001a7a0 pfp=c0017bb0 sp=c0017c30
+checkpoint context-restore address=c001a630 pfp=c0018c60 sp=c0018ce0 target-rip=c0012218
+checkpoint frame ip=c0010320 pfp=c0018c60 sp=c0018ce0 rip=c0013c48 fp=c0018ca0 depth=9
+checkpoint context-after-ret ip=c0012218 rip=c0012218 fp=c0018c60 pfp=c0018c10
+checkpoint native-report 32544753 00002000 00003de0 cd5e027e 00000040 00000000 00000001 50415353 00000000
+checkpoint thread executing=c001a510 heir=c001a510 idle=c001a828
+audit first-unmodeled-write=00001508
+audit first-unmodeled-read=e0400000
+stop cycle=1608278 reason=self-loop ip=c0010030
+checkpoint bridge-ready path=/var/folders/zd/49wccq6x4nj75cmwv7d1dksr0000gn/T/accele160-candidate-xv20i5md/bridge.sock
+checkpoint cpu-interrupt-state prcb=feffdd20 table=feffd910 priority=0 enabled=0

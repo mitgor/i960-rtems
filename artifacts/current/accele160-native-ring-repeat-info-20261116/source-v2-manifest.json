@@ -1,0 +1,16 @@
+{
+  "files": {
+    "rtems/accele160/native_rom/app.c": "3951658393a22d3c4b81127ab7bf7024ea6c7d01ec3cd0ef76962e7233562600",
+    "rtems/accele160/native_rom/build.sh": "dc0f6a15fe0140b21a7319613182c7411ed09e8d07534dd9488165e08ae264ea",
+    "rtems/accele160/native_rom/host_mailbox.c": "c98b3e62e38e2f18c23acc43154a03825cbe9d1872439b84e95664a97b7337e9",
+    "rtems/accele160/native_rom/host_mailbox.h": "f7b16543d95bb6f50b790663c3d6670f7a670b75fe62033494310fae882bfd79",
+    "rtems/accele160/native_rom/controller_info.c": "0115b7671a81e957ac68e4220e6c9c6c107f8a94c9a77e1656a5fa23e616c8e6",
+    "rtems/accele160/native_rom/controller_info.h": "7ffb6fb115a87e6c1a9d97b04b90495fd1315e9cd1d45b8cbf078b5b4395e975",
+    "rtems/accele160/native_rom/test_ring_next.c": "333ff344a0da90033492c612fcce10d0f1105394e210ef5572ab11f24ede6ade",
+    "rtems/accele160/emulator/test_native_set_mem_mbox_gate.py": "376cb8bef50e99fb3c9eb67ac639fd7dbf7bf30725aa3c596aee9c013bf35260"
+  },
+  "rtems_sha256": "09f59b5ccde2b20ab0f854243fb5c56aca84efb73b87be5e3afe7926a5742e67",
+  "stage2_sha256": "08d9866a472e5f13864faf121b5d457154f3c4f88352b2dae0df49720ed2b0af",
+  "image_sha256": "dba787a2f163cc231dd3134fa8d4afd06397d24e453d6cc73dd495122d79b0d3",
+  "safe_to_flash": false
+}

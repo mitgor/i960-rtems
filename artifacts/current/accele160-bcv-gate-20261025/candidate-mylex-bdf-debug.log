@@ -1,0 +1,88 @@
+SeaBIOS (version rel-1.15.0-0-g2dd4b9b-20261025_214129-mit-HP-Z400-Workstation)
+BUILD: gcc: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0 binutils: (GNU Binutils for Ubuntu) 2.38
+Running on QEMU (i440fx)
+Found QEMU fw_cfg
+QEMU fw_cfg DMA interface supported
+qemu/e820: addr 0x0000000000000000 len 0x0000000004000000 [RAM]
+Relocating init from 0x000e25e0 to 0x03fb3000 (size 53088)
+Moving pm_base to 0x600
+=== PCI bus & bridge init ===
+PCI: pci_bios_init_bus_rec bus = 0x0
+PCI: pci_bios_init_bus_rec bdf = 0x28
+PCI: primary bus = 0x0
+PCI: secondary bus = 0xff -> 0x1
+PCI: pci_bios_init_bus_rec bus = 0x1
+PCI: subordinate bus = 0x0 -> 0x1
+=== PCI device probing ===
+Found 8 PCI devices (max PCI bus is 01)
+=== PCI new allocation pass #1 ===
+PCI: check devices
+PCI: secondary bus 1 size 00000000 type io
+PCI: secondary bus 1 size 00000000 type mem
+PCI: secondary bus 1 size 00000000 type prefmem
+=== PCI new allocation pass #2 ===
+PCI: IO: c000 - c04f
+PCI: 32: 0000000080000000 - 00000000fec00000
+PCI: map device bdf=00:03.0  bar 1, addr 0000c000, size 00000040 [io]
+PCI: map device bdf=00:01.1  bar 4, addr 0000c040, size 00000010 [io]
+PCI: map device bdf=00:03.0  bar 6, addr fea00000, size 00040000 [mem]
+PCI: map device bdf=00:03.0  bar 0, addr fea40000, size 00020000 [mem]
+PCI: map device bdf=00:02.0  bar 6, addr fea60000, size 00010000 [mem]
+PCI: map device bdf=00:05.1  bar 6, addr fea70000, size 00008000 [mem]
+PCI: map device bdf=00:02.0  bar 2, addr fea78000, size 00001000 [mem]
+PCI: map device bdf=00:02.0  bar 0, addr fd000000, size 01000000 [prefmem]
+PCI: map device bdf=00:05.1  bar 0, addr fe000000, size 00002000 [prefmem]
+PCI: init bdf=00:00.0 id=8086:1237
+PCI: init bdf=00:01.0 id=8086:7000
+PIIX3/PIIX4 init: elcr=00 0c
+PCI: init bdf=00:01.1 id=8086:7010
+PCI: init bdf=00:01.3 id=8086:7113
+Using pmtimer, ioport 0x608
+PCI: init bdf=00:02.0 id=1234:1111
+PCI: init bdf=00:03.0 id=8086:100e
+PCI: init bdf=00:05.0 id=8086:2962
+PCI: init bdf=00:05.1 id=1069:0050
+PCI: Using 00:02.0 for primary VGA
+Found 1 cpu(s) max supported 1 cpu(s)
+Copying PIR from 0x03fbfd00 to 0x000f69c0
+Copying MPTABLE from 0x00006e24/3fa9ef0 to 0x000f68d0
+Copying SMBIOS entry point from 0x00006d75 to 0x000f6700
+Scan for VGA option rom
+Running option rom at c000:0003
+Start SeaVGABIOS (version rel-1.15.0-0-g2dd4b9b3f840-prebuilt.qemu.org)
+VGABUILD: gcc: (GCC) 11.2.1 20210728 (Red Hat Cross 11.2.1-1) binutils: version 2.37-3.fc35
+enter vga_post:
+   a=00000010  b=0000ffff  c=00000000  d=0000ffff ds=0000 es=f000 ss=0000
+  si=00000000 di=00006d90 bp=00000000 sp=00006daa cs=f000 ip=d191  f=0000
+VBE DISPI: bdf 00:02.0, bar 0
+VBE DISPI: lfb_addr=fd000000, size 16 MB
+Attempting to allocate 512 bytes lowmem via pmm call to f000:ebfb
+pmm call arg1=0
+VGA stack allocated at eeaa0
+Turning on vga text mode console
+set VGA mode 3
+SeaBIOS (version rel-1.15.0-0-g2dd4b9b-20261025_214129-mit-HP-Z400-Workstation)
+Searching bootorder for: /pci@i0cf8/isa@1/fdc@03f0/floppy@0
+ATA controller 1 at 1f0/3f4/0 (irq 14 dev 9)
+ATA controller 2 at 170/374/0 (irq 15 dev 9)
+Searching bootorder for: HALT
+Found 1 lpt ports
+Found 0 serial ports
+DVD/CD [ata1-0: QEMU DVD-ROM ATAPI-4 DVD/CD]
+Searching bootorder for: /pci@i0cf8/*@1,1/drive@1/disk@0
+Device reports MEDIUM NOT PRESENT - 2 tries left
+Device reports MEDIUM NOT PRESENT - 1 tries left
+Device reports MEDIUM NOT PRESENT - 0 tries left
+PS2 keyboard initialized
+All threads complete.
+Scan for option roms
+Running option rom at ca00:0003
+pmm call arg1=1
+pmm call arg1=0
+pmm call arg1=1
+pmm call arg1=0
+Searching bootorder for: /pci@i0cf8/*@3
+Searching bootorder for: /pci@i0cf8/*@5,1
+Searching bootorder for: /rom@genroms/kvmvapic.bin
+Searching bootorder for: HALT
+Running option rom at cb00:0003

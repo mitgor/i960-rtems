@@ -1,0 +1,10 @@
+b75b1463e8410cd87f7b1cc6200cf75d5b3b0b2251c34c6a3ee6b4f657c41d73  build/accele160-emu
+isa_probe=PASS chkbit cmpis cmpos cmpib cmpob scanbit spanbit
+stock_loader=PASS image=original runtime_entry_cycle=48565709
+whole_card=INCONCLUSIVE stop cycle=60000000 reason=budget
+stock_loader=PASS image=spare runtime_entry_cycle=48565709
+whole_card=INCONCLUSIVE stop cycle=60000000 reason=budget
+candidate_rtems=PASS image=original worker_count=64 done=1 park_code=0
+whole_card=INCONCLUSIVE no host PCI/BIOS model
+candidate_rtems=PASS image=spare worker_count=64 done=1 park_code=0
+whole_card=INCONCLUSIVE no host PCI/BIOS model

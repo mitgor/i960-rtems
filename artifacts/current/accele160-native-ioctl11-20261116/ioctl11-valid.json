@@ -1,0 +1,10 @@
+{
+  "gate": "PASS",
+  "second_state": "completed",
+  "second_reply_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+  "second_request_sha256": "c4b1250ea81160e80bf62221316291d20c580163c0a5eaee8821e14660d205b1",
+  "image_sha256": "135334f386c78dd7690324d669b3177d3dc8f207bae99e3c129bf2ef9b98a3c1",
+  "scope": "exploratory i960 emulator and bounded host DMA model",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

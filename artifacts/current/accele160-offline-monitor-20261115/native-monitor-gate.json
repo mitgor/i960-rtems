@@ -1,0 +1,54 @@
+{
+  "gate": "PASS",
+  "scope": "offline i960 model with explicit host writes",
+  "image_sha256": "f3ac48566d0ddac8e5af283632e939e5693da52bd93c1e261c5c7c1c66cd34d2",
+  "mailbox_sha256": "d03eb1b43395dd4bd04b93a57559e1e907245bad20ee69f3291ad6c5e006184c",
+  "samples": {
+    "reset": {
+      "bridge": 0,
+      "raid": 0,
+      "doorbell": 0,
+      "status": 0,
+      "mask": 4294967295,
+      "ready": 0
+    },
+    "bridge_only": {
+      "bridge": 263,
+      "raid": 0,
+      "doorbell": 0,
+      "status": 0,
+      "mask": 4294967295,
+      "ready": 1
+    },
+    "both_pci": {
+      "bridge": 263,
+      "raid": 263,
+      "doorbell": 0,
+      "status": 0,
+      "mask": 4294967295,
+      "ready": 3
+    },
+    "boot_doorbell": {
+      "bridge": 263,
+      "raid": 263,
+      "doorbell": 2,
+      "status": 4,
+      "mask": 4294967295,
+      "ready": 7
+    },
+    "first_request": {
+      "bridge": 263,
+      "raid": 263,
+      "doorbell": 3,
+      "status": 7,
+      "mask": 4294967295,
+      "ready": 7
+    }
+  },
+  "emulator_log": "native-monitor-gate.emu.log",
+  "model_limits": [
+    "exploratory reset selector 11",
+    "host PCI and doorbell writes injected through local bridge",
+    "no DMA or command completion"
+  ]
+}

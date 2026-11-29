@@ -1,0 +1,21 @@
+{
+  "flash_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "runtime_sha256": "09e84895223627edeff8f1a6902d2a9a573c2c3e7769a5ea16caaa32cf07e3db",
+  "anchors": {
+    "erase_setup_20": "0xc0055258",
+    "erase_confirm_d0": "0xc0055268",
+    "status_poll_70": "0xc0055300",
+    "clear_status_50": "0xc0055330",
+    "program_setup_40": "0xc0055390",
+    "program_data_byte": "0xc00553a4",
+    "gate_set_bit3": "0xc0055424",
+    "gate_write_enable": "0xc0055450",
+    "gate_clear_bit3": "0xc0055490",
+    "gate_second_set": "0xc00554c8",
+    "gate_second_clear": "0xc0055524",
+    "gate_write_disable": "0xc005553c"
+  },
+  "board_control_address": "0xe0500000",
+  "board_control_program_bit": 3,
+  "physical_voltage_measured": false
+}

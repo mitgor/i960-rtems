@@ -1,0 +1,23 @@
+{
+  "gate": "PASS",
+  "requests": [
+    1,
+    17,
+    21,
+    208,
+    45
+  ],
+  "image_sha256": "6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e",
+  "linux_iso_sha256": "157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f",
+  "serial_login": true,
+  "native_completions": [
+    "accele160 EXPLORE native firmware completion ioctl=0x01 id=127 status=0x0000 residual=0xfffffe00 dma=0x0009f3e0 bytes=512",
+    "accele160 EXPLORE native firmware completion ioctl=0x11 id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=128",
+    "accele160 EXPLORE native firmware completion ioctl=0x15 id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=64",
+    "accele160 EXPLORE native firmware completion ioctl=0xd0 id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=128",
+    "accele160 EXPLORE native firmware completion ioctl=0x2d id=127 status=0x0000 residual=0x00000000 dma=0x0009f3e0 bytes=512"
+  ],
+  "scope": "exploratory i960 interpreter plus modified QEMU and SeaBIOS",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

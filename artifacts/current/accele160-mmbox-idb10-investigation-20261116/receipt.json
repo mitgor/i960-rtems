@@ -1,0 +1,22 @@
+{
+  "gate": "PASS",
+  "latch": {
+    "local_before_step": "0x00000012",
+    "ring_scans_first_million": 1,
+    "mu_dispatch_first_million": 1,
+    "ring_dma": "06340000",
+    "ring_callback": "c004fa50",
+    "guest_slot_hex": "01002050ec03000000000000000000000000000000010000000000000000000000c8110600000000ec0300000000000000000000000000000000000000000000"
+  },
+  "control": {
+    "local_before_step": "0x00000002",
+    "ring_scans_first_million": 0,
+    "mu_dispatch_first_million": 1,
+    "ring_dma": "06340000",
+    "ring_callback": "c004fa50",
+    "guest_slot_hex": "01002050ec03000000000000000000000000000000010000000000000000000000d8110600000000ec0300000000000000000000000000000000000000000000"
+  },
+  "scope": "opt-in stock i960/QEMU observation, no ring completion",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

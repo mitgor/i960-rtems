@@ -1,0 +1,58 @@
+{
+  "gate": "native-updater-interpreter-protocol-v2",
+  "image_sha256": "6499d2c75cc640ef5d40c0399205fe238cbaa059ed339c544a3331261e283576",
+  "target_sha256": "da01cd620f2e8a578aed33b0b60dc06ae39808e91a526e01939576e05620eb3e",
+  "rtems_pass": true,
+  "updater_magic": "31445055",
+  "results": {
+    "before_begin": {
+      "status": 2,
+      "state": 0,
+      "next_chunk": 0,
+      "cycles": 1000000
+    },
+    "begin": {
+      "status": 0,
+      "state": 1,
+      "next_chunk": 0,
+      "cycles": 179000000
+    },
+    "out_of_order": {
+      "status": 3,
+      "state": 1,
+      "next_chunk": 0,
+      "cycles": 1000000
+    },
+    "bad_chunk_hash": {
+      "status": 4,
+      "state": 1,
+      "next_chunk": 0,
+      "cycles": 1000000
+    },
+    "protected_change": {
+      "status": 6,
+      "state": 1,
+      "next_chunk": 0,
+      "cycles": 1000000
+    },
+    "seal": {
+      "status": 0,
+      "state": 2,
+      "next_chunk": 256,
+      "cycles": 355000000
+    },
+    "abort": {
+      "status": 0,
+      "state": 0,
+      "next_chunk": 0,
+      "cycles": 1000000
+    }
+  },
+  "accepted_chunks": 256,
+  "chunk_cycles": 256000000,
+  "sample_flash_offset": 290820,
+  "sample_staged_word": "00005860",
+  "flash_programmed": false,
+  "result": "PASS",
+  "protocol_version": 2
+}

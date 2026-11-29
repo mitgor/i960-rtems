@@ -1,0 +1,24 @@
+{
+  "gate": "PASS",
+  "first": {
+    "health_dma": "0x06138000",
+    "pdev_dma": "0x0500ae00",
+    "health_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+    "pdev_sha256": "9e17de7358c0c4cb07a8a7a511c00157a17a38656412e778b69a80ca6b501a41",
+    "health_status_hex": "0200000000000000",
+    "pdev_status_hex": "0100000000000000",
+    "guest_followup_mirror": false
+  },
+  "repeat": {
+    "health_dma": "0x06308000",
+    "pdev_dma": "0x0500a200",
+    "health_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+    "pdev_sha256": "9e17de7358c0c4cb07a8a7a511c00157a17a38656412e778b69a80ca6b501a41",
+    "health_status_hex": "0200000000000000",
+    "pdev_status_hex": "0100000000000000",
+    "guest_followup_mirror": false
+  },
+  "scope": "stock model IOCTL11 and IOCTL05 DMA1/status/ODB; guest follow-up copy disabled",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

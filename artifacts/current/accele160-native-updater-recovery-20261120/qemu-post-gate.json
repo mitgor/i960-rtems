@@ -1,0 +1,34 @@
+{
+ "gate": "accele160 offline host-side configuration-retry reproduction",
+ "limits": "SeaBIOS/QEMU, not the HP BIOS; EBCR reset strap assumed; bounded retry stands in for an indefinite host retry; option ROM omitted in every run; fixed QEMU PCI identity",
+ "qemu_sha256": "6603753b62729fd3d662a1a9f219d5a96c7eb1c44323d8b7c71856b9357013a9",
+ "emulator_sha256": "394b04ebee4019146db99e8fe4c6184a8e24762ac5fd68208d8fec40d09436d5",
+ "bios_sha256": "3dfd946d0c03ab0e022f84f10c3eb5f1dd507761f73e7d8067511ba35a10f776",
+ "retry_limit": 120,
+ "results": [
+  {
+   "image": "native-updater-recovery-slot5-10112502260.bin",
+   "image_sha256": "6499d2c75cc640ef5d40c0399205fe238cbaa059ed339c544a3331261e283576",
+   "qemu_exit_code": 0,
+   "host_stalled": false,
+   "retry_released_seen_by_host": true,
+   "boot_sector_reached": true,
+   "host_config_accesses_logged": 47,
+   "qemu_stderr_tail": "ig W offset=0x14 size=4 value=0xffffffff\naccele160 config R offset=0x14 size=4 value=0x00000000\naccele160 config W offset=0x14 size=4 value=0x00000000\naccele160 config R offset=0x18 size=4 value=0x00000000\naccele160 config W offset=0x18 size=4 value=0xffffffff\naccele160 config R offset=0x18 size=4 value=0x00000000\naccele160 config W offset=0x18 size=4 value=0x00000000\naccele160 config R offset=0x1c size=4 value=0x00000000\naccele160 config W offset=0x1c size=4 value=0xffffffff\naccele160 config R offset=0x1c size=4 value=0x00000000\naccele160 config W offset=0x1c size=4 value=0x00000000\naccele160 config R offset=0x20 size=4 value=0x00000000\naccele160 config W offset=0x20 size=4 value=0xffffffff\naccele160 config R offset=0x20 size=4 value=0x00000000\naccele160 config W offset=0x20 size=4 value=0x00000000\naccele160 config R offset=0x24 size=4 value=0x00000000\naccele160 config W offset=0x24 size=4 value=0xffffffff\naccele160 config R offset=0x24 size=4 value=0x00000000\naccele160 config W offset=0x24 size=4 value=0x00000000\naccele160 config R offset=0x30 size=4 value=0x00000000\naccele160 config W offset=0x30 size=4 value=0xfffff800\naccele160 config R offset=0x30 size=4 value=0x00000000\naccele160 config W offset=0x30 size=4 value=0x00000000\naccele160 config W offset=0x10 size=4 value=0xfe000000\naccele160 pci-command local=0x1004 value=0x0103\naccele160 config R offset=0x3d size=1 value=0x01\naccele160 config W offset=0x3c size=1 value=0x0a\naccele160 config R offset=0x04 size=2 value=0x0000\naccele160 config W offset=0x04 size=2 value=0x0103\naccele160 pci-command local=0x1204 value=0x0103\naccele160 config R offset=0x3d size=1 value=0x01\naccele160 config R offset=0x3c size=1 value=0x0a\naccele160 config R offset=0x30 size=4 value=0x00000000\naccele160 config W offset=0x30 size=4 value=0xfffffffe\naccele160 config R offset=0x30 size=4 value=0x00000000\naccele160 config W offset=0x30 size=4 value=0x00000000\nqemu-system-x86_64: terminating on signal 15 from pid 38917 (<unknown process>)\n",
+   "emulator_tail": "=1000000 ip=feffc5e4 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0\ncheckpoint bridge-sample ip=feffc5e4 count=9759\ncheckpoint bridge-sample ip=feffd0c4 count=1049\ncheckpoint bridge-sample ip=feffd0b4 count=1049\ncheckpoint bridge-sample ip=feffd0cc count=1049\ncheckpoint bridge-sample ip=feffd0d4 count=1048\ncheckpoint bridge-sample ip=feffd0bc count=1048\ncheckpoint config-retry released cycle=1355953 ip=c000a190 ebcr=0048\ncheckpoint bridge-step count=1000000 ip=c00107f0 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 mmbox-bit4=0 mmbox-ring-scan=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 isp-service=0 isp-response-worker=0 isp-status-entry=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0 priority-changes=0 below8-transitions=0\ncheckpoint bridge-sample ip=feffc5e4 count=2529\ncheckpoint bridge-sample ip=feffc598 count=768\ncheckpoint bridge-sample ip=feffc5a0 count=768\ncheckpoint bridge-sample ip=feffc590 count=768\ncheckpoint bridge-sample ip=c00106ac count=607\ncheckpoint bridge-sample ip=c00106a8 count=607\ncheckpoint host-pci-command local=00001004 value=00000103\ncheckpoint host-pci-command local=00001204 value=00000103\n",
+   "config_retry_lines": [
+    "accele160 config-retry released ebcr=0x0048 retried-attempts=2 first-access=bridge-read offset=0x00"
+   ],
+   "i960_release_lines": [
+    "checkpoint config-retry released cycle=1355953 ip=c000a190 ebcr=0048"
+   ],
+   "expected": "boot",
+   "ok": true
+  }
+ ],
+ "retry_strap_low_assumed": false,
+ "result": "PASS",
+ "failures": [],
+ "physical_boot_tested": false,
+ "safe_to_flash": false
+}

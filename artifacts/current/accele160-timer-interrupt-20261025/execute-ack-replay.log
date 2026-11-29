@@ -1,0 +1,84 @@
+lp_submit=PASS id=1 opcode=20 ioctl=8e dma=00100000 idb_full=1 odb_status=0 completion=PENDING
+controller_received=PASS exact_64_bytes=PASS completion=UNMODELED
+first_bridge_step=checkpoint bridge-step count=1000000 ip=c001c200 fault=ffffffff gate-loops=0 gate-exits=1 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=1 boot-marker=1 next-wait=0 next-stage=1 init-entry=0 board-callback=1 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=0 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+checkpoint post-gate ip=c0052e3c
+checkpoint post-gate ip=c0052e44
+checkpoint post-gate ip=c000a370
+checkpoint post-gate ip=c000a374
+checkpoint post-gate ip=c000a378
+checkpoint post-gate ip=c000a37c
+checkpoint post-gate ip=c000a380
+checkpoint post-gate ip=c000a384
+checkpoint post-gate ip=c000a388
+checkpoint post-gate ip=c000a38c
+checkpoint post-gate ip=c000a390
+checkpoint post-gate ip=c000a394
+checkpoint post-gate ip=c000a398
+checkpoint post-gate ip=c000a39c
+checkpoint post-gate ip=c000a3a0
+checkpoint post-gate ip=c000a3a4
+checkpoint post-gate ip=c000a3a8
+checkpoint post-gate ip=c000a3ac
+checkpoint post-gate ip=c000a3b0
+checkpoint post-gate ip=c000a3b4
+checkpoint post-gate ip=c000a3b8
+checkpoint post-gate ip=c000a3bc
+checkpoint post-gate ip=c000a3c0
+checkpoint post-gate ip=c000a3c4
+checkpoint post-gate ip=c000a3c8
+checkpoint post-gate ip=c000a3cc
+checkpoint post-gate ip=c000a3d0
+checkpoint post-gate ip=c000a3d8
+checkpoint post-gate ip=c000a3dc
+checkpoint post-gate ip=c000a3e0
+checkpoint post-gate ip=c000a240
+checkpoint post-gate ip=c000a3e4
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint delay-caller ip=c006bddc count=1411
+checkpoint delay-caller ip=c006bddc count=1410
+checkpoint delay-caller ip=c006bddc count=1411
+checkpoint delay-caller ip=c002db4c count=1
+checkpoint delay-caller ip=c006bddc count=1214
+checkpoint board-mode flags=00 object=c048b520
+checkpoint board-callback object=c048b520 target=c0054580
+checkpoint init-progress ip=c004d710
+checkpoint init-progress ip=c004d720
+checkpoint init-progress ip=c004d728
+checkpoint init-progress ip=c004d730
+checkpoint init-progress ip=c004d740
+checkpoint calibrated-delay caller=c006b1a0 units=0000000a
+checkpoint calibrated-delay caller=c006b1b8 units=0000000a
+checkpoint calibrated-delay caller=c006b1d0 units=0000000a
+checkpoint calibrated-delay caller=c006b1e8 units=0000000a
+checkpoint calibrated-delay caller=c006b204 units=0000000a
+checkpoint calibrated-delay caller=c006b21c units=0000000a
+checkpoint calibrated-delay caller=c006b22c units=0000000a
+checkpoint calibrated-delay caller=c006b240 units=0000000a
+checkpoint qlogic-mailbox-poll chip=8bf00000 hccr=0000 isr=0000 semaphore=0000 mailbox0=0008
+checkpoint isp-load-call caller=c006c784 args=c00021e0 mb1=1000 mb2=fe60 mb3=0df0 mb4=0020
+checkpoint isp-execute-ack-stub image=isp1216-10.01 firmware-executed=0
+checkpoint isp-execute-ack-stub image=isp1216-10.01 firmware-executed=0
+checkpoint isp-hccr command=1000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=3000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=2000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=3000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=2000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=3000 mailbox0=0 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-hccr command=5000 mailbox0=4000 isr=6 semaphore=3
+checkpoint isp-hccr command=7000 mailbox0=4000 isr=0 semaphore=0
+checkpoint isp-unmodeled-command opcode=8 mb1=1000 mb2=fe60 mb3=df0 mb4=1379 mb5=5555 risc-sum16=5c34 loaded-end=4379 loaded-sum16=0
+stock_after_450000000=doorbell:00000003 status:00000007 mask:ffffffff delay-calibration:00000051 unmasked-status:00000000 totals:{'gate-exits': 1, 'unmask': 0, 'command-dispatch': 0, 'mu-setup': 0, 'mu-poll': 0, 'mu-dispatch': 0, 'mu-receive': 0, 'timer0-events': 179, 'timer0-interrupts': 0, 'startup-monitor-init': 0, 'startup-monitor-tick': 0, 'scan-init': 0, 'scan-tick': 0, 'controller-scan-tick': 0, 'scan-worker-schedule': 0, 'qlogic-discovery': 0, 'qlogic-setup': 0, 'qlogic-delay': 5558479, 'qlogic-delay-calls': 300028, 'isp-mailbox-completions': 122898, 'console-return': 1, 'boot-marker': 1, 'next-wait': 0, 'next-stage': 1} final:checkpoint bridge-step count=1000000 ip=c0050600 fault=ffffffff gate-loops=0 gate-exits=0 unmask=0 command-dispatch=0 mu-setup=0 mu-poll=0 mu-dispatch=0 mu-receive=0 console-return=0 boot-marker=0 next-wait=0 next-stage=0 init-entry=0 board-callback=0 mu-init=0 startup-monitor-init=0 startup-monitor-tick=0 scan-init=0 scan-tick=0 controller-scan-tick=0 scan-worker-schedule=0 qlogic-discovery=0 qlogic-setup=0 qlogic-delay=12987 qlogic-delay-calls=0 isp-mailbox-completions=0 timer0-events=0 timer0-interrupts=0
+stock_scheduler_state=c00c3690:00000000 c00c3700:00000000 c00c0300:00000000 c00c3718:c048dba0 c04016a0:00000000 c03e1e20:00000000 c04ad650:c048b520 c00c0274:00000000 c03e2740:00000000 c00c0270:00000000 c00c0278:00000000 c0400e68:00000000 c0400e6c:00000000 c0400e70:00000000 c00c3720:00000000 c049fd64:00000000 c03e470c:00000000 c03e4710:00000000 c03e4714:00000000 c03e4718:00000000 c03e4724:00000000 c0770008:00000000 c077000c:00000000 c0770010:00000000 c0770014:00000000 c0770018:00000000 c0770024:00000000 c0770028:00000000 c077002c:00000000 c0770030:00000000 c0384b78:00000010 c0384b30:c006d570 c0384bb8:00000000 c0384b80:00000000 c00c0150:00000001 c048b730:00000000 c0600df0:a08468b4 c0600df4:a6354800 c0600df8:1da0d6f4 c0600dfc:a0057048 c0600e00:704b1110 c0600e04:24080015 c0600e08:27002510 c0600e0c:a0848007 c0600e10:a108007f c0600e14:0000a291 c0600e18:6a32692e c0600e1c:a2052100 c0600e20:08041110 c0600e24:70003d82 c0600e28:0006a086 c0600e2c:08040110 c048b638:00000000 c0000418:84003000
+stock_interrupt_state=ff008500:00001000 ff008504:00000001 ff008510:00006000 ff008528:00080000 ff000300:0004c4b4 ff000304:00000fb4 ff000308:00000036 ff000310:00000000 ff000314:00000000 ff000318:00000000
+stock_cpu_interrupt_state=0000010c
+stock_interrupt_table=feffd910
+stock_secondary_pci_state=selector:80000000 data:ffffffff
+secondary_pci_discovery=PASS channels=1 mailbox=PENDING

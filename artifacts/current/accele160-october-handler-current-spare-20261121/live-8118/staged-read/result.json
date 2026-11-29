@@ -1,0 +1,23 @@
+{
+  "bytes": 1048576,
+  "sha256": "ce3e632c80df475d4fa372cad61255c73b5438aad76c2022308889c10c5c9af4",
+  "elapsed_s": 0.07533041500005311,
+  "card_after": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": "myrsread"
+  },
+  "original_after": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "present": false,
+    "ids": null,
+    "driver": null
+  }
+}

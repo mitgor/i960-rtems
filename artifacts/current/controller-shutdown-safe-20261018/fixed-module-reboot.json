@@ -1,0 +1,30 @@
+[
+  {
+    "elapsed_seconds": 0.0,
+    "time": "2026-10-18T22:56:57.706289+02:00",
+    "state": "reboot requested",
+    "old_boot_id": "361fef2b-2a1c-4b71-b3f8-1b7ffeb03435"
+  },
+  {
+    "elapsed_seconds": 0.84,
+    "time": "2026-10-18T22:56:58.550484+02:00",
+    "state": "ping up, SSH up"
+  },
+  {
+    "elapsed_seconds": 2.93,
+    "time": "2026-10-18T22:57:00.639201+02:00",
+    "state": "ping up, SSH down"
+  },
+  {
+    "elapsed_seconds": 10.64,
+    "time": "2026-10-18T22:57:08.345986+02:00",
+    "state": "ping down, SSH down"
+  },
+  {
+    "elapsed_seconds": 133.29,
+    "time": "2026-10-18T22:59:11+02:00",
+    "state": "SSH restored; independently verified after polling subprocess timeout",
+    "boot_id": "cda0b08e-83e2-4e7c-b740-a7bac666308e",
+    "uptime_seconds": 72.46
+  }
+]

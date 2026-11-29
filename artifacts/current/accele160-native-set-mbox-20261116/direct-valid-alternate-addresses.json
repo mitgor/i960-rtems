@@ -1,0 +1,10 @@
+{
+  "gate": "PASS",
+  "sixth_state": "completed",
+  "sixth_request_sha256": "1b5023014d6b95f5328e4b35615d3ab66bb62488294bf85a8b7c9f95ba1efd73",
+  "sixth_mailbox_dma": 102346752,
+  "image_sha256": "64f4b18a53b19c4b17cb50b9f2a4ee25354a3c624174f6882f60a4fa0b0c0f03",
+  "scope": "exploratory i960 emulator; no memory-ring DMA or completion",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

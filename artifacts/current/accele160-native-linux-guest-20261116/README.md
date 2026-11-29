@@ -1,0 +1,5 @@
+# Native RTEMS replies followed by Alpine Linux guest login
+
+On 2026-11-16 the [guest gate](../../../rtems/accele160/emulator/qemu/test_native_linux_guest.py) ran the saved stock x86 option ROM in modified QEMU and the five-reply native RTEMS image in the exploratory i960 interpreter. The [gate receipt](native-linux-gate.json) records exactly five native mailbox completions (`0x01`, `0x11`, `0x15`, `0xd0`, `0x2d`) and no stock or synthetic QEMU reply. The [serial log](native-linux-serial.log) reaches `localhost login:` with Alpine Linux 3.24. The [ROM record](native-linux-rom.json), [QEMU trace](native-linux-qemu.log), and [i960 trace](native-linux-emu.log) preserve the handoff.
+
+The candidate image SHA-256 is `6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e`. This establishes a local virtual ROM-to-Linux boot path. It does not demonstrate Linux `myrs` driver attach, physical HP POST, or working RAID storage. The i960/QLogic model still relies on synthetic absent-device status and forced interrupt sources. Do not flash on this evidence alone.

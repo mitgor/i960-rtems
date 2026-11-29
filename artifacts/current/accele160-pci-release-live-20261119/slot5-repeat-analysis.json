@@ -1,0 +1,13 @@
+{
+  "boot_id": "829b0870-2046-4433-adfe-3791be549532",
+  "trace_samples": 181,
+  "trace_first_uptime_s": 30.38,
+  "trace_last_uptime_s": 210.37,
+  "trace_pci_function_remained_responsive": true,
+  "bar_report_passed_at_approximately_uptime_s": 236,
+  "pci_function_responsive_immediately_after_bar_read": true,
+  "pci_function_all_ones_at_approximately_uptime_s": 254,
+  "bridge_still_responsive": true,
+  "causality": "BAR access is associated with later endpoint loss in two boots; the exact mechanism is not established.",
+  "persistent_flash_bytes_read_back": false
+}

@@ -1,0 +1,183 @@
+{
+  "boot_id": null,
+  "uname": {
+    "system": "Darwin",
+    "node": "dark-matter-2.local",
+    "release": "27.2.0",
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "pci": {
+    "0000:37:04.0": {
+      "vendor": "0x1069",
+      "device": "0x0050",
+      "subsystem_vendor": "0x1069",
+      "subsystem_device": "0x0054",
+      "revision": "0x01",
+      "class": "0x010400",
+      "enable": "1",
+      "present": true,
+      "driver": null,
+      "block_paths": []
+    },
+    "0000:37:04.1": {
+      "vendor": "0x1069",
+      "device": "0x0050",
+      "subsystem_vendor": "0x1069",
+      "subsystem_device": "0x0054",
+      "revision": "0x01",
+      "class": "0x010400",
+      "enable": "1",
+      "present": true,
+      "driver": null,
+      "block_paths": []
+    },
+    "0000:37:09.0": {
+      "vendor": "0x1069",
+      "device": "0x0050",
+      "subsystem_vendor": "0x1069",
+      "subsystem_device": "0x0054",
+      "revision": "0x01",
+      "class": "0x010400",
+      "enable": "1",
+      "present": true,
+      "driver": null,
+      "block_paths": []
+    },
+    "0000:37:09.1": {
+      "vendor": "0x1069",
+      "device": "0x0050",
+      "subsystem_vendor": "0x1069",
+      "subsystem_device": "0x0054",
+      "revision": "0x01",
+      "class": "0x010400",
+      "enable": "1",
+      "present": true,
+      "driver": null,
+      "block_paths": []
+    }
+  },
+  "readimage_executed": false,
+  "bios_option_rom_setting_observable_from_linux": false,
+  "pci_static_files": {
+    "0000:37:04.0": {
+      "config": {
+        "file": "pci-0000:37:04.0-config.bin",
+        "bytes": 256,
+        "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+      },
+      "resource": {
+        "file": "pci-0000:37:04.0-resource.txt",
+        "bytes": 357,
+        "sha256": "f75d614e7876ff8764a78052f254efc95af9e8d620305b2ab485838bb0055498"
+      },
+      "rom_resource_row": "0000000000000006 0000000000000006 0000000000000200"
+    },
+    "0000:37:04.1": {
+      "config": {
+        "file": "pci-0000:37:04.1-config.bin",
+        "bytes": 256,
+        "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+      },
+      "resource": {
+        "file": "pci-0000:37:04.1-resource.txt",
+        "bytes": 357,
+        "sha256": "f75d614e7876ff8764a78052f254efc95af9e8d620305b2ab485838bb0055498"
+      },
+      "rom_resource_row": "0000000000000006 0000000000000006 0000000000000200"
+    },
+    "0000:37:09.0": {
+      "config": {
+        "file": "pci-0000:37:09.0-config.bin",
+        "bytes": 256,
+        "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+      },
+      "resource": {
+        "file": "pci-0000:37:09.0-resource.txt",
+        "bytes": 357,
+        "sha256": "f75d614e7876ff8764a78052f254efc95af9e8d620305b2ab485838bb0055498"
+      },
+      "rom_resource_row": "0000000000000006 0000000000000006 0000000000000200"
+    },
+    "0000:37:09.1": {
+      "config": {
+        "file": "pci-0000:37:09.1-config.bin",
+        "bytes": 256,
+        "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+      },
+      "resource": {
+        "file": "pci-0000:37:09.1-resource.txt",
+        "bytes": 357,
+        "sha256": "f75d614e7876ff8764a78052f254efc95af9e8d620305b2ab485838bb0055498"
+      },
+      "rom_resource_row": "0000000000000006 0000000000000006 0000000000000200"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "lspci",
+        "-Dnn"
+      ],
+      "error": "[Errno 2] No such file or directory: 'lspci'",
+      "output_file": "lspci-all.txt"
+    },
+    {
+      "argv": [
+        "lspci",
+        "-Dvv",
+        "-s",
+        "0000:37:04.0"
+      ],
+      "error": "[Errno 2] No such file or directory: 'lspci'",
+      "output_file": "lspci-0000:37:04.0.txt"
+    },
+    {
+      "argv": [
+        "lspci",
+        "-Dvv",
+        "-s",
+        "0000:37:04.1"
+      ],
+      "error": "[Errno 2] No such file or directory: 'lspci'",
+      "output_file": "lspci-0000:37:04.1.txt"
+    },
+    {
+      "argv": [
+        "lspci",
+        "-Dvv",
+        "-s",
+        "0000:37:09.0"
+      ],
+      "error": "[Errno 2] No such file or directory: 'lspci'",
+      "output_file": "lspci-0000:37:09.0.txt"
+    },
+    {
+      "argv": [
+        "lspci",
+        "-Dvv",
+        "-s",
+        "0000:37:09.1"
+      ],
+      "error": "[Errno 2] No such file or directory: 'lspci'",
+      "output_file": "lspci-0000:37:09.1.txt"
+    },
+    {
+      "argv": [
+        "dmesg"
+      ],
+      "exit_code": 1,
+      "output_file": "dmesg.txt"
+    },
+    {
+      "argv": [
+        "dmidecode",
+        "-s",
+        "bios-version"
+      ],
+      "error": "[Errno 2] No such file or directory: 'dmidecode'",
+      "output_file": "bios-version.txt"
+    }
+  ]
+}

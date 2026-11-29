@@ -1,0 +1,21 @@
+{
+  "old_candidate_sha256": "32f86984f52183c392ceca34995609ddd07d050851bd0e735a5aff8f72d77976",
+  "new_candidate_sha256": "da6969a3987df6cb6798fc2e0ca338c9e42f9796705bd5f7e07d03809c648231",
+  "stock_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "old_to_new": {
+    "x86_and_prefix": 0,
+    "main_header": 0,
+    "stage2_region": 0,
+    "payload": 14688,
+    "trailer": 0,
+    "diagnostic_descriptor_reset": 0
+  },
+  "stock_to_new": {
+    "x86_and_prefix": 0,
+    "main_header": 0,
+    "stage2_region": 16533,
+    "payload": 494417,
+    "trailer": 13,
+    "diagnostic_descriptor_reset": 0
+  }
+}

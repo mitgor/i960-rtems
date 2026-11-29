@@ -1,0 +1,22 @@
+{
+  "gate": "PASS",
+  "first": {
+    "slot_dma": "0x063400c0",
+    "output_dma": "0x0611c400",
+    "output_sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+    "status_hex": "01000000ecffffff",
+    "outbound": 2,
+    "guest_copy": false
+  },
+  "repeat": {
+    "slot_dma": "0x063400c0",
+    "output_dma": "0x0611cc00",
+    "output_sha256": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+    "status_hex": "01000000ecffffff",
+    "outbound": 2,
+    "guest_copy": false
+  },
+  "scope": "stock i960 model slot 3 output/status/doorbell; no guest copy",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

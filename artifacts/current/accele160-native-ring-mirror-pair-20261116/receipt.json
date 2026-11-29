@@ -1,0 +1,27 @@
+{
+  "gate": "PASS",
+  "negative": {
+    "image_sha256": "f3e3768c2ba3c4132fb1a634007f6a838de6045be4539c1b7324979487a1702a",
+    "mirror_performed": false,
+    "guest_status_after_mirror": null,
+    "guest_output_sha256_after_mirror": null,
+    "linux_scsi_host_registered": false,
+    "myrs_probe_end": false,
+    "myrs_module_load_complete": false,
+    "subsequent_idb10_observed": false
+  },
+  "positive": {
+    "image_sha256": "c5abb70f781aa8d67fa57e0d49e10c74f90aa975b92c46b9d28cfcc1e356da1b",
+    "mirror_performed": true,
+    "guest_status_after_mirror": "01000000ecffffff",
+    "guest_output_sha256_after_mirror": "a3f72f98e18667d7c80eebac996b77f465bce5d5024a8b3ec3c70d2a285572f8",
+    "linux_scsi_host_registered": true,
+    "myrs_probe_end": false,
+    "myrs_module_load_complete": false,
+    "subsequent_idb10_observed": true
+  },
+  "scope": "strict opt-in native first-ring guest mirror and SCSI host registration",
+  "next_boundary": "subsequent memory-ring commands not yet modeled",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

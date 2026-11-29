@@ -1,0 +1,15 @@
+{
+  "five_native_completions": true,
+  "guest_login_reached": true,
+  "pci_1069_0050_enumerated": true,
+  "sysfs_driver_bound": false,
+  "myrs_in_lsmod": false,
+  "myrs_module_found_in_guest_tree": false,
+  "lspci_available": false,
+  "probe_a_complete": true,
+  "probe_b_complete": false,
+  "image_sha256": "6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e",
+  "scope": "Alpine 3.24.4 virt ISO in exploratory i960/QEMU model; module absence limits driver-attach inference",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

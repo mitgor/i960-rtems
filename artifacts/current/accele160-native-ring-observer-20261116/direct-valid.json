@@ -1,0 +1,12 @@
+{
+  "gate": "PASS",
+  "sixth_state": "observed",
+  "sixth_request_sha256": "e5b47d1f0e5caef0dc6d7828ced2b5736f6ba2dadfef058dc56ecc5afe5254f6",
+  "sixth_mailbox_dma": 102330368,
+  "ring_slot_sha256": "468554a1ad5b5d23e14f67ddf0f08f8cfff598803d9ee7b8aee6c6b6fc0e8f68",
+  "ring_digest_fnv1a32": 3241922152,
+  "image_sha256": "f3e3768c2ba3c4132fb1a634007f6a838de6045be4539c1b7324979487a1702a",
+  "scope": "exploratory i960 emulator; no memory-ring DMA or completion",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

@@ -1,0 +1,30 @@
+{
+  "boot_id": "d88ce117-c44b-434a-ada3-20e1823cbc54",
+  "card": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": null
+  },
+  "peer": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "present": false,
+    "ids": null,
+    "driver": null
+  },
+  "candidate_sha256": "4cdfbf29ea7fddb8b667bc3eddd7efa43e95d160df4fcbd51070a974c00edc5b",
+  "flash_offset": 266240,
+  "piatvr_selected": "fef40000",
+  "expected_hex": "00020008000000000000000000000000",
+  "read_hex": "00020008000000000000000000000000",
+  "piatvr_restored": true,
+  "target_vendor_after": "1069",
+  "no_flash_write_issued": true,
+  "passed": true
+}

@@ -1,0 +1,41 @@
+{
+  "gate": "STOP_BEFORE_FLASH",
+  "reason": "BDF-limited myrsread module probe timed out during Slot 6 stock controller initialization; no driver bound, so guarded stock reads and stage/readback preconditions are absent",
+  "candidate_sha256": "a29ed071522e8f34b6e0d6d18b8e7c5a57d9f1ae149a60bedc1aad0d2b02d8b3",
+  "stock_baseline_review": "artifacts/current/accele160-stock-baseline-20261119-c2dd2d81-review.json",
+  "readimage_issued": false,
+  "storeimage_issued": false,
+  "flashimage_issued": false,
+  "results": {
+    "boot_id": {
+      "exit_code": 0,
+      "stdout": "c2dd2d81-3241-43a7-913d-333f97ce9cab\n",
+      "stderr": ""
+    },
+    "slot6_lspci": {
+      "exit_code": 0,
+      "stdout": "0000:37:04.1 RAID bus controller [0104]: Mylex Corporation AcceleRAID 352/170/160 support Device [1069:0050] (rev 02)\n\tSubsystem: Mylex Corporation AcceleRAID 160 support Device [1069:0054]\n\tPhysical Slot: 6\n\tControl: I/O- Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-\n\tStatus: Cap+ 66MHz- UDF- FastB2B+ ParErr- DEVSEL=medium >TAbort- <TAbort- <MAbort+ >SERR- <PERR- INTx-\n\tInterrupt: pin A routed to IRQ 20\n\tIOMMU group: 14\n\tRegion 0: Memory at ee000000 (32-bit, prefetchable) [size=8K]\n\tExpansion ROM at ef008000 [virtual] [disabled] [size=32K]\n\tCapabilities: <access denied>\n\tKernel modules: myrs\n\n",
+      "stderr": ""
+    },
+    "slot5_lspci": {
+      "exit_code": 0,
+      "stdout": "0000:37:09.1 RAID bus controller [0104]: Mylex Corporation AcceleRAID 352/170/160 support Device [1069:0050] (rev 02)\n\tSubsystem: Mylex Corporation AcceleRAID 160 support Device [1069:0054]\n\tKernel modules: myrs\n",
+      "stderr": ""
+    },
+    "slot6_ebcr": {
+      "exit_code": 0,
+      "stdout": "0348\n",
+      "stderr": ""
+    },
+    "probe_log": {
+      "exit_code": 0,
+      "stdout": "Nov 19 19:48:31 mit-HP-Z400-Workstation kernel: myrsread 0000:37:04.1: Timeout waiting for Controller Initialisation\nNov 19 19:48:31 mit-HP-Z400-Workstation kernel: myrsread 0000:37:04.1: Failed to initialize Controller\n",
+      "stderr": ""
+    },
+    "read_bdf": {
+      "exit_code": 0,
+      "stdout": "0000:37:04.1\n",
+      "stderr": ""
+    }
+  }
+}

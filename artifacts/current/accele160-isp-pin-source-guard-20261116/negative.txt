@@ -1,0 +1,6 @@
+pirsr=0000000e imsk=000010c7 channel_mask=00000001
+isp_pin=2 handler=00000000 active_channel=00000000 consumer=0000 isr=0001
+isp_pin=1 handler=00000000 active_channel=00000000 consumer=0000 isr=0001
+isp_pin=3 handler=00000000 active_channel=00000000 consumer=0000 isr=0001
+isp_pin=0 handler=00000000 active_channel=00000000 consumer=0000 isr=0001
+isp_unasserted_pins=PASS routed_vectors=0

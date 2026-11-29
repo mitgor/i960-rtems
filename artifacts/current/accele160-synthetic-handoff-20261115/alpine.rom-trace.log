@@ -1,0 +1,2476 @@
+0x000cb003:  e9 fa 2f                 jmp      0xce000
+
+----------------
+
+0x000ce000:  66 60                    pushal   
+0x000ce002:  0f a8                    pushw    %gs
+0x000ce004:  0f a0                    pushw    %fs
+0x000ce006:  06                       pushw    %es
+0x000ce007:  1e                       pushw    %ds
+0x000ce008:  0e                       pushw    %cs
+0x000ce009:  1f                       popw     %ds
+0x000ce00a:  8b f8                    movw     %ax, %di
+0x000ce00c:  2e 8e 06 c0 25           movw     %cs:0x25c0, %es
+0x000ce011:  67 26 a1 0e 00 00 00     movw     %es:0xe, %ax
+0x000ce018:  0b c0                    orw      %ax, %ax
+0x000ce01a:  75 0a                    jne      0xce026
+
+----------------
+
+0x000ce026:  be 01 06                 movw     $0x601, %si
+0x000ce029:  83 c6 10                 addw     $0x10, %si
+0x000ce02c:  c1 ee 04                 shrw     $4, %si
+0x000ce02f:  2d 80 00                 subw     $0x80, %ax
+0x000ce032:  2b c6                    subw     %si, %ax
+0x000ce034:  c7 06 44 5b 00 00        movw     $0, 0x5b44
+0x000ce03a:  a3 46 5b                 movw     %ax, 0x5b46
+0x000ce03d:  66 33 ed                 xorl     %ebp, %ebp
+0x000ce040:  2e c4 2e 44 5b           lesw     %cs:0x5b44, %bp
+0x000ce045:  fb                       sti      
+
+----------------
+
+0x000ce046:  33 f6                    xorw     %si, %si
+
+----------------
+
+0x000ce048:  b9 50 00                 movw     $0x50, %cx
+0x000ce04b:  ba 69 10                 movw     $0x1069, %dx
+0x000ce04e:  b8 02 b1                 movw     $0xb102, %ax
+0x000ce051:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000ce053:  b0 00                    movb     $0, %al
+0x000ce055:  73 18                    jae      0xce06f
+
+----------------
+
+0x000ce06f:  83 e3 f8                 andw     $0xfff8, %bx
+0x000ce072:  83 e7 f8                 andw     $0xfff8, %di
+0x000ce075:  3b df                    cmpw     %di, %bx
+0x000ce077:  0f 85 42 03              jne      0xce3bd
+
+----------------
+
+0x000ce07b:  e8 68 0c                 callw    0xcece6
+
+----------------
+
+0x000cece6:  be ff ff                 movw     $0xffff, %si
+0x000cece9:  46                       incw     %si
+0x000cecea:  80 3e 55 01 20           cmpb     $0x20, 0x155
+0x000cecef:  0f 83 c4 00              jae      0xcedb7
+
+----------------
+
+0x000cecf3:  66 b9 00 04 01 00        movl     $0x10400, %ecx
+0x000cecf9:  b8 03 b1                 movw     $0xb103, %ax
+0x000cecfc:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000cecfe:  0f 82 b5 00              jb       0xcedb7
+
+----------------
+
+0x000ced02:  e8 23 01                 callw    0xcee28
+
+----------------
+
+0x000cee28:  b8 0a b1                 movw     $0xb10a, %ax
+0x000cee2b:  b9 10 00                 movw     $0x10, %cx
+0x000cee2e:  33 ff                    xorw     %di, %di
+0x000cee30:  51                       pushw    %cx
+0x000cee31:  66 8b 8d 60 5b           movl     0x5b60(%di), %ecx
+0x000cee36:  50                       pushw    %ax
+0x000cee37:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000cee39:  58                       popw     %ax
+0x000cee3a:  66 89 8d 60 5b           movl     %ecx, 0x5b60(%di)
+0x000cee3f:  59                       popw     %cx
+0x000cee40:  72 05                    jb       0xcee47
+
+----------------
+
+0x000cee42:  83 c7 04                 addw     $4, %di
+0x000cee45:  e2 e9                    loop     0xcee30
+
+----------------
+
+0x000cee30:  51                       pushw    %cx
+0x000cee31:  66 8b 8d 60 5b           movl     0x5b60(%di), %ecx
+0x000cee36:  50                       pushw    %ax
+0x000cee37:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000cee47:  c3                       retw     
+
+----------------
+
+0x000ced05:  b1 80                    movb     $0x80, %cl
+0x000ced07:  66 a1 8c 5b              movl     0x5b8c, %eax
+0x000ced0b:  66 3d 69 10 50 00        cmpl     $0x501069, %eax
+0x000ced11:  74 28                    je       0xced3b
+
+----------------
+
+0x000ced13:  b1 88                    movb     $0x88, %cl
+0x000ced15:  66 3d 69 10 52 00        cmpl     $0x521069, %eax
+0x000ced1b:  74 1e                    je       0xced3b
+
+----------------
+
+0x000ced1d:  b1 8c                    movb     $0x8c, %cl
+0x000ced1f:  66 3d 69 10 54 00        cmpl     $0x541069, %eax
+0x000ced25:  74 14                    je       0xced3b
+
+----------------
+
+0x000ced3b:  0f b6 3e 55 01           movzbw   0x155, %di
+0x000ced40:  d1 e7                    shlw     $1, %di
+0x000ced42:  2e 88 8d 40 00           movb     %cl, %cs:0x40(%di)
+0x000ced47:  89 9d a0 00              movw     %bx, 0xa0(%di)
+0x000ced4b:  d1 e7                    shlw     $1, %di
+0x000ced4d:  66 a1 70 5b              movl     0x5b70, %eax
+0x000ced51:  66 83 e0 f0              andl     $0xfffffff0, %eax
+0x000ced55:  66 89 85 f0 25           movl     %eax, 0x25f0(%di)
+0x000ced5a:  c1 ef 02                 shrw     $2, %di
+0x000ced5d:  0f b6 0e 9c 5b           movzbw   0x5b9c, %cx
+0x000ced62:  88 8d 90 01              movb     %cl, 0x190(%di)
+0x000ced66:  80 f9 10                 cmpb     $0x10, %cl
+0x000ced69:  73 0b                    jae      0xced76
+
+----------------
+
+0x000ced6b:  ba 01 00                 movw     $1, %dx
+0x000ced6e:  d3 e2                    shlw     %cl, %dx
+0x000ced70:  85 16 3e 5b              testw    %dx, 0x5b3e
+0x000ced74:  75 00                    jne      0xced76
+
+----------------
+
+0x000ced76:  fe 06 55 01              incb     0x155
+0x000ced7a:  8a 0e 64 5b              movb     0x5b64, %cl
+0x000ced7e:  80 c9 04                 orb      $4, %cl
+0x000ced81:  bf 04 00                 movw     $4, %di
+0x000ced84:  b8 0b b1                 movw     $0xb10b, %ax
+0x000ced87:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000ced89:  53                       pushw    %bx
+0x000ced8a:  83 e3 f8                 andw     $0xfff8, %bx
+0x000ced8d:  bf 04 00                 movw     $4, %di
+0x000ced90:  b8 08 b1                 movw     $0xb108, %ax
+0x000ced93:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000ced95:  80 c9 04                 orb      $4, %cl
+0x000ced98:  bf 04 00                 movw     $4, %di
+0x000ced9b:  b8 0b b1                 movw     $0xb10b, %ax
+0x000ced9e:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000ceda0:  5b                       popw     %bx
+0x000ceda1:  80 3e 6d 5b 00           cmpb     $0, 0x5b6d
+0x000ceda6:  0f 85 3f ff              jne      0xcece9
+
+----------------
+
+0x000cedaa:  b1 08                    movb     $8, %cl
+0x000cedac:  bf 0d 00                 movw     $0xd, %di
+0x000cedaf:  b8 0b b1                 movw     $0xb10b, %ax
+0x000cedb2:  cd 1a                    int      $0x1a
+
+----------------
+
+0x000cedb4:  e9 32 ff                 jmp      0xcece9
+
+----------------
+
+0x000cece9:  46                       incw     %si
+0x000cecea:  80 3e 55 01 20           cmpb     $0x20, 0x155
+0x000cecef:  0f 83 c4 00              jae      0xcedb7
+
+----------------
+
+0x000cedb7:  be f0 25                 movw     $0x25f0, %si
+0x000cedba:  bf 10 01                 movw     $0x110, %di
+0x000cedbd:  06                       pushw    %es
+0x000cedbe:  1e                       pushw    %ds
+0x000cedbf:  07                       popw     %es
+0x000cedc0:  b9 10 00                 movw     $0x10, %cx
+0x000cedc3:  fc                       cld      
+0x000cedc4:  f3 66 a5                 rep movsl (%si), %es:(%di)
+
+----------------
+
+0x000cedc4:  f3 66 a5                 rep movsl (%si), %es:(%di)
+
+----------------
+
+0x000cedc7:  07                       popw     %es
+0x000cedc8:  0f b6 06 55 01           movzbw   0x155, %ax
+0x000cedcd:  0b c0                    orw      %ax, %ax
+0x000cedcf:  c3                       retw     
+
+----------------
+
+0x000ce07e:  0f 84 0c 03              je       0xce38e
+
+----------------
+
+0x000ce082:  0f b6 36 68 01           movzbw   0x168, %si
+0x000ce087:  c1 e6 02                 shlw     $2, %si
+0x000ce08a:  66 8b 84 d3 57           movl     0x57d3(%si), %eax
+0x000ce08f:  66 a3 78 01              movl     %eax, 0x178
+0x000ce093:  c6 06 78 01 28           movb     $0x28, 0x178
+0x000ce098:  66 33 c0                 xorl     %eax, %eax
+0x000ce09b:  8c d8                    movw     %ds, %ax
+0x000ce09d:  66 c1 e0 04              shll     $4, %eax
+0x000ce0a1:  66 a3 8c 01              movl     %eax, 0x18c
+0x000ce0a5:  66 33 ed                 xorl     %ebp, %ebp
+0x000ce0a8:  2e c4 2e 44 5b           lesw     %cs:0x5b44, %bp
+0x000ce0ad:  2e a0 40 00              movb     %cs:0x40, %al
+0x000ce0b1:  26 88 86 e5 02           movb     %al, %es:0x2e5(%bp)
+0x000ce0b6:  e8 e4 eb                 callw    0xccc9d
+
+----------------
+
+0x000ccc9d:  fa                       cli      
+0x000ccc9e:  66 b8 01 00 00 00        movl     $1, %eax
+0x000ccca4:  0f 20 c0                 movl     %cr0, %eax
+0x000ccca7:  66 26 89 86 f2 02        movl     %eax, %es:0x2f2(%bp)
+0x000cccad:  a8 01                    testb    $1, %al
+0x000cccaf:  75 0f                    jne      0xcccc0
+
+----------------
+
+0x000cccb1:  e8 5b ff                 callw    0xccc0f
+
+----------------
+
+0x000ccc0f:  9c                       pushfw   
+0x000ccc10:  0f a8                    pushw    %gs
+0x000ccc12:  fa                       cli      
+0x000ccc13:  e8 c7 ff                 callw    0xccbdd
+
+----------------
+
+0x000ccbdd:  66 33 c0                 xorl     %eax, %eax
+0x000ccbe0:  8c c0                    movw     %es, %ax
+0x000ccbe2:  66 c1 e0 04              shll     $4, %eax
+0x000ccbe6:  66 0f b7 ed              movzwl   %bp, %ebp
+0x000ccbea:  66 03 c5                 addl     %ebp, %eax
+0x000ccbed:  66 83 c0 00              addl     $0, %eax
+0x000ccbf1:  66 26 89 46 22           movl     %eax, %es:0x22(%bp)
+0x000ccbf6:  66 26 c7 46 10 ff ff 00  movl     $0xffff, %es:0x10(%bp)
+0x000ccbfe:  00
+0x000ccbff:  66 26 c7 46 14 00 92 cf  movl     $0xcf9200, %es:0x14(%bp)
+0x000ccc07:  00
+0x000ccc08:  26 c7 46 20 17 00        movw     $0x17, %es:0x20(%bp)
+0x000ccc0e:  c3                       retw     
+
+----------------
+
+0x000ccc16:  66 26 0f 01 46 28        sgdtl    %es:0x28(%bp)
+0x000ccc1c:  66 26 0f 01 56 20        lgdtl    %es:0x20(%bp)
+0x000ccc22:  0f 20 c0                 movl     %cr0, %eax
+0x000ccc25:  0c 01                    orb      $1, %al
+0x000ccc27:  0f 22 c0                 movl     %eax, %cr0
+
+----------------
+
+0x000ccc2a:  eb 00                    jmp      0xccc2c
+
+----------------
+
+0x000ccc2c:  b8 10 00                 movw     $0x10, %ax
+0x000ccc2f:  8e e0                    movw     %ax, %fs
+0x000ccc31:  8e e8                    movw     %ax, %gs
+0x000ccc33:  0f 20 c0                 movl     %cr0, %eax
+0x000ccc36:  24 fe                    andb     $0xfe, %al
+0x000ccc38:  0f 22 c0                 movl     %eax, %cr0
+
+----------------
+
+0x000ccc3b:  eb 00                    jmp      0xccc3d
+
+----------------
+
+0x000ccc3d:  8e 26 c2 25              movw     0x25c2, %fs
+0x000ccc41:  8e 2e c2 25              movw     0x25c2, %gs
+0x000ccc45:  66 26 0f 01 56 28        lgdtl    %es:0x28(%bp)
+0x000ccc4b:  0f a9                    popw     %gs
+0x000ccc4d:  9d                       popfw    
+
+----------------
+
+0x000ccc4e:  c3                       retw     
+
+----------------
+
+0x000cccb4:  b0 01                    movb     $1, %al
+0x000cccb6:  26 88 86 e9 02           movb     %al, %es:0x2e9(%bp)
+0x000cccbb:  3c 00                    cmpb     $0, %al
+0x000cccbd:  e8 b2 fe                 callw    0xccb72
+
+----------------
+
+0x000ccb72:  b4 df                    movb     $0xdf, %ah
+0x000ccb74:  e8 12 00                 callw    0xccb89
+
+----------------
+
+0x000ccb89:  33 c9                    xorw     %cx, %cx
+0x000ccb8b:  e4 64                    inb      $0x64, %al
+0x000ccb8d:  a8 02                    testb    $2, %al
+0x000ccb8f:  e0 fa                    loopne   0xccb8b
+
+----------------
+
+0x000ccb91:  c3                       retw     
+
+----------------
+
+0x000ccb77:  b0 d1                    movb     $0xd1, %al
+0x000ccb79:  e6 64                    outb     %al, $0x64
+0x000ccb7b:  e8 0b 00                 callw    0xccb89
+
+----------------
+
+0x000ccb7e:  8a c4                    movb     %ah, %al
+0x000ccb80:  e6 60                    outb     %al, $0x60
+0x000ccb82:  e8 04 00                 callw    0xccb89
+
+----------------
+
+0x000ccb85:  b0 ff                    movb     $0xff, %al
+0x000ccb87:  e6 64                    outb     %al, $0x64
+0x000ccb89:  33 c9                    xorw     %cx, %cx
+0x000ccb8b:  e4 64                    inb      $0x64, %al
+0x000ccb8d:  a8 02                    testb    $2, %al
+0x000ccb8f:  e0 fa                    loopne   0xccb8b
+
+----------------
+
+0x000cccc0:  c3                       retw     
+
+----------------
+
+0x000ce0b9:  26 c6 86 e2 02 00        movb     $0, %es:0x2e2(%bp)
+0x000ce0bf:  e8 69 ef                 callw    0xcd02b
+
+----------------
+
+0x000cd02b:  53                       pushw    %bx
+0x000cd02c:  66 50                    pushl    %eax
+0x000cd02e:  26 0f b6 9e e2 02        movzbw   %es:0x2e2(%bp), %bx
+0x000cd034:  d1 e3                    shlw     $1, %bx
+0x000cd036:  2e 8b 87 40 00           movw     %cs:0x40(%bx), %ax
+0x000cd03b:  26 88 86 e5 02           movb     %al, %es:0x2e5(%bp)
+0x000cd040:  26 88 a6 e4 02           movb     %ah, %es:0x2e4(%bp)
+0x000cd045:  d1 e3                    shlw     $1, %bx
+0x000cd047:  66 8b 87 f0 25           movl     0x25f0(%bx), %eax
+0x000cd04c:  66 26 89 86 ee 02        movl     %eax, %es:0x2ee(%bp)
+0x000cd052:  66 58                    popl     %eax
+0x000cd054:  5b                       popw     %bx
+0x000cd055:  c3                       retw     
+
+----------------
+
+0x000ce0c2:  be 4a 4c                 movw     $0x4c4a, %si
+0x000ce0c5:  e8 3a e9                 callw    0xcca02
+
+----------------
+
+0x000cca02:  50                       pushw    %ax
+0x000cca03:  9c                       pushfw   
+0x000cca04:  2e 8a 04                 movb     %cs:(%si), %al
+0x000cca07:  46                       incw     %si
+0x000cca08:  0a c0                    orb      %al, %al
+0x000cca0a:  74 0e                    je       0xcca1a
+
+----------------
+
+0x000cca0c:  3c fe                    cmpb     $0xfe, %al
+0x000cca0e:  75 05                    jne      0xcca15
+
+----------------
+
+0x000cca15:  e8 81 ff                 callw    0xcc999
+
+----------------
+
+0x000cc999:  9c                       pushfw   
+0x000cc99a:  50                       pushw    %ax
+0x000cc99b:  2e 80 3e 87 01 00        cmpb     $0, %cs:0x187
+0x000cc9a1:  74 32                    je       0xcc9d5
+
+----------------
+
+0x000cc9d5:  53                       pushw    %bx
+0x000cc9d6:  33 db                    xorw     %bx, %bx
+0x000cc9d8:  b4 0e                    movb     $0xe, %ah
+0x000cc9da:  cd 10                    int      $0x10
+
+----------------
+
+0x000cc9dc:  5b                       popw     %bx
+0x000cc9dd:  58                       popw     %ax
+0x000cc9de:  9d                       popfw    
+
+----------------
+
+0x000cc9df:  c3                       retw     
+
+----------------
+
+0x000cca18:  eb ea                    jmp      0xcca04
+
+----------------
+
+0x000cca04:  2e 8a 04                 movb     %cs:(%si), %al
+0x000cca07:  46                       incw     %si
+0x000cca08:  0a c0                    orb      %al, %al
+0x000cca0a:  74 0e                    je       0xcca1a
+
+----------------
+
+0x000cca10:  e8 0a 00                 callw    0xcca1d
+
+----------------
+
+0x000cca1d:  56                       pushw    %si
+0x000cca1e:  26 8a 86 e5 02           movb     %es:0x2e5(%bp), %al
+0x000cca23:  24 fc                    andb     $0xfc, %al
+0x000cca25:  be b8 57                 movw     $0x57b8, %si
+0x000cca28:  be 78 57                 movw     $0x5778, %si
+0x000cca2b:  3c 88                    cmpb     $0x88, %al
+0x000cca2d:  74 1c                    je       0xcca4b
+
+----------------
+
+0x000cca2f:  be 87 57                 movw     $0x5787, %si
+0x000cca32:  3c 8c                    cmpb     $0x8c, %al
+0x000cca34:  74 15                    je       0xcca4b
+
+----------------
+
+0x000cca4b:  e8 b4 ff                 callw    0xcca02
+
+----------------
+
+0x000cca1a:  9d                       popfw    
+
+----------------
+
+0x000cca1b:  58                       popw     %ax
+0x000cca1c:  c3                       retw     
+
+----------------
+
+0x000cca4e:  5e                       popw     %si
+0x000cca4f:  c3                       retw     
+
+----------------
+
+0x000cca13:  eb ef                    jmp      0xcca04
+
+----------------
+
+0x000ce0c8:  be 70 01                 movw     $0x170, %si
+0x000ce0cb:  e8 34 e9                 callw    0xcca02
+
+----------------
+
+0x000ce0ce:  e8 7f e9                 callw    0xcca50
+
+----------------
+
+0x000cca50:  56                       pushw    %si
+0x000cca51:  be ca 23                 movw     $0x23ca, %si
+0x000cca54:  e8 ab ff                 callw    0xcca02
+
+----------------
+
+0x000cca57:  5e                       popw     %si
+0x000cca58:  c3                       retw     
+
+----------------
+
+0x000ce0d1:  be 2c 4c                 movw     $0x4c2c, %si
+0x000ce0d4:  e8 2b e9                 callw    0xcca02
+
+----------------
+
+0x000ce0d7:  66 33 db                 xorl     %ebx, %ebx
+0x000ce0da:  e8 61 ea                 callw    0xccb3e
+
+----------------
+
+0x000ccb3e:  fa                       cli      
+0x000ccb3f:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ccb43:  67 66 64 a1 6c 00 00 00  movl     %fs:0x6c, %eax
+0x000ccb4b:  66 03 c3                 addl     %ebx, %eax
+0x000ccb4e:  66 50                    pushl    %eax
+0x000ccb50:  fb                       sti      
+
+----------------
+
+0x000ccb51:  b4 01                    movb     $1, %ah
+
+----------------
+
+0x000ccb53:  cd 16                    int      $0x16
+
+----------------
+
+0x000ccb55:  75 10                    jne      0xccb67
+
+----------------
+
+0x000ccb57:  fa                       cli      
+0x000ccb58:  66 58                    popl     %eax
+0x000ccb5a:  66 50                    pushl    %eax
+0x000ccb5c:  fb                       sti      
+
+----------------
+
+0x000ccb5d:  e8 f6 04                 callw    0xcd056
+
+----------------
+
+0x000cd056:  0f a0                    pushw    %fs
+0x000cd058:  66 50                    pushl    %eax
+0x000cd05a:  66 53                    pushl    %ebx
+0x000cd05c:  2e 8e 26 c0 25           movw     %cs:0x25c0, %fs
+0x000cd061:  66 3d b0 00 18 00        cmpl     $0x1800b0, %eax
+0x000cd067:  73 13                    jae      0xcd07c
+
+----------------
+
+0x000cd069:  67 66 64 8b 1d 6c 00 00  movl     %fs:0x6c, %ebx
+0x000cd071:  00
+0x000cd072:  66 3b c3                 cmpl     %ebx, %eax
+0x000cd075:  66 5b                    popl     %ebx
+0x000cd077:  66 58                    popl     %eax
+0x000cd079:  0f a1                    popw     %fs
+0x000cd07b:  c3                       retw     
+
+----------------
+
+0x000ccb60:  77 ef                    ja       0xccb51
+
+----------------
+
+0x000ccb62:  66 58                    popl     %eax
+0x000ccb64:  33 c0                    xorw     %ax, %ax
+0x000ccb66:  c3                       retw     
+
+----------------
+
+0x000ce0dd:  a3 d6 25                 movw     %ax, 0x25d6
+0x000ce0e0:  3d 00 2c                 cmpw     $0x2c00, %ax
+0x000ce0e3:  75 05                    jne      0xce0ea
+
+----------------
+
+0x000ce0ea:  3d 00 25                 cmpw     $0x2500, %ax
+0x000ce0ed:  75 2f                    jne      0xce11e
+
+----------------
+
+0x000ce11e:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ce122:  67 64 a0 75 00 00 00     movb     %fs:0x75, %al
+0x000ce129:  a2 d0 00                 movb     %al, 0xd0
+0x000ce12c:  c7 06 3e 5b 00 00        movw     $0, 0x5b3e
+0x000ce132:  e8 93 03                 callw    0xce4c8
+
+----------------
+
+0x000ce4c8:  26 c6 86 e2 02 00        movb     $0, %es:0x2e2(%bp)
+0x000ce4ce:  e8 5a eb                 callw    0xcd02b
+
+----------------
+
+0x000ce4d1:  26 0f b6 9e e2 02        movzbw   %es:0x2e2(%bp), %bx
+0x000ce4d7:  e8 62 ea                 callw    0xccf3c
+
+----------------
+
+0x000ccf3c:  b0 ff                    movb     $0xff, %al
+0x000ccf3e:  66 ba 34 00 00 00        movl     $0x34, %edx
+0x000ccf44:  83 fa 05                 cmpw     $5, %dx
+0x000ccf47:  73 03                    jae      0xccf4c
+
+----------------
+
+0x000ccf4c:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccf52:  e9 d7 fd                 jmp      0xccd2c
+
+----------------
+
+0x000ccd2c:  66 81 fa 00 00 01 00     cmpl     $0x10000, %edx
+0x000ccd33:  72 14                    jb       0xccd49
+
+----------------
+
+0x000ccd35:  26 f6 86 f2 02 01        testb    $1, %es:0x2f2(%bp)
+0x000ccd3b:  0f 85 93 00              jne      0xccdd2
+
+----------------
+
+0x000ccd3f:  e8 0d ff                 callw    0xccc4f
+
+----------------
+
+0x000ccc4f:  f0 66 26 83 86 b0 02 00  lock addl $0, %es:0x2b0(%bp)
+0x000ccc57:  66 50                    pushl    %eax
+0x000ccc59:  9c                       pushfw   
+0x000ccc5a:  fa                       cli      
+0x000ccc5b:  26 f6 86 f2 02 01        testb    $1, %es:0x2f2(%bp)
+0x000ccc61:  75 03                    jne      0xccc66
+
+----------------
+
+0x000ccc63:  e8 a9 ff                 callw    0xccc0f
+
+----------------
+
+0x000ccc66:  8e 26 c2 25              movw     0x25c2, %fs
+0x000ccc6a:  0f 20 c0                 movl     %cr0, %eax
+0x000ccc6d:  66 0d 00 00 00 40        orl      $0x40000000, %eax
+0x000ccc73:  0f 22 c0                 movl     %eax, %cr0
+
+----------------
+
+0x000ccc76:  0f 09                    wbinvd   
+0x000ccc78:  9d                       popfw    
+
+----------------
+
+0x000ccc79:  66 58                    popl     %eax
+0x000ccc7b:  c3                       retw     
+
+----------------
+
+0x000ccd42:  67 64 88 02              movb     %al, %fs:(%edx)
+0x000ccd46:  e9 3e ff                 jmp      0xccc87
+
+----------------
+
+0x000ccc87:  f0 66 26 83 86 b0 02 00  lock addl $0, %es:0x2b0(%bp)
+0x000ccc8f:  66 50                    pushl    %eax
+0x000ccc91:  66 26 8b 86 f2 02        movl     %es:0x2f2(%bp), %eax
+0x000ccc97:  0f 22 c0                 movl     %eax, %cr0
+
+----------------
+
+0x000ccc9a:  66 58                    popl     %eax
+0x000ccc9c:  c3                       retw     
+
+----------------
+
+0x000ce4da:  66 33 c0                 xorl     %eax, %eax
+0x000ce4dd:  66 ba 03 00 00 00        movl     $3, %edx
+0x000ce4e3:  e8 b6 ea                 callw    0xccf9c
+
+----------------
+
+0x000ccf9c:  d1 e2                    shlw     $1, %dx
+0x000ccf9e:  56                       pushw    %si
+0x000ccf9f:  be 77 25                 movw     $0x2577, %si
+0x000ccfa2:  26 f6 86 e5 02 80        testb    $0x80, %es:0x2e5(%bp)
+0x000ccfa8:  75 03                    jne      0xccfad
+
+----------------
+
+0x000ccfad:  03 f2                    addw     %dx, %si
+0x000ccfaf:  2e 8b 14                 movw     %cs:(%si), %dx
+0x000ccfb2:  5e                       popw     %si
+0x000ccfb3:  c3                       retw     
+
+----------------
+
+0x000ce4e6:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ce4ec:  e8 7f e8                 callw    0xccd6e
+
+----------------
+
+0x000ccd6e:  66 81 fa 00 00 01 00     cmpl     $0x10000, %edx
+0x000ccd75:  72 13                    jb       0xccd8a
+
+----------------
+
+0x000ccd77:  26 f6 86 f2 02 01        testb    $1, %es:0x2f2(%bp)
+0x000ccd7d:  75 7a                    jne      0xccdf9
+
+----------------
+
+0x000ccd7f:  e8 cd fe                 callw    0xccc4f
+
+----------------
+
+0x000ccd82:  67 66 64 89 02           movl     %eax, %fs:(%edx)
+0x000ccd87:  e9 fd fe                 jmp      0xccc87
+
+----------------
+
+0x000ce4ef:  66 33 c0                 xorl     %eax, %eax
+0x000ce4f2:  66 83 c2 04              addl     $4, %edx
+0x000ce4f6:  e8 75 e8                 callw    0xccd6e
+
+----------------
+
+0x000ce4f9:  66 33 c0                 xorl     %eax, %eax
+0x000ce4fc:  66 83 c2 04              addl     $4, %edx
+0x000ce500:  e8 6b e8                 callw    0xccd6e
+
+----------------
+
+0x000ce503:  e8 aa e9                 callw    0xcceb0
+
+----------------
+
+0x000cceb0:  b0 02                    movb     $2, %al
+0x000cceb2:  66 ba 00 00 00 00        movl     $0, %edx
+0x000cceb8:  83 fa 05                 cmpw     $5, %dx
+0x000ccebb:  73 03                    jae      0xccec0
+
+----------------
+
+0x000ccebd:  e8 dc 00                 callw    0xccf9c
+
+----------------
+
+0x000ccec0:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccec6:  e9 63 fe                 jmp      0xccd2c
+
+----------------
+
+0x000ce506:  43                       incw     %bx
+0x000ce507:  26 88 9e e2 02           movb     %bl, %es:0x2e2(%bp)
+0x000ce50c:  3a 1e 55 01              cmpb     0x155, %bl
+0x000ce510:  72 bc                    jb       0xce4ce
+
+----------------
+
+0x000ce512:  c3                       retw     
+
+----------------
+
+0x000ce135:  26 c6 86 e2 02 00        movb     $0, %es:0x2e2(%bp)
+0x000ce13b:  e8 ed ee                 callw    0xcd02b
+
+----------------
+
+0x000ce13e:  c7 06 40 5b 00 00        movw     $0, 0x5b40
+0x000ce144:  26 0f b6 9e e2 02        movzbw   %es:0x2e2(%bp), %bx
+0x000ce14a:  c6 87 d1 00 00           movb     $0, 0xd1(%bx)
+0x000ce14f:  d1 e3                    shlw     $1, %bx
+0x000ce151:  8b 87 a0 00              movw     0xa0(%bx), %ax
+0x000ce155:  26 89 86 f6 02           movw     %ax, %es:0x2f6(%bp)
+0x000ce15a:  d1 e3                    shlw     $1, %bx
+0x000ce15c:  66 8b 87 f0 25           movl     0x25f0(%bx), %eax
+0x000ce161:  66 26 89 86 ee 02        movl     %eax, %es:0x2ee(%bp)
+0x000ce167:  e8 66 0c                 callw    0xcedd0
+
+----------------
+
+0x000cedd0:  26 f6 86 e5 02 80        testb    $0x80, %es:0x2e5(%bp)
+0x000cedd6:  75 4f                    jne      0xcee27
+
+----------------
+
+0x000cee27:  c3                       retw     
+
+----------------
+
+0x000ce16a:  e8 a6 03                 callw    0xce513
+
+----------------
+
+0x000ce513:  83 26 40 5b fd           andw     $0xfffd, 0x5b40
+0x000ce518:  33 ff                    xorw     %di, %di
+0x000ce51a:  c6 06 28 5b 00           movb     $0, 0x5b28
+0x000ce51f:  b8 36 00                 movw     $0x36, %ax
+0x000ce522:  e8 a4 07                 callw    0xcecc9
+
+----------------
+
+0x000cecc9:  66 53                    pushl    %ebx
+0x000ceccb:  66 0f b7 c0              movzwl   %ax, %eax
+0x000ceccf:  fa                       cli      
+0x000cecd0:  8e 26 c0 25              movw     0x25c0, %fs
+0x000cecd4:  67 66 64 03 05 6c 00 00  addl     %fs:0x6c, %eax
+0x000cecdc:  00
+0x000cecdd:  fb                       sti      
+
+----------------
+
+0x000cecde:  e8 75 e3                 callw    0xcd056
+
+----------------
+
+0x000cece1:  77 fb                    ja       0xcecde
+
+----------------
+
+0x000cecde:  e8 75 e3                 callw    0xcd056
+
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+----------------
+
+0x000cece3:  66 5b                    popl     %ebx
+0x000cece5:  c3                       retw     
+
+----------------
+
+0x000ce525:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ce529:  67 66 64 8b 1d 6c 00 00  movl     %fs:0x6c, %ebx
+0x000ce531:  00
+0x000ce532:  66 81 c3 70 08 00 00     addl     $0x870, %ebx
+0x000ce539:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ce53d:  67 66 64 8b 0d 6c 00 00  movl     %fs:0x6c, %ecx
+0x000ce545:  00
+0x000ce546:  66 83 c1 24              addl     $0x24, %ecx
+0x000ce54a:  e8 aa e9                 callw    0xccef7
+
+----------------
+
+0x000ccef7:  66 ba 02 00 00 00        movl     $2, %edx
+0x000ccefd:  83 fa 05                 cmpw     $5, %dx
+0x000ccf00:  73 03                    jae      0xccf05
+
+----------------
+
+0x000ccf02:  e8 97 00                 callw    0xccf9c
+
+----------------
+
+0x000ccf05:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccf0b:  e9 b3 fd                 jmp      0xcccc1
+
+----------------
+
+0x000cccc1:  66 33 c0                 xorl     %eax, %eax
+0x000cccc4:  66 81 fa 00 00 01 00     cmpl     $0x10000, %edx
+0x000ccccb:  72 13                    jb       0xccce0
+
+----------------
+
+0x000ccccd:  26 f6 86 f2 02 01        testb    $1, %es:0x2f2(%bp)
+0x000cccd3:  0f 85 b8 00              jne      0xccd8f
+
+----------------
+
+0x000cccd7:  e8 75 ff                 callw    0xccc4f
+
+----------------
+
+0x000cccda:  67 64 8a 02              movb     %fs:(%edx), %al
+0x000cccde:  eb a7                    jmp      0xccc87
+
+----------------
+
+0x000ce54d:  3c f0                    cmpb     $0xf0, %al
+0x000ce54f:  73 04                    jae      0xce555
+
+----------------
+
+0x000ce551:  a8 04                    testb    $4, %al
+0x000ce553:  74 0e                    je       0xce563
+
+----------------
+
+0x000ce563:  a8 08                    testb    $8, %al
+0x000ce565:  74 4e                    je       0xce5b5
+
+----------------
+
+0x000ce5b5:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ce5b9:  0b ff                    orw      %di, %di
+0x000ce5bb:  74 0e                    je       0xce5cb
+
+----------------
+
+0x000ce5cb:  66 8b c3                 movl     %ebx, %eax
+0x000ce5ce:  e8 85 ea                 callw    0xcd056
+
+----------------
+
+0x000ce5d1:  72 0b                    jb       0xce5de
+
+----------------
+
+0x000ce5d3:  e8 c3 e8                 callw    0xcce99
+
+----------------
+
+0x000cce99:  66 ba 00 00 00 00        movl     $0, %edx
+0x000cce9f:  83 fa 05                 cmpw     $5, %dx
+0x000ccea2:  73 03                    jae      0xccea7
+
+----------------
+
+0x000ccea4:  e8 f5 00                 callw    0xccf9c
+
+----------------
+
+0x000ccea7:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccead:  e9 11 fe                 jmp      0xcccc1
+
+----------------
+
+0x000ce5d6:  e8 a4 e9                 callw    0xccf7d
+
+----------------
+
+0x000ccf7d:  26 f6 86 e5 02 80        testb    $0x80, %es:0x2e5(%bp)
+0x000ccf83:  74 02                    je       0xccf87
+
+----------------
+
+0x000ccf85:  f6 d0                    notb     %al
+0x000ccf87:  a8 02                    testb    $2, %al
+0x000ccf89:  c3                       retw     
+
+----------------
+
+0x000ce5d9:  75 14                    jne      0xce5ef
+
+----------------
+
+0x000ce5ef:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ce5f3:  67 66 64 8b 1d 6c 00 00  movl     %fs:0x6c, %ebx
+0x000ce5fb:  00
+0x000ce5fc:  66 83 c3 36              addl     $0x36, %ebx
+0x000ce600:  e8 c6 e8                 callw    0xccec9
+
+----------------
+
+0x000ccec9:  66 ba 01 00 00 00        movl     $1, %edx
+0x000ccecf:  83 fa 05                 cmpw     $5, %dx
+0x000cced2:  73 03                    jae      0xcced7
+
+----------------
+
+0x000cced4:  e8 c5 00                 callw    0xccf9c
+
+----------------
+
+0x000cced7:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccedd:  e9 e1 fd                 jmp      0xcccc1
+
+----------------
+
+0x000ce603:  a8 01                    testb    $1, %al
+0x000ce605:  75 e0                    jne      0xce5e7
+
+----------------
+
+0x000ce607:  e8 8f e8                 callw    0xcce99
+
+----------------
+
+0x000ce60a:  e8 70 e9                 callw    0xccf7d
+
+----------------
+
+0x000ce60d:  75 08                    jne      0xce617
+
+----------------
+
+0x000ce617:  e8 22 e9                 callw    0xccf3c
+
+----------------
+
+0x000ce61a:  f7 06 40 5b 02 00        testw    $2, 0x5b40
+0x000ce620:  0f 84 3e ff              je       0xce562
+
+----------------
+
+0x000ce562:  c3                       retw     
+
+----------------
+
+0x000ce16d:  72 14                    jb       0xce183
+
+----------------
+
+0x000ce16f:  8e 26 c0 25              movw     0x25c0, %fs
+0x000ce173:  67 66 64 8b 1d 6c 00 00  movl     %fs:0x6c, %ebx
+0x000ce17b:  00
+0x000ce17c:  66 81 c3 70 08 00 00     addl     $0x870, %ebx
+0x000ce183:  66 ba 00 00 00 00        movl     $0, %edx
+0x000ce189:  e8 10 ee                 callw    0xccf9c
+
+----------------
+
+0x000ce18c:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ce192:  e8 71 eb                 callw    0xccd06
+
+----------------
+
+0x000ccd06:  66 33 c0                 xorl     %eax, %eax
+0x000ccd09:  66 81 fa 00 00 01 00     cmpl     $0x10000, %edx
+0x000ccd10:  72 15                    jb       0xccd27
+
+----------------
+
+0x000ccd12:  26 f6 86 f2 02 01        testb    $1, %es:0x2f2(%bp)
+0x000ccd18:  0f 85 a4 00              jne      0xccdc0
+
+----------------
+
+0x000ccd1c:  e8 30 ff                 callw    0xccc4f
+
+----------------
+
+0x000ccd1f:  67 66 64 8b 02           movl     %fs:(%edx), %eax
+0x000ccd24:  e9 60 ff                 jmp      0xccc87
+
+----------------
+
+0x000ce195:  8a d0                    movb     %al, %dl
+0x000ce197:  66 50                    pushl    %eax
+0x000ce199:  66 8b c3                 movl     %ebx, %eax
+0x000ce19c:  e8 b7 ee                 callw    0xcd056
+
+----------------
+
+0x000ce19f:  66 58                    popl     %eax
+0x000ce1a1:  72 44                    jb       0xce1e7
+
+----------------
+
+0x000ce1a3:  e8 e4 ed                 callw    0xccf8a
+
+----------------
+
+0x000ccf8a:  26 f6 86 e5 02 80        testb    $0x80, %es:0x2e5(%bp)
+0x000ccf90:  74 02                    je       0xccf94
+
+----------------
+
+0x000ccf92:  f6 d2                    notb     %dl
+0x000ccf94:  80 e2 03                 andb     $3, %dl
+0x000ccf97:  80 fa 03                 cmpb     $3, %dl
+0x000ccf9a:  c3                       retw     
+
+----------------
+
+0x000ce1a6:  75 db                    jne      0xce183
+
+----------------
+
+0x000ce1a8:  e8 2b 06                 callw    0xce7d6
+
+----------------
+
+0x000ce7d6:  66 33 c0                 xorl     %eax, %eax
+0x000ce7d9:  8c c0                    movw     %es, %ax
+0x000ce7db:  66 c1 e0 04              shll     $4, %eax
+0x000ce7df:  66 8d 8e a6 05           leal     0x5a6(%bp), %ecx
+0x000ce7e4:  66 03 c1                 addl     %ecx, %eax
+0x000ce7e7:  66 26 89 86 fc 02        movl     %eax, %es:0x2fc(%bp)
+0x000ce7ed:  8d be 30 03              leaw     0x330(%bp), %di
+0x000ce7f1:  b9 20 00                 movw     $0x20, %cx
+0x000ce7f4:  e8 88 df                 callw    0xcc77f
+
+----------------
+
+0x000cc77f:  51                       pushw    %cx
+0x000cc780:  57                       pushw    %di
+0x000cc781:  33 c0                    xorw     %ax, %ax
+0x000cc783:  fc                       cld      
+0x000cc784:  f3 ab                    rep stosw %ax, %es:(%di)
+
+----------------
+
+0x000cc784:  f3 ab                    rep stosw %ax, %es:(%di)
+
+----------------
+
+0x000cc786:  5f                       popw     %di
+0x000cc787:  59                       popw     %cx
+0x000cc788:  c3                       retw     
+
+----------------
+
+0x000ce7f7:  e8 c2 ff                 callw    0xce7bc
+
+----------------
+
+0x000ce7bc:  57                       pushw    %di
+0x000ce7bd:  51                       pushw    %cx
+0x000ce7be:  8d 86 f0 05              leaw     0x5f0(%bp), %ax
+0x000ce7c2:  50                       pushw    %ax
+0x000ce7c3:  c1 e8 04                 shrw     $4, %ax
+0x000ce7c6:  8c c1                    movw     %es, %cx
+0x000ce7c8:  03 c1                    addw     %cx, %ax
+0x000ce7ca:  66 c1 e0 10              shll     $0x10, %eax
+0x000ce7ce:  58                       popw     %ax
+0x000ce7cf:  83 e0 0f                 andw     $0xf, %ax
+0x000ce7d2:  59                       popw     %cx
+0x000ce7d3:  5f                       popw     %di
+0x000ce7d4:  c3                       retw     
+
+----------------
+
+0x000ce7fa:  66 a3 bc 25              movl     %eax, 0x25bc
+0x000ce7fe:  8b 16 be 25              movw     0x25be, %dx
+0x000ce802:  26 89 86 f8 02           movw     %ax, %es:0x2f8(%bp)
+0x000ce807:  26 89 96 fa 02           movw     %dx, %es:0x2fa(%bp)
+0x000ce80c:  e8 f2 de                 callw    0xcc701
+
+----------------
+
+0x000cc701:  66 0f b7 c0              movzwl   %ax, %eax
+0x000cc705:  66 0f b7 d2              movzwl   %dx, %edx
+0x000cc709:  66 c1 e2 04              shll     $4, %edx
+0x000cc70d:  66 03 c2                 addl     %edx, %eax
+0x000cc710:  c3                       retw     
+
+----------------
+
+0x000ce80f:  66 26 89 86 d8 02        movl     %eax, %es:0x2d8(%bp)
+0x000ce815:  26 c6 86 d0 02 7f        movb     $0x7f, %es:0x2d0(%bp)
+0x000ce81b:  26 c6 86 d2 02 01        movb     $1, %es:0x2d2(%bp)
+0x000ce821:  66 26 c7 86 20 03 38 04  movl     $0x438, %es:0x320(%bp)
+0x000ce829:  00 00
+0x000ce82b:  26 c6 86 32 03 20        movb     $0x20, %es:0x332(%bp)
+0x000ce831:  26 c6 86 33 03 10        movb     $0x10, %es:0x333(%bp)
+0x000ce837:  26 c6 86 45 03 01        movb     $1, %es:0x345(%bp)
+0x000ce83d:  e8 24 d8                 callw    0xcc064
+
+----------------
+
+0x000cc064:  26 80 be d0 02 7f        cmpb     $0x7f, %es:0x2d0(%bp)
+0x000cc06a:  74 0a                    je       0xcc076
+
+----------------
+
+0x000cc076:  26 c6 86 43 03 40        movb     $0x40, %es:0x343(%bp)
+0x000cc07c:  26 c7 86 30 03 7f 00     movw     $0x7f, %es:0x330(%bp)
+0x000cc083:  fa                       cli      
+0x000cc084:  e8 4e 00                 callw    0xcc0d5
+
+----------------
+
+0x000cc0d5:  26 80 be d0 02 7f        cmpb     $0x7f, %es:0x2d0(%bp)
+0x000cc0db:  75 10                    jne      0xcc0ed
+
+----------------
+
+0x000cc0dd:  26 f6 86 42 03 80        testb    $0x80, %es:0x342(%bp)
+0x000cc0e3:  74 08                    je       0xcc0ed
+
+----------------
+
+0x000cc0ed:  26 8a 86 e3 02           movb     %es:0x2e3(%bp), %al
+0x000cc0f2:  26 88 86 41 03           movb     %al, %es:0x341(%bp)
+0x000cc0f7:  26 8a 86 e4 02           movb     %es:0x2e4(%bp), %al
+0x000cc0fc:  26 88 86 42 03           movb     %al, %es:0x342(%bp)
+0x000cc101:  66 26 8b 86 fc 02        movl     %es:0x2fc(%bp), %eax
+0x000cc107:  66 26 89 86 38 03        movl     %eax, %es:0x338(%bp)
+0x000cc10d:  66 33 c0                 xorl     %eax, %eax
+0x000cc110:  66 26 89 86 3c 03        movl     %eax, %es:0x33c(%bp)
+0x000cc116:  26 c6 86 44 03 40        movb     $0x40, %es:0x344(%bp)
+0x000cc11c:  26 f6 86 d0 02 80        testb    $0x80, %es:0x2d0(%bp)
+0x000cc122:  74 05                    je       0xcc129
+
+----------------
+
+0x000cc129:  66 26 8b 86 d8 02        movl     %es:0x2d8(%bp), %eax
+0x000cc12f:  66 26 89 86 50 03        movl     %eax, %es:0x350(%bp)
+0x000cc135:  66 33 c0                 xorl     %eax, %eax
+0x000cc138:  26 80 be d0 02 2b        cmpb     $0x2b, %es:0x2d0(%bp)
+0x000cc13e:  74 09                    je       0xcc149
+
+----------------
+
+0x000cc140:  26 8a 86 d2 02           movb     %es:0x2d2(%bp), %al
+0x000cc145:  66 c1 e0 09              shll     $9, %eax
+0x000cc149:  66 0b c0                 orl      %eax, %eax
+0x000cc14c:  75 05                    jne      0xcc153
+
+----------------
+
+0x000cc153:  66 26 89 86 34 03        movl     %eax, %es:0x334(%bp)
+0x000cc159:  66 26 89 86 58 03        movl     %eax, %es:0x358(%bp)
+0x000cc15f:  66 33 c0                 xorl     %eax, %eax
+0x000cc162:  66 26 89 86 54 03        movl     %eax, %es:0x354(%bp)
+0x000cc168:  66 26 89 86 5c 03        movl     %eax, %es:0x35c(%bp)
+0x000cc16e:  26 8a 86 d0 02           movb     %es:0x2d0(%bp), %al
+0x000cc173:  24 7f                    andb     $0x7f, %al
+0x000cc175:  3c 36                    cmpb     $0x36, %al
+0x000cc177:  75 05                    jne      0xcc17e
+
+----------------
+
+0x000cc17e:  3c 37                    cmpb     $0x37, %al
+0x000cc180:  75 05                    jne      0xcc187
+
+----------------
+
+0x000cc187:  3c 04                    cmpb     $4, %al
+0x000cc189:  75 05                    jne      0xcc190
+
+----------------
+
+0x000cc190:  3c 2b                    cmpb     $0x2b, %al
+0x000cc192:  75 05                    jne      0xcc199
+
+----------------
+
+0x000cc199:  3c 08                    cmpb     $8, %al
+0x000cc19b:  75 05                    jne      0xcc1a2
+
+----------------
+
+0x000cc1a2:  c3                       retw     
+
+----------------
+
+0x000cc087:  e8 b2 0e                 callw    0xccf3c
+
+----------------
+
+0x000cc08a:  e8 c8 0e                 callw    0xccf55
+
+----------------
+
+0x000ccf55:  51                       pushw    %cx
+0x000ccf56:  b9 00 10                 movw     $0x1000, %cx
+0x000ccf59:  e8 3d ff                 callw    0xcce99
+
+----------------
+
+0x000ccf5c:  e8 11 00                 callw    0xccf70
+
+----------------
+
+0x000ccf70:  26 f6 86 e5 02 80        testb    $0x80, %es:0x2e5(%bp)
+0x000ccf76:  75 02                    jne      0xccf7a
+
+----------------
+
+0x000ccf7a:  a8 01                    testb    $1, %al
+0x000ccf7c:  c3                       retw     
+
+----------------
+
+0x000ccf5f:  74 0d                    je       0xccf6e
+
+----------------
+
+0x000ccf6e:  59                       popw     %cx
+0x000ccf6f:  c3                       retw     
+
+----------------
+
+0x000cc08d:  e8 4c 0f                 callw    0xccfdc
+
+----------------
+
+0x000ccfdc:  e8 ea fe                 callw    0xccec9
+
+----------------
+
+0x000ccfdf:  24 01                    andb     $1, %al
+0x000ccfe1:  74 0a                    je       0xccfed
+
+----------------
+
+0x000ccfed:  8c c2                    movw     %es, %dx
+0x000ccfef:  8d 86 30 03              leaw     0x330(%bp), %ax
+0x000ccff3:  e8 0b f7                 callw    0xcc701
+
+----------------
+
+0x000ccff6:  66 ba 03 00 00 00        movl     $3, %edx
+0x000ccffc:  e8 9d ff                 callw    0xccf9c
+
+----------------
+
+0x000ccfff:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000cd005:  e8 66 fd                 callw    0xccd6e
+
+----------------
+
+0x000cd008:  66 33 c0                 xorl     %eax, %eax
+0x000cd00b:  66 83 c2 04              addl     $4, %edx
+0x000cd00f:  e8 5c fd                 callw    0xccd6e
+
+----------------
+
+0x000cd012:  66 33 c0                 xorl     %eax, %eax
+0x000cd015:  66 83 c2 04              addl     $4, %edx
+0x000cd019:  e8 52 fd                 callw    0xccd6e
+
+----------------
+
+0x000cd01c:  66 33 c0                 xorl     %eax, %eax
+0x000cd01f:  66 83 c2 04              addl     $4, %edx
+0x000cd023:  e8 48 fd                 callw    0xccd6e
+
+----------------
+
+0x000cd026:  b0 01                    movb     $1, %al
+0x000cd028:  e9 87 fe                 jmp      0xcceb2
+
+----------------
+
+0x000cceb2:  66 ba 00 00 00 00        movl     $0, %edx
+0x000cceb8:  83 fa 05                 cmpw     $5, %dx
+0x000ccebb:  73 03                    jae      0xccec0
+
+----------------
+
+0x000cc090:  fa                       cli      
+0x000cc091:  8e 26 c0 25              movw     0x25c0, %fs
+0x000cc095:  67 66 64 8b 1d 6c 00 00  movl     %fs:0x6c, %ebx
+0x000cc09d:  00
+0x000cc09e:  66 26 03 9e 20 03        addl     %es:0x320(%bp), %ebx
+0x000cc0a4:  b9 e8 fd                 movw     $0xfde8, %cx
+0x000cc0a7:  fb                       sti      
+
+----------------
+
+0x000cc0a8:  51                       pushw    %cx
+
+----------------
+
+0x000cc0a9:  fa                       cli      
+0x000cc0aa:  e8 4a 0e                 callw    0xccef7
+
+----------------
+
+0x000cc0ad:  e8 19 0e                 callw    0xccec9
+
+----------------
+
+0x000cc0b0:  24 01                    andb     $1, %al
+0x000cc0b2:  59                       popw     %cx
+0x000cc0b3:  75 0a                    jne      0xcc0bf
+
+----------------
+
+0x000cc0bf:  e8 f2 0e                 callw    0xccfb4
+
+----------------
+
+0x000ccfb4:  66 ba 04 00 00 00        movl     $4, %edx
+0x000ccfba:  e8 df ff                 callw    0xccf9c
+
+----------------
+
+0x000ccfbd:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccfc3:  e8 40 fd                 callw    0xccd06
+
+----------------
+
+0x000ccfc6:  66 26 89 86 70 03        movl     %eax, %es:0x370(%bp)
+0x000ccfcc:  26 8b 86 72 03           movw     %es:0x372(%bp), %ax
+0x000ccfd1:  50                       pushw    %ax
+0x000ccfd2:  b0 01                    movb     $1, %al
+0x000ccfd4:  e8 09 ff                 callw    0xccee0
+
+----------------
+
+0x000ccee0:  66 ba 01 00 00 00        movl     $1, %edx
+0x000ccee6:  83 fa 05                 cmpw     $5, %dx
+0x000ccee9:  73 03                    jae      0xcceee
+
+----------------
+
+0x000cceeb:  e8 ae 00                 callw    0xccf9c
+
+----------------
+
+0x000cceee:  66 26 03 96 ee 02        addl     %es:0x2ee(%bp), %edx
+0x000ccef4:  e9 35 fe                 jmp      0xccd2c
+
+----------------
+
+0x000ccfd7:  e8 d6 fe                 callw    0xcceb0
+
+----------------
+
+0x000ccfda:  58                       popw     %ax
+0x000ccfdb:  c3                       retw     
+
+----------------
+
+0x000cc0c2:  26 89 86 e0 02           movw     %ax, %es:0x2e0(%bp)
+0x000cc0c7:  b0 fb                    movb     $0xfb, %al
+0x000cc0c9:  e8 72 0e                 callw    0xccf3e
+
+----------------
+
+0x000ccf3e:  66 ba 34 00 00 00        movl     $0x34, %edx
+0x000ccf44:  83 fa 05                 cmpw     $5, %dx
+0x000ccf47:  73 03                    jae      0xccf4c
+
+----------------
+
+0x000cc0cc:  fb                       sti      
+
+----------------
+
+0x000cc0cd:  26 8b 86 e0 02           movw     %es:0x2e0(%bp), %ax
+
+----------------
+
+0x000cc0d2:  0b c0                    orw      %ax, %ax
+0x000cc0d4:  c3                       retw     
+
+----------------
+
+0x000ce840:  0f 85 3f 03              jne      0xceb83
+
+----------------
+
+0x000ce844:  0f b5 3e bc 25           lgsw     0x25bc, %di
+0x000ce849:  65 8a 45 01              movb     %gs:1(%di), %al
+0x000ce84d:  2e a2 51 25              movb     %al, %cs:0x2551
+0x000ce851:  65 8a 45 02              movb     %gs:2(%di), %al
+0x000ce855:  2e a2 50 25              movb     %al, %cs:0x2550
+0x000ce859:  be 3e 57                 movw     $0x573e, %si
+0x000ce85c:  3c 02                    cmpb     $2, %al
+0x000ce85e:  74 5b                    je       0xce8bb
+
+----------------
+
+0x000ce860:  be 42 57                 movw     $0x5742, %si
+0x000ce863:  3c 01                    cmpb     $1, %al
+0x000ce865:  74 54                    je       0xce8bb
+
+----------------
+
+0x000ce867:  be 48 57                 movw     $0x5748, %si
+0x000ce86a:  3c 10                    cmpb     $0x10, %al
+0x000ce86c:  74 4d                    je       0xce8bb
+
+----------------
+
+0x000ce86e:  be 4c 57                 movw     $0x574c, %si
+0x000ce871:  3c 11                    cmpb     $0x11, %al
+0x000ce873:  74 46                    je       0xce8bb
+
+----------------
+
+0x000ce875:  be 50 57                 movw     $0x5750, %si
+0x000ce878:  3c 12                    cmpb     $0x12, %al
+0x000ce87a:  74 3f                    je       0xce8bb
+
+----------------
+
+0x000ce87c:  be 54 57                 movw     $0x5754, %si
+0x000ce87f:  3c 13                    cmpb     $0x13, %al
+0x000ce881:  74 38                    je       0xce8bb
+
+----------------
+
+0x000ce883:  be 58 57                 movw     $0x5758, %si
+0x000ce886:  3c 14                    cmpb     $0x14, %al
+0x000ce888:  74 31                    je       0xce8bb
+
+----------------
+
+0x000ce88a:  be 64 57                 movw     $0x5764, %si
+0x000ce88d:  3c 15                    cmpb     $0x15, %al
+0x000ce88f:  74 2a                    je       0xce8bb
+
+----------------
+
+0x000ce891:  be 5e 57                 movw     $0x575e, %si
+0x000ce894:  3c 16                    cmpb     $0x16, %al
+0x000ce896:  74 23                    je       0xce8bb
+
+----------------
+
+0x000ce898:  be 96 57                 movw     $0x5796, %si
+0x000ce89b:  3c 1c                    cmpb     $0x1c, %al
+0x000ce89d:  74 1c                    je       0xce8bb
+
+----------------
+
+0x000ce89f:  be a7 57                 movw     $0x57a7, %si
+0x000ce8a2:  3c 1d                    cmpb     $0x1d, %al
+0x000ce8a4:  74 15                    je       0xce8bb
+
+----------------
+
+0x000ce8a6:  be 69 57                 movw     $0x5769, %si
+0x000ce8a9:  3c 1e                    cmpb     $0x1e, %al
+0x000ce8ab:  74 0e                    je       0xce8bb
+
+----------------
+
+0x000ce8ad:  be 78 57                 movw     $0x5778, %si
+0x000ce8b0:  3c 1f                    cmpb     $0x1f, %al
+0x000ce8b2:  74 07                    je       0xce8bb
+
+----------------
+
+0x000ce8b4:  be 87 57                 movw     $0x5787, %si
+0x000ce8b7:  3c 20                    cmpb     $0x20, %al
+0x000ce8b9:  74 00                    je       0xce8bb
+
+----------------
+
+0x000ce8bb:  57                       pushw    %di
+0x000ce8bc:  26 0f b6 86 e2 02        movzbw   %es:0x2e2(%bp), %ax
+0x000ce8c2:  8b f8                    movw     %ax, %di
+0x000ce8c4:  c1 e7 06                 shlw     $6, %di
+0x000ce8c7:  81 c7 40 28              addw     $0x2840, %di
+0x000ce8cb:  e8 ac e1                 callw    0xcca7a
+
+----------------
+
+0x000cca7a:  83 f8 0a                 cmpw     $0xa, %ax
+0x000cca7d:  73 0a                    jae      0xcca89
+
+----------------
+
+0x000cca7f:  50                       pushw    %ax
+0x000cca80:  32 c0                    xorb     %al, %al
+0x000cca82:  e8 5b ff                 callw    0xcc9e0
+
+----------------
+
+0x000cc9e0:  3c 09                    cmpb     $9, %al
+0x000cc9e2:  77 03                    ja       0xcc9e7
+
+----------------
+
+0x000cc9e4:  04 30                    addb     $0x30, %al
+0x000cc9e6:  c3                       retw     
+
+----------------
+
+0x000cca85:  88 05                    movb     %al, (%di)
+0x000cca87:  47                       incw     %di
+0x000cca88:  58                       popw     %ax
+0x000cca89:  50                       pushw    %ax
+0x000cca8a:  53                       pushw    %bx
+0x000cca8b:  83 f8 64                 cmpw     $0x64, %ax
+0x000cca8e:  72 19                    jb       0xccaa9
+
+----------------
+
+0x000ccaa9:  3c 0a                    cmpb     $0xa, %al
+0x000ccaab:  72 0e                    jb       0xccabb
+
+----------------
+
+0x000ccabb:  e8 22 ff                 callw    0xcc9e0
+
+----------------
+
+0x000ccabe:  88 05                    movb     %al, (%di)
+0x000ccac0:  47                       incw     %di
+0x000ccac1:  5b                       popw     %bx
+0x000ccac2:  58                       popw     %ax
+0x000ccac3:  c3                       retw     
+
+----------------
+
+0x000ce8ce:  c6 05 2e                 movb     $0x2e, (%di)
+0x000ce8d1:  47                       incw     %di
+0x000ce8d2:  c6 05 20                 movb     $0x20, (%di)
+0x000ce8d5:  47                       incw     %di
+0x000ce8d6:  e8 1a e1                 callw    0xcc9f3
+
+----------------
+
+0x000cc9f3:  50                       pushw    %ax
+0x000cc9f4:  56                       pushw    %si
+0x000cc9f5:  8a 04                    movb     (%si), %al
+0x000cc9f7:  88 05                    movb     %al, (%di)
+0x000cc9f9:  46                       incw     %si
+0x000cc9fa:  47                       incw     %di
+0x000cc9fb:  0a c0                    orb      %al, %al
+0x000cc9fd:  75 f6                    jne      0xcc9f5
+
+----------------
+
+0x000cc9f5:  8a 04                    movb     (%si), %al
+0x000cc9f7:  88 05                    movb     %al, (%di)
+0x000cc9f9:  46                       incw     %si
+0x000cc9fa:  47                       incw     %di
+0x000cc9fb:  0a c0                    orb      %al, %al
+0x000cc9fd:  75 f6                    jne      0xcc9f5
+
+----------------
+
+0x000cc9ff:  5e                       popw     %si
+0x000cca00:  58                       popw     %ax
+0x000cca01:  c3                       retw     
+
+----------------
+
+0x000ce8d9:  e8 74 e1                 callw    0xcca50
+
+----------------
+
+0x000ce8dc:  e8 23 e1                 callw    0xcca02
+
+----------------
+
+0x000ce8df:  5f                       popw     %di
+0x000ce8e0:  66 65 8b 45 40           movl     %gs:0x40(%di), %eax
+0x000ce8e5:  66 2e a3 54 25           movl     %eax, %cs:0x2554
+0x000ce8ea:  65 8a 45 40              movb     %gs:0x40(%di), %al
+0x000ce8ee:  be c0 57                 movw     $0x57c0, %si
+0x000ce8f1:  e8 0e e1                 callw    0xcca02
+
+----------------
+
+0x000ce8f4:  e8 da e1                 callw    0xccad1
+
+----------------
+
+0x000ccad1:  50                       pushw    %ax
+0x000ccad2:  53                       pushw    %bx
+0x000ccad3:  3c 64                    cmpb     $0x64, %al
+0x000ccad5:  72 15                    jb       0xccaec
+
+----------------
+
+0x000ccaec:  3c 0a                    cmpb     $0xa, %al
+0x000ccaee:  72 0b                    jb       0xccafb
+
+----------------
+
+0x000ccafb:  e8 ec fe                 callw    0xcc9ea
+
+----------------
+
+0x000cc9ea:  50                       pushw    %ax
+0x000cc9eb:  e8 f2 ff                 callw    0xcc9e0
+
+----------------
+
+0x000cc9ee:  e8 a8 ff                 callw    0xcc999
+
+----------------
+
+0x000cc9f1:  58                       popw     %ax
+0x000cc9f2:  c3                       retw     
+
+----------------
+
+0x000ccafe:  5b                       popw     %bx
+0x000ccaff:  58                       popw     %ax
+0x000ccb00:  c3                       retw     
+
+----------------
+
+0x000ce8f7:  e8 9d e0                 callw    0xcc997
+
+----------------
+
+0x000cc997:  b0 2e                    movb     $0x2e, %al
+0x000cc999:  9c                       pushfw   
+0x000cc99a:  50                       pushw    %ax
+0x000cc99b:  2e 80 3e 87 01 00        cmpb     $0, %cs:0x187
+0x000cc9a1:  74 32                    je       0xcc9d5
+
+----------------
+
+0x000ce8fa:  65 8a 45 41              movb     %gs:0x41(%di), %al
+0x000ce8fe:  e8 c5 e1                 callw    0xccac6
+
+----------------
+
+0x000ccac6:  3c 0a                    cmpb     $0xa, %al
+0x000ccac8:  73 07                    jae      0xccad1
+
+----------------
+
+0x000ccaca:  50                       pushw    %ax
+0x000ccacb:  32 c0                    xorb     %al, %al
+0x000ccacd:  e8 1a ff                 callw    0xcc9ea
+
+----------------
+
+0x000ccad0:  58                       popw     %ax
+0x000ccad1:  50                       pushw    %ax
+0x000ccad2:  53                       pushw    %bx
+0x000ccad3:  3c 64                    cmpb     $0x64, %al
+0x000ccad5:  72 15                    jb       0xccaec
+
+----------------
+
+0x000ce901:  b0 2d                    movb     $0x2d, %al
+0x000ce903:  e8 93 e0                 callw    0xcc999
+
+----------------
+
+0x000ce906:  65 8a 45 42              movb     %gs:0x42(%di), %al
+0x000ce90a:  e8 b9 e1                 callw    0xccac6
+
+----------------
+
+0x000ce90d:  65 8a 45 43              movb     %gs:0x43(%di), %al
+0x000ce911:  0a c0                    orb      %al, %al
+0x000ce913:  74 0f                    je       0xce924
+
+----------------
+
+0x000ce924:  be 38 5a                 movw     $0x5a38, %si
+0x000ce927:  e8 d8 e0                 callw    0xcca02
+
+----------------
+
+0x000ce92a:  66 26 8b 86 ee 02        movl     %es:0x2ee(%bp), %eax
+0x000ce930:  e8 cd e9                 callw    0xcd300
+
+----------------
+
+0x000cd300:  9c                       pushfw   
+0x000cd301:  66 50                    pushl    %eax
+0x000cd303:  66 c1 e8 10              shrl     $0x10, %eax
+0x000cd307:  e8 03 00                 callw    0xcd30d
+
+----------------
+
+0x000cd30d:  9c                       pushfw   
+0x000cd30e:  86 c4                    xchgb    %al, %ah
+0x000cd310:  e8 55 f7                 callw    0xcca68
+
+----------------
+
+0x000cca68:  50                       pushw    %ax
+0x000cca69:  8a e0                    movb     %al, %ah
+0x000cca6b:  c0 e8 04                 shrb     $4, %al
+0x000cca6e:  e8 79 ff                 callw    0xcc9ea
+
+----------------
+
+0x000cc9e7:  04 37                    addb     $0x37, %al
+0x000cc9e9:  c3                       retw     
+
+----------------
+
+0x000cca71:  8a c4                    movb     %ah, %al
+0x000cca73:  24 0f                    andb     $0xf, %al
+0x000cca75:  e8 72 ff                 callw    0xcc9ea
+
+----------------
+
+0x000cca78:  58                       popw     %ax
+0x000cca79:  c3                       retw     
+
+----------------
+
+0x000cd313:  86 c4                    xchgb    %al, %ah
+0x000cd315:  e8 50 f7                 callw    0xcca68
+
+----------------
+
+0x000cd318:  9d                       popfw    
+
+----------------
+
+0x000cd319:  c3                       retw     
+
+----------------
+
+0x000cd30a:  66 58                    popl     %eax
+0x000cd30c:  9d                       popfw    
+
+----------------
+
+0x000ce933:  26 8a 86 f7 02           movb     %es:0x2f7(%bp), %al
+0x000ce938:  be 4a 5a                 movw     $0x5a4a, %si
+0x000ce93b:  e8 c4 e0                 callw    0xcca02
+
+----------------
+
+0x000ce93e:  e8 90 e1                 callw    0xccad1
+
+----------------
+
+0x000ce941:  26 8a 86 f6 02           movb     %es:0x2f6(%bp), %al
+0x000ce946:  c0 e8 03                 shrb     $3, %al
+0x000ce949:  be 50 5a                 movw     $0x5a50, %si
+0x000ce94c:  e8 b3 e0                 callw    0xcca02
+
+----------------
+
+0x000ce94f:  e8 7f e1                 callw    0xccad1
+
+----------------
+
+0x000ce952:  26 8a 86 f6 02           movb     %es:0x2f6(%bp), %al
+0x000ce957:  24 07                    andb     $7, %al
+0x000ce959:  be 5b 5a                 movw     $0x5a5b, %si
+0x000ce95c:  e8 a3 e0                 callw    0xcca02
+
+----------------
+
+0x000ce95f:  e8 6f e1                 callw    0xccad1
+
+----------------
+
+0x000ce962:  26 0f b6 b6 e2 02        movzbw   %es:0x2e2(%bp), %si
+0x000ce968:  8a 84 90 01              movb     0x190(%si), %al
+0x000ce96c:  be 66 5a                 movw     $0x5a66, %si
+0x000ce96f:  e8 90 e0                 callw    0xcca02
+
+----------------
+
+0x000ce972:  e8 5c e1                 callw    0xccad1
+
+----------------
+
+0x000ccaf0:  32 e4                    xorb     %ah, %ah
+0x000ccaf2:  b3 0a                    movb     $0xa, %bl
+0x000ccaf4:  f6 f3                    divb     %bl
+0x000ccaf6:  e8 f1 fe                 callw    0xcc9ea
+
+----------------
+
+0x000ccaf9:  8a c4                    movb     %ah, %al
+0x000ccafb:  e8 ec fe                 callw    0xcc9ea
+
+----------------
+
+0x000ce975:  65 8b 85 d0 00           movw     %gs:0xd0(%di), %ax
+0x000ce97a:  50                       pushw    %ax
+0x000ce97b:  66 c1 e0 14              shll     $0x14, %eax
+0x000ce97f:  66 2e a3 5f 25           movl     %eax, %cs:0x255f
+0x000ce984:  66 2e a3 63 25           movl     %eax, %cs:0x2563
+0x000ce989:  be bd 50                 movw     $0x50bd, %si
+0x000ce98c:  e8 73 e0                 callw    0xcca02
+
+----------------
+
+0x000ce98f:  58                       popw     %ax
+0x000ce990:  e8 6e e1                 callw    0xccb01
+
+----------------
+
+0x000ccb01:  50                       pushw    %ax
+0x000ccb02:  53                       pushw    %bx
+0x000ccb03:  83 f8 64                 cmpw     $0x64, %ax
+0x000ccb06:  72 13                    jb       0xccb1b
+
+----------------
+
+0x000ccb1b:  3c 0a                    cmpb     $0xa, %al
+0x000ccb1d:  72 0b                    jb       0xccb2a
+
+----------------
+
+0x000ccb2a:  e8 bd fe                 callw    0xcc9ea
+
+----------------
+
+0x000ccb2d:  5b                       popw     %bx
+0x000ccb2e:  58                       popw     %ax
+0x000ccb2f:  c3                       retw     
+
+----------------
+
+0x000ce993:  be cb 50                 movw     $0x50cb, %si
+0x000ce996:  e8 69 e0                 callw    0xcca02
+
+----------------
+
+0x000ce999:  65 8a 85 df 00           movb     %gs:0xdf(%di), %al
+0x000ce99e:  24 07                    andb     $7, %al
+0x000ce9a0:  be eb 50                 movw     $0x50eb, %si
+0x000ce9a3:  3c 03                    cmpb     $3, %al
+0x000ce9a5:  74 0e                    je       0xce9b5
+
+----------------
+
+0x000ce9a7:  be f1 50                 movw     $0x50f1, %si
+0x000ce9aa:  3c 04                    cmpb     $4, %al
+0x000ce9ac:  74 07                    je       0xce9b5
+
+----------------
+
+0x000ce9ae:  be 24 51                 movw     $0x5124, %si
+0x000ce9b1:  3c 02                    cmpb     $2, %al
+0x000ce9b3:  74 00                    je       0xce9b5
+
+----------------
+
+0x000ce9b5:  e8 4a e0                 callw    0xcca02
+
+----------------
+
+0x000ce9b8:  65 8a 85 df 00           movb     %gs:0xdf(%di), %al
+0x000ce9bd:  c0 e8 05                 shrb     $5, %al
+0x000ce9c0:  24 07                    andb     $7, %al
+0x000ce9c2:  3c 02                    cmpb     $2, %al
+0x000ce9c4:  be f9 50                 movw     $0x50f9, %si
+0x000ce9c7:  74 0a                    je       0xce9d3
+
+----------------
+
+0x000ce9c9:  3c 04                    cmpb     $4, %al
+0x000ce9cb:  be 1e 51                 movw     $0x511e, %si
+0x000ce9ce:  74 03                    je       0xce9d3
+
+----------------
+
+0x000ce9d0:  be 02 51                 movw     $0x5102, %si
+0x000ce9d3:  e8 2c e0                 callw    0xcca02
+
+----------------
+
+0x000ce9d6:  66 65 8b 85 a4 01        movl     %gs:0x1a4(%di), %eax
+0x000ce9dc:  66 65 39 85 a8 01        cmpl     %eax, %gs:0x1a8(%di)
+0x000ce9e2:  76 0b                    jbe      0xce9ef
+
+----------------
+
+0x000ce9ef:  65 8b 85 a2 00           movw     %gs:0xa2(%di), %ax
+0x000ce9f4:  0b c0                    orw      %ax, %ax
+0x000ce9f6:  74 17                    je       0xcea0f
+
+----------------
+
+0x000cea0f:  65 8b 85 a4 00           movw     %gs:0xa4(%di), %ax
+0x000cea14:  0b c0                    orw      %ax, %ax
+0x000cea16:  74 17                    je       0xcea2f
+
+----------------
+
+0x000cea2f:  65 8b 85 ac 00           movw     %gs:0xac(%di), %ax
+0x000cea34:  0b c0                    orw      %ax, %ax
+0x000cea36:  74 05                    je       0xcea3d
+
+----------------
+
+0x000cea3d:  65 8b 85 a0 00           movw     %gs:0xa0(%di), %ax
+0x000cea42:  a2 26 5b                 movb     %al, 0x5b26
+0x000cea45:  b0 20                    movb     $0x20, %al
+0x000cea47:  2e a2 5c 25              movb     %al, %cs:0x255c
+0x000cea4b:  65 8a 85 dc 01           movb     %gs:0x1dc(%di), %al
+0x000cea50:  24 01                    andb     $1, %al
+0x000cea52:  2e a2 8f 25              movb     %al, %cs:0x258f
+0x000cea56:  65 8b 85 a2 01           movw     %gs:0x1a2(%di), %ax
+0x000cea5b:  66 0f b7 c0              movzwl   %ax, %eax
+0x000cea5f:  66 c1 e0 14              shll     $0x14, %eax
+0x000cea63:  66 2e a3 67 25           movl     %eax, %cs:0x2567
+0x000cea68:  65 8a 85 b0 00           movb     %gs:0xb0(%di), %al
+0x000cea6d:  2e a2 58 25              movb     %al, %cs:0x2558
+0x000cea71:  2e a2 59 25              movb     %al, %cs:0x2559
+0x000cea75:  26 0f b6 b6 e2 02        movzbw   %es:0x2e2(%bp), %si
+0x000cea7b:  d1 e6                    shlw     $1, %si
+0x000cea7d:  8d b4 41 00              leaw     0x41(%si), %si
+0x000cea81:  2e 88 04                 movb     %al, %cs:(%si)
+0x000cea84:  65 8b 45 5a              movw     %gs:0x5a(%di), %ax
+0x000cea88:  66 0f b7 c0              movzwl   %ax, %eax
+0x000cea8c:  66 c1 e0 0a              shll     $0xa, %eax
+0x000cea90:  66 2e a3 6a 25           movl     %eax, %cs:0x256a
+0x000cea95:  65 8a 85 b4 00           movb     %gs:0xb4(%di), %al
+0x000cea9a:  2e a2 5a 25              movb     %al, %cs:0x255a
+0x000cea9e:  e8 f5 00                 callw    0xceb96
+
+----------------
+
+0x000ceb96:  26 c6 86 d2 02 00        movb     $0, %es:0x2d2(%bp)
+0x000ceb9c:  26 c7 86 d3 02 80 00     movw     $0x80, %es:0x2d3(%bp)
+0x000ceba3:  66 26 c7 86 20 03 38 04  movl     $0x438, %es:0x320(%bp)
+0x000cebab:  00 00
+0x000cebad:  26 c6 86 32 03 20        movb     $0x20, %es:0x332(%bp)
+0x000cebb3:  26 c6 86 33 03 10        movb     $0x10, %es:0x333(%bp)
+0x000cebb9:  26 c6 86 45 03 11        movb     $0x11, %es:0x345(%bp)
+0x000cebbf:  e8 a2 d4                 callw    0xcc064
+
+----------------
+
+0x000cc14e:  26 8b 86 d3 02           movw     %es:0x2d3(%bp), %ax
+0x000cc153:  66 26 89 86 34 03        movl     %eax, %es:0x334(%bp)
+0x000cc159:  66 26 89 86 58 03        movl     %eax, %es:0x358(%bp)
+0x000cc15f:  66 33 c0                 xorl     %eax, %eax
+0x000cc162:  66 26 89 86 54 03        movl     %eax, %es:0x354(%bp)
+0x000cc168:  66 26 89 86 5c 03        movl     %eax, %es:0x35c(%bp)
+0x000cc16e:  26 8a 86 d0 02           movb     %es:0x2d0(%bp), %al
+0x000cc173:  24 7f                    andb     $0x7f, %al
+0x000cc175:  3c 36                    cmpb     $0x36, %al
+0x000cc177:  75 05                    jne      0xcc17e
+
+Servicing hardware INT=0x08
+----------------
+
+0x000cebc2:  0f 85 cb 00              jne      0xcec91
+
+----------------
+
+0x000cebc6:  66 65 8b 45 28           movl     %gs:0x28(%di), %eax
+0x000cebcb:  0b c0                    orw      %ax, %ax
+0x000cebcd:  0f 84 c0 00              je       0xcec91
+
+----------------
+
+0x000cec91:  c3                       retw     
+
+----------------
+
+0x000ceaa1:  26 c6 86 d2 02 00        movb     $0, %es:0x2d2(%bp)
+0x000ceaa7:  26 c7 86 d3 02 80 00     movw     $0x80, %es:0x2d3(%bp)
+0x000ceaae:  66 26 c7 86 20 03 38 04  movl     $0x438, %es:0x320(%bp)
+0x000ceab6:  00 00
+0x000ceab8:  26 c6 86 32 03 20        movb     $0x20, %es:0x332(%bp)
+0x000ceabe:  26 c6 86 33 03 10        movb     $0x10, %es:0x333(%bp)
+0x000ceac4:  26 c6 86 45 03 d0        movb     $0xd0, %es:0x345(%bp)
+0x000ceaca:  e8 97 d5                 callw    0xcc064
+
+----------------
+
+0x000ceacd:  65 8a 45 04              movb     %gs:4(%di), %al
+0x000cead1:  24 20                    andb     $0x20, %al
+0x000cead3:  08 06 29 5b              orb      %al, 0x5b29
+0x000cead7:  65 8a 45 01              movb     %gs:1(%di), %al
+0x000ceadb:  24 63                    andb     $0x63, %al
+0x000ceadd:  26 80 be e2 02 00        cmpb     $0, %es:0x2e2(%bp)
+0x000ceae3:  0f 84 a9 00              je       0xceb90
+
+----------------
+
+0x000ceb90:  a2 56 01                 movb     %al, 0x156
+0x000ceb93:  e9 72 ff                 jmp      0xceb08
+
+----------------
+
+0x000ceb08:  26 80 be e2 02 00        cmpb     $0, %es:0x2e2(%bp)
+0x000ceb0e:  f6 06 56 01 01           testb    $1, 0x156
+0x000ceb13:  be d1 54                 movw     $0x54d1, %si
+0x000ceb16:  75 11                    jne      0xceb29
+
+----------------
+
+0x000ceb18:  be e9 54                 movw     $0x54e9, %si
+0x000ceb1b:  a0 56 01                 movb     0x156, %al
+0x000ceb1e:  24 60                    andb     $0x60, %al
+0x000ceb20:  3c 20                    cmpb     $0x20, %al
+0x000ceb22:  75 05                    jne      0xceb29
+
+----------------
+
+0x000ceb29:  e8 d6 de                 callw    0xcca02
+
+----------------
+
+0x000ceb2c:  be 7e 55                 movw     $0x557e, %si
+0x000ceb2f:  e8 d0 de                 callw    0xcca02
+
+----------------
+
+0x000ceb32:  66 bb 5a 00 00 00        movl     $0x5a, %ebx
+0x000ceb38:  e8 03 e0                 callw    0xccb3e
+
+----------------
+
+0x000ccb51:  b4 01                    movb     $1, %ah
+0x000ccb53:  cd 16                    int      $0x16
+
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+Servicing hardware INT=0x08
+----------------
+
+0x000ceb3b:  3d 1b 01                 cmpw     $0x11b, %ax
+0x000ceb3e:  74 16                    je       0xceb56
+
+----------------
+
+0x000ceb40:  3d 20 39                 cmpw     $0x3920, %ax
+0x000ceb43:  74 11                    je       0xceb56
+
+----------------
+
+0x000ceb45:  0b c0                    orw      %ax, %ax
+0x000ceb47:  74 0d                    je       0xceb56
+
+----------------
+
+0x000ceb56:  e8 a4 d8                 callw    0xcc3fd
+
+----------------
+
+0x000cc3fd:  80 3e 92 25 00           cmpb     $0, 0x2592
+0x000cc402:  74 03                    je       0xcc407
+
+----------------
+
+0x000cc407:  26 80 be e2 02 00        cmpb     $0, %es:0x2e2(%bp)
+0x000cc40d:  0f 85 a6 00              jne      0xcc4b7
+
+----------------
+
+0x000cc411:  26 c6 86 d0 02 2b        movb     $0x2b, %es:0x2d0(%bp)
+0x000cc417:  66 a1 bc 25              movl     0x25bc, %eax
+0x000cc41b:  8b 16 be 25              movw     0x25be, %dx
+0x000cc41f:  26 89 86 f8 02           movw     %ax, %es:0x2f8(%bp)
+0x000cc424:  26 89 96 fa 02           movw     %dx, %es:0x2fa(%bp)
+0x000cc429:  e8 d5 02                 callw    0xcc701
+
+----------------
+
+0x000cc42c:  66 26 89 86 d8 02        movl     %eax, %es:0x2d8(%bp)
+0x000cc432:  26 c6 86 d2 02 02        movb     $2, %es:0x2d2(%bp)
+0x000cc438:  26 c7 86 d3 02 00 02     movw     $0x200, %es:0x2d3(%bp)
+0x000cc43f:  e8 22 fc                 callw    0xcc064
+
+----------------
+
+0x000cc06c:  66 26 c7 86 20 03 38 04  movl     $0x438, %es:0x320(%bp)
+0x000cc074:  00 00
+0x000cc076:  26 c6 86 43 03 40        movb     $0x40, %es:0x343(%bp)
+0x000cc07c:  26 c7 86 30 03 7f 00     movw     $0x7f, %es:0x330(%bp)
+0x000cc083:  fa                       cli      
+0x000cc084:  e8 4e 00                 callw    0xcc0d5
+
+----------------
+
+0x000cc149:  66 0b c0                 orl      %eax, %eax
+0x000cc14c:  75 05                    jne      0xcc153
+
+----------------
+
+0x000cc194:  e8 8e 00                 callw    0xcc225
+
+----------------
+
+0x000cc225:  26 80 8e 33 03 10        orb      $0x10, %es:0x333(%bp)
+0x000cc22b:  26 c6 86 32 03 20        movb     $0x20, %es:0x332(%bp)
+0x000cc231:  26 c6 86 45 03 2d        movb     $0x2d, %es:0x345(%bp)
+0x000cc237:  26 c6 86 46 03 0e        movb     $0xe, %es:0x346(%bp)
+0x000cc23d:  26 c6 86 40 03 00        movb     $0, %es:0x340(%bp)
+0x000cc243:  26 c6 86 41 03 00        movb     $0, %es:0x341(%bp)
+0x000cc249:  26 c6 86 42 03 00        movb     $0, %es:0x342(%bp)
+0x000cc24f:  26 8a 86 d2 02           movb     %es:0x2d2(%bp), %al
+0x000cc254:  3c 02                    cmpb     $2, %al
+0x000cc256:  74 25                    je       0xcc27d
+
+----------------
+
+0x000cc27d:  66 33 c0                 xorl     %eax, %eax
+0x000cc280:  66 26 89 86 48 03        movl     %eax, %es:0x348(%bp)
+0x000cc286:  26 89 86 4d 03           movw     %ax, %es:0x34d(%bp)
+0x000cc28b:  c3                       retw     
+
+----------------
+
+0x000cc197:  eb 09                    jmp      0xcc1a2
+
+----------------
+
+0x000cc442:  75 1a                    jne      0xcc45e
+
+----------------
+
+0x000cc444:  8d 75 20                 leaw     0x20(%di), %si
+0x000cc447:  b9 05 00                 movw     $5, %cx
+0x000cc44a:  65 80 7c 08 04           cmpb     $4, %gs:8(%si)
+0x000cc44f:  75 08                    jne      0xcc459
+
+----------------
+
+0x000cc459:  83 c6 40                 addw     $0x40, %si
+0x000cc45c:  e2 ec                    loop     0xcc44a
+
+----------------
+
+0x000cc44a:  65 80 7c 08 04           cmpb     $4, %gs:8(%si)
+0x000cc44f:  75 08                    jne      0xcc459
+
+----------------
+
+0x000cc45e:  0c 01                    orb      $1, %al
+0x000cc460:  c3                       retw     
+
+----------------
+
+0x000ceb59:  2e a0 8f 25              movb     %cs:0x258f, %al
+0x000ceb5d:  3c 01                    cmpb     $1, %al
+0x000ceb5f:  74 24                    je       0xceb85
+
+----------------
+
+0x000ceb61:  f6 06 92 25 01           testb    $1, 0x2592
+0x000ceb66:  75 11                    jne      0xceb79
+
+----------------
+
+0x000ceb68:  f6 06 56 01 02           testb    $2, 0x156
+0x000ceb6d:  74 0a                    je       0xceb79
+
+----------------
+
+0x000ceb79:  66 a1 bc 25              movl     0x25bc, %eax
+0x000ceb7d:  e8 55 fc                 callw    0xce7d5
+
+----------------
+
+0x000ce7d5:  c3                       retw     
+
+----------------
+
+0x000ceb80:  33 c0                    xorw     %ax, %ax
+0x000ceb82:  c3                       retw     
+
+----------------
+
+0x000ce1ab:  0f 83 13 02              jae      0xce3c2
+
+----------------
+
+0x000ce3c2:  e8 8b e6                 callw    0xcca50
+
+----------------
+
+0x000ce3c5:  a0 26 5b                 movb     0x5b26, %al
+0x000ce3c8:  0a c0                    orb      %al, %al
+0x000ce3ca:  75 09                    jne      0xce3d5
+
+----------------
+
+0x000ce3cc:  be d6 4c                 movw     $0x4cd6, %si
+0x000ce3cf:  e8 30 e6                 callw    0xcca02
+
+----------------
+
+0x000ce3d2:  e9 17 fe                 jmp      0xce1ec
+
+----------------
+
+0x000ce1ec:  e8 4d ed                 callw    0xccf3c
+
+----------------
+
+0x000ce1ef:  f7 06 40 5b 04 00        testw    $4, 0x5b40
+0x000ce1f5:  75 08                    jne      0xce1ff
+
+----------------
+
+0x000ce1f7:  be 40 4c                 movw     $0x4c40, %si
+0x000ce1fa:  e8 05 e8                 callw    0xcca02
+
+----------------
+
+0x000ce1fd:  eb 13                    jmp      0xce212
+
+----------------
+
+0x000ce212:  26 fe 86 e2 02           incb     %es:0x2e2(%bp)
+0x000ce217:  e8 11 ee                 callw    0xcd02b
+
+----------------
+
+0x000ce21a:  26 0f b6 86 e2 02        movzbw   %es:0x2e2(%bp), %ax
+0x000ce220:  3a 06 55 01              cmpb     0x155, %al
+0x000ce224:  73 13                    jae      0xce239
+
+----------------
+
+0x000ce239:  2e 80 3e 92 25 00        cmpb     $0, %cs:0x2592
+0x000ce23f:  75 15                    jne      0xce256
+
+----------------
+
+0x000ce241:  2e a0 57 01              movb     %cs:0x157, %al
+0x000ce245:  02 06 9c 25              addb     0x259c, %al
+0x000ce249:  02 06 9d 25              addb     0x259d, %al
+0x000ce24d:  0a c0                    orb      %al, %al
+0x000ce24f:  75 05                    jne      0xce256
+
+----------------
+
+0x000ce251:  33 c0                    xorw     %ax, %ax
+0x000ce253:  e9 38 01                 jmp      0xce38e
+
+----------------
+
+0x000ce38e:  a2 02 00                 movb     %al, 2
+0x000ce391:  a2 38 00                 movb     %al, 0x38
+0x000ce394:  0a c0                    orb      %al, %al
+0x000ce396:  74 07                    je       0xce39f
+
+----------------
+
+0x000ce39f:  b9 00 08                 movw     $0x800, %cx
+0x000ce3a2:  49                       decw     %cx
+0x000ce3a3:  33 db                    xorw     %bx, %bx
+0x000ce3a5:  b0 00                    movb     $0, %al
+0x000ce3a7:  2e 02 07                 addb     %cs:(%bx), %al
+0x000ce3aa:  43                       incw     %bx
+0x000ce3ab:  e2 fa                    loop     0xce3a7
+
+----------------
+
+0x000ce3a7:  2e 02 07                 addb     %cs:(%bx), %al
+0x000ce3aa:  43                       incw     %bx
+0x000ce3ab:  e2 fa                    loop     0xce3a7
+
+----------------
+
+0x000ce3ad:  f6 d8                    negb     %al
+0x000ce3af:  2e 88 07                 movb     %al, %cs:(%bx)
+0x000ce3b2:  1f                       popw     %ds
+0x000ce3b3:  07                       popw     %es
+0x000ce3b4:  0f a1                    popw     %fs
+0x000ce3b6:  0f a9                    popw     %gs
+0x000ce3b8:  66 61                    popal    
+0x000ce3ba:  33 c0                    xorw     %ax, %ax
+0x000ce3bc:  cb                       lretw    
+
+----------------

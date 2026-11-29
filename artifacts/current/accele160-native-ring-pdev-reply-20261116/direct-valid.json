@@ -1,0 +1,12 @@
+{
+  "gate": "PASS",
+  "sixth_state": "observed-followups",
+  "sixth_request_sha256": "ff2d5237cb3c5095e54b6cc7005f68f543bc756b7b401816217f4b0b46f0b091",
+  "sixth_mailbox_dma": 102330368,
+  "ring_slot_sha256": "468554a1ad5b5d23e14f67ddf0f08f8cfff598803d9ee7b8aee6c6b6fc0e8f68",
+  "ring_digest_fnv1a32": 3241922152,
+  "image_sha256": "176ae12cb7cb15f4dd69cf85601320827e6eb0a52b406eb23b8624966b4e9993",
+  "scope": "exploratory i960 model first ring reply; no guest mirror",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

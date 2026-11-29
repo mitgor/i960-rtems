@@ -1,0 +1,18 @@
+{
+  "gate": "PASS",
+  "flash_bytes": 1048576,
+  "first_spare_stock_sha256": "fadd2b0f6ed9bb88d7c846edd235e5e222cbe3a990b694115c5fa66170e7a816",
+  "first_spare_failed_sha256": "6f16d71310d75937b5f3961b1faae81eab3258a29371c8505d788c50c545e3bd",
+  "first_spare_programmer_read_matches_failed": true,
+  "first_spare_recovery_matches_two_stock_reads": true,
+  "second_spare_stock_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "second_spare_two_stock_reads_match": true,
+  "second_spare_candidate_sha256": "6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e",
+  "stock_cards_differing_bytes": 18,
+  "stock_cards_difference_region": "0xe0000..0xeffff",
+  "candidate_differing_bytes": 510968,
+  "candidate_difference_region": "0x40000..0xbffff",
+  "programmer_profile_verified": false,
+  "physical_restore_tested": false,
+  "safe_to_flash": false
+}

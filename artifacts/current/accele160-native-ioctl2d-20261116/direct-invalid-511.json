@@ -1,0 +1,19 @@
+{
+  "gate": "PASS",
+  "second_state": "completed",
+  "second_reply_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+  "second_request_sha256": "c4b1250ea81160e80bf62221316291d20c580163c0a5eaee8821e14660d205b1",
+  "third_state": "completed",
+  "third_reply_sha256": "e689c461818280041fc66e1a6c232210e9a708652df996b6d04692036717825a",
+  "third_request_sha256": "d3d173875e6abc7c633222843a7043d59997be5ae458d1d346c460619cda80f3",
+  "fourth_state": "completed",
+  "fourth_reply_sha256": "1d95c27f723ca58bd833bf6224c4eb5f23bb2a56113865febb0dc9c625fca276",
+  "fourth_request_sha256": "5445dc3f650b252022ed91f4b9b1ee88c2520df59f3358abf00d208bd8811e7c",
+  "fifth_state": "rejected",
+  "fifth_reply_sha256": null,
+  "fifth_request_sha256": "53c7e132ee94c9565da64306f04f06df3b8474d847e6dfafc35542a0625b1356",
+  "image_sha256": "6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e",
+  "scope": "exploratory i960 emulator and bounded host DMA model",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

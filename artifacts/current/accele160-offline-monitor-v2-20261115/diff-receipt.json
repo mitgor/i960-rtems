@@ -1,0 +1,12 @@
+{
+  "previous_sha256": "f3ac48566d0ddac8e5af283632e939e5693da52bd93c1e261c5c7c1c66cd34d2",
+  "new_sha256": "f206f6deeb90537d484e23bb1a67260678ddd8687559cd837c6f3231bb2a97f5",
+  "changed_bytes_by_region": {
+    "x86_prefix": 0,
+    "firmware_header": 0,
+    "stage2": 0,
+    "payload": 14646,
+    "trailer": 0,
+    "diagnostic_descriptor_reset": 0
+  }
+}

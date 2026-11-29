@@ -1,0 +1,15 @@
+{
+  "output_bytes": 128,
+  "stock_ring_local_source_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+  "legacy_rom_ioctl11_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+  "equal_byte_for_byte": true,
+  "nonzero_offsets": [
+    16,
+    40
+  ],
+  "status_entry_observed": false,
+  "outbound_doorbell_observed": false,
+  "native_runtime_completion_enabled": false,
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

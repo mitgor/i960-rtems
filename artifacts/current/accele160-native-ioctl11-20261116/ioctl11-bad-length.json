@@ -1,0 +1,10 @@
+{
+  "gate": "PASS",
+  "second_state": "rejected",
+  "second_reply_sha256": null,
+  "second_request_sha256": "3949a013769cb63b82abdd8c1475cd91ef2a14504aaa54d25ed8b82d745ed82e",
+  "image_sha256": "135334f386c78dd7690324d669b3177d3dc8f207bae99e3c129bf2ef9b98a3c1",
+  "scope": "exploratory i960 emulator and bounded host DMA model",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

@@ -1,0 +1,55 @@
+{
+  "boot_id": "81182258-15c8-4513-963c-d6cc688802f3",
+  "card": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": "myrsread"
+  },
+  "original_card": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "present": false,
+    "ids": null,
+    "driver": null
+  },
+  "candidate_sha256": "ce3e632c80df475d4fa372cad61255c73b5438aad76c2022308889c10c5c9af4",
+  "module_sha256": "6ec76357ca5b22635d63d07a88c9f2675f01903684dbf5bd17c4e407a22dd3b8",
+  "stock_preflight": {
+    "bdf": "0000:37:09.1",
+    "boot_id": "81182258-15c8-4513-963c-d6cc688802f3",
+    "card": {
+      "bdf": "0000:37:09.1",
+      "profile": "accele160",
+      "ids": [
+        4201,
+        80,
+        4201,
+        84
+      ],
+      "driver": "myrsread"
+    },
+    "candidate_sha256": "ce3e632c80df475d4fa372cad61255c73b5438aad76c2022308889c10c5c9af4",
+    "stock_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+    "stock_reads": [
+      "/home/mit/i960-october-handler-test-20261121/live-8118/read0",
+      "/home/mit/i960-october-handler-test-20261121/live-8118/read1"
+    ],
+    "reader_module_sha256": [
+      "e199134ddf539ed8c651393494278ed23be29a9fbd922445270f91f4cc6515a1",
+      "e199134ddf539ed8c651393494278ed23be29a9fbd922445270f91f4cc6515a1"
+    ],
+    "read_only_preflight": true,
+    "storeimage_issued": false,
+    "flashimage_issued": false
+  },
+  "command": "STOREIMAGE 0x2c",
+  "selector": 9,
+  "offset_kib": 0,
+  "bytes": 1048576
+}

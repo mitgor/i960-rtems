@@ -1,0 +1,31 @@
+d6818bde-e292-44ca-979d-612fb48154c4
+37:09.1 RAID bus controller [0104]: Mylex Corporation AcceleRAID 352/170/160 support Device [1069:0050] (rev 02)
+	Subsystem: Mylex Corporation AcceleRAID 160 support Device [1069:0054]
+	Physical Slot: 5
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap+ 66MHz- UDF- FastB2B+ ParErr- DEVSEL=medium >TAbort- <TAbort- <MAbort+ >SERR- <PERR- INTx-
+	Latency: 32, Cache Line Size: 64 bytes
+	Interrupt: pin A routed to IRQ 21
+	IOMMU group: 14
+	Region 0: Memory at f4000000 (32-bit, prefetchable) [size=8K]
+	Expansion ROM at f5008000 [virtual] [disabled] [size=32K]
+	Capabilities: <access denied>
+	Kernel driver in use: myrsread
+	Kernel modules: myrs
+
+000000 69 10 50 00 06 00 90 22 02 00 04 01 10 20 80 00
+000010 08 00 00 f4 00 00 00 00 00 00 00 00 00 00 00 00
+000020 00 00 00 00 00 00 00 00 00 00 00 00 69 10 54 00
+000030 00 00 00 00 80 00 00 00 00 00 00 00 05 01 00 00
+000040 00 e0 ff ff 00 00 00 c0 08 00 00 fe 00 00 00 ff
+000050 00 00 00 c0 00 00 00 fc 00 00 00 00 00 00 00 00
+000060 00 00 00 00 00 00 00 00 00 00 00 fc 00 00 00 00
+000070 00 00 00 00 00 80 ff ff 00 00 f3 fe 00 00 00 00
+000080 01 00 02 00 00 00 00 00 06 01 00 00 00 00 00 00
+000090 00 00 00 00 00 00 00 00 16 00 00 20 00 00 00 00
+0000a0 00 00 00 00 00 00 00 00 0c 00 01 00 69 10 54 00
+0000b0 10 20 00 00 00 00 00 00 00 00 00 00 fc 00 00 00
+0000c0 fc 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0000d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+000100

@@ -1,0 +1,14 @@
+{
+  "gate": "28f008s3-command-model-replay",
+  "result": "PASS",
+  "base_sha256": "4cdfbf29ea7fddb8b667bc3eddd7efa43e95d160df4fcbd51070a974c00edc5b",
+  "target_sha256": "2aa1d5a8dfbfc99be8d9b1c302a6adaf30ad9f569a6b3ff2a620289a3dab9fe2",
+  "changed_64k_blocks": [
+    "0x40000"
+  ],
+  "program_commands": 27042,
+  "full_array_equal": true,
+  "physical_card_tested": false,
+  "flash_programmed": false,
+  "voltage_or_timing_qualified": false
+}

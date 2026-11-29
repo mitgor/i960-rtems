@@ -1,0 +1,16 @@
+{
+  "gate": "PASS",
+  "second_state": "completed",
+  "second_reply_sha256": "67dc9bba5de17ef407a77f5e3382a7d89fcc4e7f7b4f287d7e682baece59ff32",
+  "second_request_sha256": "c4b1250ea81160e80bf62221316291d20c580163c0a5eaee8821e14660d205b1",
+  "third_state": "completed",
+  "third_reply_sha256": "e689c461818280041fc66e1a6c232210e9a708652df996b6d04692036717825a",
+  "third_request_sha256": "d3d173875e6abc7c633222843a7043d59997be5ae458d1d346c460619cda80f3",
+  "fourth_state": "rejected",
+  "fourth_reply_sha256": null,
+  "fourth_request_sha256": "c8e879a369e9a01ba04b36b125f1d3deba6640b4de653a672d0661a311f4e86e",
+  "image_sha256": "7edd77dd64ae1188128586a34a3d1dcb5b5d139bf1a339f1b45008770eb6f1a0",
+  "scope": "exploratory i960 emulator and bounded host DMA model",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

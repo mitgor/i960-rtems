@@ -1,0 +1,52 @@
+{
+  "scope": "post-IDB0x10 observational emulator/QEMU rebuild; file bytes only, not a physical test",
+  "files": {
+    "native_image": {
+      "path": "/Users/mit/Documents/!Projects/i960/artifacts/current/accele160-native-ioctl2d-20261116/native-five-replies-second-spare.bin",
+      "sha256": "6432d1ff7647d74ff2e4b12fb8d3d40c7323bd5eff618c80be290206338a8f4e",
+      "bytes": 1048576
+    },
+    "stock_image": {
+      "path": "/Users/mit/Documents/!Projects/i960/artifacts/current/accele160-second-spare-20261026/rawflash-0/data.bin",
+      "sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+      "bytes": 1048576
+    },
+    "i960_emulator": {
+      "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/build/accele160-emu",
+      "sha256": "582f3ea01136bcba3eab72332ba8f0cce179a04b7e485a70314737fccc115d65",
+      "bytes": 289672
+    },
+    "qemu": {
+      "path": "/Users/mit/Library/Caches/i960/qemu-6.2.0/build/qemu-system-x86_64",
+      "sha256": "424cf174b4af63f32e903f17b668fceca69e8dab5e543b4cc94ee34997c01732",
+      "bytes": 13126856
+    },
+    "bios": {
+      "path": "/Users/mit/Documents/!Projects/i960/artifacts/current/accele160-bcv-gate-20261025/bios.bin",
+      "sha256": "8c484e1baeede956ea585e1d96217263a892881b21eded2b6cda90615191248f",
+      "bytes": 131072
+    },
+    "alpine_iso": {
+      "path": "/Users/mit/Library/Caches/i960/guest-iso/alpine-virt-3.24.4-x86_64.iso",
+      "sha256": "157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f",
+      "bytes": 70254592
+    },
+    "aggregate_verifier": {
+      "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/verify_native_offline.py",
+      "sha256": "9c4bccea4c1d82a0777d4d9b833e883eddb518093e333b7848bbc3da7cecc2d3",
+      "bytes": 5293
+    },
+    "coupled_gate": {
+      "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/test_native_rom_coupled.py",
+      "sha256": "ccaeb0f8d953ed5e2a5eab6e2d716ebcf915341aaa80c224d87184fcd949ccc0",
+      "bytes": 13093
+    },
+    "guest_gate": {
+      "path": "/Users/mit/Documents/!Projects/i960/rtems/accele160/emulator/qemu/test_native_linux_guest.py",
+      "sha256": "70fcdf0ccb57b8f3064203d6a1cc0866da9268f14387a358d7a99a835e670a55",
+      "bytes": 5506
+    }
+  },
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

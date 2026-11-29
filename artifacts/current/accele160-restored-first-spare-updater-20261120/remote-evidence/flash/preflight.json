@@ -1,0 +1,27 @@
+{
+  "boot_id": "0f1b655e-cd23-4ecc-a0c2-a0657097b970",
+  "card": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": "myrsread"
+  },
+  "original_card": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "present": false,
+    "ids": null,
+    "driver": null
+  },
+  "stock_sha256": "fadd2b0f6ed9bb88d7c846edd235e5e222cbe3a990b694115c5fa66170e7a816",
+  "candidate_sha256": "17804234a6198963753674e4c6b074777a95c7fbab717e5d914d5376ad54dc29",
+  "flash_module_sha256": "bf7352f069a3dec363743a4c92b1e093e849c5a6525ec607c04338c308deca90",
+  "stage_dir": "/home/mit/i960-restored-updater-20261120/evidence/stage",
+  "readback_dir": "/home/mit/i960-restored-updater-20261120/evidence/staged-readback",
+  "command": "FLASHIMAGE 0x2e selector 9 zero DMA"
+}

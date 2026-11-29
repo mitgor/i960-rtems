@@ -1,0 +1,5 @@
+ibr entry=feffc000 prcb=feffdd20
+checkpoint firmware-path-count menu=0 mu-setup=0 mu-mask-set=0 mu-mask-clear=0 init-entry=0 board-callback=0 mu-init=0
+audit first-unmodeled-write=e0300000
+audit first-unmodeled-read=e0400000
+stop cycle=3000000 reason=budget ip=feffc26c

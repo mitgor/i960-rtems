@@ -1,0 +1,30 @@
+{
+  "gate": "PASS",
+  "old": {
+    "image_sha256": "64f4b18a53b19c4b17cb50b9f2a4ee25354a3c624174f6882f60a4fa0b0c0f03",
+    "slot_dma": "0x0000000006340000",
+    "slot_sha256": "8cf9eef6ff40a1bdfa902fee72d46936275d92c621407a95ee87f5124e29adb3",
+    "slot_fnv1a": "0xaf32941c",
+    "observer_state": 0,
+    "seen_idb10": true,
+    "status_unchanged": true,
+    "output_unchanged": true,
+    "guest_unchanged": true,
+    "completion_count": 0
+  },
+  "observer": {
+    "image_sha256": "f3e3768c2ba3c4132fb1a634007f6a838de6045be4539c1b7324979487a1702a",
+    "slot_dma": "0x0000000006340000",
+    "slot_sha256": "a15fb14d25bde49671e8e3110c8144d4c391e4359032d8738649ca648da70b65",
+    "slot_fnv1a": "0xb4c4fc60",
+    "observer_state": 2,
+    "seen_idb10": true,
+    "status_unchanged": true,
+    "output_unchanged": true,
+    "guest_unchanged": true,
+    "completion_count": 0
+  },
+  "scope": "opt-in QEMU/i960 read-only first-ring observer",
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

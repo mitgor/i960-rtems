@@ -1,0 +1,31 @@
+{
+  "boot_id": "c4317f3b-4759-4039-ac51-a39cc0b368be",
+  "card": {
+    "bdf": "0000:37:04.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": "myrsread"
+  },
+  "original_card": {
+    "bdf": "0000:37:09.1",
+    "profile": "accele160",
+    "ids": [
+      4201,
+      80,
+      4201,
+      84
+    ],
+    "driver": null
+  },
+  "stock_sha256": "fadd2b0f6ed9bb88d7c846edd235e5e222cbe3a990b694115c5fa66170e7a816",
+  "candidate_sha256": "6f16d71310d75937b5f3961b1faae81eab3258a29371c8505d788c50c545e3bd",
+  "flash_module_sha256": "bf7352f069a3dec363743a4c92b1e093e849c5a6525ec607c04338c308deca90",
+  "stage_dir": "/home/mit/i960-spare-rom-20261025/stage",
+  "readback_dir": "/home/mit/i960-spare-rom-20261025/staged-readback-0",
+  "command": "FLASHIMAGE 0x2e selector 9 zero DMA"
+}

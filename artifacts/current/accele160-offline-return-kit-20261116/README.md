@@ -1,0 +1,7 @@
+# Offline return-to-hardware kit check, 2026-11-16
+
+The [operator runbook](../../../host/accele160/offline_return/RUNBOOK.md) now covers the known booting two-card layout, BIOS/slot photos, read-only inventory, offline review, optional two pinned guarded READIMAGE captures, and the separate external-programmer repeat for the failed first spare. Default inventory saves 256-byte PCI config and resource files for all four functions, including current command/expansion-ROM BAR bits and the ROM resource row. It does not map BAR0 or enable the expansion ROM. No live MU read is automated because the physical read side effects have not been established.
+
+Local checks passed: `python3 -m unittest discover -s host/accele160/offline_return -p 'test_*.py' -q` ran four tests, and `python3 -m py_compile` accepted the collector and review scripts. A fake-`/sys` [dry run](dry-run.txt) created [inventory files](fake-sysfs-inventory/) for four functions and no `rawflash-*` directory. Its [review](fake-sysfs-review.json) correctly returns `REVIEW_REQUIRED` because this macOS test machine has no Linux boot ID; the synthetic PCI config bytes also do not identify a real card. These are local plumbing checks, not physical-card evidence. [Source hashes](source-manifest.json) pin the reviewed kit.
+
+The optional READIMAGE wrapper has not run on the remote PC. It remains gated by the previously reviewed modules, exact BDF and card identity, no exposed storage, idle descriptor, and matching two 1 MiB stock reads. No card was accessed or flashed in this work.

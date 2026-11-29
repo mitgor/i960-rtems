@@ -1,0 +1,18 @@
+spare-stock:
+live_bridge=PASS report=00000000 piatvr=c0000000,c0001000,c0000000 alias=PASS
+
+exact-failed-spare-candidate:
+live_bridge=PASS report=32544753 piatvr=c0000000,c0001000,c0000000 alias=PASS
+
+regressions:
+pci_bar=PASS identity=1069:0050 size=8192 report=00000000 readback=12345678
+isa_probe=PASS chkbit cmpis cmpos cmpib cmpob scanbit spanbit
+stock_loader=PASS image=spare runtime_entry_cycle=48565709
+whole_card=INCONCLUSIVE stop cycle=60000000 reason=budget
+candidate_rtems=PASS image=spare worker_count=64 done=1 park_code=0
+whole_card=INCONCLUSIVE no host PCI/BIOS model
+
+QEMU/SeaBIOS option-ROM regression: both images entered at c0003;
+331 translated ROM blocks, common trace SHA-256
+3b4678844060c5a6cc184d97b4d888f8bbaebb752f54881f71f0a787399f3a93;
+70 ordinary config accesses, zero extended config and zero BAR accesses.

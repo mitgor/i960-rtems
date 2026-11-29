@@ -1,0 +1,14 @@
+{
+  "stock_sha256": "0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943",
+  "candidate_sha256": "c5abb70f781aa8d67fa57e0d49e10c74f90aa975b92c46b9d28cfcc1e356da1b",
+  "changed_bytes": 510954,
+  "changed_min": 266240,
+  "changed_max": 786399,
+  "outside_firmware_changes": 0,
+  "descriptor_sha256": "6571d15be0395719fe2464b6b6edcf6f9dd59608994406f38c2c4f57d8d12294",
+  "stock_descriptor_preserved": true,
+  "reset_block_preserved": true,
+  "x86_option_rom_preserved": true,
+  "physical_card_tested": false,
+  "safe_to_flash": false
+}

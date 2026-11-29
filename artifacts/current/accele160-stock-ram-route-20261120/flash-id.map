@@ -1,0 +1,40 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x00000000c000f900                . = 0xc000f900
+
+.text           0x00000000c000f900      0x170
+ *(.entry)
+ .entry         0x00000000c000f900       0x18 stock_flash_id_entry.o
+                0x00000000c000f900                stock_flash_id_entry
+ *(.text*)
+ .text          0x00000000c000f918        0x0 stock_flash_id_entry.o
+ *fill*         0x00000000c000f918        0x8 
+ .text          0x00000000c000f920       0x50 stock_flash_id.o
+                0x00000000c000f920                _stock_flash_id_main
+ .text          0x00000000c000f970      0x100 flash_identify_payload.o
+                0x00000000c000f970                _accele160_flash_identify_main
+ *(.rodata*)
+
+.data           0x00000000c000fa70        0x4
+ *(.data*)
+ .data          0x00000000c000fa70        0x0 stock_flash_id_entry.o
+ .data          0x00000000c000fa70        0x0 stock_flash_id.o
+ .data          0x00000000c000fa70        0x4 flash_identify_payload.o
+
+.bss            0x00000000c000fa74        0x0
+ *(.bss*)
+ .bss           0x00000000c000fa74        0x0 stock_flash_id_entry.o
+ .bss           0x00000000c000fa74        0x0 stock_flash_id.o
+ .bss           0x00000000c000fa74        0x0 flash_identify_payload.o
+ *(COMMON)
+                0x0000000000000001                ASSERT ((. <= 0xc000ff00), stock RAM flash-ID code exceeds reviewed slot)
+LOAD stock_flash_id_entry.o
+LOAD stock_flash_id.o
+LOAD flash_identify_payload.o
+OUTPUT(flash-id.elf elf32-i960)
