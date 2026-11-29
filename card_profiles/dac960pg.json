@@ -2,6 +2,7 @@
   "schema": 1,
   "id": "dac960pg",
   "name": "Mylex DAC960PG",
+  "processor": {"part": "80960RP", "marking": "not recorded", "core": "80960JF-class", "core_mhz": 33, "bridge_pci_id": "8086:0960", "register_manual": "272736 i960 Rx I/O Microprocessor Developer's Manual", "errata": "272918 i960 RP/RD Specification Update", "identity_doc": "docs/hardware/PROCESSOR-IDENTITY.md"},
   "pci_ids": ["1069", "0010", "1069", "0010"],
   "workflows": {"firmware_romhook": true, "firmware_one_shot": true, "firmware_flashimage": false, "rtems_legacy": true, "rtems_accele160": false, "doom_i960": true},
   "firmware": {"stock_sha256": "43d661af9dee28f531dcce525f8997e5fd11fc879d4a4e8bb07c5ac54a872a93", "stock_bytes": 524288, "romhook_builder": "loader/romhook/build_image.py", "one_shot_candidate_sha256": "a898b30212e1f935339d91a1adfa84f6589a3136099aeda4ffa250981e4e28b0"},

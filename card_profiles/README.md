@@ -21,8 +21,18 @@ records `card_profile` in `build.json`; platform build and engine admission
 carry it forward. Old manifests without a card field remain readable for
 archived experiments. New images should always carry the field.
 
+Each profile also carries a `processor` record: the i960 part, package marking,
+core, clock, bridge PCI ID, and the developer's manual and specification update
+that are authoritative for that part. The AcceleRAID 160 is an **80960RS**
+(marked 960RS100), not an 80303. The DAC960PG is an 80960RP. See
+[processor identity and register provenance](../docs/hardware/PROCESSOR-IDENTITY.md).
+The loader accepts only known family parts (`80960RP/RD/RM/RN/RS`, `80303`, `80302`).
+A future 80303 card gets its own profile and must use the 80303 manuals. Do not
+carry register bit meanings from one processor's manual to another without
+checking.
+
 To add an i960 card, first archive and hash a read-only stock image and record
-all four PCI ID words. Add a JSON record and a *disabled* workflow matrix.
+all four PCI ID words and the processor identity (marking or DEVICEID `0xFF008710`, bridge ID). Add a JSON record and a *disabled* workflow matrix.
 Then build and test a separate firmware reader/patcher with exact preimages,
 bounded ranges and post-write readback. Prove a returning RAM function,
 ownership and recovery before enabling RTEMS. Supply card-specific linker,

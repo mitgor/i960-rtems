@@ -1,3 +1,18 @@
+## PROCESSOR IDENTITY CORRECTION — 2026-11-29
+
+The AcceleRAID 160 uses an Intel **80960RS** (GC80960RS100, JT core at 100 MHz), **not an 80303**.
+- **Evidence:**
+  - The board photo shows the package marked 960RS100.
+  - The bridge reads `8086:2962`; the 80303 bridge is `8086:0309`.
+  - Linux and LSI documentation list an "i960RS".
+  - Stock firmware decodes SBR1 in the RM/RN/RS format.
+- **References for this card:**
+  - Register reference: i960 RM/RN Developer's Manual 273158.
+  - Errata: RM/RN/RS spec update 273164, not 80303 errata 273355.
+- **Register facts:** older notes call the card "80303". The 80303 is a sibling part with largely the same register map. Treat its bit meanings, its memory-controller layout and its bus speed as unverified until checked. See `docs/hardware/PROCESSOR-IDENTITY.md`.
+- **Card profiles:** `card_profiles/*.json` now carry a `processor` record. A future real 80303 card gets its own profile and uses the 80303 manuals.
+- **Research:** `docs/research/I960-RESEARCH-20261129.md`, including the GCC i960.md missing-CC-clobber root cause of the `R_PointOnSide` miscompile.
+
 ## EXPERIMENT BRANCH `experiment/accele160-ebcr-release` — 2026-11-17 (offline only)
 
 **This worktree is a parallel experiment, not the main line.** Read
@@ -6,7 +21,7 @@ unmodified copy of files that are untracked in the main checkout; diff against
 it to see what the experiment changed. Do not merge blindly: main's untracked
 copies may have moved on.
 
-Hypothesis for the first spare's pre-beep HP Z400 freeze: the 80303 starts in
+Hypothesis for the first spare's pre-beep HP Z400 freeze: the 80960RS (earlier notes: 80303) starts in
 Intel mode 3, where the primary PCI interface retries every configuration
 cycle until firmware clears EBCR (local `0x1040`, bridge PCI offset `0x40`)
 bit 2. Stock 6.00-05 clears it in its runtime (`c0052df4`, EBCR=`0x48`, then
@@ -554,7 +569,7 @@ are ported. A temporary
 `myrsread` can bind first after a cold boot; record/remove it when ending this
 new-card development session. Never unload a retained pending command.
 
-The 80303 BAR upper half maps **PIATVR + `0x1000`**, and PIATVR is 8 KiB aligned.
+The 80960RS BAR upper half maps **PIATVR + `0x1000`**, and PIATVR is 8 KiB aligned.
 Host-accessible loader scratch is therefore in odd 4 KiB pages; the fixed
 probe lives at `c000f900`, not `c000e900`. The dedicated run script requires
 two same-boot full-flash reads matching the candidate before loading its
@@ -612,21 +627,21 @@ fill option. The bounded probe still has **not** executed. See
 The stock runtime has an interactive debug-menu `dcctl 2,0` and several other
 D-cache invalidations, but none is a proven host-command cache gate. Its
 verified `sysctl 0x300` reinitializes the processor. Do not post a synthetic
-software interrupt by writing pending bits: the 80303 keeps pending priority
+software interrupt by writing pending bits: the JT core keeps pending priority
 internally and can cache vectors. The previous RAM upload succeeded; custom
 code still has not run on this card. See
 `artifacts/current/accele160-cache-gate-20261016/README.md`.
 
 ## AcceleRAID RAM upload route — 2026-10-16
 
-Intel 80303 ATU decoding proves BAR0's upper 4 KiB is a movable local-RAM
+ATU decoding (80303 manual; same layout on the 80960RS) proves BAR0's upper 4 KiB is a movable local-RAM
 aperture. A guarded 256-byte live round trip at local `0xc0001e00` uploaded the
 80-byte bounded probe, passed exact readback, restored every original byte, and
 left identical full-page SHA-256 snapshots. PIATVR returned to `0xc0000000`, SSH
 remained healthy, and old DAC960PG `37:04.1` remained unbound and untouched.
 
 Do not execute through the tempting IOCTL `0x8e` pointer patch. Its callback
-table and dispatcher are cacheable, the 80303 does not snoop host writes, and a
+table and dispatcher are cacheable, the JT core does not snoop host writes, and a
 stale pointer would run stock `SET_MEM_MBOX`. MEMCOPY is a SCSI/device transfer;
 StoreImage/ReadImage do not expose persistent local scratch. The next accepted
 gate is a stock cache-maintenance command or a fully decoded unused software
@@ -2448,7 +2463,7 @@ ownership before moving network or Doom services to the new card.
 
 Read the [corrected register inventory](rtems/accele160/dma_inventory_corrected/README.md)
 and [bounded transfer result](rtems/accele160/dma_transfer/README.md) before
-new-card DMA work. The 80303 DMA MMIO block is at i960 **local**
+new-card DMA work. The 80960RS DMA MMIO block is at i960 **local**
 `0x00001400..0x000014ff`. The earlier `0xff001400` all-zero inventory is
 invalid DMA evidence; its [failure record](artifacts/current/accele160-dma-inventory-20261017/README.md)
 is deliberately retained. Corrected inventory showed channel 1 holding a

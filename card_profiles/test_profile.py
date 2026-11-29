@@ -17,6 +17,11 @@ class Profiles(unittest.TestCase):
             with self.subTest(name=name, workflow=workflow), self.assertRaises(ValueError):
                 require_workflow(name, workflow)
 
+    def test_processor_identity(self):
+        self.assertEqual(load('accele160')['processor']['part'], '80960RS')
+        self.assertEqual(load('accele160')['processor']['bridge_pci_id'], '8086:2962')
+        self.assertEqual(load('dac960pg')['processor']['part'], '80960RP')
+
     def test_unknown_board_rejected(self):
         with self.assertRaises(ValueError):
             load('other-i960')
