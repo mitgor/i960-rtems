@@ -61,3 +61,9 @@ The Mac replayed the pinned WAD's stationary E1M1 start view through frame 31, w
 | v37 + quad copy + prefetch | 830,776 | 178,560 | 55,395 | 45,016 | 37.8–43.3 |
 
 The final image saves 11.5–17.9 modeled milliseconds per frame against the baseline, comparing each store-cost assumption with itself. The accepted card's stationary textured run measured 17.975 FPS, or 55.63 ms per frame (`artifacts/current/accele160-flat-20261018/README.md`). If that run's other per-frame costs stay constant, subtracting the modeled saving gives approximately 22.6–26.5 **card-produced** FPS. This is a conditional forecast, not a measured result. The baseline image here uses the patched compiler, while the accepted card image did not. The model does not charge separately for SDRAM row changes, ECC read-modify-write, instruction prefetch, browser transport, or scheduling changes. Profiles and logs are saved as `var/*-static.json` and `var/*-static.log` in the scratch workspace.
+
+## Replay of the kernel experiments at 8263e070
+
+The pinned-WAD 168-frame walk reproduced the reported stack loads/stores per frame (frames 9–168): 5,467/5,052 for the three-patch baseline and 10,316/2,686 for the optimized quad-copy image. Each image also completed the seeded 2,000-frame walk through the compiled arena-stack trampoline. Every frame hash matched its previous direct-entry replay.
+
+With both stock and patched GCC, both libc variants passed 11,212 cases each. The 64-frame trampoline test preserved frame hashes and both guards, with a 2,688-byte deepest frame. Synthetic depths 600 and 5,000 triggered the expected overflow stop. Both kernel builds passed all 12 modeled register checks for cache configuration and BIU prefetch. These runs exercise compiled routines. Full RTEMS interrupt and STOP/rearm behavior and the frame-time benefit still need measurement. Logs and long-walk receipts are in the local scratch directory `kexp.EqRngE` and `var/kernel-target-replay.log`.
