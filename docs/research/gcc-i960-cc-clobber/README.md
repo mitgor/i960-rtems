@@ -161,6 +161,10 @@ Doom objects reference `___ltdf2`, `___extendsfdf2` and `___truncdfsf2` (in `g_g
 matters at run time reaches them was not checked. The archived kernels checked
 (`rtems-ipv6` and the Doom first-frame kernel) link none of the affected routines.
 
+A read of the rest of the backend for the same kind of 32-bit cast found no other case
+that produces wrong code. `power2_operand` does miss the `setbit 31` form for
+`0x80000000` on a 64-bit host, which only costs an instruction.
+
 **To check the real toolchain** on the build host: `file` on its `cc1` shows whether it
 is a 64-bit program, and compiling `tools/host64_constants.c` with `-S` shows the
 `movl 0x1` and `movl 0x0` lines if the bug is present.
@@ -185,7 +189,8 @@ for this target and 7 to 11 do not link.
 - About 20 tests still fail with both patches. Most use `long double`, which this
   soft-float configuration does not support. The rest were not examined:
   `20020412-1`, `920428-2`, `bitfld-1`, `eeprof-1`, `builtin-constant` (optimized
-  levels only) and three that hit the step limit. `20020418-1` and `built-in-setjmp`
+  levels only) and three that hit the step limit. `bitfld-1` tests a C front-end
+  promotion rule, so it is probably not specific to this target. `20020418-1` and `built-in-setjmp`
   stop on things the interpreter does not model.
 
 ## Limits

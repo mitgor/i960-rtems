@@ -52,16 +52,18 @@ for _ in range(60000):
 out = []
 for sym, (obj, kind) in CASES.items():
     imgs = {v: load(v, obj, sym) for v in ('doom-Os-stock', 'doom-Os-patched', 'doom-O0-stock')}
-    bad = {'doom-Os-stock': 0, 'doom-Os-patched': 0}; first = None
+    bad = {'doom-Os-stock': 0, 'doom-Os-patched': 0}; first = None; nonaxis = 0
     for v in vs:
         want = call(*imgs['doom-O0-stock'], sym, kind, v)
         for k in bad:
             got = call(*imgs[k], sym, kind, v)
             if got != want:
                 bad[k] += 1
+                if k == 'doom-Os-stock' and v[4] and v[5]:
+                    nonaxis += 1
                 if first is None and k == 'doom-Os-stock':
                     first = dict(vector=v, stock_Os=got, O0=want)
     out.append(dict(function=sym, object=obj + '.o', vectors=len(vs), stock_Os_mismatches=bad['doom-Os-stock'],
-                    patched_Os_mismatches=bad['doom-Os-patched'], first_stock_mismatch=first))
+                    patched_Os_mismatches=bad['doom-Os-patched'], stock_Os_mismatches_not_axis_aligned=nonaxis, first_stock_mismatch=first))
     print(json.dumps(out[-1]), flush=True)
 (W / 'side-functions-differential.json').write_text(json.dumps(out, indent=1))
