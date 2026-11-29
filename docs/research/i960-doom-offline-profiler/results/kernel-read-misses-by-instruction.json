@@ -1,0 +1,340 @@
+{
+ "_doom_column_c": [
+  {
+   "addr": "14cc70",
+   "text": "ld 0x1c(g0),g3",
+   "count": 561.40625,
+   "read_miss": 54.125
+  },
+  {
+   "addr": "14cc74",
+   "text": "ld (g0),g2",
+   "count": 561.40625,
+   "read_miss": 46.6875
+  },
+  {
+   "addr": "14cc78",
+   "text": "ld 0x4(g0),g7",
+   "count": 561.40625,
+   "read_miss": 47.60625
+  },
+  {
+   "addr": "14cc7c",
+   "text": "ld 0x8(g0),r5",
+   "count": 561.40625,
+   "read_miss": 46.6125
+  },
+  {
+   "addr": "14cc80",
+   "text": "ld 0xc(g0),r4",
+   "count": 561.40625,
+   "read_miss": 47.85625
+  },
+  {
+   "addr": "14cc84",
+   "text": "ld 0x10(g0),g1",
+   "count": 561.40625,
+   "read_miss": 55.11875
+  },
+  {
+   "addr": "14cc88",
+   "text": "ld 0x14(g0),g13",
+   "count": 561.40625,
+   "read_miss": 55.21875
+  },
+  {
+   "addr": "14cc8c",
+   "text": "ld 0x18(g0),g6",
+   "count": 561.40625,
+   "read_miss": 55.21875
+  },
+  {
+   "addr": "14ccb8",
+   "text": "ldob (r5)[g4],g5",
+   "count": 1684.29375,
+   "read_miss": 621.125
+  },
+  {
+   "addr": "14ccc0",
+   "text": "ldob (r4)[g5],g4",
+   "count": 1684.29375,
+   "read_miss": 95.475
+  },
+  {
+   "addr": "14cd58",
+   "text": "ldob (r5)[g4],g5",
+   "count": 12156.64375,
+   "read_miss": 4745.5625
+  },
+  {
+   "addr": "14cd60",
+   "text": "ldob (r4)[g5],g4",
+   "count": 12156.64375,
+   "read_miss": 508.075
+  }
+ ],
+ "_doom_span": [
+  {
+   "addr": "12ca8c",
+   "text": "ldob (r4)[g6],g4",
+   "count": 7215.6625,
+   "read_miss": 3043.76875
+  },
+  {
+   "addr": "12ca90",
+   "text": "ldob (r4)[g7],g5",
+   "count": 7215.6625,
+   "read_miss": 3025.84375
+  },
+  {
+   "addr": "12ca94",
+   "text": "ldob (g2)[g4],g3",
+   "count": 7215.6625,
+   "read_miss": 387.925
+  },
+  {
+   "addr": "12ca98",
+   "text": "ldob (g2)[g5],g5",
+   "count": 7215.6625,
+   "read_miss": 301.74375
+  },
+  {
+   "addr": "12caec",
+   "text": "ldob (r4)[g5],g6",
+   "count": 292.03125,
+   "read_miss": 186.8375
+  },
+  {
+   "addr": "12caf0",
+   "text": "ldob (g2)[g6],g1",
+   "count": 292.03125,
+   "read_miss": 31.6875
+  }
+ ],
+ "_R_MapPlane": [
+  {
+   "addr": "12e8c0",
+   "text": "ld 17b6b0 <_viewwidth>,g4",
+   "count": 566.4375,
+   "read_miss": 56.54375
+  },
+  {
+   "addr": "12e8cc",
+   "text": "ld 17a990 <_viewheight>,g4",
+   "count": 566.4375,
+   "read_miss": 69.78125
+  },
+  {
+   "addr": "12e8f4",
+   "text": "ld 197b80 <_planeheight>,g0",
+   "count": 566.4375,
+   "read_miss": 69.84375
+  },
+  {
+   "addr": "12e8fc",
+   "text": "ld 197ec0 <_cachedheight>[r6*4],g4",
+   "count": 566.4375,
+   "read_miss": 506.31875
+  },
+  {
+   "addr": "12e908",
+   "text": "ld 1a3570 <_yslope>[r6*4],g1",
+   "count": 266.1375,
+   "read_miss": 260.925
+  },
+  {
+   "addr": "12e920",
+   "text": "ld 1a2fb0 <_basexscale>,g1",
+   "count": 266.1375,
+   "read_miss": 51.41875
+  },
+  {
+   "addr": "12e94c",
+   "text": "ld 1a2fb4 <_baseyscale>,g1",
+   "count": 266.1375,
+   "read_miss": 51.41875
+  },
+  {
+   "addr": "12e970",
+   "text": "ld 198790 <_distscale>[r7*4],g1",
+   "count": 566.4375,
+   "read_miss": 218.8625
+  },
+  {
+   "addr": "12e984",
+   "text": "ld 17e710 <_xtoviewangle>[r7*4],g4",
+   "count": 566.4375,
+   "read_miss": 199.675
+  },
+  {
+   "addr": "12e98c",
+   "text": "ld 17e6f8 <_viewangle>,r4",
+   "count": 566.4375,
+   "read_miss": 63.3125
+  },
+  {
+   "addr": "12e9a0",
+   "text": "ld 169924 <_finecosine>,g4",
+   "count": 566.4375,
+   "read_miss": 87.475
+  },
+  {
+   "addr": "12e9ac",
+   "text": "ld (g4)[r4*4],g0",
+   "count": 566.4375,
+   "read_miss": 566.4375
+  },
+  {
+   "addr": "12e9b8",
+   "text": "ld 13a430 <_finesine>[r4*4],g5",
+   "count": 566.4375,
+   "read_miss": 566.4375
+  },
+  {
+   "addr": "12e9c0",
+   "text": "ld 17e704 <_viewx>,g4",
+   "count": 566.4375,
+   "read_miss": 59.53125
+  },
+  {
+   "addr": "12e9c8",
+   "text": "ld 17da08 <_viewy>,r4",
+   "count": 566.4375,
+   "read_miss": 77.68125
+  },
+  {
+   "addr": "12e9f4",
+   "text": "ld 17dae0 <_fixedcolormap>,g4",
+   "count": 566.4375,
+   "read_miss": 59.14375
+  },
+  {
+   "addr": "12ea24",
+   "text": "ld 182f74 <_planezlight>,g4",
+   "count": 566.4375,
+   "read_miss": 90.65
+  },
+  {
+   "addr": "12ea2c",
+   "text": "ld (g4)[g0*4],g5",
+   "count": 566.4375,
+   "read_miss": 293.10625
+  },
+  {
+   "addr": "12ea3c",
+   "text": "ld 182c50 <_cachedxstep>[r6*4],g4",
+   "count": 300.3,
+   "read_miss": 273.71875
+  },
+  {
+   "addr": "12ea44",
+   "text": "ld 198c90 <_cachedystep>[r6*4],g5",
+   "count": 300.3,
+   "read_miss": 276.5375
+  },
+  {
+   "addr": "12ea4c",
+   "text": "ld 1a3240 <_cacheddistance>[r6*4],r8",
+   "count": 300.3,
+   "read_miss": 264.14375
+  },
+  {
+   "addr": "12ea68",
+   "text": "ld 17da04 <_spanfunc>,g4",
+   "count": 566.4375,
+   "read_miss": 78.68125
+  }
+ ],
+ "_R_RenderSegLoop": [
+  {
+   "addr": "12f47c",
+   "text": "ldis 1a2fc0 <_ceilingclip>[g7*2],g5",
+   "count": 658.56875,
+   "read_miss": 267.99375
+  },
+  {
+   "addr": "12f498",
+   "text": "ld 1a3898 <_markceiling>,g4",
+   "count": 658.56875,
+   "read_miss": 30.0375
+  },
+  {
+   "addr": "12f4a4",
+   "text": "ldis 198510 <_floorclip>[g7*2],g4",
+   "count": 452.85625,
+   "read_miss": 202.39375
+  },
+  {
+   "addr": "12f4f4",
+   "text": "ldis 198510 <_floorclip>[g7*2],g5",
+   "count": 658.56875,
+   "read_miss": 106.0125
+  },
+  {
+   "addr": "12f558",
+   "text": "ld 1a3908 <_segtextured>,g4",
+   "count": 658.56875,
+   "read_miss": 55.4125
+  },
+  {
+   "addr": "12f570",
+   "text": "ld 1a390c <_rw_distance>,g1",
+   "count": 434.61875,
+   "read_miss": 36.0625
+  },
+  {
+   "addr": "12f578",
+   "text": "ld 17e710 <_xtoviewangle>[g4*4],g5",
+   "count": 434.61875,
+   "read_miss": 359.98125
+  },
+  {
+   "addr": "12f580",
+   "text": "ld 1a38ec <_rw_centerangle>,g4",
+   "count": 434.61875,
+   "read_miss": 34.64375
+  },
+  {
+   "addr": "12f590",
+   "text": "ld 136430 <_finetangent>[g4*4],g0",
+   "count": 434.61875,
+   "read_miss": 420.8875
+  },
+  {
+   "addr": "12f5d0",
+   "text": "ld 1a38fc <_walllights>,g4",
+   "count": 434.61875,
+   "read_miss": 35.8
+  },
+  {
+   "addr": "12f5d8",
+   "text": "ld (g4)[g6*4],g6",
+   "count": 434.61875,
+   "read_miss": 104.5375
+  },
+  {
+   "addr": "12f848",
+   "text": "ld 1a389c <_topstep>,g4",
+   "count": 658.56875,
+   "read_miss": 50.56875
+  },
+  {
+   "addr": "12f850",
+   "text": "ld 1a3900 <_bottomfrac>,g6",
+   "count": 658.56875,
+   "read_miss": 37.7
+  },
+  {
+   "addr": "12f85c",
+   "text": "ld 1a38d4 <_bottomstep>,g4",
+   "count": 658.56875,
+   "read_miss": 38.51875
+  },
+  {
+   "addr": "12f87c",
+   "text": "ld 1a38a8 <_rw_stopx>,g4",
+   "count": 658.56875,
+   "read_miss": 33.775
+  }
+ ]
+}

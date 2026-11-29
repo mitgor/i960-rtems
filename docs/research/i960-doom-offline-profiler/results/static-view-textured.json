@@ -1,0 +1,63 @@
+{
+ "per_frame_window": {
+  "taken": 109965.15,
+  "nottaken": 50138.8,
+  "steps": 1053900.5,
+  "calls": 16076.4,
+  "rets": 16076.4,
+  "loads": 217903.1,
+  "stores": 119601.2,
+  "imiss": 8891.85,
+  "dmiss_rd": 56829.5,
+  "dmiss_wr": 89386.35,
+  "rc_spill": 55.1,
+  "rc_fill": 55.1
+ },
+ "phases_per_frame": {
+  "other": {
+   "steps": 76420.1,
+   "loads": 18270.7,
+   "stores": 12949.7,
+   "miss": 11979.8,
+   "calls": 618.8,
+   "imiss": 757.7,
+   "est_ms_lo": 6.16767725,
+   "est_ms_hi": 7.46264725
+  },
+  "bsp_walls": {
+   "steps": 507830.0,
+   "loads": 106232.0,
+   "stores": 65026.0,
+   "miss": 22264.35,
+   "calls": 8707.0,
+   "imiss": 2116.1,
+   "est_ms_lo": 23.2689045,
+   "est_ms_hi": 29.771504500000002
+  },
+  "planes": {
+   "steps": 350740.6,
+   "loads": 56820.5,
+   "stores": 28660.9,
+   "miss": 15944.8,
+   "calls": 5491.85,
+   "imiss": 100.85,
+   "est_ms_lo": 14.172738999999998,
+   "est_ms_hi": 17.038829
+  },
+  "masked": {
+   "steps": 120283.3,
+   "loads": 36579.9,
+   "stores": 12964.6,
+   "miss": 6640.55,
+   "calls": 1261.3,
+   "imiss": 5917.2,
+   "est_ms_lo": 6.5110975,
+   "est_ms_hi": 7.8075575
+  }
+ },
+ "est_ms_per_frame": [
+  50.2683565,
+  62.228476500000006
+ ],
+ "window": "frames 12-31, no input"
+}

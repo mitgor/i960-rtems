@@ -23,13 +23,15 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    with exactly four pixels at (140–141, 91–92). Replacing only `r_main.o` with the
    patched compiler's object removes every difference. `r_main.c` holds
    `R_PointOnSegSide`. This was a hypothesis in the earlier report; it is now reproduced
-   offline, but not yet on a card.
+   offline, but not yet on a card. In high detail the stock build differs in seven
+   pixels, again the number the repository records, and the patched build matches.
 3. **Frame time is dominated by memory access, not by instruction count.** A cost model
    fitted to the card's own `cache_bench` timings puts a plain instruction at about 1.2
    cycles, a cached load at about 8, an uncached load at about 35 and a store at 7 to 17
-   (10 ns cycles). Applied to the interpreter's counts it predicts 40–50 ms per frame;
-   the card measures about 48 ms for the renderer. Under this model roughly 80% of the
-   frame is load and store cost.
+   (10 ns cycles). For the view the card was timed on it predicts walls 23–30 ms,
+   planes 14–17 ms and masked 6.5–7.8 ms; the card measures 27.5, 14.5 and 6.0. It also
+   reproduces the uncached-map timings (52, 25 and 14.5 ms). Under this model roughly
+   80% of the frame is load and store cost.
 4. **Compiler optimization level barely matters.** `-Os`, `-O2` and `-O3` are within 2%
    of each other in instructions per frame. `-funroll-loops` on the hot files saves 5%.
    The best flag-only combination saves 7% of instructions, which the model turns into
@@ -42,8 +44,10 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
-   With all source prototypes and flags together (v19), the model gives 37.0–44.4 ms
-   against 40.1–49.5 ms, about 8–10%, with identical frames on both walks.
+   With every prototype and flag together (v35, section 6.11) a frame has 49% fewer
+   stores, 45% fewer calls, 18% fewer instructions and 17% fewer loads, with frames
+   identical to host-native on all three walks. The model gives 32.9–37.7 ms against
+   40.1–49.5 ms. Read misses fall only 4%, and they are the largest single cost.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
      per-pixel helper). Builds without `--fast-columns` make a real call per pixel.
@@ -61,6 +65,15 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    interpreter collects GCC's arc counters and writes its `.da` files; a second build
    with `-fbranch-probabilities` renders identical frames. Instructions are unchanged
    and taken branches fall by 10–29%.
+
+9. **The leaf-procedure bug has a fix, and with it a new optimization.** A 21-line patch
+   to `i960.c` makes leaf procedures return correctly through their `bal` entry (test
+   suite with forced `bal` entry: 464 → 629 passing). A post-link rewrite of `callx`
+   into `bal` then removes 38% of call/return pairs per frame, with identical frames.
+10. **The recommended flags are clean in GCC's execution tests.** Six flag sets
+    including `-funroll-loops` and `-mno-leaf-procedures` show no new failure. With libc
+    headers available 646 of 694 tests pass; the rest are harness limits, 80-bit long
+    double, or generic GCC 3.3 behaviour.
 
 Nothing above has been measured on a card. Section 8 lists what the model cannot tell.
 
@@ -86,16 +99,20 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/i960fast.py`](tools/i960fast.py) | i960 interpreter tuned for PyPy (about 20 million instructions per second). Per-address execution counters, data-cache and instruction-cache models, register-cache model, call watchpoints. Same instruction semantics as `i960mini.py`. |
 | [`tools/doomrun.py`](tools/doomrun.py) | Loads the image, provides the runtime API, runs the key script, and writes a JSON profile: per function, per render phase, per data symbol. |
 | [`tools/variant.sh`](tools/variant.sh) | Builds one engine and platform variant and profiles it. |
+| [`tools/all-prototypes.patch`](tools/all-prototypes.patch) | All builder and source prototypes in one patch (section 2.4). |
 | [`tools/build-flag-overrides.patch`](tools/build-flag-overrides.patch) | Makes the two builders read optimization flags from environment variables. Applied only to a scratch copy. |
 | [`tools/compare.py`](tools/compare.py) | Compares variants against a reference: frame equality and per-frame metrics. |
 | [`tools/native_dump.py`](tools/native_dump.py) | Runs the host32 build of the same engine with the same key script and dumps its frames. Derived from `play/test_native.py`. |
 | [`tools/callgraph.py`](tools/callgraph.py) | Static call graph of the engine object from `objdump -dr`. |
 | [`tools/calib.py`](tools/calib.py), [`tools/cb.c`](tools/cb.c) | Counts instructions and misses for the card's existing `cache_bench` kernels. |
+| [`tools/calib2_record.h`](tools/calib2_record.h), [`tools/calib2_decode.py`](tools/calib2_decode.py) | Frame-trailer recorder for the calibration kernels and its decoder (section 9). |
 | [`tools/calib2.h`](tools/calib2.h), [`tools/c2.c`](tools/c2.c), [`tools/run2.py`](tools/run2.py) | A proposed second calibration kernel set (section 9). |
 | [`tools/host_call_tracer.c`](tools/host_call_tracer.c), [`tools/host_call_analyze.py`](tools/host_call_analyze.py) | Host call trace and register-cache model. |
 | [`tools/intram_scan.py`](tools/intram_scan.py) | Finds firmware instructions that address the on-chip data RAM. |
 | [`tools/column-pair-and-regargs.patch`](tools/column-pair-and-regargs.patch) | Prototypes of the paired 16-bit column store (section 6.6) and register-passed column arguments (section 6.7). |
 | [`tools/segloop_locals.py`](tools/segloop_locals.py) | Prototype that keeps the wall loop's globals in locals (section 6.7). Enabled by `DOOM_SEGLOOP_LOCALS=1` after the overrides patch. |
+| [`tools/bal_rewrite.py`](tools/bal_rewrite.py) | Post-link rewrite of leaf calls into `bal` in the relocatable image (section 6.2). Needs the leaf-return compiler fix. |
+| [`tools/span-align.patch`](tools/span-align.patch) | Prototype of span alignment (section 6.11). |
 | [`tools/pgo.sh`](tools/pgo.sh) | Two-pass profile-guided build (section 6.8). |
 | [`tools/leafbal_leaf.c`](tools/leafbal_leaf.c), [`tools/leafbal_caller.s`](tools/leafbal_caller.s), [`tools/leafbal_run.py`](tools/leafbal_run.py) | Test showing that a leaf procedure entered with `bal` returns wrongly (section 6.2). |
 | [`tools/keys2.txt`](tools/keys2.txt) | Key script of the second walk (turning, firing, door use). |
@@ -121,7 +138,33 @@ python3 compare.py var/v1-patched2.json var/v*.json
 Both builders call `i960-elf-size` from a fixed path or from the toolchain's `bin`
 directory. A symlink to the binutils `size` is enough.
 
-### 2.4 Validation
+### 2.4 Applying the prototypes
+
+[`tools/all-prototypes.patch`](tools/all-prototypes.patch) is every source and builder
+change in one patch against `game/doom` (eleven files). It applies to a clean
+checkout with `patch -p1`. With no option set, the patched builders produce
+byte-identical `.text` and `.data` to the unmodified builders, so it is opt-in.
+Options are environment variables read by `game/doom/build.py`:
+
+| Variable | Effect |
+| --- | --- |
+| `DOOM_BASE_OPT`, `DOOM_HOT_OPT`, `DOOM_PS_OPT`, `DOOM_MFLAGS`, `DOOM_DEFS` | Optimization level for the engine, for the hot files, for `r_point_side.c`; extra `-m` flags; extra `-D` flags. |
+| `DOOM_DEFS=-DDOOM_COLUMN_PAIR` | Paired 16-bit column stores (section 6.6). |
+| `DOOM_DEFS=-DDOOM_SPAN_ALIGN` | Span alignment (section 6.11). |
+| `DOOM_COLUMN_REGARGS=1` with `-DDOOM_COLUMN_REGARGS` | Column arguments in registers (section 6.7). |
+| `DOOM_SEGLOOP_LOCALS=1` | Wall-loop locals (section 6.7). |
+| `DOOM_DIRECT_ARGS=1` (needs the two above) | Wall and span parameters as arguments (section 6.11). |
+| `DOOM_INLINE_FIXEDMUL=1` | Inline `FixedMul` (section 6.11). |
+| `DOOM_VISPLANE_ALIGN=1` | Word-aligned visplane arrays (section 6.11). |
+| `DOOM_STNUM_SKIP=1` | Status-bar numbers redrawn only on change (section 6.11). |
+| `DOOM_PGO=gen` / `use` | Profile-guided two-pass build (section 6.8). |
+| `PLAT_OPT` (platform builder) | Optimization level for the platform and private newlib. |
+| `PLAT_DEFS=-DDOOM_CALIB2` (platform builder) | Calibration kernels, one case per frame (section 9). |
+
+The patch is a research vehicle. A real integration would turn these into builder
+options and add them to the build record and admission hashes.
+
+### 2.5 Validation
 
 - The interpreter's instruction semantics passed 629 of 694 GCC torture tests earlier.
 - The rendered frame is a correct Freedoom E1M1 view
@@ -192,6 +235,37 @@ So three objects matter, and they are the ones the static scan flagged:
 Consequence: a card built with the stock compiler cannot be expected to track a native
 reference once gameplay involves collisions and line-of-sight tests.
 
+### 3.2 A 2,000-frame random play-through
+
+[`tools/keys3.txt`](tools/keys3.txt) is a seeded random script of 596 key events:
+moving, turning, strafing, firing, using doors, changing weapons and toggling the
+automap. The host-native run produces 1,249 distinct frames
+([`results/walk3-results.json`](results/walk3-results.json)).
+
+| Build | Frames identical to host-native (of 2,000) |
+| --- | ---: |
+| Stock compiler | 634 |
+| Patched compiler, current flags | 2,000 |
+| Patched compiler, all prototypes and the `bal` rewrite (v33 and v35) | 2,000 |
+
+### 3.3 High detail
+
+The same comparison with the platform built without `--low-detail`
+([`results/high-detail.json`](results/high-detail.json)), 168 frames of the first walk:
+
+| Build | Frames identical to host-native |
+| --- | ---: |
+| Stock compiler | 74 |
+| Patched compiler | 168 |
+| Patched compiler, all prototypes of section 6.11 | 168 |
+
+The stock build's first frame differs in seven pixels. The repository records seven
+(6–8) differing pixels for high-detail card frames.
+
+In high detail the all-prototype build executes 1,013,090 instructions per frame
+against 1,234,110 (−18%), with 20% fewer stores and 37% fewer calls; the model gives
+51.4–61.3 ms against 58.3–70.7 ms.
+
 Not shown: that a card built with the patched compiler behaves the same. The WAD used
 here is also not the pinned one.
 
@@ -256,20 +330,38 @@ What follows from this, taking one cycle as 10 ns:
 - **A store costs about 7 cycles** when stores are sequential (case 6) and about 17 when
   they alternate with uncached reads elsewhere (case 5).
 
-Applied to the Doom counts:
+Applied to the Doom counts for the same view the card was timed on (static start
+view, frames 12–31; [`results/static-view-textured.json`](results/static-view-textured.json),
+[`results/model-validation.json`](results/model-validation.json)). "Uncached" is the
+card's earlier stock memory map, where the Doom arena was not covered by the data
+cache; the model treats every load as a miss there.
 
-| Phase | Model | Card measurement |
-| --- | ---: | ---: |
-| Planes | 12.7–15.0 ms | 14.5 ms |
-| Screen copy | 3.5–4.3 ms | 3.0 ms |
-| BSP and walls | 17.2–22.2 ms | 27.5 ms |
-| Masked | 3.7–4.5 ms | 6.0 ms |
-| Whole frame | 40.1–49.5 ms | about 57 ms at 17.6 FPS |
+| Phase | Model, store = 7 | Model, store = 17 | Card |
+| --- | ---: | ---: | ---: |
+| Cached: BSP and walls | 23.3 ms | 29.8 ms | 27.5 ms |
+| Cached: planes | 14.2 ms | 17.0 ms | 14.5 ms |
+| Cached: masked | 6.5 ms | 7.8 ms | 6.0 ms |
+| Uncached: BSP and walls | 45.9 ms | 52.4 ms | 52.0 ms |
+| Uncached: planes | 25.2 ms | 28.1 ms | 25.0 ms |
+| Uncached: masked | 14.6 ms | 15.9 ms | 14.5 ms |
+| Cached: planes in flat mode | 4.0 ms | 4.9 ms | 2.4 ms |
 
-The card figures come from `CLAUDE.md` (cached map, 20-frame steady window at the start
-view). The interpreter run is a walk, so the scenes differ. Planes and the screen copy
-agree. Walls and masked drawing are underestimated, which suggests column stores at a
-320-byte stride cost more than the model's highest store figure.
+- The model was fitted only to the seven `cache_bench` loops. These seven phase times
+  were not used in the fit, so this is an independent check in two cache regimes.
+- Planes and masked drawing agree with the low store cost within 0.5 ms, which is the
+  resolution of the card's figures.
+- Walls need a store cost of about 13 cycles to match in both regimes. Wall columns
+  store at a 320-byte stride and spans store sequentially, so strided stores appear to
+  cost about twice as much as sequential ones.
+- Flat planes are overestimated by about 2 ms.
+- The card figures are from `CLAUDE.md` and the clip-copy and flat-plane evidence
+  (10 ms clock, averaged). The WAD here is Ubuntu's build, not the pinned file.
+- An unconstrained least-squares refit on these seven rows is ill-conditioned (it
+  gives negative costs), so the `cache_bench` values are kept.
+
+For the 160-frame walk used in the rest of this document the model gives 40.1–49.5 ms
+per frame: BSP and walls 17.2–22.2, planes 12.7–15.0, masked 3.7–4.5, the rest
+6.5–7.8 (screen copy 3.5–4.3; card 3.0).
 
 Under the model the frame splits roughly as follows: non-memory instructions 16–20%,
 cached loads about 20%, uncached loads 30–37%, stores 15–30%.
@@ -283,6 +375,14 @@ In static data the largest are `visplanes` 1,293, `drawsegs` 1,102, `columnofs` 
 `ylookup` 716, `xtoviewangle` 653, then the plane caches (`cachedheight`, `spanstart`,
 `cachedystep`, `cachedxstep`, `cacheddistance`, `yslope`) at 260–500 each. 94 scalar
 globals of 16 bytes or less account for 4,567.
+
+Inside the two pixel kernels the misses are almost all texture reads, not colormap
+reads: per frame 5,367 against 603 in columns and 6,257 against 722 in spans
+([`results/kernel-read-misses-by-instruction.json`](results/kernel-read-misses-by-instruction.json)).
+`R_MapPlane` misses on nearly every table lookup (`finesine`, `cachedheight`, `yslope`
+and the three other per-row caches), about seven per span. `R_RenderSegLoop` misses on
+`finetangent` and `xtoviewangle` once per column. With a cache that validates single
+words, packing those tables together would not help.
 
 A 64×64 flat is 4,096 bytes, the size of the whole data cache. Each span sweep can evict
 everything else, so the next `R_MapPlane` reloads its globals from SDRAM.
@@ -392,6 +492,25 @@ frame and control returns to the caller's caller.
   matter with a COFF or b.out toolchain and `-mlink-relax`.
 
 `-mno-leaf-procedures` removes the dead entry code and this hazard.
+
+**Fix and rewrite.** [`gcc-3.3.6-i960-leafproc-return.patch`](../gcc-i960-cc-clobber/gcc-3.3.6-i960-leafproc-return.patch)
+emits the missing `bx (gN)` when the end of a leaf procedure is reachable.
+
+| GCC execution tests, 694 total | `-Os` | `-O2` |
+| --- | ---: | ---: |
+| Previous patched compiler, normal calls | 629 pass | 629 pass |
+| With the fix, normal calls | 629 pass | 629 pass |
+| Previous patched compiler, every leaf call forced through `bal` | 464 pass | 467 pass |
+| With the fix, every leaf call forced through `bal` | 629 pass | 629 pass |
+
+With the fix, `doomrun.py --bal-rewrite` does at load time what a relaxing linker would:
+each `callx` to a leaf procedure becomes `bal` to its second entry plus a no-op.
+On the Doom image this rewrites 515 call sites to 186 leaf entries. Calls per frame
+fall from 11,478 to 7,148; instructions, loads and stores are unchanged; frames are
+identical on both walks ([`results/bal-rewrite.json`](results/bal-rewrite.json)).
+The gain depends on what `call` plus `ret` cost against `bal` plus `bx` on this core,
+which calibration cases 14 and 15 would measure. [`tools/bal_rewrite.py`](tools/bal_rewrite.py) does the same on the relocatable
+image file and gives the same counts and frames.
 
 ### 6.3 The register cache is not a bottleneck
 
@@ -537,7 +656,167 @@ counted transitions). Source: [`results/pgo-results.json`](results/pgo-results.j
   At one extra cycle it is under 0.2 ms per frame.
 - The profile here comes from the same walk it is measured on.
 
-### 6.9 Facts about the i960 backend options
+### 6.9 Start-up profile
+
+With 4 KiB WAD reads, as the card bridge uses, the engine executes 74.1 million
+instructions before the first frame and issues 5,045 WAD reads for 15.0 MB
+([`results/startup-profile.json`](results/startup-profile.json)). The repository
+records the same 5,045 reads for the card's baseline run.
+
+| Function | Share of modelled time | Instructions | Note |
+| --- | ---: | ---: | --- |
+| WAD `cache_copy` | 55% | 45.0 M | 7.4 M word copies at six instructions per word. |
+| `R_InitTextureMapping` | 12% | 4.2 M | Called twice; 875,000 read misses. |
+| `R_GenerateLookup` | 7% | 4.0 M | 963 calls. |
+| `strncasecmp` | 6% | 4.6 M | 137,226 calls from name lookups. |
+| `memset` | 2% | 2.8 M | Byte loop. |
+
+The model gives 3.1–4.1 s of processor time for start-up, not counting the host's
+service time per read. The word copy is the obvious target: an unrolled loop, or the
+four-word `ldq`/`stq` instructions if calibration cases 20–23 show the bus bursts them.
+With 64 KiB read-ahead the same start-up copies 57.5 MB and takes 140.7 million
+instructions.
+
+### 6.10 Reliability of the recommended flags and remaining test failures
+
+Source: [`../gcc-i960-cc-clobber/results/torture-leaf-fix-and-flags.json`](../gcc-i960-cc-clobber/results/torture-leaf-fix-and-flags.json).
+All with the compiler carrying the three patches, in the interpreter.
+
+| Flags | Pass (of 694) | New failures against `-O2` |
+| --- | ---: | --- |
+| `-O2 -funroll-loops` | 629 | none |
+| `-O3 -funroll-loops` | 632 | none |
+| `-O2 -mno-leaf-procedures` | 629 | none |
+| `-Os -mno-leaf-procedures` | 629 | none |
+| `-O2 -mno-tail-call -mno-leaf-procedures` | 629 | none |
+| `-O2 -fno-strict-aliasing -funroll-loops -mno-leaf-procedures` | 629 | none |
+
+Adding newlib's headers to the test harness raises the count to 646 at `-Os` and `-O2`.
+The 48 that still do not pass:
+
+| Count | Reason |
+| ---: | --- |
+| 20 | Link: the harness has no `sprintf`, `atexit`, `ffs` or 80-bit float helpers. |
+| 10 | Abort: use `long double`, which is 80-bit and unsupported in this soft-float build. |
+| 8 | Step limit: long string and memory tests in a slow interpreter. |
+| 2 | Compile: one x86-style inline assembly test, one harness header gap. |
+| 2 | Trap: `fault` instructions and `__builtin_setjmp`, which the interpreter does not model. |
+| 6 | Abort, not i960-specific as far as examined: `bitfld-1`, `builtin-constant`, `20020412-1` (variable-size `va_arg`), `920428-2`, `eeprof-1`, `complex-6`. |
+
+One of these is worth knowing about. `bitfld-1` fails at every optimization level
+because GCC 3.3 drops a cast of an unsigned bit-field to `unsigned`: with
+`unsigned u:7`, the expression `i % (unsigned) bit.u` is evaluated as signed. A modern
+host compiler evaluates it as unsigned, so such code would behave differently on the
+card and on the host. No use of this pattern was looked for in Doom.
+
+No further i960-specific miscompile was found beyond the three described here and in
+the compiler document.
+
+### 6.11 More store and call reductions
+
+Six further prototypes, each with identical frames on the walks
+([`results/store-and-call-reduction.json`](results/store-and-call-reduction.json)):
+
+**Span alignment** ([`tools/span-align.patch`](tools/span-align.patch)). In low detail a
+span's destination is even but only word-aligned half the time. The existing kernel
+then writes four separate bytes for every two samples. Emitting one sample as a 16-bit
+store first makes every following pair use the aligned word store. `doom_span` stores
+fall from 15,458 to 7,894 per frame; byte and 16-bit stores in the whole frame fall
+from 56,061 to 46,055.
+
+**`FixedMul` inline** (`DOOM_INLINE_FIXEDMUL=1` with the overrides patch). `FixedMul`
+is called 3,794 times per frame, a third of all calls. As an `always_inline` function
+with the same expression it removes those calls and 32,000 instructions per frame
+(3.8%).
+
+**Word-aligned visplane arrays** (`DOOM_VISPLANE_ALIGN=1`). `R_FindPlane` and
+`R_CheckPlane` clear a 320-byte array about 30 times per frame. The array starts at an
+odd offset in `visplane_t`, and newlib's word `memset` only handles aligned
+destinations, so even with `--fast-memory` these are 9,000 byte stores per frame.
+Three padding bytes in front of the array make them word stores: `memset` falls from
+36,729 to 6,787 instructions and from 9,146 to 2,442 stores per frame.
+
+**Status-bar numbers only when changed** (`DOOM_STNUM_SKIP=1`). Outside the renderer,
+the frame spends about 6.3 ms by the model
+([`results/phase-functions-and-callers.json`](results/phase-functions-and-callers.json)):
+screen copy 3.5 ms, then `memcpy` 0.7 ms and `V_DrawPatch` 0.5 ms. Both of the latter
+come from the status bar: every number widget is erased with `V_CopyRect` (97 small
+copies per frame) and redrawn (21 patches) whether or not its value changed.
+Redrawing only on a change, a refresh request, or after the widget was off removes
+36,000 instructions, 5,700 loads and 3,600 stores per frame. It relies on the
+persistent `I_VideoBuffer` the project already keeps.
+
+**Wall and span parameters as arguments** (`DOOM_DIRECT_ARGS=1`,
+[`tools/direct_args.py`](tools/direct_args.py)). `R_RenderSegLoop` and `R_MapPlane` hand
+each column and span to the drawing function through seven or eight global variables,
+which the drawing function reads back. For the low-detail wall and span paths the
+prototype calls direct-argument versions instead; every other column and span function
+keeps the global protocol. This removes 6,700 loads, 7,100 stores and 1,600 read
+misses per frame.
+
+**Everything together** (v35): the compiler with all three fixes, unrolling, `-O2`
+everywhere, fast memory, paired column stores, span alignment, aligned visplanes,
+register-passed column arguments, wall-loop locals, direct wall and span arguments,
+inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
+[`tools/bal_rewrite.py`](tools/bal_rewrite.py) to the relocatable image.
+
+| Per frame (walk) | Baseline (v1) | Everything (v35) | Change |
+| --- | ---: | ---: | ---: |
+| Instructions | 848,277 | 693,391 | −18% |
+| Loads | 170,844 | 141,806 | −17% |
+| Stores | 94,209 | 48,455 | −49% |
+| Byte and 16-bit stores | 56,061 | 18,520 | −67% |
+| Calls | 11,478 | 6,368 | −45% |
+| Taken branches | 76,589 | 46,133 | −40% |
+| Read misses | 46,495 | 44,417 | −4% |
+| Model, walk | 40.1–49.5 ms | 32.9–37.7 ms | −18% to −24% |
+| Model, static start view | 50.3–62.2 ms | 41.1–47.0 ms | −18% to −24% |
+
+- Frames are identical to host-native on all three walks (168, 400 and 2,000 frames).
+- The host-native engine built with the same source prototypes also renders the same
+  2,000 frames as the unmodified host-native engine, so the changes are equivalent in
+  C and not only as compiled for the i960.
+- The span and column prototypes also pass the project's `render/test_span.c` and a new
+  randomized comparison of 400,000 column jobs
+  ([`tools/column_prototype_test.c`](tools/column_prototype_test.c)), both under
+  address and undefined-behaviour sanitizers on the host.
+- The model does not credit the removed calls or taken branches and treats all stores
+  alike, so the real effect could be larger (see the next section).
+- `bal_rewrite.py` removes the relocation entries of the rewritten displacement words.
+  The project's `runtime/platform/pack_engine.py` accepts the rewritten object
+  unchanged: 13,013 relocations instead of 13,408, with its three-address cross-check
+  passing. The unrewritten prototype image packs as well. Admission was not run.
+
+### 6.12 Do narrow stores cost more? An ECC question
+
+Two observations point the same way:
+
+- For the static view the model matches planes and masked drawing with a store cost
+  of 7 cycles but needs about 13 for walls (section 4.2). Wall stores are 71% byte
+  stores; plane stores are 61% byte stores only because of the alignment issue above.
+- The boot block writes `14` to the memory controller's ECC control register (`0x1534`)
+  on the path taken for one memory-module type, and the runtime reads the ECC error
+  log registers (`0x153c`, `0x1544`). A search result quoting the RM/RN evaluation-board
+  manual lists a single-byte write with ECC as an 11-clock read-modify-write. The
+  manual itself was not opened.
+
+If ECC is enabled on this card, every store narrower than the memory data path would
+be a read-modify-write. Solving for a separate byte-store cost from the two wall rows
+gives about 18 cycles against 7 for word stores, but that two-cost model then
+overestimates planes by 1.6 ms, so the data do not settle it
+([`results/model-validation-bytestore.json`](results/model-validation-bytestore.json)).
+
+What would settle it, all read-only or bounded:
+
+- Read `0x1534` once on the card.
+- Calibration cases 22–25: word, four-word, two-word and byte stores over the same
+  64 KiB.
+
+If narrow stores are expensive, the paired column store, span alignment and word
+`memset` matter more than the model says, and two-word (`stl`) span and fill stores
+become worth trying.
+
+### 6.13 Facts about the i960 backend options
 
 Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
 
@@ -567,7 +846,7 @@ its ideas using what was measured here.
 | Timers and interrupt handling | Not examined in this cycle. |
 | Profile-guided optimization | Done with GCC's own two-pass mechanism (section 6.8): fewer taken branches, no fewer instructions, small modelled gain. The profile is also available directly, with exact counts per function and instruction address. |
 | Hot-path layout | Worth doing: link order alone changes I-misses threefold (section 6.5). 90% of execution is in 9.9 KB of code, which fits the 16 KB cache if kept together. |
-| Instruction scheduling | The backend has no Jx scheduling model (section 6.9), and frame time is memory-bound, so little is expected. |
+| Instruction scheduling | The backend has no Jx scheduling model (section 6.13), and frame time is memory-bound, so little is expected. |
 | Frequently used data in faster memory | The largest modelled gain: 44 scalars take 28% of loads and 17% of stores (section 6.4). Needs an ownership check of the on-chip RAM first. |
 | MON960 as a debug-monitor model | Not examined. The offline interpreter now covers much of what a monitor would be used for when studying engine behaviour. |
 
@@ -579,16 +858,17 @@ cache and from search results for the instruction cache.
 
 - **No hardware.** Every time in milliseconds is a model output.
 - **The cost model has four numbers fitted to seven loops.** It does not separate
-  addressing modes, branch direction, byte from word stores, or call cost. It ignores
-  instruction-cache misses entirely because their cost is unknown.
+  addressing modes, branch direction, byte from word stores, sequential from strided
+  stores, or call cost. It ignores instruction-cache misses entirely because their cost
+  is unknown. It matches seven card phase timings it was not fitted to (section 4.2).
 - **The per-word data-cache behaviour is inferred** from two timings, not read in a
   manual. With 16-byte line fills instead, the model gives 25,023 misses per frame and
   34.3–43.7 ms. Letting stores validate cached words changes misses by about 1%
   ([`results/cache-model-sensitivity.json`](results/cache-model-sensitivity.json)).
 - **The WAD is not the pinned file.** Absolute counts will differ slightly with the
   pinned WAD.
-- **Two workloads, one level.** A 160-frame walk for the counts and a 400-frame walk with
-  firing for frame equality, both in E1M1. Identical frames across variants do not prove
+- **Three workloads, one level.** A 160-frame walk for the counts, and a 400-frame walk
+  with firing and a 2,000-frame random play-through for frame equality, all in E1M1. Identical frames across variants do not prove
   the variants are correct elsewhere.
 - **The interpreter keeps register frames in a host list**, so `longjmp` across frames
   would fail. The run stops before the engine exits, so this path is not exercised.
@@ -598,12 +878,29 @@ cache and from search results for the instruction cache.
 ## 9. Proposed card measurements
 
 [`tools/calib2.h`](tools/calib2.h) is a second kernel set in the style of
-`cache_bench/bench.h`: 20 cases of 1,048,576 iterations, written in assembly so the
-addressing mode is fixed. Each case differs from its baseline by one operation. It
-compiles with the project toolchain and runs in the interpreter; the expected
-instruction, load and store counts are in
-[`results/calib2-counts.json`](results/calib2-counts.json). It is not wired into any
-builder and has not run on a card.
+`cache_bench/bench.h`: 26 cases, written in assembly so the addressing mode is fixed.
+Each case differs from its baseline by one operation.
+
+It is packaged to run on the card with little work, but **has not run on a card**:
+
+- [`tools/all-prototypes.patch`](tools/all-prototypes.patch) adds
+  `runtime/cache_bench/calib2.h` and `record2.h` and a two-line hook in
+  `runtime/platform/port.c`. Building the platform with `PLAT_DEFS=-DDOOM_CALIB2` runs
+  one case per frame, cycling through all 26, and writes a record (`C2B1`) in the
+  512-byte frame trailer at offset 65024, like the existing benchmark. Add
+  `-DC2_STEPS=4194304u` for a card with a 10 ms clock, and `-DC2_READ_ECC_CONTROL` to
+  also record the ECC control register (a read of `0x1534`).
+- It was tested end to end in the interpreter inside the real platform image: 27
+  frames, every record valid, guards intact, all result words equal to the standalone
+  run.
+- [`tools/calib2_decode.py`](tools/calib2_decode.py) reads frames or trailers, checks
+  the result words against [`results/calib2-counts.json`](results/calib2-counts.json),
+  and prints cycles per iteration and the derived cost of each operation. With
+  `--predict` it prints what the current model expects, for comparison.
+- The recorder allocates 128 KiB from the engine's allocator for the test buffer and
+  frees it, checks 16-byte guards on both sides, and makes no cache-control or
+  memory-controller writes. It uses the trailer area, so it cannot be combined with
+  the other trailer users (wall profile, input trace, cache bench).
 
 | Cases | Question answered |
 | --- | --- |
@@ -615,12 +912,15 @@ builder and has not run on a card.
 | 14, 15 | `call`/`ret` against a register branch and return. Predicts the leaf-procedure gain. |
 | 16, 17, 18 | `mulo`, `emul`, `divo`. |
 | 19 | Alternating forward branch. |
+| 20, 21, 22, 23 | Single-word loads and stores against the four-word `ldq`/`stq` forms over 64 KiB. If the bus bursts them, copies and clears should use them; GCC never emits them. |
+| 24, 25 | Two-word (`stl`) and byte stores over the same 64 KiB. With 22 and 23 these show whether narrow stores cost more (section 6.12). |
 
 ## 10. Follow-ups, in order
 
 1. **Card run with the patched compiler**, play build unchanged otherwise. Expect the
    four pixels to disappear. This is also the first card validation of the compiler fix.
-2. **Run `calib2.h` once on the card.** One session turns the model's guesses into
+2. **Read the ECC control register `0x1534` once** (read-only), and
+   **run `calib2.h` once on the card.** One session turns the model's guesses into
    measured costs per operation.
 3. **Change the engine link order** and measure on the card. No source or flag change.
 4. **Try the paired column store** on the card with the existing full audits.
@@ -629,7 +929,8 @@ builder and has not run on a card.
 6. **Add `always_inline` to `R_ColumnIndex`** for builds that do not use
    `--fast-columns`.
 7. **Try the wall-loop locals and register-argument changes** on the card after item 2
-   shows what loads cost. Use `-mno-leaf-procedures` in any case (section 6.2).
+   shows what loads cost. Use `-mno-leaf-procedures` in any case (section 6.2), or the
+   leaf-return fix if a `bal` rewrite tool is written.
 8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
 9. **Rerun this analysis with the pinned WAD** and with the high-detail build.

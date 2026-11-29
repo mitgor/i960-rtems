@@ -19,9 +19,15 @@ p.add_argument('--wad', required=True); p.add_argument('--out', required=True)
 p.add_argument('--frames', type=int, default=40); p.add_argument('--warm', type=int, default=8)
 p.add_argument('--cache', action='store_true'); p.add_argument('--keys', default='')
 p.add_argument('--dump-frame', default=None); p.add_argument('--max-steps', type=int, default=20_000_000_000)
+p.add_argument('--max-read', type=int, default=65536, help='runtime API max_read: 4096 or 65536')
+p.add_argument('--bal-rewrite', action='store_true', help='rewrite callx to leaf procedures into bal to their .lf entry (needs the leaf-return compiler fix)')
 p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
+p.add_argument('--phase-functions', action='store_true', help='attribute instruction and miss counts to functions separately per render phase (slower)')
+p.add_argument('--trailers', default=None, help='write the 512-byte frame trailer (offset 65024) of every frame to this JSON file')
+p.add_argument('--callers', default='', help='comma list of functions whose callers (and first three arguments) are tallied')
+p.add_argument('--insn-profile', default='', help='comma list of functions whose per-instruction counts and read misses are written to the result')
 p.add_argument('--pin', default=None, help='file listing data symbols modelled as on-chip data RAM')
 p.add_argument('--dcache-lines', type=int, default=256); p.add_argument('--icache-sets', type=int, default=512)
 a = p.parse_args()
@@ -41,6 +47,15 @@ tend = max(v for v, t, n in syms if t in 'tT') + 0x4000
 cpu = CPU(MEM, TEXT, tend - TEXT)
 for t, off, va, pa, fsz, msz, fl, al in segs:
     if t == 1 and fsz: cpu.mem[va:va + fsz] = d[off:off + fsz]
+bal_sites = 0
+if a.bal_rewrite:
+    lf = {}
+    for v, t, n in syms:
+        if n.endswith('.lf') and ('_' + n[:-3]) in sym: lf[sym['_' + n[:-3]]] = v
+    for ip in range(TEXT, tend, 4):
+        if cpu.rd32(ip) == 0x86003000 and cpu.rd32(ip + 4) in lf:
+            cpu.wr32(ip, 0x0b000000 | ((lf[cpu.rd32(ip + 4)] - ip) & 0xfffffc)); cpu.wr32(ip + 4, 0x5c801610); bal_sites += 1
+    print('bal rewrite: %d leaf entries, %d call sites rewritten' % (len(lf), bal_sites))
 wad = open(a.wad, 'rb').read()
 
 state = dict(heap=HEAP, ms=1000, frames=0, allocs=[], reads=0, read_bytes=0, t0=time.time(), base=None, per_frame=[], last_steps=0)
@@ -64,7 +79,7 @@ def h_one(c): ret(c, 1)
 def h_zero(c): ret(c, 0)
 def h_wait(c): state['ms'] += c.r[16]; ret(c, 0)
 def snapshot(c):
-    return dict(taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
+    return dict(stores_sub=c.stores_sub, stores_far=c.stores_far, taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
                 dmiss_wr=c.dmiss_wr, rc_spill=c.rc_spill, rc_fill=c.rc_fill)
 def h_mark(c):
     stage = c.r[16]
@@ -77,6 +92,7 @@ def h_mark(c):
         state['frames'] += 1; f = state['frames']; frame = c.r[17]
         h = hashlib.sha256(bytes(c.mem[frame:frame + 64000])).hexdigest()[:16]
         state['per_frame'].append(dict(frame=f, steps=c.steps - state['last_steps'], hash=h)); state['last_steps'] = c.steps
+        if a.trailers: state.setdefault('trailers', []).append([cpu.rd32(frame + 65024 + 4 * q) for q in range(24)])
         pending.extend(keys.get(f, []))
         if a.dump_frame:
             os.makedirs(a.dump_frame, exist_ok=True)
@@ -90,9 +106,18 @@ def h_mark(c):
 
 PH = ['other', 'bsp_walls', 'planes', 'masked']
 phase = dict(cur=0, last=None, acc=[dict() for _ in PH])
-def pstate(c): return dict(steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
+def pstate(c): return dict(sub=c.stores_sub, far=c.stores_far, steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
 def switch(c, new):
     now = pstate(c)
+    if a.phase_functions and state['base'] is not None:
+        pc = phase.setdefault('pc', [[0] * len(c.cnt) for _ in PH]); pm = phase.setdefault('pm', [[0] * len(c.cnt) for _ in PH])
+        lc = phase.get('lc'); lm = phase.get('lm')
+        if lc is not None:
+            tc = pc[phase['cur']]; tm = pm[phase['cur']]; cn = c.cnt; dmm = c.dmiss
+            for i in range(len(cn)):
+                dlt = cn[i] - lc[i]
+                if dlt: tc[i] += dlt; tm[i] += dmm[i] - lm[i]
+        phase['lc'] = c.cnt[:]; phase['lm'] = c.dmiss[:]
     if phase['last'] is not None and state['base'] is not None:
         acc = phase['acc'][phase['cur']]
         for k in now: acc[k] = acc.get(k, 0) + now[k] - phase['last'][k]
@@ -104,17 +129,35 @@ def w_net(c):
     if phase['cur'] == 3: switch(c, 0)
 for n, fn in (('_R_RenderPlayerView', w_view), ('_R_DrawPlanes', w_planes), ('_R_DrawMasked', w_masked), ('_NetUpdate', w_net)):
     if n in sym: cpu.watch[sym[n]] = fn
+import bisect as _bis
+_fa = None
+callers = {}
+def mk_caller(nm):
+    def w(c):
+        global _fa
+        if state['base'] is None: return
+        if _fa is None:
+            _fa = sorted((v, n) for v, t, n in syms if t in 'tT' and not n.endswith('.lf') and not n.startswith(('L', '.')) and 'nlL' not in n)
+        rip = c.frames[-1][2] if c.frames else 0
+        fn = _fa[_bis.bisect_right([v for v, n in _fa], rip) - 1][1] if rip else '?'
+        d = callers.setdefault(nm, {}).setdefault(fn, [0, 0])
+        d[0] += 1; d[1] += c.r[18]
+    return w
+for nm in filter(None, a.callers.split(',')):
+    if nm in sym and sym[nm] not in cpu.watch: cpu.watch[sym[nm]] = mk_caller(nm)
 hooks = [h_alloc, h_release, h_ticks, h_read, h_one, h_wait, h_zero, h_mark]
 for i, fn in enumerate(hooks): cpu.hooks[MEM + 16 * i] = fn
 H = lambda i: MEM + 16 * i
 API = 0x8000
-io = [0x31545244, 0x00010001, 96, 15, 4, 1, 8 << 20, 65536, 1, len(wad)] + [0] * 8 + [H(0), H(1), H(2), H(3), 0, 0]
+io = [0x31545244, 0x00010001, 96, 15, 4, 1, 8 << 20, a.max_read, 1, len(wad)] + [0] * 8 + [H(0), H(1), H(2), H(3), 0, 0]
 owned = [0x3252444f, 0x00020001, 144, 15, H(4), H(5), H(6), 0]
 chk = [H(7), 0, 0, 0]
 for i, v in enumerate(io + owned + chk): cpu.wr32(API + 4 * i, v)
 cpu.dc_lines = a.dcache_lines; cpu.ic_sets = a.icache_sets
 cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid
 cpu.mmio = lambda addr: 0
+if a.warm == 0:
+    state['base'] = snapshot(cpu); state['base_depth'] = 0; cpu.cache = a.cache; phase['last'] = pstate(cpu)
 cpu.r[16] = API; cpu.r[1] = STACK; cpu.r[31] = STACK - 64
 dsyms = sorted((v, n) for v, t, n in syms if t in 'dDbBcCrR' and not n.startswith(('L', '.')))
 dsize = {n: (dsyms[i + 1][0] - v if i + 1 < len(dsyms) else 4) for i, (v, n) in enumerate(dsyms)}
@@ -185,7 +228,8 @@ for x in res:
     v = sym[x['name']]; lo = (v - TEXT) >> 2; k = dict(reg=0, branch=0, lda=0, load=0, store=0, call=0)
     for i in range(lo, lo + x['size'] // 4):
         if cpu.cnt[i]: k[klass(cpu.rd32(TEXT + 4 * i))] += cpu.cnt[i]
-    x.update(loads=k['load'], stores=k['store'], branches=k['branch'])
+    sub = sum(cpu.cnt[i] for i in range(lo, lo + x['size'] // 4) if cpu.cnt[i] and (cpu.rd32(TEXT + 4 * i) >> 24) in (0x82, 0x8a, 0xc2, 0xca))
+    x.update(loads=k['load'], stores=k['store'], stores_sub=sub, branches=k['branch'])
     x['cycles_lo'] = cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], x['dmiss'], False)
     x['cycles_hi'] = cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], x['dmiss'], True)
 res.sort(key=lambda x: -x['cycles_lo'])
@@ -216,6 +260,21 @@ dm = sorted(([n, c / nfr, dsize.get(n, 4)] for n, c in persym.items()), key=lamb
 out['dmiss_regions_per_frame'] = dict({k: v / nfr for k, v in region.items()}, static_data=sum(persym.values()) / nfr)
 out['dmiss_symbols_per_frame'] = dm[:150]
 out['pinned'] = dict(symbols=pinned_syms, bytes=sum(dsize.get(n, 4) for n in pinned_syms), loads_per_frame=cpu.pin_loads / nfr, stores_per_frame=cpu.pin_stores / nfr)
+ipro = {}
+for fn in filter(None, a.insn_profile.split(',')):
+    if fn not in sym: continue
+    v = sym[fn]; e = min(x for x, n in funcs if x > v) if any(x > v for x, n in funcs) else tend
+    dis = subprocess.check_output([a.nm.replace('-nm', '-objdump'), '-d', '--start-address=0x%x' % v, '--stop-address=0x%x' % e, elf], universal_newlines=True).splitlines()
+    rows = []
+    for l in dis:
+        q = l.split('\t')
+        if len(q) >= 3 and q[0].strip().endswith(':'):
+            try: ad = int(q[0].strip()[:-1], 16)
+            except ValueError: continue
+            i = (ad - TEXT) >> 2
+            if cpu.cnt[i]: rows.append(dict(addr='%x' % ad, text=' '.join(q[2:]).strip(), count=cpu.cnt[i] / nfr, read_miss=cpu.dmiss[i] / nfr))
+    ipro[fn] = rows
+out['insn_profile'] = ipro
 switch(cpu, 0)
 ph = {}
 for i, nme in enumerate(PH):
@@ -225,8 +284,27 @@ for i, nme in enumerate(PH):
     lo = other * 1.25 + (acc['loads'] - acc['miss']) * 8 + acc['miss'] * 35 + acc['stores'] * 7
     hi = lo + acc['stores'] * 10
     ph[nme] = dict({k: v / nfr for k, v in acc.items()}, est_ms_lo=lo / nfr / 1e5, est_ms_hi=hi / nfr / 1e5)
+if a.phase_functions and 'pc' in phase:
+    pf = {}
+    for pi, nme in enumerate(PH):
+        rows = []
+        for i, (v, n) in enumerate(funcs):
+            e = funcs[i + 1][0] if i + 1 < len(funcs) else tend
+            lo = (v - TEXT) >> 2; hi = (e - TEXT) >> 2
+            ins = sum(phase['pc'][pi][lo:hi])
+            if ins:
+                k = dict(reg=0, branch=0, lda=0, load=0, store=0, call=0)
+                for q in range(lo, hi):
+                    if phase['pc'][pi][q]: k[klass(cpu.rd32(TEXT + 4 * q))] += phase['pc'][pi][q]
+                ms = sum(phase['pm'][pi][lo:hi])
+                rows.append(dict(name=n, insns=ins / nfr, loads=k['load'] / nfr, stores=k['store'] / nfr, miss=ms / nfr,
+                                 est_ms_lo=cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], ms, False) / nfr / 1e5))
+        pf[nme] = sorted(rows, key=lambda r: -r['est_ms_lo'])[:40]
+    out['phase_functions'] = pf
+out['callers'] = {k: sorted(([fn, v[0] / nfr, v[1] / nfr] for fn, v in d.items()), key=lambda z: -z[2]) for k, d in callers.items()}
 out['phases_per_frame'] = ph; out['cost_model'] = COST
 out['est_ms_per_frame'] = [sum(x['cycles_lo'] for x in res) / nfr / 1e5, sum(x['cycles_hi'] for x in res) / nfr / 1e5]
+if a.trailers: json.dump(state.get('trailers', []), open(a.trailers, 'w'))
 json.dump(out, open(a.out, 'w'), indent=1)
 print(status, '| frames', state['frames'], '| steps %.3e' % cpu.steps, '| %.1f s' % out['host_seconds'], '| %.1f MIPS' % (cpu.steps / out['host_seconds'] / 1e6))
 print('per frame in window:', {k: round(v, 1) for k, v in out['per_frame_window'].items()})

@@ -1,0 +1,11 @@
+{
+ "frames": 2000,
+ "distinct_host_frames": 1249,
+ "key_events": 596,
+ "keys": "tools/keys3.txt (seeded random: move, turn, strafe, fire, use, weapons, automap)",
+ "identical_to_host_native": {
+  "stock compiler": 634,
+  "patched compiler (v1)": 2000,
+  "all prototypes with bal rewrite (v33)": 2000
+ }
+}

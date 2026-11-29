@@ -1,0 +1,19 @@
+--- a/game/doom/render/span.h	2026-11-28 20:37:43.406081232 +0000
++++ b/game/doom/render/span.h	2026-11-29 08:19:36.321751828 +0000
+@@ -5,6 +5,16 @@
+ static void doom_span(unsigned char *dst,const unsigned char *src,
+  const unsigned char *map,unsigned pos,unsigned step,unsigned count,unsigned low)
+ {
++#ifdef DOOM_SPAN_ALIGN
++ /* Low detail writes each sample to two adjacent bytes, so dst is even. When it is not
++  * word aligned, emit one sample as a 16-bit store first; every following pair can then
++  * use the aligned word store instead of four byte stores. Sample order is unchanged. */
++ if(low&&count&&(((unsigned long)dst&3u)==2u)){
++  unsigned a=map[src[(pos>>26)|((pos>>4)&4032u)]];
++  *(unsigned short*)dst=(unsigned short)(a*0x101u);
++  dst+=2;pos+=step;count--;
++ }
++#endif
+ #ifdef DOOM_SPAN_FOUR
+  while(count>=4){
+   unsigned p1=pos+step,p2=p1+step,p3=p2+step;

@@ -1,0 +1,60 @@
+{
+ "word_store_cycles": 7,
+ "sub_word_store_cycles": 18.08529795118168,
+ "implied": [
+  16.115400607536035,
+  20.05519529482732
+ ],
+ "rows": [
+  {
+   "name": "cached walls",
+   "model_ms": 28.414367249999998,
+   "card_ms": 27.5,
+   "sub_word_stores": 46417.0,
+   "word_stores": 18609.0
+  },
+  {
+   "name": "cached planes",
+   "model_ms": 16.115548318924102,
+   "card_ms": 14.5,
+   "sub_word_stores": 17526.0,
+   "word_stores": 11134.900000000001
+  },
+  {
+   "name": "cached masked",
+   "model_ms": 7.214714616855355,
+   "card_ms": 6.0,
+   "sub_word_stores": 6347.3,
+   "word_stores": 6617.3
+  },
+  {
+   "name": "uncached walls",
+   "model_ms": 51.08563275,
+   "card_ms": 52.0,
+   "sub_word_stores": 46417.0,
+   "word_stores": 18609.0
+  },
+  {
+   "name": "uncached planes",
+   "model_ms": 27.151987318924103,
+   "card_ms": 25.0,
+   "sub_word_stores": 17526.0,
+   "word_stores": 11134.900000000001
+  },
+  {
+   "name": "uncached masked",
+   "model_ms": 15.298339116855356,
+   "card_ms": 14.5,
+   "sub_word_stores": 6347.3,
+   "word_stores": 6617.3
+  },
+  {
+   "name": "cached flat planes",
+   "model_ms": 4.117750255488291,
+   "card_ms": 2.44,
+   "sub_word_stores": 1294.0,
+   "word_stores": 7624.9
+  }
+ ],
+ "note": "sub-word store cost solved from the two wall rows; the other five rows are predictions"
+}

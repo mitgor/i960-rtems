@@ -1,0 +1,35 @@
+--- a/gcc/config/i960/i960.c	2002-10-22 23:05:17.000000000 +0000
++++ b/gcc/config/i960/i960.c	2026-11-29 08:02:02.810568637 +0000
+@@ -1599,6 +1599,32 @@
+ {
+   if (i960_leaf_ret_reg >= 0)
+     {
++      register rtx tmp;
++      int falls_through = 1;
++
++      /* A leaf procedure entered through its `bal' entry must return with
++	 `bx' through the register holding the return address.  Explicit
++	 return insns do that, but when control falls off the end of the
++	 function only the `ret' below used to be reached, which is correct
++	 for the `call' entry only.  Emit the `bx' when the end is reachable.  */
++
++      tmp = get_last_insn ();
++      while (tmp)
++	{
++	  if (GET_CODE (tmp) == BARRIER)
++	    {
++	      falls_through = 0;
++	      break;
++	    }
++	  if (GET_CODE (tmp) == NOTE)
++	    {
++	      tmp = PREV_INSN (tmp);
++	      continue;
++	    }
++	  break;
++	}
++      if (falls_through)
++	fprintf (file, "\tbx	(%s)\n", reg_names[i960_leaf_ret_reg]);
+       fprintf (file, "Li960R%d:	ret\n", ret_label);
+       return;
+     }

@@ -1,0 +1,87 @@
+{
+ "rows": [
+  {
+   "name": "cached walls",
+   "other": 336572.0,
+   "load_hit": 83967.65,
+   "load_miss": 22264.35,
+   "stores": 65026.0,
+   "card_ms": 27.5,
+   "model_lo": 23.2689045,
+   "model_hi": 29.771504500000002,
+   "refit": 27.710774809858
+  },
+  {
+   "name": "cached planes",
+   "other": 265259.19999999995,
+   "load_hit": 40875.7,
+   "load_miss": 15944.8,
+   "stores": 28660.9,
+   "card_ms": 14.5,
+   "model_lo": 14.172738999999998,
+   "model_hi": 17.038829,
+   "refit": 13.664037311189038
+  },
+  {
+   "name": "cached masked",
+   "other": 70738.79999999999,
+   "load_hit": 29939.350000000002,
+   "load_miss": 6640.55,
+   "stores": 12964.6,
+   "card_ms": 6.0,
+   "model_lo": 6.5110975,
+   "model_hi": 7.8075575,
+   "refit": 5.943158495781332
+  },
+  {
+   "name": "uncached walls",
+   "other": 336572.0,
+   "load_hit": 0,
+   "load_miss": 106232.0,
+   "stores": 65026.0,
+   "card_ms": 52.0,
+   "model_lo": 45.94017,
+   "model_hi": 52.44277,
+   "refit": 51.82536133464034
+  },
+  {
+   "name": "uncached planes",
+   "other": 265259.19999999995,
+   "load_hit": 0,
+   "load_miss": 56820.5,
+   "stores": 28660.9,
+   "card_ms": 25.0,
+   "model_lo": 25.209177999999998,
+   "model_hi": 28.075267999999998,
+   "refit": 25.40308924858452
+  },
+  {
+   "name": "uncached masked",
+   "other": 70738.79999999999,
+   "load_hit": 0,
+   "load_miss": 36579.9,
+   "stores": 12964.6,
+   "card_ms": 14.5,
+   "model_lo": 14.594721999999999,
+   "model_hi": 15.891181999999999,
+   "refit": 14.541410871199037
+  },
+  {
+   "name": "cached flat planes",
+   "other": 90219.20000000001,
+   "load_hit": 15803.45,
+   "load_miss": 2737.05,
+   "stores": 8918.9,
+   "card_ms": 2.44,
+   "model_lo": 3.9743065000000004,
+   "model_hi": 4.8661965,
+   "refit": 3.590007897350465
+  }
+ ],
+ "refit_cycles": {
+  "other": -0.14996559630911274,
+  "load_hit": -1.3540031223878175,
+  "load_miss": 27.364898174459654,
+  "store": 35.77003800442573
+ }
+}

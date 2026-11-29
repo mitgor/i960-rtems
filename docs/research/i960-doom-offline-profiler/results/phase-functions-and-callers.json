@@ -1,0 +1,754 @@
+{
+ "phase_functions": {
+  "other": [
+   {
+    "name": "_doom_screen_copy",
+    "insns": 24009.0,
+    "loads": 8000.0,
+    "stores": 8000.0,
+    "miss": 8000.0,
+    "est_ms_lo": 3.46012
+   },
+   {
+    "name": "_doom_nl_memcpy",
+    "insns": 18597.4875,
+    "loads": 2528.55,
+    "stores": 2528.55,
+    "miss": 698.70625,
+    "est_ms_lo": 0.7316146875
+   },
+   {
+    "name": "_P_MobjThinker",
+    "insns": 3960.30625,
+    "loads": 1616.575,
+    "stores": 103.625,
+    "miss": 1498.6875,
+    "est_ms_lo": 0.5805515625
+   },
+   {
+    "name": "_V_DrawPatch",
+    "insns": 15043.03125,
+    "loads": 2746.85625,
+    "stores": 1204.86875,
+    "miss": 356.78125,
+    "est_ms_lo": 0.53126175
+   },
+   {
+    "name": "_doom_nl_DG_DrawFrame",
+    "insns": 2895.89375,
+    "loads": 785.98125,
+    "stores": 773.9875,
+    "miss": 261.0,
+    "est_ms_lo": 0.20365650000000002
+   },
+   {
+    "name": "_P_RunThinkers",
+    "insns": 1987.34375,
+    "loads": 441.74375,
+    "stores": 0.0,
+    "miss": 441.74375,
+    "est_ms_lo": 0.1789011875
+   },
+   {
+    "name": "_P_UpdateSpecials",
+    "insns": 1508.36875,
+    "loads": 550.41875,
+    "stores": 77.48125,
+    "miss": 110.6875,
+    "est_ms_lo": 0.0909348125
+   },
+   {
+    "name": "_P_CrossSubsector",
+    "insns": 819.55625,
+    "loads": 354.1,
+    "stores": 38.81875,
+    "miss": 158.85625,
+    "est_ms_lo": 0.0801849375
+   },
+   {
+    "name": "_P_DivlineSide",
+    "insns": 1524.64375,
+    "loads": 313.925,
+    "stores": 0.0,
+    "miss": 62.86875,
+    "est_ms_lo": 0.0583610625
+   },
+   {
+    "name": "_STlib_drawNum",
+    "insns": 681.7125,
+    "loads": 215.64375,
+    "stores": 10.93125,
+    "miss": 81.4875,
+    "est_ms_lo": 0.045921187499999995
+   },
+   {
+    "name": "_R_PointOnSide",
+    "insns": 609.8875,
+    "loads": 253.075,
+    "stores": 100.575,
+    "miss": 48.06875,
+    "est_ms_lo": 0.044025625
+   },
+   {
+    "name": "_G_BuildTiccmd",
+    "insns": 257.225,
+    "loads": 122.4625,
+    "stores": 16.11875,
+    "miss": 89.36875,
+    "est_ms_lo": 0.0369871875
+   },
+   {
+    "name": "_M_AddToBox",
+    "insns": 829.075,
+    "loads": 255.1,
+    "stores": 0.0,
+    "miss": 3.975,
+    "est_ms_lo": 0.0310475
+   },
+   {
+    "name": "_P_SetMobjState",
+    "insns": 310.13125,
+    "loads": 92.1375,
+    "stores": 61.425,
+    "miss": 50.6,
+    "est_ms_lo": 0.02754275
+   },
+   {
+    "name": "_P_CrossBSPNode",
+    "insns": 573.575,
+    "loads": 122.59375,
+    "stores": 0.0,
+    "miss": 20.45,
+    "est_ms_lo": 0.0218968125
+   },
+   {
+    "name": "_P_LookForPlayers",
+    "insns": 333.86875,
+    "loads": 88.48125,
+    "stores": 22.825,
+    "miss": 17.49375,
+    "est_ms_lo": 0.0164526875
+   },
+   {
+    "name": "_STlib_updateMultIcon",
+    "insns": 111.5875,
+    "loads": 50.60625,
+    "stores": 0.04375,
+    "miss": 41.1,
+    "est_ms_lo": 0.0161571875
+   },
+   {
+    "name": "_doom_nl_present_record",
+    "insns": 133.0,
+    "loads": 42.0,
+    "stores": 44.0,
+    "miss": 30.0,
+    "est_ms_lo": 0.01509
+   },
+   {
+    "name": "_V_CopyRect",
+    "insns": 1071.78125,
+    "loads": 10.975,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.0146266875
+   },
+   {
+    "name": "_P_CheckSight",
+    "insns": 194.56875,
+    "loads": 68.175,
+    "stores": 16.79375,
+    "miss": 21.75625,
+    "est_ms_lo": 0.013771687500000001
+   }
+  ],
+  "bsp_walls": [
+   {
+    "name": "_doom_column_c",
+    "insns": 139128.28125,
+    "loads": 27015.8875,
+    "stores": 24313.2875,
+    "miss": 5599.15625,
+    "est_ms_lo": 6.388043812499999
+   },
+   {
+    "name": "_R_RenderSegLoop",
+    "insns": 55152.4625,
+    "loads": 23012.05625,
+    "stores": 7548.94375,
+    "miss": 2254.4625,
+    "est_ms_lo": 3.3364311875
+   },
+   {
+    "name": "_R_StoreWallRange",
+    "insns": 18665.725,
+    "loads": 8419.5,
+    "stores": 3128.79375,
+    "miss": 1735.15,
+    "est_ms_lo": 1.4657805625
+   },
+   {
+    "name": "_doom_nl_memset",
+    "insns": 48950.38125,
+    "loads": 0.0,
+    "stores": 9738.0,
+    "miss": 0.0,
+    "est_ms_lo": 1.17203175
+   },
+   {
+    "name": "_R_DrawColumnLow",
+    "insns": 14199.3375,
+    "loads": 4056.275,
+    "stores": 2702.6,
+    "miss": 1081.85625,
+    "est_ms_lo": 0.9004830625
+   },
+   {
+    "name": "_R_GetColumn",
+    "insns": 5809.1375,
+    "loads": 3225.35,
+    "stores": 0.0,
+    "miss": 941.21875,
+    "est_ms_lo": 0.5481653125
+   },
+   {
+    "name": "_R_AddLine",
+    "insns": 4645.45625,
+    "loads": 1674.0125,
+    "stores": 322.9125,
+    "miss": 987.45,
+    "est_ms_lo": 0.4619625
+   },
+   {
+    "name": "_R_CheckBBox",
+    "insns": 4928.4875,
+    "loads": 1607.5625,
+    "stores": 0.0,
+    "miss": 576.06875,
+    "est_ms_lo": 0.3282753125
+   },
+   {
+    "name": "_R_PointToAngle",
+    "insns": 6531.64375,
+    "loads": 1412.26875,
+    "stores": 0.0,
+    "miss": 308.99375,
+    "est_ms_lo": 0.27614150000000004
+   },
+   {
+    "name": "_R_PointOnSide",
+    "insns": 2411.275,
+    "loads": 1013.30625,
+    "stores": 384.05,
+    "miss": 497.05625,
+    "est_ms_lo": 0.25671275
+   },
+   {
+    "name": "_R_FindPlane",
+    "insns": 4700.00625,
+    "loads": 1199.4,
+    "stores": 66.4875,
+    "miss": 375.98125,
+    "est_ms_lo": 0.2566864375
+   },
+   {
+    "name": "_FixedMul",
+    "insns": 19596.8,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.20821599999999998
+   },
+   {
+    "name": "_R_Subsector",
+    "insns": 2990.96875,
+    "loads": 854.35625,
+    "stores": 201.025,
+    "miss": 281.6125,
+    "est_ms_lo": 0.1864564375
+   },
+   {
+    "name": "_W_CacheLumpNum",
+    "insns": 5478.2,
+    "loads": 1053.5,
+    "stores": 0.0,
+    "miss": 146.2375,
+    "est_ms_lo": 0.180653125
+   },
+   {
+    "name": "_R_ScaleFromGlobalAngle",
+    "insns": 3636.5,
+    "loads": 821.14375,
+    "stores": 0.0,
+    "miss": 279.425,
+    "est_ms_lo": 0.17750125
+   },
+   {
+    "name": "_R_ProjectSprite",
+    "insns": 2203.81875,
+    "loads": 747.225,
+    "stores": 184.5625,
+    "miss": 300.125,
+    "est_ms_lo": 0.17089912499999999
+   },
+   {
+    "name": "_R_CheckPlane",
+    "insns": 3286.9375,
+    "loads": 580.6875,
+    "stores": 250.4,
+    "miss": 216.8375,
+    "est_ms_lo": 0.1578115
+   },
+   {
+    "name": "_doom_nl_memcpy",
+    "insns": 3911.475,
+    "loads": 522.1875,
+    "stores": 522.1875,
+    "miss": 8.0,
+    "est_ms_lo": 0.11523487499999999
+   },
+   {
+    "name": "_Z_ChangeTag2",
+    "insns": 3792.6,
+    "loads": 421.4,
+    "stores": 210.7,
+    "miss": 73.675,
+    "est_ms_lo": 0.10838625
+   },
+   {
+    "name": "_SlopeDiv",
+    "insns": 6590.5875,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.084736125
+   }
+  ],
+  "planes": [
+   {
+    "name": "_doom_span",
+    "insns": 202231.3875,
+    "loads": 29446.7125,
+    "stores": 15458.575,
+    "miss": 6977.80625,
+    "est_ms_lo": 7.15701875
+   },
+   {
+    "name": "_R_MapPlane",
+    "insns": 32716.725,
+    "loads": 10762.3125,
+    "stores": 5596.05,
+    "miss": 4241.64375,
+    "est_ms_lo": 2.6404955625000004
+   },
+   {
+    "name": "_R_DrawSpanLow",
+    "insns": 22657.5,
+    "loads": 6230.8125,
+    "stores": 1132.875,
+    "miss": 1483.9375,
+    "est_ms_lo": 1.159689375
+   },
+   {
+    "name": "_R_DrawPlanes",
+    "insns": 9784.3,
+    "loads": 4180.5125,
+    "stores": 133.53125,
+    "miss": 809.14375,
+    "est_ms_lo": 0.638972625
+   },
+   {
+    "name": "_R_MakeSpans",
+    "insns": 17230.53125,
+    "loads": 566.4375,
+    "stores": 566.4375,
+    "miss": 495.79375,
+    "est_ms_lo": 0.4577989375
+   },
+   {
+    "name": "_FixedMul",
+    "insns": 39963.6,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.42461325
+   },
+   {
+    "name": "_Z_ChangeTag2",
+    "insns": 827.73125,
+    "loads": 80.10625,
+    "stores": 53.4,
+    "miss": 38.65625,
+    "est_ms_lo": 0.029395
+   },
+   {
+    "name": "_W_ReleaseLumpNum",
+    "insns": 454.00625,
+    "loads": 133.53125,
+    "stores": 0.0,
+    "miss": 41.9875,
+    "est_ms_lo": 0.026025062499999998
+   },
+   {
+    "name": "_W_CacheLumpNum",
+    "insns": 694.4375,
+    "loads": 133.54375,
+    "stores": 0.0125,
+    "miss": 29.95,
+    "est_ms_lo": 0.0259821875
+   },
+   {
+    "name": "_doom_nl_cache_copy",
+    "insns": 78.4875,
+    "loads": 12.8,
+    "stores": 12.8,
+    "miss": 12.8,
+    "est_ms_lo": 0.00604075
+   },
+   {
+    "name": "_doom_nl_abs",
+    "insns": 175.25625,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.00255375
+   },
+   {
+    "name": "_NetUpdate",
+    "insns": 16.0,
+    "loads": 4.0,
+    "stores": 2.0,
+    "miss": 4.0,
+    "est_ms_lo": 0.0017
+   },
+   {
+    "name": "_doom_platform_checkpoint",
+    "insns": 17.2125,
+    "loads": 6.075,
+    "stores": 0.0,
+    "miss": 3.0625,
+    "est_ms_lo": 0.001515375
+   },
+   {
+    "name": "_doom_nl_present_mark",
+    "insns": 17.0,
+    "loads": 3.0,
+    "stores": 2.0,
+    "miss": 3.0,
+    "est_ms_lo": 0.00138
+   },
+   {
+    "name": "_doom_platform_safe",
+    "insns": 7.0875,
+    "loads": 2.025,
+    "stores": 0.0,
+    "miss": 2.025,
+    "est_ms_lo": 0.00081
+   },
+   {
+    "name": "_doom_nl_present_sample",
+    "insns": 9.0,
+    "loads": 2.0,
+    "stores": 0.0,
+    "miss": 2.0,
+    "est_ms_lo": 0.0008
+   },
+   {
+    "name": "_doom_nl_DG_GetTicksMs",
+    "insns": 7.0,
+    "loads": 3.0,
+    "stores": 0.0,
+    "miss": 1.0,
+    "est_ms_lo": 0.00059
+   },
+   {
+    "name": "_I_GetTimeMS",
+    "insns": 7.0,
+    "loads": 2.0,
+    "stores": 0.0,
+    "miss": 1.0,
+    "est_ms_lo": 0.00051
+   },
+   {
+    "name": "_GetAdjustedTime",
+    "insns": 10.0,
+    "loads": 1.0,
+    "stores": 0.0,
+    "miss": 1.0,
+    "est_ms_lo": 0.00047
+   },
+   {
+    "name": "_doom_cache_read",
+    "insns": 5.1125,
+    "loads": 1.425,
+    "stores": 0.5125,
+    "miss": 0.475,
+    "est_ms_lo": 0.000318875
+   }
+  ],
+  "masked": [
+   {
+    "name": "_doom_column_c",
+    "insns": 23565.39375,
+    "loads": 5157.2375,
+    "stores": 3368.5875,
+    "miss": 779.525,
+    "est_ms_lo": 1.068719625
+   },
+   {
+    "name": "_R_DrawMaskedColumn",
+    "insns": 13943.9125,
+    "loads": 4967.625,
+    "stores": 1782.2375,
+    "miss": 750.55,
+    "est_ms_lo": 0.81668575
+   },
+   {
+    "name": "_R_DrawSprite",
+    "insns": 11669.19375,
+    "loads": 4719.86875,
+    "stores": 301.75,
+    "miss": 1029.30625,
+    "est_ms_lo": 0.783973
+   },
+   {
+    "name": "_R_DrawColumnLow",
+    "insns": 9390.4125,
+    "loads": 2682.975,
+    "stores": 1788.65,
+    "miss": 341.89375,
+    "est_ms_lo": 0.49475756249999997
+   },
+   {
+    "name": "_R_DrawVisSprite",
+    "insns": 3702.275,
+    "loads": 1181.425,
+    "stores": 215.575,
+    "miss": 258.525,
+    "est_ms_lo": 0.207895
+   },
+   {
+    "name": "_R_RenderMaskedSegRange",
+    "insns": 1992.1375,
+    "loads": 884.4375,
+    "stores": 302.525,
+    "miss": 221.21875,
+    "est_ms_lo": 0.16282356250000002
+   },
+   {
+    "name": "_R_SortVisSprites",
+    "insns": 1035.4875,
+    "loads": 364.3,
+    "stores": 121.4,
+    "miss": 45.525,
+    "est_ms_lo": 0.058517625
+   },
+   {
+    "name": "_W_CacheLumpNum",
+    "insns": 1219.075,
+    "loads": 234.4375,
+    "stores": 0.0,
+    "miss": 92.9875,
+    "est_ms_lo": 0.05652125
+   },
+   {
+    "name": "_R_GetColumn",
+    "insns": 507.4,
+    "loads": 253.7,
+    "stores": 0.0,
+    "miss": 70.4,
+    "est_ms_lo": 0.042792375
+   },
+   {
+    "name": "_R_DrawMasked",
+    "insns": 406.03125,
+    "loads": 91.025,
+    "stores": 0.0,
+    "miss": 70.8375,
+    "est_ms_lo": 0.03123475
+   },
+   {
+    "name": "_Z_ChangeTag2",
+    "insns": 843.975,
+    "loads": 93.775,
+    "stores": 46.8875,
+    "miss": 40.56875,
+    "est_ms_lo": 0.030646312499999998
+   },
+   {
+    "name": "_R_DrawPSprite",
+    "insns": 92.0,
+    "loads": 39.0,
+    "stores": 9.0,
+    "miss": 26.50625,
+    "est_ms_lo": 0.011506687500000001
+   },
+   {
+    "name": "_FixedMul",
+    "insns": 782.2,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.008310875
+   },
+   {
+    "name": "_R_PointOnSegSide",
+    "insns": 77.6875,
+    "loads": 21.3375,
+    "stores": 0.0,
+    "miss": 16.99375,
+    "est_ms_lo": 0.0070450625
+   },
+   {
+    "name": "_R_DrawPlayerSprites",
+    "insns": 35.0,
+    "loads": 8.0,
+    "stores": 3.0,
+    "miss": 7.275,
+    "est_ms_lo": 0.0031342500000000003
+   },
+   {
+    "name": "_doom_nl_abs",
+    "insns": 91.05,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 0.00136575
+   },
+   {
+    "name": "_doom_nl_present_mark",
+    "insns": 17.0,
+    "loads": 3.0,
+    "stores": 2.0,
+    "miss": 2.8875,
+    "est_ms_lo": 0.0013496250000000001
+   },
+   {
+    "name": "_doom_nl_present_sample",
+    "insns": 9.0,
+    "loads": 2.0,
+    "stores": 0.0,
+    "miss": 1.9,
+    "est_ms_lo": 0.0007729999999999999
+   },
+   {
+    "name": "_R_RenderPlayerView",
+    "insns": 6.0,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 8e-05
+   },
+   {
+    "name": "_doom_platform_mark",
+    "insns": 1.0,
+    "loads": 0.0,
+    "stores": 0.0,
+    "miss": 0.0,
+    "est_ms_lo": 2e-05
+   }
+  ]
+ },
+ "callers": {
+  "_doom_nl_memset": [
+   [
+    "_R_CheckPlane",
+    16.85,
+    5392.0
+   ],
+   [
+    "_R_FindPlane",
+    11.08125,
+    3546.0
+   ],
+   [
+    "_R_ClearPlanes",
+    1.0,
+    800.0
+   ],
+   [
+    "_BuildNewTic",
+    1.0125,
+    16.2
+   ],
+   [
+    "_G_BuildTiccmd",
+    1.0125,
+    16.2
+   ]
+  ],
+  "_doom_nl_memcpy": [
+   [
+    "_V_CopyRect",
+    97.26875,
+    2478.45
+   ],
+   [
+    "_R_StoreWallRange",
+    28.4625,
+    522.1875
+   ],
+   [
+    "_TryRunTics",
+    1.0125,
+    32.4
+   ],
+   [
+    "_BuildNewTic",
+    1.0125,
+    16.2
+   ],
+   [
+    "_G_Ticker",
+    1.0125,
+    16.2
+   ],
+   [
+    "_D_PostEvent",
+    0.05,
+    1.0
+   ]
+  ],
+  "_V_DrawPatch": [
+   [
+    "_STlib_drawNum",
+    21.0,
+    406713848.0
+   ],
+   [
+    "_STlib_updateMultIcon",
+    0.04375,
+    848300.125
+   ]
+  ],
+  "_W_CacheLumpNum": [
+   [
+    "_R_GetColumn",
+    242.4125,
+    276462729.4
+   ],
+   [
+    "_R_DrawPlanes",
+    26.70625,
+    11850.58125
+   ],
+   [
+    "_R_DrawVisSprite",
+    15.175,
+    1034.59375
+   ]
+  ],
+  "_Z_ChangeTag2": [
+   [
+    "_W_CacheLumpNum",
+    284.28125,
+    385353468.5
+   ],
+   [
+    "_R_DrawPlanes",
+    26.70625,
+    36201283.3
+   ]
+  ]
+ }
+}

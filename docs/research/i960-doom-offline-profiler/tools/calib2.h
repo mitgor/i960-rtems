@@ -2,7 +2,7 @@
  *
  * Purpose: separate the cost of one operation class per case, so that
  *     cycles(op) = (case_ms - baseline_ms) * f_core / iterations.
- * Every case does C2_STEPS iterations of a fixed loop that differs from its baseline case
+ * Every case does `steps` iterations (C2_STEPS by default) of a fixed loop that differs from its baseline case
  * by exactly the operation under test. The loops are written in assembly because GCC's
  * choice of addressing mode would otherwise differ between compiler versions.
  *
@@ -10,20 +10,29 @@
  * writes, interrupts stay enabled, caller owns storage and supplies the clock.
  * `buf` must be word aligned, at least C2_BYTES long, and inside a cacheable region.
  * Case 13 reads on-chip data RAM words 0x380-0x3fc and never writes them.
+ * Cases 20-23 compare single-word accesses with the four-word ldq/stq forms, which GCC never
+ * emits; if the bus bursts them, copies and clears could use them. Cases 22-25 also show
+ * whether a store narrower than the memory data path costs more (as it would if ECC makes
+ * it a read-modify-write). ldq/stq need a 16-byte
+ * aligned address, so `buf` must be 16-byte aligned.
  * Expected instruction counts per case are in calib2-counts.json (from the interpreter).
  */
 #ifndef I960_CALIB2_H
 #define I960_CALIB2_H
-#define C2_STEPS 1048576u
+#ifndef C2_STEPS
+#define C2_STEPS 1048576u   /* iterations per case; use 4194304u on a card with a 10 ms clock */
+#endif
 #define C2_BYTES 131072u
-#define C2_CASES 20u
+#define C2_CASES 26u
 #ifdef __i960__
 #define C2_LOOP(body) __asm__ volatile( \
-    "mov 0,r4\n mov %1,r5\n mov %1,r6\n mov 0,r7\n lda 1048576,r8\n lda 255,r12\n" \
-    "0:\n" body "\n addo 1,r4,r4\n cmpobl r4,r8,0b\n mov r7,%0" \
-    : "=&d"(h) : "d"(buf) : "r4","r5","r6","r7","r8","r9","r10","r11","r12","g13","cc","memory")
+    "mov 0,r4\n mov %1,r5\n mov 0,r6\n mov 0,r7\n mov %2,r14\n lda 255,r12\n lda 65535,r13\n" \
+    "0:\n" body "\n addo 1,r4,r4\n cmpobl r4,r14,0b\n mov r7,%0" \
+    : "=&d"(h) : "d"(buf), "d"(steps) : "r4","r5","r6","r7","r8","r9","r10","r11","r12","r13","r14","g13","cc","memory")
+/* r4 counter, r5 buffer base, r6 byte offset within 64 KiB (wrapped with mask r13), r7 sum,
+ * r8-r11 quad-word scratch, r12 = 255, r14 = iteration bound. */
 __asm__(".text\n.align 4\nc2_leaf:\n ret\n.align 4\nc2_bal:\n bx (g13)\n");
-static unsigned c2_run(unsigned kind, unsigned char *buf)
+static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps)
 {
     unsigned h = 0;
     switch (kind) {
@@ -37,18 +46,27 @@ static unsigned c2_run(unsigned kind, unsigned char *buf)
     case 7:  C2_LOOP("st r4,(r5)"); break;                                      /* word store, same word */
     case 8:  C2_LOOP("stob r4,(r5)"); break;                                    /* byte store, same byte */
     case 9:  C2_LOOP("stos r4,(r5)"); break;                                    /* 16-bit store, same place */
-    case 10: C2_LOOP("stob r4,(r6)\n lda 320(r6),r6\n clrbit 16,r6,r10\n cmpo r6,r10\n bne 1f\n mov r5,r6\n1:"); break; /* byte stores, 320-byte stride in 64 KiB */
-    case 11: C2_LOOP("stob r4,(r6)\n stob r4,1(r6)\n lda 320(r6),r6\n clrbit 16,r6,r10\n cmpo r6,r10\n bne 1f\n mov r5,r6\n1:"); break; /* two adjacent byte stores per step */
-    case 12: C2_LOOP("stos r4,(r6)\n lda 320(r6),r6\n clrbit 16,r6,r10\n cmpo r6,r10\n bne 1f\n mov r5,r6\n1:"); break; /* one 16-bit store per step */
+    case 10: C2_LOOP("stob r4,(r5)[r6*1]\n lda 320(r6),r6\n and r6,r13,r6"); break;             /* byte store, 320-byte stride within 64 KiB */
+    case 11: C2_LOOP("stob r4,(r5)[r6*1]\n stob r4,1(r5)[r6*1]\n lda 320(r6),r6\n and r6,r13,r6"); break; /* two adjacent byte stores per step */
+    case 12: C2_LOOP("stos r4,(r5)[r6*1]\n lda 320(r6),r6\n and r6,r13,r6"); break;             /* one 16-bit store per step */
     case 13: C2_LOOP("and 31,r4,r10\n ld 0x380[r10*4],r9\n addo r7,r9,r7"); break; /* on-chip data RAM read (read-only) */
     case 14: C2_LOOP("call c2_leaf"); break;                                    /* call + ret */
     case 15: C2_LOOP("lda 1f,g13\n b c2_bal\n1:"); break;                           /* branch and return through a register (leaf-style) */
     case 16: C2_LOOP("mulo r4,r4,r9\n addo r7,r9,r7"); break;                   /* 32-bit multiply */
     case 17: C2_LOOP("emul r4,r4,r10\n addo r7,r10,r7"); break;                 /* 32x32->64 multiply (r10,r11) */
-    case 18: C2_LOOP("lda 7(r4),r9\n divo r9,r8,r9\n addo r7,r9,r7"); break;    /* 32-bit unsigned divide */
+    case 18: C2_LOOP("lda 7(r4),r9\n divo r9,r14,r9\n addo r7,r9,r7"); break;   /* 32-bit unsigned divide */
     case 19: C2_LOOP("chkbit 0,r4\n be 1f\n addo r7,r4,r7\n1:"); break;         /* alternating taken/not-taken forward branch */
+    case 20: C2_LOOP("ld (r5)[r6*1],r9\n addo r7,r9,r7\n lda 4(r6),r6\n and r6,r13,r6"); break;   /* word loads, sequential over 64 KiB */
+    case 21: C2_LOOP("ldq (r5)[r6*1],r8\n addo r7,r8,r7\n lda 16(r6),r6\n and r6,r13,r6"); break; /* four-word loads (ldq), sequential over 64 KiB */
+    case 22: C2_LOOP("st r4,(r5)[r6*1]\n lda 4(r6),r6\n and r6,r13,r6"); break;                   /* word stores, sequential over 64 KiB */
+    case 23: C2_LOOP("stq r8,(r5)[r6*1]\n lda 16(r6),r6\n and r6,r13,r6"); break;                 /* four-word stores (stq), sequential over 64 KiB */
+    case 24: C2_LOOP("stl r8,(r5)[r6*1]\n lda 8(r6),r6\n and r6,r13,r6"); break;                  /* two-word stores (stl), sequential over 64 KiB */
+    case 25: C2_LOOP("stob r4,(r5)[r6*1]\n lda 1(r6),r6\n and r6,r13,r6"); break;                 /* byte stores, sequential over 64 KiB */
     }
     return h;
 }
+#else
+/* Host builds: the kernels are i960 assembly; return 0 so native tests still link. */
+static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps){(void)kind;(void)buf;(void)steps;return 0;}
 #endif
 #endif

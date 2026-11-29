@@ -35,8 +35,25 @@ function returns to the caller's caller. 131 of 173 leaf procedures in Doom at `
 are affected. The project's ELF toolchain never uses the `bal` entries, so this has no
 effect today; it matters for COFF or b.out with `-mlink-relax` or any post-link `bal`
 rewrite. `-mno-leaf-procedures` avoids it. Test and details:
-[offline profiler](../i960-doom-offline-profiler/README.md), section 6.2. No patch was
-written for it.
+[offline profiler](../i960-doom-offline-profiler/README.md), section 6.2.
+
+**Patch:** [`gcc-3.3.6-i960-leafproc-return.patch`](gcc-3.3.6-i960-leafproc-return.patch)
+(sha256 `bb3553be…6cac8`, applies after the other two; build with
+[`tools/build_patched3.sh`](tools/build_patched3.sh)). It emits `bx (gN)` when the end of
+a leaf procedure is reachable.
+
+- Normal calls: 629 of 694 execution tests pass at `-Os` and `-O2`, the same as before.
+- Every leaf call forced through `bal` ([`tools/torture_bal.py`](tools/torture_bal.py)):
+  464 pass before the fix, 629 after.
+- Doom built with it renders the same frames as host-native on both walks, with and
+  without a load-time `callx`-to-`bal` rewrite.
+- The three patches apply in order (condition code, 64-bit literal, leaf return) to a
+  pristine GCC 3.3.6 and give exactly the tested sources.
+  [`toolchain-patched.sh.diff`](toolchain-patched.sh.diff) is a proposed variant of
+  `toolchain.sh` that applies them and installs into a separate prefix; it has not
+  been run end to end, and `toolchain.sh` is unchanged.
+- Six recommended flag sets show no new failure; see
+  [`results/torture-leaf-fix-and-flags.json`](results/torture-leaf-fix-and-flags.json).
 
 ## Results in brief
 

@@ -1,5 +1,5 @@
 --- a/game/doom/build.py	2026-11-28 20:37:43.402050249 +0000
-+++ b/game/doom/build.py	2026-11-29 05:20:23.470413479 +0000
++++ b/game/doom/build.py	2026-11-29 11:38:03.714154115 +0000
 @@ -1,6 +1,6 @@
  #!/usr/bin/env python3
  """Pinned-source compile inventory; i960 output is relocatable, NOT loadable firmware."""
@@ -13,7 +13,7 @@
  src=work/'doomgeneric-e257a09527062bfb986b6e5e0780839b6cbd5b71/doomgeneric'
  # C99 loop declarations are supported by GNU99 even on GCC 3.3.
 -flags=['-std=gnu99','-Os','-fno-strict-aliasing','-fcommon','-DCMAP256','-DDOOMGENERIC_RESX=320','-DDOOMGENERIC_RESY=200','-I'+str(src)]
-+flags=['-std=gnu99',*os.environ.get('DOOM_BASE_OPT','-Os').split(),'-fno-strict-aliasing','-fcommon','-DCMAP256','-DDOOMGENERIC_RESX=320','-DDOOMGENERIC_RESY=200','-I'+str(src)]
++flags=['-std=gnu99',*os.environ.get('DOOM_BASE_OPT','-Os').split(),*os.environ.get('DOOM_DEFS','').split(),'-fno-strict-aliasing','-fcommon','-DCMAP256','-DDOOMGENERIC_RESX=320','-DDOOMGENERIC_RESY=200','-I'+str(src)]
  if a.wad_profile:
   assert a.wad_cache and a.platform_runtime
   flags+=['-DDOOM_WAD_PROFILE']
@@ -22,20 +22,36 @@
  if a.target=='i960':
   cc=a.cross+'gcc';prefix=a.cross
 - flags+=['-mrp','-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
-+ flags+=['-mrp',*os.environ.get('DOOM_MFLAGS','').split(),*os.environ.get('DOOM_DEFS','').split(),'-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
++ flags+=['-mrp',*os.environ.get('DOOM_MFLAGS','').split(),'-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
  elif a.platform_runtime:
   cc='gcc';prefix='';flags+=['-m32','-D__SINGLE_THREAD__','-funsigned-char','-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
  else:
-@@ -175,10 +175,16 @@
+@@ -175,10 +175,32 @@
  if a.sanitize:
   assert a.platform_runtime and a.target=='host32'
   flags+=['-fsanitize=address','-g','-fno-omit-frame-pointer']
 +PGO=os.environ.get('DOOM_PGO','')
 +if PGO=='gen':
 + with (src/'dummy.c').open('a') as f:f.write('\nvoid __bb_init_func(void *p){(void)p;}\n')
++if os.environ.get('DOOM_INLINE_FIXEDMUL'):
++ # Prototype: FixedMul as an always-inlined function (same expression as m_fixed.c).
++ patch('m_fixed.h','fixed_t FixedMul\t(fixed_t a, fixed_t b);','#include <stdint.h>\nstatic inline __attribute__((always_inline)) fixed_t FixedMul(fixed_t a, fixed_t b){return ((int64_t) a * (int64_t) b) >> FRACBITS;}')
++ patch('m_fixed.c','fixed_t\nFixedMul\n( fixed_t\ta,\n  fixed_t\tb )\n{\n    return ((int64_t) a * (int64_t) b) >> FRACBITS;\n}','/* FixedMul is inline in m_fixed.h for this build. */')
++if os.environ.get('DOOM_VISPLANE_ALIGN'):
++ # Prototype: word-align visplane top[] and bottom[] so the per-frame memset of top[] can use word stores.
++ patch('r_defs.h','  byte\t\tpad1;','  byte\t\tpad0[3];\n  byte\t\tpad1;')
++ patch('r_defs.h','  byte\t\tpad3;','  byte\t\tpad3;\n  byte\t\tpad3b[2];')
++if os.environ.get('DOOM_STNUM_SKIP'):
++ # Prototype: redraw a status-bar number only when its value changed, a refresh is requested,
++ # or the widget was off on the previous update. Relies on the persistent I_VideoBuffer.
++ patch('st_lib.c','    if (*n->on) STlib_drawNum(n, refresh);','    if (*n->on) { if (refresh || n->oldnum != *n->num) STlib_drawNum(n, refresh); }\n    else n->oldnum = (int) 0x80000000;')
 +if os.environ.get('DOOM_SEGLOOP_LOCALS'):
 + import importlib.util
 + spec=importlib.util.spec_from_file_location('segloop',here/'segloop_locals.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(str(src/'r_segs.c'))
++if os.environ.get('DOOM_DIRECT_ARGS'):
++ assert os.environ.get('DOOM_SEGLOOP_LOCALS') and os.environ.get('DOOM_COLUMN_REGARGS')
++ import importlib.util
++ spec=importlib.util.spec_from_file_location('directargs',here/'direct_args.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(src)
  commands=[];failures=[];objs=[]
  with (out/'compile.log').open('w') as log:
   for f in sources:
@@ -45,7 +61,7 @@
    if r.returncode:failures.append(f.name)
    else:objs.append(str(obj))
 --- a/game/doom/runtime/platform/build.py	2026-11-28 20:37:43.407677677 +0000
-+++ b/game/doom/runtime/platform/build.py	2026-11-29 04:53:30.118973508 +0000
++++ b/game/doom/runtime/platform/build.py	2026-11-29 11:34:44.455260211 +0000
 @@ -1,12 +1,12 @@
  #!/usr/bin/env python3
  """Build private pinned Newlib, rename every libc/port symbol, final-link oracle."""
@@ -57,7 +73,7 @@
  p=argparse.ArgumentParser();p.add_argument('--cross',default='/home/mit/i960/tools/bin/i960-coff-');p.add_argument('--newlib',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--engine',type=Path);p.add_argument('--doom',type=Path,required=True);p.add_argument('--target',choices=('i960','host32'),default='i960');p.add_argument('--startup',action='store_true');p.add_argument('--visible',action='store_true');p.add_argument('--play',action='store_true');p.add_argument('--persistent-play',action='store_true');p.add_argument('--double-buffer',action='store_true');p.add_argument('--checkpoints',action='store_true');p.add_argument('--sanitize',action='store_true');p.add_argument('--frame-profile',action='store_true');p.add_argument('--wad-profile',action='store_true');p.add_argument('--no-fnv',action='store_true');p.add_argument('--direct-frame',action='store_true');p.add_argument('--presentation-test',action='store_true');p.add_argument('--low-detail',action='store_true');p.add_argument('--runtime-detail',action='store_true');p.add_argument('--detail-test',action='store_true');p.add_argument('--cpu-profile',action='store_true');p.add_argument('--column-test',action='store_true');p.add_argument('--fast-memory',action='store_true');p.add_argument('--cache-bench',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  r=Path(__file__).resolve().parent;lib=a.newlib/'newlib/libc';cross=a.cross if a.target=='i960' else '';cc=cross+'gcc' if cross else 'gcc'
 -flags=['-Os','-fno-builtin','-ffreestanding','-D__SINGLE_THREAD__','-DWANT_PRINTF_LONG_LONG','-DCMAP256','-I'+str(lib/'include'),'-I'+str(a.newlib/'newlib/libm/common'),'-I'+str(r.parents[1]/'include'),'-I'+str(a.doom),'-I'+str(r)]+(['-mrp','-msoft-float'] if cross else ['-m32','-D__i386__','-funsigned-char','-D_I386MACH_ALLOW_HW_INTERRUPTS'])
-+flags=[*os.environ.get('PLAT_OPT','-Os').split(),'-fno-builtin','-ffreestanding','-D__SINGLE_THREAD__','-DWANT_PRINTF_LONG_LONG','-DCMAP256','-I'+str(lib/'include'),'-I'+str(a.newlib/'newlib/libm/common'),'-I'+str(r.parents[1]/'include'),'-I'+str(a.doom),'-I'+str(r)]+(['-mrp','-msoft-float'] if cross else ['-m32','-D__i386__','-funsigned-char','-D_I386MACH_ALLOW_HW_INTERRUPTS'])
++flags=[*os.environ.get('PLAT_OPT','-Os').split(),*os.environ.get('PLAT_DEFS','').split(),'-fno-builtin','-ffreestanding','-D__SINGLE_THREAD__','-DWANT_PRINTF_LONG_LONG','-DCMAP256','-I'+str(lib/'include'),'-I'+str(a.newlib/'newlib/libm/common'),'-I'+str(r.parents[1]/'include'),'-I'+str(a.doom),'-I'+str(r)]+(['-mrp','-msoft-float'] if cross else ['-m32','-D__i386__','-funsigned-char','-D_I386MACH_ALLOW_HW_INTERRUPTS'])
  engine_options=json.loads((a.engine.parent/'build.json').read_text()) if a.engine else {}
  card_profile=engine_options.get('card_profile','accele160' if engine_options.get('wall_profile_accele160') else 'dac960pg')
  require_workflow(card_profile,'doom_i960')
