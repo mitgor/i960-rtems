@@ -4,8 +4,8 @@
 usage: bal_rewrite.py IN.o OUT.o
 
 For every `callx _f` whose target has a leaf entry `f.lf` in the same section, write
-`bal f.lf` (PC-relative, no relocation needed) followed by `mov g0,g0`, and neutralize
-the relocation of the old displacement word (type set to R_960_NONE).
+`bal f.lf` (PC-relative, no relocation needed) followed by `mov g0,g0`, and remove
+the relocation entry of the old displacement word.
 
 REQUIRES code built with gcc-3.3.6-i960-leafproc-return.patch. Without that fix most leaf
 procedures return to the caller's caller when entered with `bal`.
@@ -31,6 +31,7 @@ for ri, r in enumerate(sh):
     for i in range(nsym):
         if syms[i][5] == tsec and sname[i].endswith('.lf') and ('_' + sname[i][:-3]) in call_entry:
             lf_of[call_entry['_' + sname[i][:-3]]] = syms[i][1]
+    dropped = set()
     for k in range(r[5] // 8):
         ro = r[4] + 8 * k; off, info = struct.unpack_from('<II', d, ro)
         if info & 0xff != 2 or off < 4: continue              # R_960_32 only
@@ -40,7 +41,14 @@ for ri, r in enumerate(sh):
         if target not in lf_of or struct.unpack_from('<I', d, tbase + off - 4)[0] != 0x86003000: continue
         ip = off - 4
         struct.pack_into('<II', d, tbase + ip, 0x0b000000 | ((lf_of[target] - ip) & 0xfffffc), 0x5c801610)
-        struct.pack_into('<I', d, ro + 4, info & ~0xff)       # R_960_NONE
+        dropped.add(k)
         total += 1
+    if dropped:
+        # Remove the relocation entries of the rewritten displacement words: compact the table
+        # and shrink the section size, so tools that only accept R_960_32 keep working.
+        keep = b''.join(bytes(d[r[4] + 8 * k:r[4] + 8 * k + 8]) for k in range(r[5] // 8) if k not in dropped)
+        d[r[4]:r[4] + len(keep)] = keep
+        d[r[4] + len(keep):r[4] + r[5]] = bytes(r[5] - len(keep))
+        struct.pack_into('<I', d, shoff + ri * shentsize + 20, len(keep))
 open(dst, 'wb').write(d)
 print('rewrote %d call sites' % total)

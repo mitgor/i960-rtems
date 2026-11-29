@@ -782,8 +782,10 @@ inline `FixedMul`, the status-bar change, and the `bal` rewrite applied by
   address and undefined-behaviour sanitizers on the host.
 - The model does not credit the removed calls or taken branches and treats all stores
   alike, so the real effect could be larger (see the next section).
-- `bal_rewrite.py` marks the old displacement relocations as `R_960_NONE`. The project's
-  image packer would have to skip those.
+- `bal_rewrite.py` removes the relocation entries of the rewritten displacement words.
+  The project's `runtime/platform/pack_engine.py` accepts the rewritten object
+  unchanged: 13,013 relocations instead of 13,408, with its three-address cross-check
+  passing. The unrewritten prototype image packs as well. Admission was not run.
 
 ### 6.12 Do narrow stores cost more? An ECC question
 
