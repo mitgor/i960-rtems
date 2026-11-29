@@ -105,6 +105,7 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/native_dump.py`](tools/native_dump.py) | Runs the host32 build of the same engine with the same key script and dumps its frames. Derived from `play/test_native.py`. |
 | [`tools/callgraph.py`](tools/callgraph.py) | Static call graph of the engine object from `objdump -dr`. |
 | [`tools/calib.py`](tools/calib.py), [`tools/cb.c`](tools/cb.c) | Counts instructions and misses for the card's existing `cache_bench` kernels. |
+| [`tools/prepare_card_sessions.sh`](tools/prepare_card_sessions.sh) | Builds the session 1 and session 2 engine images with the project's own AcceleRAID builder and prints their admission sizes ([CARD-SESSION-PLAN.md](CARD-SESSION-PLAN.md)). |
 | [`tools/calib2_record.h`](tools/calib2_record.h), [`tools/calib2_decode.py`](tools/calib2_decode.py) | Frame-trailer recorder for the calibration kernels and its decoder (section 9). |
 | [`tools/calib2.h`](tools/calib2.h), [`tools/c2.c`](tools/c2.c), [`tools/run2.py`](tools/run2.py) | A proposed second calibration kernel set (section 9). |
 | [`tools/host_call_tracer.c`](tools/host_call_tracer.c), [`tools/host_call_analyze.py`](tools/host_call_analyze.py) | Host call trace and register-cache model. |
@@ -268,6 +269,11 @@ In high detail the all-prototype build executes 1,013,090 instructions per frame
 against 1,234,110 (−18%), with 20% fewer stores and 37% fewer calls; the model gives
 51.4–61.3 ms against 58.3–70.7 ms.
 
+A later high-detail build with every prototype to date (v37's set plus the four-word
+screen copy and the column prefetch of section 6.14), run with the pinned WAD, also
+equals host-native on 168/168 frames: 1,033,526 instructions, 96,710 stores and 9,000
+calls per frame, model 50.4–60.1 ms.
+
 Not shown: that a card built with the patched compiler behaves the same.
 
 ### 3.4 Repeat with the pinned WAD
@@ -291,6 +297,21 @@ it ([`results/pinned-wad.json`](results/pinned-wad.json)):
   card's 64-frame baseline.
 
 So the results in this document hold for the pinned WAD.
+
+The remaining runs were repeated later, with the same outcome
+([`results/pinned-wad.json`](results/pinned-wad.json)):
+
+| Run with the pinned WAD | Frames identical to host-native | Same frame hashes as the earlier run |
+| --- | ---: | --- |
+| High detail, stock compiler | 74 of 168 (seven pixels differ from frame 1) | yes |
+| High detail, patched compiler | 168 of 168 | yes |
+| PGO build, current flags | 168 of 168 | yes |
+| PGO build, best flags | 168 of 168 | yes |
+| 2,000-frame walk, stock compiler | 634 of 2,000 | — |
+| 2,000-frame walk, patched compiler | 2,000 of 2,000 | — |
+| 2,000-frame walk, all prototypes (v37) | 2,000 of 2,000 | — |
+
+The PGO builds were not regenerated; their existing images were rerun.
 
 ## 4. Where the frame time goes
 
@@ -861,6 +882,14 @@ If narrow stores are expensive, the paired column store, span alignment and word
 `memset` matter more than the model says, and two-word (`stl`) span and fill stores
 become worth trying.
 
+**Later, from the manual** ([MEMORY-SYSTEM-STUDY.md](MEMORY-SYSTEM-STUDY.md)): the RM/RN
+manual was opened. With ECC on, a write narrower than the SDRAM data bus is a
+read-modify-write (273158, section 13.3.7.2). The boot block turns ECC on
+unconditionally for board selector 11, the value the repository records for this card.
+The bank size and part type it programs imply a 32-bit data bus, so byte and 16-bit
+stores would be read-modify-writes and word stores would not. The card read and the
+calibration cases above are still what confirms it.
+
 ### 6.13 Facts about the i960 backend options
 
 Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
@@ -911,8 +940,8 @@ the card's two buffers are 16-byte aligned was not checked.
 **Column source prefetch** (`-DDOOM_COLUMN_PREFETCH`). Before drawing a column that
 spans at least eight source bytes, read those bytes with `ldq`. A byte load validates
 one word of a cache line; if `ldq` validates all four, one bus access replaces up to
-four misses. All frames are unchanged. The result depends on a card fact that is not
-known:
+four misses. All frames are unchanged. The result depends on whether `ldq` validates
+all four words:
 
 | Assumption | Column read misses per frame | Model, whole frame |
 | --- | ---: | ---: |
@@ -920,8 +949,9 @@ known:
 | Prefetch, `ldq` validates four words | 2,763 | 29.9–34.4 ms |
 | Prefetch, `ldq` validates one word | 6,438 | 31.1–35.5 ms |
 
-So it gains about 0.7 ms or loses about 0.4 ms. Calibration cases 26–28 (section 9)
-decide which. If every miss filled a whole line the frame would have 25,023 misses
+So it gains about 0.7 ms or loses about 0.4 ms. The Jx manual says every word read by
+`ldl`, `ldt` or `ldq` is updated in the cache (272483-002, section 4.5.2), so the gain
+is the expected case; calibration cases 26–28 (section 9) would confirm it on the card. If every miss filled a whole line the frame would have 25,023 misses
 instead of 46,495 (section 8), so `ldq` prefetch of other sequentially read data is the
 only known lever on read misses; the column case is the easiest and is small.
 
@@ -954,6 +984,12 @@ cache and from search results for the instruction cache.
 
 ## 8. Limits
 
+- **The model has no cost for SDRAM row changes or for the bus interface.**
+  [MEMORY-SYSTEM-STUDY.md](MEMORY-SYSTEM-STUDY.md) reads the manuals: the memory
+  controller keeps one 1 KiB row open per 4 MiB leaf, and about 40% of a frame's bus
+  accesses change row (58,000 per frame under the reconstructed card layout). The manual
+  gives 6 SDRAM clocks per change. The fitted costs absorb an average of this.
+
 - **No hardware.** Every time in milliseconds is a model output.
 - **The cost model has four numbers fitted to seven loops.** It does not separate
   addressing modes, branch direction, byte from word stores, sequential from strided
@@ -977,7 +1013,7 @@ cache and from search results for the instruction cache.
 ## 9. Proposed card measurements
 
 [`tools/calib2.h`](tools/calib2.h) is a second kernel set in the style of
-`cache_bench/bench.h`: 31 cases, written in assembly so the addressing mode is fixed.
+`cache_bench/bench.h`: 34 cases, written in assembly so the addressing mode is fixed.
 Each case differs from its baseline by one operation.
 
 It is packaged to run on the card with little work, but **has not run on a card**:
@@ -985,11 +1021,13 @@ It is packaged to run on the card with little work, but **has not run on a card*
 - [`tools/all-prototypes.patch`](tools/all-prototypes.patch) adds
   `runtime/cache_bench/calib2.h` and `record2.h` and a two-line hook in
   `runtime/platform/port.c`. Building the platform with `PLAT_DEFS=-DDOOM_CALIB2` runs
-  one case per frame, cycling through all 31, and writes a record (`C2B1`) in the
+  one case per frame, cycling through all 34, and writes a record (`C2B1`) in the
   512-byte frame trailer at offset 65024, like the existing benchmark. Add
   `-DC2_STEPS=4194304u` for a card with a 10 ms clock, and `-DC2_READ_ECC_CONTROL` to
-  also record the ECC control register (a read of `0x1534`).
-- It was tested end to end in the interpreter inside the real platform image: 33
+  also record five configuration registers, read only: ECC control `0x1534`, SDRAM
+  control `0x1504`, the two boundaries `0x150c` and `0x1510`, and the bus-interface
+  control `0x1640`. The manual lists none of them as read-clear.
+- It was tested end to end in the interpreter inside the real platform image: 36
   frames, every record valid, guards intact, all result words equal to the standalone
   run.
 - [`tools/calib2_decode.py`](tools/calib2_decode.py) reads frames or trailers, checks
@@ -1015,6 +1053,7 @@ It is packaged to run on the card with little work, but **has not run on a card*
 | 24, 25 | Two-word (`stl`) and byte stores over the same 64 KiB. With 22 and 23 these show whether narrow stores cost more (section 6.12). |
 | 26, 27, 28 | `ldq` followed by loads of the other three words of its line, the same with a one-word first load, and `ldl` followed by its second word. Shows whether multi-word loads validate all their words in the data cache (section 6.14). |
 | 29, 30 | A 64 KiB copy with `ldq`/`stq` and with `ld`/`st`, same addressing mode. |
+| 31, 32, 33 | SDRAM row changes: two load streams 64 KiB apart, two store streams 64 KiB apart, and loads at a 1,028-byte stride. Gives the cost the model lacks (section 8). |
 
 ## 10. Follow-ups, in order
 
@@ -1037,7 +1076,8 @@ sessions with builds, expected results and decision rules.
    leaf-return fix if a `bal` rewrite tool is written.
 8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
-9. **Repeat the remaining runs with the pinned WAD** (high detail, the 2,000-frame walk,
-   PGO). The main runs are done (section 3.4).
-10. **Run calibration cases 26–30** with the rest of `calib2.h`; they decide the four-word
-    copy and the column prefetch (section 6.14).
+9. Done: the remaining runs were repeated with the pinned WAD (section 3.4).
+10. **Run calibration cases 26–33 and record the five configuration registers** with the
+    rest of `calib2.h`. They confirm the four-word copy and column prefetch (section 6.14)
+    and measure the SDRAM row-change and narrow-store costs
+    ([MEMORY-SYSTEM-STUDY.md](MEMORY-SYSTEM-STUDY.md)).

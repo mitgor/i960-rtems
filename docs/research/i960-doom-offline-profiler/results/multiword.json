@@ -79,5 +79,18 @@
    "walk3_2000": 2000
   },
   "reference": "host-native"
+ },
+ "high_detail_all_prototypes": {
+  "frames_identical_to_host": "168/168",
+  "wad": "pinned",
+  "instr": 1033526,
+  "loads": 243275,
+  "stores": 96710,
+  "read_miss": 57174,
+  "calls": 9000,
+  "model_ms": [
+   50.4,
+   60.1
+  ]
  }
 }

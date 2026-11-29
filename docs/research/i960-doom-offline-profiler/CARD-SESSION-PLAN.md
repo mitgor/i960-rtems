@@ -15,7 +15,25 @@ model of its section 4.2. The model's range is for a store cost of 7 to 17 cycle
 | Build the patched compiler beside the accepted one | [`../gcc-i960-cc-clobber/toolchain-patched.sh.diff`](../gcc-i960-cc-clobber/toolchain-patched.sh.diff). The accepted toolchain stays untouched. | A second prefix. |
 | Check the 64-bit literal fix | Compile [`../gcc-i960-cc-clobber/tools/host64_constants.c`](../gcc-i960-cc-clobber/tools/host64_constants.c) with both compilers. | Stock shows the truncated constant, patched does not. |
 | Check the condition-code fix | Run [`../gcc-i960-cc-clobber/tools/cc_hazard_scan.py`](../gcc-i960-cc-clobber/tools/cc_hazard_scan.py) on the new engine object. | No hit in `R_PointOnSide`, `R_PointOnSegSide`, `P_PointOnLineSide`, `P_PointOnDivlineSide`, `P_DivlineSide`. |
-| Keep the kernel | Use the accepted RTEMS kernel binary. Only the Doom engine and its private library are rebuilt. | Kernel hash unchanged. |
+| Decide the kernel compiler | The kernel embeds the engine's identity header, so it is rebuilt for every engine image. The project builder compiles it with the same `--cross`. To change one thing at a time, rebuild the kernel with the accepted compiler (`rtems/accele160/doom_dma/build.sh RTEMS_BUILD ACCEPTED_BIN OUT` after copying `admission/engine_identity.h`). | Only the engine and its private library come from the patched compiler. |
+| Build both session images | [`tools/prepare_card_sessions.sh`](tools/prepare_card_sessions.sh) runs the project's own AcceleRAID builder for sessions 1 and 2. | Offline result below. |
+
+### Offline rehearsal of the builds
+
+Done in this sandbox ([`results/card-session-images.json`](results/card-session-images.json)):
+
+- The proposed toolchain recipe ran unmodified from download to install (exit 0, three
+  patches applied).
+- `game/doom/play/accele160/build.py`, from a clean export, with that compiler: engine,
+  platform, packing and admission stages pass for both sessions. The kernel stage cannot
+  run here because it needs the accepted RTEMS build directory.
+- Session 1 image: 819,920 bytes of memory, 873,948 admission bytes, 13,507 relocations.
+  In the interpreter its frames equal host-native on 168/168. The hazard scan finds only
+  the two constant tables.
+- Session 2 image: 823,328 and 877,568 bytes. In the interpreter all 34 calibration
+  records are valid.
+- The image embeds its build directory in assertion strings, so its hash and admission
+  identity change with the `--work` path. Build on the PC in the final location.
 
 ## Session 1: the compiler fix (correctness)
 
@@ -35,14 +53,16 @@ model of its section 4.2. The model's range is for a store cost of 7 to 17 cycle
   `PLAT_DEFS="-DDOOM_CALIB2 -DC2_READ_ECC_CONTROL"` from
   [`tools/all-prototypes.patch`](tools/all-prototypes.patch). It runs one fixed loop
   per frame and writes a `C2B1` record in the frame trailer.
-- **Run:** at least 62 frames (two passes over 31 cases).
+- **Run:** at least 68 frames (two passes over 34 cases).
 - **Frame deadline:** with the default 1,048,576 iterations the model's longest case
-  takes about 1.6 s (cases 26 and 27); most take 0.05–0.5 s. Check the host's per-frame
+  takes about 1.6 s (cases 26 and 27); most take 0.05–0.9 s. Check the host's per-frame
   deadline first. `-DC2_STEPS=4194304u` gives better resolution on the 10 ms clock but
   makes the longest frame about 6 s.
-- **The ECC read:** `-DC2_READ_ECC_CONTROL` reads local address `0x1534` once per
-  frame. Check in manual 273158 that a read has no side effect before enabling it. It
-  can be left out; the rest still works.
+- **The register reads:** `-DC2_READ_ECC_CONTROL` reads five configuration registers
+  once per frame: `0x1534`, `0x1504`, `0x150c`, `0x1510`, `0x1640`. Manual 273158 lists
+  them as plain read/write registers, none read-clear
+  ([MEMORY-SYSTEM-STUDY.md](MEMORY-SYSTEM-STUDY.md), section 8). It can be left out; the
+  rest still works.
 - **Decode:** `tools/calib2_decode.py results/calib2-counts.json FRAMES...`. It checks
   each result word and prints cycles per operation. `--predict` prints the model's
   expectation.
@@ -57,7 +77,9 @@ What each answer decides:
 | On-chip RAM load | 13 | Whether moving hot globals there is worth the ownership work. |
 | `call`/`ret` against `bal`/`bx` | 14, 15 | Value of the leaf-return patch and `bal` rewrite. The model gives them nothing. |
 | Four-word loads and stores | 20–23, 29, 30 | Value of the `ldq`/`stq` screen copy. |
-| Do `ldq`/`ldl` fill the cache line | 26–28 | Whether the column prefetch is a gain (+0.7 ms) or a loss (−0.4 ms). |
+| Do `ldq`/`ldl` fill the cache line | 26–28 | The Jx manual says yes. Confirms the column prefetch gain (+0.7 ms). |
+| SDRAM row change | 31–33 | A cost the model lacks; about 58,000 per frame. Decides whether buffer placement by 4 MiB leaf is worth anything. |
+| Registers | — | ECC on or off, 32- or 64-bit data bus, instruction prefetch on or off. If prefetch is off, turning it on is a one-bit experiment for session 5. |
 
 ## Session 3: changes that need no new source
 
@@ -95,4 +117,7 @@ order, most certain first:
 - **On-chip data RAM for hot globals.** First take two read-only snapshots of
   `0x000–0x3ff`. Stock firmware uses part of it. This is the largest modelled gain
   (28% of loads) and the one with the most ownership risk.
-- **Column prefetch**, only if cases 26–28 show cached loads after `ldq`.
+- **Column prefetch**, after cases 26–28 confirm what the manual says.
+- **Instruction prefetch bit** (`0x1640` bit 0), if the register read shows it off.
+- **ECC off during exclusive Doom** is the largest and riskiest idea in the memory study.
+  Not before everything above is measured, and only on a spare.

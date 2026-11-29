@@ -52,5 +52,23 @@
   "reads": 5045,
   "bytes": 15024836,
   "card_reads_64_frame_baseline": 5045
+ },
+ "later_reruns": {
+  "high_detail": {
+   "stock_identical_to_host": "74/168",
+   "patched_identical_to_host": "168/168",
+   "hashes_equal_ubuntu_run": true
+  },
+  "pgo": {
+   "p1_current_flags": "168/168",
+   "p2_best_flags": "168/168",
+   "hashes_equal_ubuntu_run": true,
+   "note": "existing PGO images rerun, profiles not regenerated"
+  },
+  "walk3_2000": {
+   "stock": 634,
+   "patched": 2000,
+   "v37": 2000
+  }
  }
 }

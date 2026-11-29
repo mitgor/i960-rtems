@@ -26,7 +26,10 @@ static void calib2_record(unsigned char *frame,unsigned generation){
  r[15]=*(volatile unsigned*)0xff008110u;
  r[16]=*(volatile unsigned*)0xff008114u;
 #ifdef C2_READ_ECC_CONTROL
- r[17]=*(volatile unsigned*)0x1534u;r[18]=1; /* memory-controller ECC control, read only */
+ /* Memory-controller and bus-interface configuration, read only (manual 273158: ECCR, SDCR,
+  * SBR0, SBR1 and BIUCR are plain read/write registers; none is read-clear). */
+ r[17]=*(volatile unsigned*)0x1534u;r[18]=2;r[19]=*(volatile unsigned*)0x1504u;
+ r[20]=*(volatile unsigned*)0x150cu;r[21]=*(volatile unsigned*)0x1510u;r[22]=*(volatile unsigned*)0x1640u;
 #endif
 #endif
  free(raw);if(!owned->owner()||owned->stopping())fatal(210);

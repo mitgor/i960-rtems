@@ -1,0 +1,40 @@
+{
+ "recipe": {
+  "script": "toolchain.sh with toolchain-patched.sh.diff applied, run unmodified with I960_PREFIX and I960_SRC set",
+  "exit": 0,
+  "sources": {
+   "binutils-2.27.tar.bz2": "369737ce51587f92466041a97ab7d2358c6d9e1b6490b3940eb09fb0a9a6ac88",
+   "gcc-core-3.3.6.tar.bz2": "4f9bee8ac57711508d6b8031d5ecfefc16fcf37ec81568b3f8344ef5f4cdfeb6"
+  },
+  "patches_applied": 3,
+  "host": "Ubuntu 24.04 x86-64"
+ },
+ "builder": "game/doom/play/accele160/build.py from a clean export, --cross the recipe's prefix",
+ "stages": {
+  "engine-host": "pass",
+  "engine-cross": "pass",
+  "platform-host": "pass",
+  "platform-cross": "pass",
+  "pack": "pass",
+  "admit": "pass",
+  "kernel": "not possible offline: needs the accepted RTEMS build directory"
+ },
+ "session1": {
+  "memory_bytes": 819920,
+  "admission_bytes": 873948,
+  "relocations": 13507,
+  "linker_match": true,
+  "frames_identical_to_host_native": "168/168",
+  "per_frame_instructions": 852089,
+  "same_code_as_earlier_patched_build": "yes; the images differ only in embedded build-path strings",
+  "hazard_scan": "hits only in the constant tables shiftxform and tantoangle; stock build also hits P_DivlineSide, P_PointOnDivlineSide, P_PointOnLineSide, R_PointOnSegSide, WI_updateShowNextLoc"
+ },
+ "session2": {
+  "defs": "-DDOOM_CALIB2 -DC2_READ_ECC_CONTROL",
+  "memory_bytes": 823328,
+  "admission_bytes": 877568,
+  "relocations": 13560,
+  "linker_match": true,
+  "interpreter_records": "36 frames, all result words match, registers decoded"
+ }
+}

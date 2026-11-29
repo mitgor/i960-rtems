@@ -256,8 +256,10 @@ JTAG [p.478](https://www.manualslib.com/manual/522595/Intel-I960-Jx.html?page=47
 ## 7. Wanted: searched for and not found
 
 - The 273374 migration note from RP/RD to RM/RN/RS.
-- The EBCR bit table and device-ID values in the RM/RN manual 273158. The PDF is
-  listed above but could not be opened from the sandbox.
+- (Found later.) The RM/RN manual 273158 was opened after its host was allowed. Its
+  memory-controller, bus-interface and EBCR tables are summarised in
+  [i960-doom-offline-profiler/MEMORY-SYSTEM-STUDY.md](i960-doom-offline-profiler/MEMORY-SYSTEM-STUDY.md).
+  It lists RM and RN device IDs only, not the RS value `2962`.
 - A developer's manual specific to the 80960RS. The RS datasheet points to 273158.
 - MON960 source and CTOOLS 6.5 source.
 - The 80960 Embedded ABI, order 631999.
