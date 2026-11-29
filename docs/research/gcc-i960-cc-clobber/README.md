@@ -4,6 +4,24 @@ All work here is offline. No card, remote PC or flash was touched. The repositor
 toolchain (`toolchain.sh`) and all builders are unchanged; this directory only adds a
 patch, tools and results.
 
+
+## Update 2026-11-29: effect on rendered frames reproduced offline
+
+The real AcceleRAID play engine was run in an interpreter with both compilers; see
+[offline profiler](../i960-doom-offline-profiler/README.md), section 3.
+
+- Built with the **patched** compiler, the i960 engine matches the host-native build on
+  all 168 frames of a scripted walk, pixels and palette.
+- Built with the **stock** compiler, 93 of 168 frames differ, starting with exactly four
+  pixels at (140–141, 91–92). This is inside the region the repository records for the
+  known native/card pixel differences.
+- Replacing only `r_main.o` with the patched compiler's object removes every difference.
+  `r_main.c` contains `R_PointOnSegSide`.
+- Every patched-compiler variant tried (`-O2` everywhere, `-O3` and `-funroll-loops` on
+  hot files, `R_PointOnSide` without the `-O0` workaround) renders the same 168 frames.
+
+This is still an interpreter result with an Ubuntu-packaged Freedoom WAD, not a card run.
+
 ## Results in brief
 
 Two independent compiler bugs were found and fixed in a scratch build. Neither fix is

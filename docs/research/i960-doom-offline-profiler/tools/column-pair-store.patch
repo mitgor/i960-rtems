@@ -1,0 +1,30 @@
+--- a/game/doom/columns/column.c	2026-11-28 20:37:43.403680983 +0000
++++ b/game/doom/columns/column.c	2026-11-29 05:05:06.081287676 +0000
+@@ -11,10 +11,27 @@
+   dst+=320;frac+=step; \
+  } \
+ } while(0)
++#define PAIR(POST) do { \
++ while(n--) { \
++  int index=(int)frac >> 16; unsigned pixel; \
++  if(POST) { if(index<0)index=0; else if(index>=length)index=length-1; } \
++  else index &=127; \
++  pixel=map[source[index]]; *(unsigned short*)dst=(unsigned short)(pixel|(pixel<<8)); \
++  dst+=320;frac+=step; \
++ } \
++} while(0)
+ void doom_column_c(const struct doom_column_job *j) {
+  unsigned char *dst=j->dst,*dst2=j->dst2;
+  const unsigned char *source=j->source,*map=j->map;
+  unsigned frac=j->frac,step=j->step,n=j->count;int length=j->post_length;
++#ifdef DOOM_COLUMN_PAIR
++ /* Low detail writes the same pixel to two adjacent bytes. When they form one aligned
++  * 16-bit unit, one store replaces two bus writes. Other cases keep the byte path. */
++ if(dst2==dst+1&&!((unsigned long)dst&1u)){
++  if(length>0){PAIR(1);}else {PAIR(0);}
++  return;
++ }
++#endif
+  if(length>0){if(dst2)LOOP(1,1);else LOOP(1,0);}
+  else {if(dst2)LOOP(0,1);else LOOP(0,0);}
+ }

@@ -1,0 +1,156 @@
+[
+ {
+  "kind": 0,
+  "dcache_bytes": 4096,
+  "insns": 10485770,
+  "loads": 0,
+  "stores": 0,
+  "read_miss_words": 0,
+  "read_miss_lines": 0,
+  "store_miss": 0,
+  "result": 2174976903
+ },
+ {
+  "kind": 0,
+  "dcache_bytes": 2048,
+  "insns": 10485770,
+  "loads": 0,
+  "stores": 0,
+  "read_miss_words": 0,
+  "read_miss_lines": 0,
+  "store_miss": 0,
+  "result": 2174976903
+ },
+ {
+  "kind": 1,
+  "dcache_bytes": 4096,
+  "insns": 4227084,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 256,
+  "read_miss_lines": 64,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 1,
+  "dcache_bytes": 2048,
+  "insns": 4227084,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 256,
+  "read_miss_lines": 64,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 2,
+  "dcache_bytes": 4096,
+  "insns": 12582928,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 1024,
+  "read_miss_lines": 256,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 2,
+  "dcache_bytes": 2048,
+  "insns": 12582928,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 1048576,
+  "read_miss_lines": 262144,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 3,
+  "dcache_bytes": 4096,
+  "insns": 17825808,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 1048576,
+  "read_miss_lines": 262144,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 3,
+  "dcache_bytes": 2048,
+  "insns": 17825808,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 1048576,
+  "read_miss_lines": 262144,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 4,
+  "dcache_bytes": 4096,
+  "insns": 16777232,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 1048576,
+  "read_miss_lines": 1048576,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 4,
+  "dcache_bytes": 2048,
+  "insns": 16777232,
+  "loads": 1048576,
+  "stores": 0,
+  "read_miss_words": 1048576,
+  "read_miss_lines": 1048576,
+  "store_miss": 0,
+  "result": 1
+ },
+ {
+  "kind": 5,
+  "dcache_bytes": 4096,
+  "insns": 4194637,
+  "loads": 1048577,
+  "stores": 1048576,
+  "read_miss_words": 1048577,
+  "read_miss_lines": 262145,
+  "store_miss": 1048576,
+  "result": 0
+ },
+ {
+  "kind": 5,
+  "dcache_bytes": 2048,
+  "insns": 4194637,
+  "loads": 1048577,
+  "stores": 1048576,
+  "read_miss_words": 1048577,
+  "read_miss_lines": 262145,
+  "store_miss": 1048576,
+  "result": 0
+ },
+ {
+  "kind": 6,
+  "dcache_bytes": 4096,
+  "insns": 3146061,
+  "loads": 1,
+  "stores": 1048576,
+  "read_miss_words": 1,
+  "read_miss_lines": 1,
+  "store_miss": 1048576,
+  "result": 63
+ },
+ {
+  "kind": 6,
+  "dcache_bytes": 2048,
+  "insns": 3146061,
+  "loads": 1,
+  "stores": 1048576,
+  "read_miss_words": 1,
+  "read_miss_lines": 1,
+  "store_miss": 1048576,
+  "result": 63
+ }
+]

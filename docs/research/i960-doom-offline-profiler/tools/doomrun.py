@@ -1,0 +1,206 @@
+#!/usr/bin/env pypy3
+"""Run the project's linked i960 Doom platform image (doom-platform.o) in the interpreter.
+
+usage: doomrun.py --image doom-platform.o --ld i960-elf-ld --nm i960-elf-nm --wad freedoom1.wad
+                  --out OUT.json [--frames N] [--warm K] [--cache] [--keys SCRIPT] [--dump-frame DIR]
+
+The image is relinked at 0x100000 and entered at doom_engine_entry() with a
+doom_runtime_checkpoint API whose callbacks are host hooks. Counters cover frames
+(K, N]; earlier frames (start-up and warm-up) are excluded.
+Key script: comma list of FRAME:+KEY or FRAME:-KEY with DoomGeneric key codes (decimal).
+"""
+import argparse, json, struct, subprocess, sys, time, hashlib, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i960fast import CPU, Trap, Stop, M32
+
+p = argparse.ArgumentParser()
+p.add_argument('--image', required=True); p.add_argument('--ld', required=True); p.add_argument('--nm', required=True)
+p.add_argument('--wad', required=True); p.add_argument('--out', required=True)
+p.add_argument('--frames', type=int, default=40); p.add_argument('--warm', type=int, default=8)
+p.add_argument('--cache', action='store_true'); p.add_argument('--keys', default='')
+p.add_argument('--dump-frame', default=None); p.add_argument('--max-steps', type=int, default=20_000_000_000)
+p.add_argument('--pin', default=None, help='file listing data symbols modelled as on-chip data RAM')
+p.add_argument('--dcache-lines', type=int, default=256); p.add_argument('--icache-sets', type=int, default=512)
+a = p.parse_args()
+
+TEXT = 0x100000; MEM = 48 << 20; HEAP = 0x1000000; STACK = 0x0f00000
+elf = a.out + '.elf'
+subprocess.run([a.ld, '-Ttext=0x%x' % TEXT, '-e', '_doom_engine_entry', '-o', elf, a.image], check=True)
+d = open(elf, 'rb').read()
+phoff, = struct.unpack_from('<I', d, 28); phentsize, phnum = struct.unpack_from('<HH', d, 42)
+segs = [struct.unpack_from('<8I', d, phoff + i * phentsize) for i in range(phnum)]
+syms = []
+for l in subprocess.check_output([a.nm, '-n', elf], universal_newlines=True).splitlines():
+    q = l.split()
+    if len(q) == 3: syms.append((int(q[0], 16), q[1], q[2]))
+sym = {n: v for v, t, n in syms}
+tend = max(v for v, t, n in syms if t in 'tT') + 0x4000
+cpu = CPU(MEM, TEXT, tend - TEXT)
+for t, off, va, pa, fsz, msz, fl, al in segs:
+    if t == 1 and fsz: cpu.mem[va:va + fsz] = d[off:off + fsz]
+wad = open(a.wad, 'rb').read()
+
+state = dict(heap=HEAP, ms=1000, frames=0, allocs=[], reads=0, read_bytes=0, t0=time.time(), base=None, per_frame=[], last_steps=0)
+keys = {}
+for item in filter(None, a.keys.split(',')):
+    f, k = item.split(':'); keys.setdefault(int(f), []).append((1 if k[0] == '+' else 0, int(k[1:])))
+pending = []
+
+def ret(c, v): c.r[16] = v & M32
+def h_alloc(c):
+    n = c.r[16]; pth = state['heap']; state['heap'] = (pth + n + 63) & ~63
+    if state['heap'] > MEM - 65536: raise Trap('guest heap exhausted')
+    state['allocs'].append(n); ret(c, pth)
+def h_release(c): pass
+def h_ticks(c): ret(c, state['ms'])
+def h_read(c):
+    fid, off, buf, n = c.r[16], c.r[17], c.r[18], c.r[19]
+    chunk = wad[off:off + n]; c.mem[buf:buf + len(chunk)] = chunk
+    state['reads'] += 1; state['read_bytes'] += len(chunk); ret(c, len(chunk))
+def h_one(c): ret(c, 1)
+def h_zero(c): ret(c, 0)
+def h_wait(c): state['ms'] += c.r[16]; ret(c, 0)
+def snapshot(c):
+    return dict(steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
+                dmiss_wr=c.dmiss_wr, rc_spill=c.rc_spill, rc_fill=c.rc_fill)
+def h_mark(c):
+    stage = c.r[16]
+    if stage == 101:
+        if pending:
+            pr, k = pending.pop(0); ret(c, 2 + (pr << 8) + k)
+        else: ret(c, 1)
+        return
+    if stage == 100:
+        state['frames'] += 1; f = state['frames']; frame = c.r[17]
+        h = hashlib.sha256(bytes(c.mem[frame:frame + 64000])).hexdigest()[:16]
+        state['per_frame'].append(dict(frame=f, steps=c.steps - state['last_steps'], hash=h)); state['last_steps'] = c.steps
+        pending.extend(keys.get(f, []))
+        if a.dump_frame:
+            os.makedirs(a.dump_frame, exist_ok=True)
+            open(os.path.join(a.dump_frame, 'frame%04d.bin' % f), 'wb').write(bytes(c.mem[frame:frame + 64000 + 768]))
+        if f == a.warm:
+            for i in range(len(c.cnt)): c.cnt[i] = 0; c.dmiss[i] = 0
+            c.maxdepth = c.depth; state['base'] = snapshot(c); state['base_depth'] = c.depth
+            if a.cache: c.cache = True
+        if f >= a.frames: raise Stop()
+    ret(c, 1)
+
+PH = ['other', 'bsp_walls', 'planes', 'masked']
+phase = dict(cur=0, last=None, acc=[dict() for _ in PH])
+def pstate(c): return dict(steps=c.steps, loads=c.loads, stores=c.stores, miss=c.dmiss_rd, calls=c.calls, imiss=c.imiss)
+def switch(c, new):
+    now = pstate(c)
+    if phase['last'] is not None and state['base'] is not None:
+        acc = phase['acc'][phase['cur']]
+        for k in now: acc[k] = acc.get(k, 0) + now[k] - phase['last'][k]
+    phase['last'] = now; phase['cur'] = new
+def w_view(c): switch(c, 1)
+def w_planes(c): switch(c, 2)
+def w_masked(c): switch(c, 3)
+def w_net(c):
+    if phase['cur'] == 3: switch(c, 0)
+for n, fn in (('_R_RenderPlayerView', w_view), ('_R_DrawPlanes', w_planes), ('_R_DrawMasked', w_masked), ('_NetUpdate', w_net)):
+    if n in sym: cpu.watch[sym[n]] = fn
+hooks = [h_alloc, h_release, h_ticks, h_read, h_one, h_wait, h_zero, h_mark]
+for i, fn in enumerate(hooks): cpu.hooks[MEM + 16 * i] = fn
+H = lambda i: MEM + 16 * i
+API = 0x8000
+io = [0x31545244, 0x00010001, 96, 15, 4, 1, 8 << 20, 65536, 1, len(wad)] + [0] * 8 + [H(0), H(1), H(2), H(3), 0, 0]
+owned = [0x3252444f, 0x00020001, 144, 15, H(4), H(5), H(6), 0]
+chk = [H(7), 0, 0, 0]
+for i, v in enumerate(io + owned + chk): cpu.wr32(API + 4 * i, v)
+cpu.dc_lines = a.dcache_lines; cpu.ic_sets = a.icache_sets
+cpu.mmio = lambda addr: 0
+cpu.r[16] = API; cpu.r[1] = STACK; cpu.r[31] = STACK - 64
+dsyms = sorted((v, n) for v, t, n in syms if t in 'dDbBcCrR' and not n.startswith(('L', '.')))
+dsize = {n: (dsyms[i + 1][0] - v if i + 1 < len(dsyms) else 4) for i, (v, n) in enumerate(dsyms)}
+pinned_syms = []
+if a.pin:
+    for n in open(a.pin).read().split():
+        if n in sym:
+            for l in range(sym[n] >> 4, ((sym[n] + dsize.get(n, 4) - 1) >> 4) + 1): cpu.pinned[l] = 1
+            pinned_syms.append(n)
+status = 'returned'
+try:
+    cpu.run(sym['_doom_engine_entry'], a.max_steps)
+    status = 'returned g0=%08x' % cpu.r[16]
+except Stop: status = 'stopped at frame limit'
+except Trap as e: status = 'trap: %s (ip %08x, %d frames)' % (e, cpu.ip, state['frames'])
+
+# attribute counters to functions
+import re
+LOCAL = re.compile(r'^(_doom_nl)?(L|Li960R|LC|LP)\d+$')
+funcs = sorted((v, n) for v, t, n in syms if t in 'tT' and not n.startswith('.') and not LOCAL.match(n) and not n.endswith('.lf') and TEXT <= v < tend)
+res = []
+for i, (v, n) in enumerate(funcs):
+    e = funcs[i + 1][0] if i + 1 < len(funcs) else tend
+    lo = (v - TEXT) >> 2; hi = (e - TEXT) >> 2
+    s = sum(cpu.cnt[lo:hi])
+    if s: res.append(dict(name=n, insns=s, entries=cpu.cnt[lo], size=e - v, dmiss=sum(cpu.dmiss[lo:hi])))
+# Cycle-cost model fitted to the AcceleRAID 160 cache_bench timings (10 ns cycles): see CALIBRATION in the report.
+COST = dict(reg=1.0, branch=2.0, lda=1.0, load_hit=8.0, load_miss=35.0, store_lo=7.0, store_hi=17.0, call=2.0)
+LOADS = (0x80, 0x88, 0x90, 0x98, 0xa0, 0xb0, 0xc0, 0xc8); STORES = (0x82, 0x8a, 0x92, 0x9a, 0xa2, 0xb2, 0xc2, 0xca)
+def klass(wd):
+    op = wd >> 24
+    if op >= 0x80: return 'load' if op in LOADS else ('store' if op in STORES else ('lda' if op == 0x8c else 'call'))
+    if op < 0x40: return 'call' if op in (0x09, 0x0a) else 'branch'
+    return 'reg'
+def cyc(nreg, nbr, nlda, nload, nstore, ncall, miss, hi):
+    return (nreg * COST['reg'] + nbr * COST['branch'] + nlda * COST['lda'] + (nload - miss) * COST['load_hit'] + miss * COST['load_miss']
+            + nstore * (COST['store_hi'] if hi else COST['store_lo']) + ncall * COST['call'])
+for x in res:
+    v = sym[x['name']]; lo = (v - TEXT) >> 2; k = dict(reg=0, branch=0, lda=0, load=0, store=0, call=0)
+    for i in range(lo, lo + x['size'] // 4):
+        if cpu.cnt[i]: k[klass(cpu.rd32(TEXT + 4 * i))] += cpu.cnt[i]
+    x.update(loads=k['load'], stores=k['store'], branches=k['branch'])
+    x['cycles_lo'] = cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], x['dmiss'], False)
+    x['cycles_hi'] = cyc(k['reg'], k['branch'], k['lda'], k['load'], k['store'], k['call'], x['dmiss'], True)
+res.sort(key=lambda x: -x['cycles_lo'])
+end = snapshot(cpu); base = state['base'] or {k: 0 for k in end}
+win = {k: end[k] - base[k] for k in end}
+nfr = max(1, state['frames'] - a.warm)
+out = dict(status=status, frames=state['frames'], warm=a.warm, window_frames=nfr, total_steps=cpu.steps, window=win,
+           per_frame_window={k: v / nfr for k, v in win.items()}, max_depth=cpu.maxdepth,
+           startup_steps=state['per_frame'][0]['steps'] if state['per_frame'] else None,
+           wad_reads=state['reads'], wad_bytes=state['read_bytes'], guest_heap=state['heap'] - HEAP, allocs=len(state['allocs']),
+           cache_model=dict(enabled=a.cache, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
+           per_frame=state['per_frame'], functions=res[:120], host_seconds=time.time() - state['t0'],
+           image_sha256=hashlib.sha256(open(a.image, 'rb').read()).hexdigest(), wad_sha256=hashlib.sha256(wad).hexdigest())
+# attribute data-cache read misses to data symbols and regions
+dm = []
+import bisect
+dv = [v for v, n in dsyms]; bss_end = max(dv) + 0x10000 if dv else 0
+region = dict(heap=0, stack=0, other=0); persym = {}
+for l, c in enumerate(cpu.dline):
+    if not c: continue
+    ad = l << 4
+    if ad >= HEAP: region['heap'] += c
+    elif STACK - 0x80000 <= ad < STACK + 0x10000: region['stack'] += c
+    elif dv and dv[0] <= ad < bss_end:
+        n = dsyms[bisect.bisect_right(dv, ad + 15) - 1][1]; persym[n] = persym.get(n, 0) + c
+    else: region['other'] += c
+dm = sorted(([n, c / nfr, dsize.get(n, 4)] for n, c in persym.items()), key=lambda z: -z[1])
+out['dmiss_regions_per_frame'] = dict({k: v / nfr for k, v in region.items()}, static_data=sum(persym.values()) / nfr)
+out['dmiss_symbols_per_frame'] = dm[:150]
+out['pinned'] = dict(symbols=pinned_syms, bytes=sum(dsize.get(n, 4) for n in pinned_syms), loads_per_frame=cpu.pin_loads / nfr, stores_per_frame=cpu.pin_stores / nfr)
+switch(cpu, 0)
+ph = {}
+for i, nme in enumerate(PH):
+    acc = phase['acc'][i]
+    if not acc: continue
+    other = acc['steps'] - acc['loads'] - acc['stores']
+    lo = other * 1.25 + (acc['loads'] - acc['miss']) * 8 + acc['miss'] * 35 + acc['stores'] * 7
+    hi = lo + acc['stores'] * 10
+    ph[nme] = dict({k: v / nfr for k, v in acc.items()}, est_ms_lo=lo / nfr / 1e5, est_ms_hi=hi / nfr / 1e5)
+out['phases_per_frame'] = ph; out['cost_model'] = COST
+out['est_ms_per_frame'] = [sum(x['cycles_lo'] for x in res) / nfr / 1e5, sum(x['cycles_hi'] for x in res) / nfr / 1e5]
+json.dump(out, open(a.out, 'w'), indent=1)
+print(status, '| frames', state['frames'], '| steps %.3e' % cpu.steps, '| %.1f s' % out['host_seconds'], '| %.1f MIPS' % (cpu.steps / out['host_seconds'] / 1e6))
+print('per frame in window:', {k: round(v, 1) for k, v in out['per_frame_window'].items()})
+tot = sum(x['insns'] for x in res) or 1
+ct = sum(x['cycles_lo'] for x in res) or 1
+print('estimated ms/frame at 100 MHz: %.1f to %.1f' % tuple(out['est_ms_per_frame']))
+print('D-miss regions/frame:', {k: round(v) for k, v in out['dmiss_regions_per_frame'].items()}, '| pinned', out['pinned']['bytes'], 'bytes')
+for k, v in ph.items(): print('  phase %-10s %8.0f insns %7.0f loads %7.0f miss %7.0f stores  est %.1f-%.1f ms' % (k, v['steps'], v['loads'], v['miss'], v['stores'], v['est_ms_lo'], v['est_ms_hi']))
+print(' cyc%   insns  loads  miss stores entries  function')
+for x in res[:28]: print('%5.1f %7d %6d %5d %6d %7d  %s' % (100.0 * x['cycles_lo'] / ct, x['insns'] // nfr, x['loads'] // nfr, x['dmiss'] // nfr, x['stores'] // nfr, x['entries'] // nfr, x['name']))

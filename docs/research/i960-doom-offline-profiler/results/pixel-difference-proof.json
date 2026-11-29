@@ -1,0 +1,54 @@
+{
+ "frames": 168,
+ "comparisons": {
+  "host32_native_vs_i960_patched": {
+   "identical_frames": 168,
+   "differing_frames": 0,
+   "first_difference": null,
+   "min_differing_pixels": 0,
+   "max_differing_pixels": 0
+  },
+  "host32_native_vs_i960_stock": {
+   "identical_frames": 75,
+   "differing_frames": 93,
+   "first_difference": {
+    "frame": 1,
+    "pixels": [
+     {
+      "x": 140,
+      "y": 91,
+      "a": 78,
+      "b": 239
+     },
+     {
+      "x": 141,
+      "y": 91,
+      "a": 78,
+      "b": 239
+     },
+     {
+      "x": 140,
+      "y": 92,
+      "a": 79,
+      "b": 2
+     },
+     {
+      "x": 141,
+      "y": 92,
+      "a": 79,
+      "b": 2
+     }
+    ],
+    "palette_equal": true
+   },
+   "min_differing_pixels": 4,
+   "max_differing_pixels": 242
+  }
+ },
+ "object_swap": {
+  "h-rmain": 168,
+  "h-pmaputl": 75,
+  "h-psight": 75,
+  "h-rmain-pmaputl-psight": 168
+ }
+}
