@@ -1,5 +1,7 @@
 # Stock-firmware evidence on AcceleRAID 160 CPU type (offline, 2026-11-29)
 
+**Confirmed:** the board photo shows the CPU package marked **960RS100** (Intel GC80960RS100). The firmware findings below agree with that marking.
+
 Input: artifacts/current/accele160-guarded-20261016/rawflash-{0,1}/data.bin,
 SHA-256 0a951782a7ccd1855746ffeb3a1b64563287bc56e0dce77d63b79c71ec3b502a.
 This is the accepted stock flash. The runtime was unpacked with the repo's verify_full_dump.unpack:
