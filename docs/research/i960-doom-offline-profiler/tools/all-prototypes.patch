@@ -1,6 +1,6 @@
-diff -ruN a/game/doom/build.py b/game/doom/build.py
+diff -ruN -x artifacts a/game/doom/build.py b/game/doom/build.py
 --- a/game/doom/build.py	2026-11-29 11:25:38.000000000 +0000
-+++ b/game/doom/build.py	2026-11-29 11:38:30.794777451 +0000
++++ b/game/doom/build.py	2026-11-29 17:13:19.005662249 +0000
 @@ -1,6 +1,6 @@
  #!/usr/bin/env python3
  """Pinned-source compile inventory; i960 output is relocatable, NOT loadable firmware."""
@@ -27,7 +27,7 @@ diff -ruN a/game/doom/build.py b/game/doom/build.py
  elif a.platform_runtime:
   cc='gcc';prefix='';flags+=['-m32','-D__SINGLE_THREAD__','-funsigned-char','-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
  else:
-@@ -175,10 +175,32 @@
+@@ -175,10 +175,40 @@
  if a.sanitize:
   assert a.platform_runtime and a.target=='host32'
   flags+=['-fsanitize=address','-g','-fno-omit-frame-pointer']
@@ -53,6 +53,14 @@ diff -ruN a/game/doom/build.py b/game/doom/build.py
 + assert os.environ.get('DOOM_SEGLOOP_LOCALS') and os.environ.get('DOOM_COLUMN_REGARGS')
 + import importlib.util
 + spec=importlib.util.spec_from_file_location('directargs',here/'direct_args.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(src)
++if os.environ.get('DOOM_SEGLOOP_KEEP') is not None:
++ # Prototype: loop-invariant values not named here are read from their globals (cached static
++ # data) instead of being copied to locals, which GCC spills to the uncached task stack.
++ import re as _re
++ _keep=set(filter(None,os.environ['DOOM_SEGLOOP_KEEP'].split(',')));_p=src/'r_segs.c';_t=_p.read_text()
++ _t,_n=_re.subn(r'\n    (?:const [^;=]*?|[^;=\n]*?\* ?const )L_(\w+) = (\w+);',lambda m:m.group(0) if m.group(1) in _keep else '\n#define L_%s %s'%(m.group(1),m.group(2)),_t)
++ assert _n==24,_n
++ _p.write_text(_t)
  commands=[];failures=[];objs=[]
  with (out/'compile.log').open('w') as log:
   for f in sources:
@@ -61,7 +69,7 @@ diff -ruN a/game/doom/build.py b/game/doom/build.py
    r=subprocess.run(cmd,stdout=log,stderr=log)
    if r.returncode:failures.append(f.name)
    else:objs.append(str(obj))
-diff -ruN a/game/doom/columns/column.c b/game/doom/columns/column.c
+diff -ruN -x artifacts a/game/doom/columns/column.c b/game/doom/columns/column.c
 --- a/game/doom/columns/column.c	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/columns/column.c	2026-11-29 12:03:32.589853374 +0000
 @@ -11,13 +11,68 @@
@@ -133,7 +141,7 @@ diff -ruN a/game/doom/columns/column.c b/game/doom/columns/column.c
  #ifndef __i960__
  /* Native sanitizer builds exercise C; real assembly is tested on the card. */
  void doom_column_asm(const struct doom_column_job*j){doom_column_c(j);}
-diff -ruN a/game/doom/columns/column.h b/game/doom/columns/column.h
+diff -ruN -x artifacts a/game/doom/columns/column.h b/game/doom/columns/column.h
 --- a/game/doom/columns/column.h	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/columns/column.h	2026-11-29 11:29:00.934683644 +0000
 @@ -9,6 +9,7 @@
@@ -144,7 +152,7 @@ diff -ruN a/game/doom/columns/column.h b/game/doom/columns/column.h
  extern unsigned doom_column_mode, doom_column_cases;
  void doom_column_begin(unsigned);
  int doom_column_selftest(void);
-diff -ruN a/game/doom/columns/patch.py b/game/doom/columns/patch.py
+diff -ruN -x artifacts a/game/doom/columns/patch.py b/game/doom/columns/patch.py
 --- a/game/doom/columns/patch.py	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/columns/patch.py	2026-11-29 11:29:00.936546933 +0000
 @@ -20,4 +20,11 @@
@@ -159,7 +167,7 @@ diff -ruN a/game/doom/columns/patch.py b/game/doom/columns/patch.py
 +    }
 +'''.replace('DEST2','dest2' if low else '0')
    patch('r_draw.c',body,body.replace(marker,code+marker))
-diff -ruN a/game/doom/direct_args.py b/game/doom/direct_args.py
+diff -ruN -x artifacts a/game/doom/direct_args.py b/game/doom/direct_args.py
 --- a/game/doom/direct_args.py	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/direct_args.py	2026-11-29 11:33:20.654998112 +0000
 @@ -0,0 +1,57 @@
@@ -220,7 +228,7 @@ diff -ruN a/game/doom/direct_args.py b/game/doom/direct_args.py
 +    a = re.compile(r'ds_y = y;\s*ds_x1 = x1;\s*ds_x2 = x2;'); assert len(a.findall(f)) == 1
 +    f = a.sub('if (spanfunc == R_DrawSpanLow) { R_PlaneSpanLow(y, x1, x2, L_xfrac, L_yfrac, L_xstep, L_ystep, L_colormap); return; }\n    ds_xstep = L_xstep; ds_ystep = L_ystep; ds_xfrac = L_xfrac; ds_yfrac = L_yfrac; ds_colormap = L_colormap;\n    ds_y = y;\n    ds_x1 = x1;\n    ds_x2 = x2;', f)
 +    p.write_text(s[:b] + f + s[e:])
-diff -ruN a/game/doom/render/span.h b/game/doom/render/span.h
+diff -ruN -x artifacts a/game/doom/render/span.h b/game/doom/render/span.h
 --- a/game/doom/render/span.h	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/render/span.h	2026-11-29 11:47:53.432351610 +0000
 @@ -5,6 +5,29 @@
@@ -253,7 +261,7 @@ diff -ruN a/game/doom/render/span.h b/game/doom/render/span.h
  #ifdef DOOM_SPAN_FOUR
   while(count>=4){
    unsigned p1=pos+step,p2=p1+step,p3=p2+step;
-diff -ruN a/game/doom/runtime/cache_bench/calib2.h b/game/doom/runtime/cache_bench/calib2.h
+diff -ruN -x artifacts a/game/doom/runtime/cache_bench/calib2.h b/game/doom/runtime/cache_bench/calib2.h
 --- a/game/doom/runtime/cache_bench/calib2.h	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/runtime/cache_bench/calib2.h	2026-11-29 15:37:49.025089842 +0000
 @@ -0,0 +1,90 @@
@@ -347,7 +355,7 @@ diff -ruN a/game/doom/runtime/cache_bench/calib2.h b/game/doom/runtime/cache_ben
 +static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps){(void)kind;(void)buf;(void)steps;return 0;}
 +#endif
 +#endif
-diff -ruN a/game/doom/runtime/cache_bench/record2.h b/game/doom/runtime/cache_bench/record2.h
+diff -ruN -x artifacts a/game/doom/runtime/cache_bench/record2.h b/game/doom/runtime/cache_bench/record2.h
 --- a/game/doom/runtime/cache_bench/record2.h	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/runtime/cache_bench/record2.h	2026-11-29 15:37:49.025337969 +0000
 @@ -0,0 +1,36 @@
@@ -387,7 +395,7 @@ diff -ruN a/game/doom/runtime/cache_bench/record2.h b/game/doom/runtime/cache_be
 +#endif
 + free(raw);if(!owned->owner()||owned->stopping())fatal(210);
 +}
-diff -ruN a/game/doom/runtime/platform/build.py b/game/doom/runtime/platform/build.py
+diff -ruN -x artifacts a/game/doom/runtime/platform/build.py b/game/doom/runtime/platform/build.py
 --- a/game/doom/runtime/platform/build.py	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/runtime/platform/build.py	2026-11-29 11:36:44.966367771 +0000
 @@ -1,12 +1,12 @@
@@ -405,7 +413,7 @@ diff -ruN a/game/doom/runtime/platform/build.py b/game/doom/runtime/platform/bui
  engine_options=json.loads((a.engine.parent/'build.json').read_text()) if a.engine else {}
  card_profile=engine_options.get('card_profile','accele160' if engine_options.get('wall_profile_accele160') else 'dac960pg')
  require_workflow(card_profile,'doom_i960')
-diff -ruN a/game/doom/runtime/platform/port.c b/game/doom/runtime/platform/port.c
+diff -ruN -x artifacts a/game/doom/runtime/platform/port.c b/game/doom/runtime/platform/port.c
 --- a/game/doom/runtime/platform/port.c	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/runtime/platform/port.c	2026-11-29 11:36:44.968558694 +0000
 @@ -145,6 +145,9 @@
@@ -428,7 +436,7 @@ diff -ruN a/game/doom/runtime/platform/port.c b/game/doom/runtime/platform/port.
  #ifdef DOOM_CACHE_BENCH
   cache_bench_record(frame,stats.frames);
  #endif
-diff -ruN a/game/doom/screen_copy/wide.h b/game/doom/screen_copy/wide.h
+diff -ruN -x artifacts a/game/doom/screen_copy/wide.h b/game/doom/screen_copy/wide.h
 --- a/game/doom/screen_copy/wide.h	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/screen_copy/wide.h	2026-11-29 11:58:17.571520859 +0000
 @@ -8,6 +8,16 @@
@@ -448,7 +456,7 @@ diff -ruN a/game/doom/screen_copy/wide.h b/game/doom/screen_copy/wide.h
   if(!(((unsigned long)dst|(unsigned long)src)&7u)){
    doom_screen_pair *d=(doom_screen_pair*)dst;
    const doom_screen_pair *s=(const doom_screen_pair*)src;
-diff -ruN a/game/doom/segloop_locals.py b/game/doom/segloop_locals.py
+diff -ruN -x artifacts a/game/doom/segloop_locals.py b/game/doom/segloop_locals.py
 --- a/game/doom/segloop_locals.py	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/segloop_locals.py	2026-11-29 11:29:00.939903152 +0000
 @@ -0,0 +1,25 @@

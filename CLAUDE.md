@@ -1,3 +1,11 @@
+## DOOM ASSEMBLY REWRITE STUDY — 2026-11-29 (offline only)
+
+Read `docs/research/i960-doom-offline-profiler/ASM-REWRITE-STUDY.md` before writing Doom assembly.
+- The span and column pixel loops from the prototype C are already at the hand-written instruction minimum; do not rewrite them.
+- Modelled assembly gains: wall loop `R_RenderSegLoop` about 1.0 ms per frame, whole-visplane span chain about 1.3 ms, masked columns 0.2 ms, of a 31–35 ms frame. About half is also reachable in C. No assembly was written.
+- **`DOOM_SEGLOOP_LOCALS` puts 10,316 loads per frame on the task stack, which is uncached on the card (modelled 2.8 ms).** Add `DOOM_SEGLOOP_KEEP=` (in `tools/all-prototypes.patch`): 279 stack loads, frames identical to host-native on the 168-, 400- and 2,000-frame walks. Or use the arena-stack kernel experiment.
+- All estimates assume a cached load costs 8 cycles (fitted, not measured). Run the calibration session first.
+
 ## OPT-IN KERNEL EXPERIMENTS FOR EXCLUSIVE ACCELERAID DOOM — 2026-11-29 (offline only)
 
 Read `rtems/accele160/doom_dma/EXPERIMENTS.md` before building or testing these. **None has run in the emulator or on a card.** All are off by default; with every switch off the kernel (`483ccbb4…`) and engine image are byte-identical to before the change.
