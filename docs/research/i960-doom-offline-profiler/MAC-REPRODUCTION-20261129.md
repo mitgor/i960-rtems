@@ -31,3 +31,20 @@ The cache-miss counts vary slightly from the committed report although instructi
 ## Local artifacts
 
 The scratch workspace is `/Users/mit/Documents/i960-doom-repro-20261129`. It contains toolchain builds, copied source, verified WADs, build scripts, image objects, and full emulator JSON profiles under `var/`. These generated files are deliberately outside Git. To replay an image on this Mac, use `run-mac.sh NAME 168 keys.txt /Users/mit/Documents/i960-doom-repro-20261129/wad-pinned/freedoom1.wad`. The script links the i960 object with the locally built cross linker and runs `tools/doomrun.py` in native macOS PyPy.
+
+## 2026-11-30: Jx cache, SDRAM, high detail, and calibration replay
+
+After merging Claude's commits through `fb5c53c4`, the same Mac replayed 168 frames with the pinned WAD and the new `--jx --sdram --sdram-layout card` model. Every frame hash matched the earlier run. The table rounds the post-warm-up per-frame counters; `row changes` is the sum of `pg_rd`, `pg_wr`, and `pg_if`.
+
+| Image | Instructions | Data bus reads | Data bus writes | Instruction fetches | Row changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three-patch baseline | 852,089 | 45,256 | 94,209 | 7,677 | 58,848 |
+| v37 | 656,723 | 45,092 | 48,455 | 3,223 | 48,553 |
+| v37 + quad copy | 648,720 | 40,468 | 44,455 | 3,242 | 48,051 |
+| v37 + quad copy + column prefetch | 660,302 | 37,544 | 44,455 | 3,219 | 40,942 |
+
+Moving the quad-copy image's screen buffer to the other modeled leaf with `--sdram-layout card-screen` reduced modeled row changes from 48,051 to 46,351, with identical frames and instruction counts. The committed report gives 48,475 and 46,847 for its corresponding builds. Bus and row counts are close but not identical; the locally rebuilt images may have different layouts, and the exact source of the difference was not isolated. These counters are properties of the emulator model, not measurements of the card's SDRAM timing.
+
+The latest high-detail image, with quad copy and column prefetch, reproduced the committed result exactly after rounding: 1,033,526 instructions, 96,710 stores, and 9,000 calls per frame, with 168/168 hashes equal to the patched high-detail baseline.
+
+The current prototype patch built with `PLAT_DEFS='-DDOOM_CALIB2 -DC2_READ_ECC_CONTROL'`. A 36-frame emulator replay yielded 36 valid records covering all 34 cases; every result word matched `results/calib2-counts.json`. The five decoded register values came from explicit `--poke` inputs (`0x1534=14`, `0x1504=4`, `0x150c=0x80000004`, `0x1510=0x80000004`, `0x1640=2`). They are synthetic and say nothing about the installed card. The emulator's virtual timer did not advance during each calibration loop, so its zero cycle estimates are not hardware timing evidence. Full profiles, trailers, and logs remain in the scratch workspace's `var/` directory.
