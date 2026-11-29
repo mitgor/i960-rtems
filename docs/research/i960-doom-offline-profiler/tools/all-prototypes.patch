@@ -1,6 +1,6 @@
-diff -ruN -x artifacts a/game/doom/build.py b/game/doom/build.py
+diff -ruN -x artifacts -x __pycache__ a/game/doom/build.py b/game/doom/build.py
 --- a/game/doom/build.py	2026-11-29 11:25:38.000000000 +0000
-+++ b/game/doom/build.py	2026-11-29 17:13:19.005662249 +0000
++++ b/game/doom/build.py	2026-11-29 17:33:00.490934385 +0000
 @@ -1,6 +1,6 @@
  #!/usr/bin/env python3
  """Pinned-source compile inventory; i960 output is relocatable, NOT loadable firmware."""
@@ -27,7 +27,7 @@ diff -ruN -x artifacts a/game/doom/build.py b/game/doom/build.py
  elif a.platform_runtime:
   cc='gcc';prefix='';flags+=['-m32','-D__SINGLE_THREAD__','-funsigned-char','-ffreestanding','-fno-builtin','-I'+str(here/'include'),'-I'+str(a.newlib/'newlib/libc/include')]
  else:
-@@ -175,10 +175,40 @@
+@@ -175,10 +175,48 @@
  if a.sanitize:
   assert a.platform_runtime and a.target=='host32'
   flags+=['-fsanitize=address','-g','-fno-omit-frame-pointer']
@@ -61,6 +61,14 @@ diff -ruN -x artifacts a/game/doom/build.py b/game/doom/build.py
 + _t,_n=_re.subn(r'\n    (?:const [^;=]*?|[^;=\n]*?\* ?const )L_(\w+) = (\w+);',lambda m:m.group(0) if m.group(1) in _keep else '\n#define L_%s %s'%(m.group(1),m.group(2)),_t)
 + assert _n==24,_n
 + _p.write_text(_t)
++if os.environ.get('DOOM_SEGLOOP_SPLIT'):
++ assert os.environ.get('DOOM_DIRECT_ARGS') and os.environ.get('DOOM_SEGLOOP_KEEP')==''
++ import importlib.util
++ spec=importlib.util.spec_from_file_location('segsplit',here/'segloop_split.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(str(src/'r_segs.c'),os.environ['DOOM_SEGLOOP_SPLIT'])
++if os.environ.get('DOOM_TABLE_LAYOUT'):
++ assert os.environ.get('DOOM_DIRECT_ARGS')
++ import importlib.util
++ spec=importlib.util.spec_from_file_location('tablelayout',here/'table_layout.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.apply(src,os.environ['DOOM_TABLE_LAYOUT'])
  commands=[];failures=[];objs=[]
  with (out/'compile.log').open('w') as log:
   for f in sources:
@@ -69,7 +77,7 @@ diff -ruN -x artifacts a/game/doom/build.py b/game/doom/build.py
    r=subprocess.run(cmd,stdout=log,stderr=log)
    if r.returncode:failures.append(f.name)
    else:objs.append(str(obj))
-diff -ruN -x artifacts a/game/doom/columns/column.c b/game/doom/columns/column.c
+diff -ruN -x artifacts -x __pycache__ a/game/doom/columns/column.c b/game/doom/columns/column.c
 --- a/game/doom/columns/column.c	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/columns/column.c	2026-11-29 12:03:32.589853374 +0000
 @@ -11,13 +11,68 @@
@@ -141,7 +149,7 @@ diff -ruN -x artifacts a/game/doom/columns/column.c b/game/doom/columns/column.c
  #ifndef __i960__
  /* Native sanitizer builds exercise C; real assembly is tested on the card. */
  void doom_column_asm(const struct doom_column_job*j){doom_column_c(j);}
-diff -ruN -x artifacts a/game/doom/columns/column.h b/game/doom/columns/column.h
+diff -ruN -x artifacts -x __pycache__ a/game/doom/columns/column.h b/game/doom/columns/column.h
 --- a/game/doom/columns/column.h	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/columns/column.h	2026-11-29 11:29:00.934683644 +0000
 @@ -9,6 +9,7 @@
@@ -152,7 +160,7 @@ diff -ruN -x artifacts a/game/doom/columns/column.h b/game/doom/columns/column.h
  extern unsigned doom_column_mode, doom_column_cases;
  void doom_column_begin(unsigned);
  int doom_column_selftest(void);
-diff -ruN -x artifacts a/game/doom/columns/patch.py b/game/doom/columns/patch.py
+diff -ruN -x artifacts -x __pycache__ a/game/doom/columns/patch.py b/game/doom/columns/patch.py
 --- a/game/doom/columns/patch.py	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/columns/patch.py	2026-11-29 11:29:00.936546933 +0000
 @@ -20,4 +20,11 @@
@@ -167,7 +175,7 @@ diff -ruN -x artifacts a/game/doom/columns/patch.py b/game/doom/columns/patch.py
 +    }
 +'''.replace('DEST2','dest2' if low else '0')
    patch('r_draw.c',body,body.replace(marker,code+marker))
-diff -ruN -x artifacts a/game/doom/direct_args.py b/game/doom/direct_args.py
+diff -ruN -x artifacts -x __pycache__ a/game/doom/direct_args.py b/game/doom/direct_args.py
 --- a/game/doom/direct_args.py	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/direct_args.py	2026-11-29 11:33:20.654998112 +0000
 @@ -0,0 +1,57 @@
@@ -228,7 +236,7 @@ diff -ruN -x artifacts a/game/doom/direct_args.py b/game/doom/direct_args.py
 +    a = re.compile(r'ds_y = y;\s*ds_x1 = x1;\s*ds_x2 = x2;'); assert len(a.findall(f)) == 1
 +    f = a.sub('if (spanfunc == R_DrawSpanLow) { R_PlaneSpanLow(y, x1, x2, L_xfrac, L_yfrac, L_xstep, L_ystep, L_colormap); return; }\n    ds_xstep = L_xstep; ds_ystep = L_ystep; ds_xfrac = L_xfrac; ds_yfrac = L_yfrac; ds_colormap = L_colormap;\n    ds_y = y;\n    ds_x1 = x1;\n    ds_x2 = x2;', f)
 +    p.write_text(s[:b] + f + s[e:])
-diff -ruN -x artifacts a/game/doom/render/span.h b/game/doom/render/span.h
+diff -ruN -x artifacts -x __pycache__ a/game/doom/render/span.h b/game/doom/render/span.h
 --- a/game/doom/render/span.h	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/render/span.h	2026-11-29 11:47:53.432351610 +0000
 @@ -5,6 +5,29 @@
@@ -261,7 +269,7 @@ diff -ruN -x artifacts a/game/doom/render/span.h b/game/doom/render/span.h
  #ifdef DOOM_SPAN_FOUR
   while(count>=4){
    unsigned p1=pos+step,p2=p1+step,p3=p2+step;
-diff -ruN -x artifacts a/game/doom/runtime/cache_bench/calib2.h b/game/doom/runtime/cache_bench/calib2.h
+diff -ruN -x artifacts -x __pycache__ a/game/doom/runtime/cache_bench/calib2.h b/game/doom/runtime/cache_bench/calib2.h
 --- a/game/doom/runtime/cache_bench/calib2.h	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/runtime/cache_bench/calib2.h	2026-11-29 15:37:49.025089842 +0000
 @@ -0,0 +1,90 @@
@@ -355,7 +363,7 @@ diff -ruN -x artifacts a/game/doom/runtime/cache_bench/calib2.h b/game/doom/runt
 +static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps){(void)kind;(void)buf;(void)steps;return 0;}
 +#endif
 +#endif
-diff -ruN -x artifacts a/game/doom/runtime/cache_bench/record2.h b/game/doom/runtime/cache_bench/record2.h
+diff -ruN -x artifacts -x __pycache__ a/game/doom/runtime/cache_bench/record2.h b/game/doom/runtime/cache_bench/record2.h
 --- a/game/doom/runtime/cache_bench/record2.h	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/runtime/cache_bench/record2.h	2026-11-29 15:37:49.025337969 +0000
 @@ -0,0 +1,36 @@
@@ -395,7 +403,7 @@ diff -ruN -x artifacts a/game/doom/runtime/cache_bench/record2.h b/game/doom/run
 +#endif
 + free(raw);if(!owned->owner()||owned->stopping())fatal(210);
 +}
-diff -ruN -x artifacts a/game/doom/runtime/platform/build.py b/game/doom/runtime/platform/build.py
+diff -ruN -x artifacts -x __pycache__ a/game/doom/runtime/platform/build.py b/game/doom/runtime/platform/build.py
 --- a/game/doom/runtime/platform/build.py	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/runtime/platform/build.py	2026-11-29 11:36:44.966367771 +0000
 @@ -1,12 +1,12 @@
@@ -413,7 +421,7 @@ diff -ruN -x artifacts a/game/doom/runtime/platform/build.py b/game/doom/runtime
  engine_options=json.loads((a.engine.parent/'build.json').read_text()) if a.engine else {}
  card_profile=engine_options.get('card_profile','accele160' if engine_options.get('wall_profile_accele160') else 'dac960pg')
  require_workflow(card_profile,'doom_i960')
-diff -ruN -x artifacts a/game/doom/runtime/platform/port.c b/game/doom/runtime/platform/port.c
+diff -ruN -x artifacts -x __pycache__ a/game/doom/runtime/platform/port.c b/game/doom/runtime/platform/port.c
 --- a/game/doom/runtime/platform/port.c	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/runtime/platform/port.c	2026-11-29 11:36:44.968558694 +0000
 @@ -145,6 +145,9 @@
@@ -436,7 +444,7 @@ diff -ruN -x artifacts a/game/doom/runtime/platform/port.c b/game/doom/runtime/p
  #ifdef DOOM_CACHE_BENCH
   cache_bench_record(frame,stats.frames);
  #endif
-diff -ruN -x artifacts a/game/doom/screen_copy/wide.h b/game/doom/screen_copy/wide.h
+diff -ruN -x artifacts -x __pycache__ a/game/doom/screen_copy/wide.h b/game/doom/screen_copy/wide.h
 --- a/game/doom/screen_copy/wide.h	2026-11-29 11:25:38.000000000 +0000
 +++ b/game/doom/screen_copy/wide.h	2026-11-29 11:58:17.571520859 +0000
 @@ -8,6 +8,16 @@
@@ -456,7 +464,7 @@ diff -ruN -x artifacts a/game/doom/screen_copy/wide.h b/game/doom/screen_copy/wi
   if(!(((unsigned long)dst|(unsigned long)src)&7u)){
    doom_screen_pair *d=(doom_screen_pair*)dst;
    const doom_screen_pair *s=(const doom_screen_pair*)src;
-diff -ruN -x artifacts a/game/doom/segloop_locals.py b/game/doom/segloop_locals.py
+diff -ruN -x artifacts -x __pycache__ a/game/doom/segloop_locals.py b/game/doom/segloop_locals.py
 --- a/game/doom/segloop_locals.py	1970-01-01 00:00:00.000000000 +0000
 +++ b/game/doom/segloop_locals.py	2026-11-29 11:29:00.939903152 +0000
 @@ -0,0 +1,25 @@
@@ -485,3 +493,119 @@ diff -ruN -x artifacts a/game/doom/segloop_locals.py b/game/doom/segloop_locals.
 +    # declarations must precede the original local declarations' first statement: C99, so order is free
 +    s = s[:b] + head + decl + inner + back + '\n}\n' + s[e:]
 +    open(path, 'w').write(s)
+diff -ruN -x artifacts -x __pycache__ a/game/doom/segloop_split.py b/game/doom/segloop_split.py
+--- a/game/doom/segloop_split.py	1970-01-01 00:00:00.000000000 +0000
++++ b/game/doom/segloop_split.py	2026-11-29 17:33:00.491503146 +0000
+@@ -0,0 +1,28 @@
++"""Prototype: R_RenderSegLoop with its loop-invariant flags in one word and separate loops
++for one-sided and two-sided walls, so each loop has fewer live values.
++
++  DOOM_SEGLOOP_SPLIT is a comma list of flags, split, or 1 for both.
++Apply after segloop_locals.py, direct_args.py and DOOM_SEGLOOP_KEEP. The statements of the
++loop body are unchanged; only the tests of invariant flags are rewritten."""
++import re
++FLAGS = ['markceiling', 'markfloor', 'segtextured', 'maskedtexture', 'toptexture', 'bottomtexture']
++def apply(path, which):
++    which = set(('flags', 'split') if which == '1' else which.split(','))
++    assert which <= set(('flags', 'split')) and which
++    s = open(path).read()
++    b = s.index('void R_RenderSegLoop (void)\n{'); e = s.index('\n}\n', b) + 3; f = s[b:e]
++    lb = f.index('    for ( ; L_rw_x < L_rw_stopx ; L_rw_x++)'); le = f.index('    rw_x = L_rw_x;')
++    pre, loop, post = f[:lb], f[lb:le], f[le:]
++    if 'flags' in which:
++        for i, n in enumerate(FLAGS):
++            loop, k = re.subn(r'if \(L_%s\)' % n, 'if (S_flags & %du)' % (1 << i), loop); assert k >= 1, n
++        pre += '    const unsigned S_flags = ' + ' | '.join('(%s ? %du : 0u)' % (n, 1 << i) for i, n in enumerate(FLAGS)) + ';\n'
++    if 'split' in which:
++        assert loop.count('if (L_midtexture)') == 1
++        one = loop.replace('if (L_midtexture)', 'if (1)')
++        for n, t in (('midtexture', 'int'), ('rw_midtexturemid', 'fixed_t'), ('viewheight', 'int')):
++            one, k = re.subn(r'\bL_%s\b' % n, 'S_' + n, one); assert k >= 1, n
++        two = loop.replace('if (L_midtexture)', 'if (0)')
++        loop = ('    if (midtexture)\n    {\n    const int S_midtexture = midtexture;\n    const fixed_t S_rw_midtexturemid = rw_midtexturemid;\n'
++                '    const int S_viewheight = viewheight;\n' + one + '    }\n    else\n    {\n' + two + '    }\n')
++    open(path, 'w').write(s[:b] + pre + loop + post + s[e:])
+diff -ruN -x artifacts -x __pycache__ a/game/doom/table_layout.py b/game/doom/table_layout.py
+--- a/game/doom/table_layout.py	1970-01-01 00:00:00.000000000 +0000
++++ b/game/doom/table_layout.py	2026-11-29 17:33:00.491465918 +0000
+@@ -0,0 +1,80 @@
++"""Prototype: remove table loads that usually miss the 4 KiB data cache in the low-detail
++wall-column and plane-span paths. Values are identical to the tables they replace.
++
++  DOOM_TABLE_LAYOUT is a comma list of:
++    view    ylookup[y] + columnofs[x] computed from one base pointer (R_WallColumnLow,
++            R_PlaneSpanLow only; the tables stay for every other user)
++    sincos  finecosine[a] and finesine[a] read as one two-word record in R_MapPlane
++    pcache  the four per-row plane caches kept as one 16-byte record
++  or 1 for all three. Requires DOOM_DIRECT_ARGS."""
++import re
++def apply(src, which):
++    which = set(('view', 'sincos', 'pcache') if which == '1' else which.split(','))
++    assert which <= set(('view', 'sincos', 'pcache')) and which
++    if 'view' in which:
++        p = src / 'r_draw.c'; s = p.read_text()
++        a = '    // Preclaculate all row offsets.'; assert s.count(a) == 1
++        s = s.replace(a, '    doom_viewbase = I_VideoBuffer + viewwindowy*SCREENWIDTH + viewwindowx;\n' + a)
++        a = 'int\t\tcolumnofs[MAXWIDTH]; '; assert s.count(a) == 1
++        s = s.replace(a, a + '\n#if SCREENWIDTH != 320\n#error doom_viewbase row offset assumes 320\n#endif\nbyte *doom_viewbase;\n#define DOOM_ROW(y) (((y)<<8)+((y)<<6))')
++        a = 'doom_column_reg(ylookup[yl] + columnofs[x], ylookup[yl] + columnofs[x+1],'; assert s.count(a) == 1
++        s = s.replace(a, 'doom_column_reg(doom_viewbase + DOOM_ROW(yl) + x, doom_viewbase + DOOM_ROW(yl) + x + 1,')
++        a = 'doom_span(ylookup[y] + columnofs[x1 << 1],'; assert s.count(a) == 1
++        s = s.replace(a, 'doom_span(doom_viewbase + DOOM_ROW(y) + (x1 << 1),')
++        p.write_text(s)
++    p = src / 'r_plane.c'; s = p.read_text()
++    if 'sincos' in which:
++        a = 'void R_InitPlanes (void)\n{\n  // Doh!\n}'; assert s.count(a) == 1
++        s = s.replace(a, '''/* cosine in the low word, sine in the high word: one two-word load per span.
++   64 KiB from the zone, so the engine image does not grow. */
++static unsigned long long *doom_sincos;
++void R_InitPlanes (void)
++{
++    int i;
++    byte *raw = Z_Malloc (FINEANGLES * sizeof(*doom_sincos) + 8, PU_STATIC, 0);
++    doom_sincos = (unsigned long long *)(((unsigned long)raw + 7) & ~7ul);
++    for (i = 0; i < FINEANGLES; i++)
++	doom_sincos[i] = (unsigned long long)(unsigned)finecosine[i]
++	    | ((unsigned long long)(unsigned)finesine[i] << 32);
++}''')
++        a = '''    L_xfrac = viewx + FixedMul(finecosine[angle], length);
++    L_yfrac = -viewy - FixedMul(finesine[angle], length);'''; assert s.count(a) == 1
++        s = s.replace(a, '''    { unsigned long long sc = doom_sincos[angle];
++      L_xfrac = viewx + FixedMul((fixed_t)(unsigned)sc, length);
++      L_yfrac = -viewy - FixedMul((fixed_t)(unsigned)(sc >> 32), length); }''')
++    if 'pcache' in which:
++        a = 'fixed_t\t\t\tcachedystep[SCREENHEIGHT];'; assert s.count(a) == 1
++        s = s.replace(a, a + '''
++/* height, distance, xstep, ystep of one row together (the four arrays above are unused) */
++struct doom_pcache { fixed_t h, d, xs, ys; };
++static struct doom_pcache doom_pc[SCREENHEIGHT] __attribute__((aligned(16)));''')
++        b = s.index('    if (planeheight != cachedheight[y])'); e = s.index('    length = FixedMul (distance,distscale[x1]);')
++        s = s[:b] + '''    { struct doom_pcache *pc = &doom_pc[y];
++      fixed_t ch, cd, cx, cy;
++#ifdef __i960__
++      /* one four-word load: validates the whole cache line */
++      { register unsigned q0 __asm__("g4"); register unsigned q1 __asm__("g5");
++	register unsigned q2 __asm__("g6"); register unsigned q3 __asm__("g7");
++	__asm__ ("ldq (%4),g4" : "=r"(q0), "=r"(q1), "=r"(q2), "=r"(q3) : "r"(pc));
++	ch = (fixed_t)q0; cd = (fixed_t)q1; cx = (fixed_t)q2; cy = (fixed_t)q3; }
++#else
++      ch = pc->h; cd = pc->d; cx = pc->xs; cy = pc->ys;
++#endif
++      if (planeheight != ch)
++      {
++	pc->h = planeheight;
++	distance = pc->d = FixedMul (planeheight, yslope[y]);
++	L_xstep = pc->xs = FixedMul (distance,basexscale);
++	L_ystep = pc->ys = FixedMul (distance,baseyscale);
++      }
++      else
++      {
++	distance = cd; L_xstep = cx; L_ystep = cy;
++      }
++    }
++''' + s[e:]
++        a = '    memset (cachedheight, 0, sizeof(cachedheight));'; assert s.count(a) == 1
++        s = s.replace(a, '    { int k; for (k = 0; k < SCREENHEIGHT; k++) doom_pc[k].h = 0; }')
++    p.write_text(s)
++    if 'view' in which:
++        assert 'doom_viewbase' in (src / 'r_draw.c').read_text()

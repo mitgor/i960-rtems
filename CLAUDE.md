@@ -5,6 +5,7 @@ Read `docs/research/i960-doom-offline-profiler/ASM-REWRITE-STUDY.md` before writ
 - Modelled assembly gains: wall loop `R_RenderSegLoop` about 1.0 ms per frame, whole-visplane span chain about 1.3 ms, masked columns 0.2 ms, of a 31–35 ms frame. About half is also reachable in C. No assembly was written.
 - **`DOOM_SEGLOOP_LOCALS` puts 10,316 loads per frame on the task stack, which is uncached on the card (modelled 2.8 ms).** Add `DOOM_SEGLOOP_KEEP=` (in `tools/all-prototypes.patch`): 279 stack loads, frames identical to host-native on the 168-, 400- and 2,000-frame walks. Or use the arena-stack kernel experiment.
 - All estimates assume a cached load costs 8 cycles (fitted, not measured). Run the calibration session first.
+- **Steps 1–3 are built (C only):** `DOOM_SEGLOOP_KEEP=`, `DOOM_TABLE_LAYOUT=1` (`view`, `sincos`, `pcache`), `DOOM_SEGLOOP_SPLIT=split`. Build v43: model 29.4–33.6 ms against 33.4–37.9 ms for v40 with an uncached stack. Frames identical to host-native on all three walks, host build with options, high detail and flat planes; `pack_engine.py` and `admit.py` pass. `DOOM_SEGLOOP_SPLIT=flags` loses (spills to the stack). A static 64 KiB sine/cosine table exceeds the 900,000-byte admission limit, so it is allocated from the zone.
 
 ## OPT-IN KERNEL EXPERIMENTS FOR EXCLUSIVE ACCELERAID DOOM — 2026-11-29 (offline only)
 

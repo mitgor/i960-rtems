@@ -222,9 +222,9 @@ separately (`--pin-stack`) gives:
 
 | Step | Change | Kind | Modelled gain per frame | Work |
 | --- | --- | --- | --- | --- |
-| 1 | `DOOM_SEGLOOP_KEEP=` or the arena stack | C option / kernel experiment | 2.4 ms on today's card | Done offline; needs a card A/B |
-| 2 | `columnofs`, `ylookup` computed; sine/cosine and plane-cache records merged | C, data layout | about 0.8 ms | Small |
-| 3 | Wall loop: flags in one word, one-sided and two-sided loops | C | about 0.5 ms | Medium |
+| 1 | `DOOM_SEGLOOP_KEEP=` or the arena stack | C option / kernel experiment | 2.4 ms on today's card | Done offline (section 7); needs a card A/B |
+| 2 | `columnofs`, `ylookup` computed; sine/cosine and plane-cache records merged | C, data layout | about 0.8 ms estimated, 1.4 ms in the model once built | Done offline (section 7) |
+| 3 | Wall loop: flags in one word, one-sided and two-sided loops | C | about 0.5 ms estimated, 0.3 ms built (split only; the flag word loses) | Done offline (section 7) |
 | 4 | Wall loop in assembly with a private convention for the column kernel | Assembly | about 0.5 ms more | Medium |
 | 5 | Whole-visplane routine in assembly | Assembly | about 1.3 ms | Large |
 | 6 | Masked column arguments | C or assembly | about 0.2 ms | Small |
@@ -236,12 +236,94 @@ separately (`--pin-stack`) gives:
   instead of 8, steps 3–6 are worth about 40% of the figures above and step 5 is
   probably not worth 250 lines of assembly.
 
-## 7. Limits
+## 7. Steps 1–3 built and tested (C only)
+
+Done after the study above. Data: [`results/c-steps-1-3.json`](results/c-steps-1-3.json).
+All three are options in `tools/all-prototypes.patch`; with no option set the engine's
+code and data sections are identical to the unpatched build.
+
+| Option | What it does |
+| --- | --- |
+| `DOOM_SEGLOOP_KEEP=` | Step 1. Wall-loop invariants are read from their globals, not from stack copies. |
+| `DOOM_TABLE_LAYOUT=view` | Step 2. `ylookup[y] + columnofs[x]` in the low-detail wall and span paths is computed from one base pointer (`(y<<8)+(y<<6)`). |
+| `DOOM_TABLE_LAYOUT=sincos` | Step 2. `finecosine[a]` and `finesine[a]` come from one 8-byte record, read with a two-word load (`ldl`). The 64 KiB table is allocated from Doom's zone. |
+| `DOOM_TABLE_LAYOUT=pcache` | Step 2. The four per-row plane caches are one 16-byte record, read with a four-word load (`ldq`, inline assembly on i960, plain C on the host). |
+| `DOOM_SEGLOOP_SPLIT=split` | Step 3. Separate wall loops for one-sided and two-sided lines. |
+| `DOOM_SEGLOOP_SPLIT=flags` | Step 3, **not recommended**. Six flags in one word. GCC spills the word to the stack. |
+
+`DOOM_TABLE_LAYOUT=1` selects all three table changes.
+
+### 7.1 Model results
+
+Per frame, 168-frame walk. The model column adds 27 cycles for every stack load, as if
+the task stack is uncached (the card today).
+
+| Build | Instructions | Loads | Stack loads | Read misses | Model, ms |
+| --- | ---: | ---: | ---: | ---: | --- |
+| v40, all earlier prototypes | 648,720 | 137,806 | 10,316 | 40,288 | 33.4–37.9 |
+| v41 = v40 + `DOOM_SEGLOOP_KEEP=` | 646,347 | 137,404 | 279 | 41,536 | 30.9–35.1 |
+| v41 + `view` | 648,044 | 136,162 | 279 | 39,084 | 30.1–34.3 |
+| v41 + `sincos` | 643,515 | 136,838 | 279 | 39,652 | 30.3–34.5 |
+| v41 + `pcache` | 646,810 | 136,504 | 279 | 40,219 | 30.4–34.6 |
+| v41 + `split` | 645,139 | 136,602 | 343 | 40,513 | 30.5–34.7 |
+| v41 + `flags` | 644,801 | 134,796 | 1,341 | 40,713 | 30.8–35.0 |
+| v41 + `flags` and `split` | 644,621 | 134,871 | 2,283 | 40,775 | 31.0–35.3 |
+| **v43 = v41 + all tables + `split`** | 646,734 | 133,893 | 343 | 36,791 | **29.4–33.6** |
+
+- Step 1: 2.5 ms. Steps 2 and 3 together: a further 1.5 ms. **v43 is 4.0 ms (12%) below
+  v40** on an uncached stack, and 1.3 ms below it if the stack is cached.
+- The table changes did better than estimated (1.4 ms against 0.8 ms): removing those
+  loads also stops them evicting other data from the 4 KB cache.
+- The loop split gave 0.3 ms, less than the 0.5 ms estimated.
+- The flag word is a small loss on an uncached stack. It stays in the patch only so the
+  card can confirm that.
+- Against the unoptimised baseline (v1, 41.1–50.6 ms with its 5,467 stack loads) v43 is
+  29% to 34% lower.
+
+### 7.2 Tests on v43
+
+| Test | Result |
+| --- | --- |
+| i960 frames against host-native, walks of 168, 400 and 2,000 frames | identical |
+| Host 32-bit build **with the options** against the host reference, same three walks | identical (this runs the non-i960 branch of the plane-cache code) |
+| High detail, 168 frames | identical |
+| Flat-planes option toggled on and off, against the baseline flat build | identical |
+| Stock compiler: v43 options against v41 options | identical (both differ from host-native as every stock-compiler build does) |
+| Default build, no option set | code and data sections identical to the unpatched tree |
+| `pack_engine.py` | passes; 841,776 bytes of memory, 13,044 relocations, linker match |
+| `admit.py --play --pingpong` | passes |
+| Condition-code hazard scan on the linked image | no hit |
+| Patch applies to a clean checkout | yes |
+| Disassembly | `ldq` and `ldl` are present in `R_MapPlane`; no `ylookup`/`columnofs` load left in the two low-detail paths |
+
+One failure on the way, kept as a finding: the first sine/cosine version used a 64 KiB
+static table. The image grew to 907,216 bytes and `admit.py` refuses anything above
+900,000. The table now comes from the zone at start-up, which costs 64 KiB of the 6 MiB
+zone and one extra pointer load per span.
+
+Not run: a sanitizer build, the emulator, the card.
+
+### 7.3 Build line for v43
+
+```sh
+DOOM_DIRECT_ARGS=1 DOOM_STNUM_SKIP=1 DOOM_VISPLANE_ALIGN=1 DOOM_INLINE_FIXEDMUL=1 \
+DOOM_COLUMN_REGARGS=1 DOOM_SEGLOOP_LOCALS=1 DOOM_SEGLOOP_KEEP= \
+DOOM_TABLE_LAYOUT=1 DOOM_SEGLOOP_SPLIT=split \
+DOOM_DEFS="-DDOOM_COLUMN_REGARGS -DDOOM_COLUMN_PAIR -DDOOM_SPAN_ALIGN -DDOOM_SPAN_LOWLOOP -DDOOM_SCREEN_QUAD" \
+DOOM_HOT_OPT="-O2 -funroll-loops" DOOM_BASE_OPT=-O2 DOOM_PS_OPT=-O2 PLAT_OPT=-O2 \
+python3 game/doom/play/accele160/build.py ...   # then tools/bal_rewrite.py
+```
+
+`DOOM_SEGLOOP_SPLIT` requires `DOOM_SEGLOOP_KEEP=` (empty) and `DOOM_DIRECT_ARGS`;
+`DOOM_TABLE_LAYOUT` requires `DOOM_DIRECT_ARGS`. The builder asserts both.
+
+## 8. Limits
 
 - All gains are from the cost model; none is measured. The model has no cost for SDRAM
   row changes or instruction-cache misses.
 - "Hand minimum" counts are my own instruction counts for a straightforward hand
-  version, not assembled and tested code. No assembly routine was written in this study.
+  version, not assembled and tested code. No assembly routine was written in this study
+  apart from the one `ldq` instruction of the plane-cache option.
 - One scene type: the 168-frame start-area walk in low detail. High detail doubles the
   column and span loop work and makes the surrounding code relatively less important.
 - The claim that the task stack is uncached comes from the manuals and the kernel's

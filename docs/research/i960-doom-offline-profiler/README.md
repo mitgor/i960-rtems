@@ -975,6 +975,11 @@ Full text: [ASM-REWRITE-STUDY.md](ASM-REWRITE-STUDY.md).
   invariants from globals instead: 279 stack loads, frames identical on all three walks.
   Use it, or the arena-stack kernel experiment, whenever `DOOM_SEGLOOP_LOCALS` is on.
 
+- Steps 1–3 of that study are now built as options (`DOOM_SEGLOOP_KEEP=`,
+  `DOOM_TABLE_LAYOUT=1`, `DOOM_SEGLOOP_SPLIT=split`): build v43, model 29.4–33.6 ms
+  against 33.4–37.9 ms for v40 with an uncached stack. Frames identical on all walks,
+  host build, high detail, flat planes; packing and admission pass.
+
 ## 7. Applying the handbook ideas to this card
 
 The January 1995 handbook *i960 Processors and Related Products* (order 272084) is
