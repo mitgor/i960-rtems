@@ -48,3 +48,16 @@ Moving the quad-copy image's screen buffer to the other modeled leaf with `--sdr
 The latest high-detail image, with quad copy and column prefetch, reproduced the committed result exactly after rounding: 1,033,526 instructions, 96,710 stores, and 9,000 calls per frame, with 168/168 hashes equal to the patched high-detail baseline.
 
 The current prototype patch built with `PLAT_DEFS='-DDOOM_CALIB2 -DC2_READ_ECC_CONTROL'`. A 36-frame emulator replay yielded 36 valid records covering all 34 cases; every result word matched `results/calib2-counts.json`. The five decoded register values came from explicit `--poke` inputs (`0x1534=14`, `0x1504=4`, `0x150c=0x80000004`, `0x1510=0x80000004`, `0x1640=2`). They are synthetic and say nothing about the installed card. The emulator's virtual timer did not advance during each calibration loop, so its zero cycle estimates are not hardware timing evidence. Full profiles, trailers, and logs remain in the scratch workspace's `var/` directory.
+
+## Stationary-scene performance estimate
+
+The Mac replayed the pinned WAD's stationary E1M1 start view through frame 31, with no key events. The comparison window was frames 12–31 (`--warm 11 --keys '' --jx`). All 31 frames were pixel-identical across the four images. The following times use the project's card-fitted instruction/load/store cost model, not the Mac's emulator execution speed.
+
+| Image | Instructions/frame | Loads | Stores | Data read misses | Model ms/frame |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three-patch baseline | 1,058,534 | 217,903 | 119,601 | 52,688 | 49.2–61.2 |
+| v37 | 822,722 | 180,375 | 59,395 | 52,761 | 40.1–46.0 |
+| v37 + quad copy | 814,719 | 176,375 | 55,395 | 48,138 | 38.2–43.8 |
+| v37 + quad copy + prefetch | 830,776 | 178,560 | 55,395 | 45,016 | 37.8–43.3 |
+
+The final image saves 11.5–17.9 modeled milliseconds per frame against the baseline, comparing each store-cost assumption with itself. The accepted card's stationary textured run measured 17.975 FPS, or 55.63 ms per frame (`artifacts/current/accele160-flat-20261018/README.md`). If that run's other per-frame costs stay constant, subtracting the modeled saving gives approximately 22.6–26.5 **card-produced** FPS. This is a conditional forecast, not a measured result. The baseline image here uses the patched compiler, while the accepted card image did not. The model does not charge separately for SDRAM row changes, ECC read-modify-write, instruction prefetch, browser transport, or scheduling changes. Profiles and logs are saved as `var/*-static.json` and `var/*-static.log` in the scratch workspace.
