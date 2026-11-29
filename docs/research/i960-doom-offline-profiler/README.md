@@ -42,12 +42,16 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    - Fixing the link order. The same code produces 2,200 to 6,600 instruction-cache
      misses per frame depending only on object order, and the current order is the worst
      of the five tried.
+   With all source prototypes and flags together (v19), the model gives 37.0–44.4 ms
+   against 40.1–49.5 ms, about 8–10%, with identical frames on both walks.
 6. **Two findings about the toolchain itself:**
    - With `-std=gnu99`, GCC 3.3.6 does not inline `R_ColumnIndex` (a `static inline`
      per-pixel helper). Builds without `--fast-columns` make a real call per pixel.
    - In the project's ELF toolchain, leaf procedures are never entered with `bal`. Every
      call is a full 8-byte `callx`, and each of the 192 leaf procedures pays three extra
      instructions for an entry it never uses.
+   - A third backend bug, harmless today: 131 of 173 leaf procedures in Doom would return
+     to the wrong place if they were ever entered through that `bal` entry.
 
 7. **The compiler bug changes gameplay, not only four pixels.** On a second, 400-frame
    walk with firing and door use, every patched build still equals host-native on all
@@ -90,9 +94,10 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/calib2.h`](tools/calib2.h), [`tools/c2.c`](tools/c2.c), [`tools/run2.py`](tools/run2.py) | A proposed second calibration kernel set (section 9). |
 | [`tools/host_call_tracer.c`](tools/host_call_tracer.c), [`tools/host_call_analyze.py`](tools/host_call_analyze.py) | Host call trace and register-cache model. |
 | [`tools/intram_scan.py`](tools/intram_scan.py) | Finds firmware instructions that address the on-chip data RAM. |
-| [`tools/column-pair-store.patch`](tools/column-pair-store.patch) | Prototype of the paired 16-bit column store (section 6.6). |
+| [`tools/column-pair-and-regargs.patch`](tools/column-pair-and-regargs.patch) | Prototypes of the paired 16-bit column store (section 6.6) and register-passed column arguments (section 6.7). |
 | [`tools/segloop_locals.py`](tools/segloop_locals.py) | Prototype that keeps the wall loop's globals in locals (section 6.7). Enabled by `DOOM_SEGLOOP_LOCALS=1` after the overrides patch. |
 | [`tools/pgo.sh`](tools/pgo.sh) | Two-pass profile-guided build (section 6.8). |
+| [`tools/leafbal_leaf.c`](tools/leafbal_leaf.c), [`tools/leafbal_caller.s`](tools/leafbal_caller.s), [`tools/leafbal_run.py`](tools/leafbal_run.py) | Test showing that a leaf procedure entered with `bal` returns wrongly (section 6.2). |
 | [`tools/keys2.txt`](tools/keys2.txt) | Key script of the second walk (turning, firing, door use). |
 
 ### 2.3 Reproducing
@@ -162,12 +167,27 @@ turning, firing (key 163) and door use (key 162); 393 distinct frames.
 | Patched, flags-only best without leaf procedures (v16) | 400 |
 | Patched, paired stores + unroll + `-O2` + fast memory (v14) | 400 |
 | Patched, wall loop with locals (v17) | 400 |
+| Patched, register-passed column arguments (v18) | 400 |
+| Patched, all source prototypes and flags (v19) | 400 |
+| Patched, flags-only best with PGO | 400 |
 
 For the stock build the median number of differing pixels per 50-frame block is
 4, 116, then 41,000–47,000 from the third block on. A difference that large means the
-view itself has moved, so player or world state has diverged. The miscompiled
-`P_PointOnLineSide`, `P_PointOnDivlineSide` and `P_DivlineSide` are the likely cause,
-but which one was not isolated.
+view itself has moved, so player or world state has diverged.
+
+Swapping patched objects into the stock build on this walk isolates the cause:
+
+| Patched objects in an otherwise stock build | Frames identical to host-native (of 400) |
+| --- | ---: |
+| `r_main.o` | 95 |
+| `r_main.o`, `p_sight.o` | 122 |
+| `r_main.o`, `p_maputl.o` | 336 |
+| `r_main.o`, `p_maputl.o`, `p_sight.o` | 400 |
+
+So three objects matter, and they are the ones the static scan flagged:
+`r_main.o` (`R_PointOnSegSide`), `p_maputl.o` (`P_PointOnLineSide`,
+`P_PointOnDivlineSide`) and `p_sight.o` (`P_DivlineSide`). The collision code in
+`p_maputl.o` causes the large divergence.
 
 Consequence: a card built with the stock compiler cannot be expected to track a native
 reference once gameplay involves collisions and line-of-sight tests.
@@ -292,6 +312,9 @@ of frames identical to the patched baseline, which equals host-native.
 | v14 v13 + unroll + all `-O2` + `--fast-memory` | 168 | 796,626 | 165,266 | 79,042 | 48,123 | 4,042 |
 | v15 flags only: unroll + all `-O2` + `--fast-memory` | 168 | 787,632 | 165,266 | 92,883 | 47,553 | 4,159 |
 | v16 v15 + `-mno-leaf-procedures` | 168 | 774,173 | 165,266 | 92,883 | 49,533 | 2,899 |
+| v17 v1 + wall loop with locals (source change) | 168 | 842,804 | 163,717 | 93,137 | 47,314 | 6,562 |
+| v18 v1 + register-passed column arguments (source change) | 168 | 839,294 | 166,353 | 89,718 | 46,095 | 2,539 |
+| v19 v16 + paired stores + wall locals + register arguments | 168 | 772,095 | 155,564 | 73,479 | 46,882 | 3,134 |
 
 Reading the table:
 
@@ -313,7 +336,7 @@ Reading the table:
   same loads and stores, I-misses 2,349 against 6,375 (section 6.5).
 
 Model estimate: v15 is 39.2–48.5 ms against 40.1–49.5 ms for v1, about 2%.
-v14 is 38.6–46.5 ms, about 4–6%.
+v14 is 38.6–46.5 ms, about 4–6%. v19 is 37.0–44.4 ms, about 8–10%.
 
 ## 6. Other findings
 
@@ -353,9 +376,22 @@ Checked on a three-function test and on the real engine:
   (`lda`, `mov g14`, `mov 0,g14`).
 - `FixedMul` is a leaf procedure with 132 call sites and 3,794 calls per frame.
 
-`-mno-leaf-procedures` removes the dead entry code. A post-link rewrite of
-`callx leaf` into `bal leaf.lf` plus a `nop` would give the intended benefit, but was
-not tried.
+**The `bal` entry is also broken in this GCC.** A leaf procedure moves the return
+address from `g14` to another register and should end with `bx (gN)`. When the
+function's last block simply falls off the end, GCC 3.3.6 emits only the `ret` label.
+Entered by `call`, that is correct. Entered by `bal`, the `ret` pops the caller's
+frame and control returns to the caller's caller.
+
+- In Doom, 131 of 173 leaf procedures at `-Os` end this way (127 of 170 at `-O2`),
+  `FixedMul` among them.
+- Test: [`tools/leafbal_leaf.c`](tools/leafbal_leaf.c) called through `bal` from
+  [`tools/leafbal_caller.s`](tools/leafbal_caller.s) returns 118 instead of 119 in the
+  interpreter; the caller's instruction after the `bal` never runs.
+- It has no effect on the project today because nothing uses the `bal` entries.
+- It rules out a post-link rewrite of `callx leaf` into `bal leaf.lf`, and it would
+  matter with a COFF or b.out toolchain and `-mlink-relax`.
+
+`-mno-leaf-procedures` removes the dead entry code and this hazard.
 
 ### 6.3 The register cache is not a bottleneck
 
@@ -430,7 +466,7 @@ same image has 24,939 I-misses and 60,642 D-misses per frame.
 ### 6.6 Fewer stores in low-detail columns
 
 In low detail each wall sample is written to two adjacent bytes with two `stob`
-instructions. [`tools/column-pair-store.patch`](tools/column-pair-store.patch) adds a
+instructions. [`tools/column-pair-and-regargs.patch`](tools/column-pair-and-regargs.patch) adds a
 path to `columns/column.c` that writes one aligned 16-bit value when the two
 destinations are adjacent and even, and keeps the byte path otherwise.
 
@@ -462,6 +498,14 @@ values written back when the loop ends. The loop body is otherwise unchanged.
 - Model: about 0.4 ms per frame. Source: [`results/segloop-locals.json`](results/segloop-locals.json).
 - Not valid together with patches that read `rw_*` inside the loop (for example the wall
   profile).
+
+**Column arguments in registers.** `R_DrawColumn` and `R_DrawColumnLow` build an
+eight-word job structure on the stack for every column, and `doom_column_c` reads it
+back: 16 memory operations per column. The i960 passes up to 12 argument words in
+registers, so [`tools/column-pair-and-regargs.patch`](tools/column-pair-and-regargs.patch)
+adds `doom_column_reg()` with eight scalar arguments. Per frame this removes 4,491
+loads and 4,491 stores and 9,000 instructions (v18), with identical frames on both
+walks. Model: 0.8–1.2 ms.
 
 ### 6.8 Profile-guided optimization with GCC 3.3.6
 
@@ -584,7 +628,8 @@ builder and has not run on a card.
    Then decide whether hot globals can go there in exclusive mode.
 6. **Add `always_inline` to `R_ColumnIndex`** for builds that do not use
    `--fast-columns`.
-7. **Try the wall-loop locals change** on the card after item 2 shows what loads cost.
+7. **Try the wall-loop locals and register-argument changes** on the card after item 2
+   shows what loads cost. Use `-mno-leaf-procedures` in any case (section 6.2).
 8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
 9. **Rerun this analysis with the pinned WAD** and with the high-detail build.

@@ -253,5 +253,50 @@
   "calls": 11549,
   "est_ms_lo": 39.58,
   "est_ms_hi": 48.87
+ },
+ {
+  "variant": "v17-segloop-locals",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 842804,
+  "loads": 163717,
+  "stores": 93137,
+  "dmiss": 47314,
+  "imiss": 6562,
+  "calls": 11478,
+  "est_ms_lo": 39.67,
+  "est_ms_hi": 48.99
+ },
+ {
+  "variant": "v18-col-regargs",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 839294,
+  "loads": 166353,
+  "stores": 89718,
+  "dmiss": 46095,
+  "imiss": 2539,
+  "calls": 10916,
+  "est_ms_lo": 39.28,
+  "est_ms_hi": 48.26
+ },
+ {
+  "variant": "v19-all-source-and-flags",
+  "status": "stopped at frame limit",
+  "frames": 168,
+  "identical_frames": 168,
+  "first_difference": null,
+  "insns": 772095,
+  "loads": 155564,
+  "stores": 73479,
+  "dmiss": 46882,
+  "imiss": 3134,
+  "calls": 10988,
+  "est_ms_lo": 37.0,
+  "est_ms_hi": 44.35
  }
 ]

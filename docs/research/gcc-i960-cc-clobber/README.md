@@ -20,7 +20,23 @@ The real AcceleRAID play engine was run in an interpreter with both compilers; s
 - Every patched-compiler variant tried (`-O2` everywhere, `-O3` and `-funroll-loops` on
   hot files, `R_PointOnSide` without the `-O0` workaround) renders the same 168 frames.
 
+- On a second, 400-frame walk with firing and door use, the stock build matches native on
+  only 24 frames and then diverges by tens of thousands of pixels. Patched `r_main.o`,
+  `p_maputl.o` and `p_sight.o` together restore all 400 frames; `p_maputl.o` (collision)
+  causes the large divergence.
+
 This is still an interpreter result with an Ubuntu-packaged Freedoom WAD, not a card run.
+
+### A third backend bug, latent: leaf procedures entered with `bal`
+
+GCC 3.3.6 emits a `bal` entry for leaf procedures but, when the function's last block
+falls off the end, emits only `ret` instead of `bx (gN)`. Entered with `bal`, such a
+function returns to the caller's caller. 131 of 173 leaf procedures in Doom at `-Os`
+are affected. The project's ELF toolchain never uses the `bal` entries, so this has no
+effect today; it matters for COFF or b.out with `-mlink-relax` or any post-link `bal`
+rewrite. `-mno-leaf-procedures` avoids it. Test and details:
+[offline profiler](../i960-doom-offline-profiler/README.md), section 6.2. No patch was
+written for it.
 
 ## Results in brief
 

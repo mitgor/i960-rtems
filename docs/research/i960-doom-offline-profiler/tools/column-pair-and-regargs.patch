@@ -1,0 +1,72 @@
+--- a/game/doom/columns/column.c	2026-11-28 20:37:43.403680983 +0000
++++ b/game/doom/columns/column.c	2026-11-29 05:28:17.525556802 +0000
+@@ -11,13 +11,45 @@
+   dst+=320;frac+=step; \
+  } \
+ } while(0)
++#define PAIR(POST) do { \
++ while(n--) { \
++  int index=(int)frac >> 16; unsigned pixel; \
++  if(POST) { if(index<0)index=0; else if(index>=length)index=length-1; } \
++  else index &=127; \
++  pixel=map[source[index]]; *(unsigned short*)dst=(unsigned short)(pixel|(pixel<<8)); \
++  dst+=320;frac+=step; \
++ } \
++} while(0)
+ void doom_column_c(const struct doom_column_job *j) {
+  unsigned char *dst=j->dst,*dst2=j->dst2;
+  const unsigned char *source=j->source,*map=j->map;
+  unsigned frac=j->frac,step=j->step,n=j->count;int length=j->post_length;
++#ifdef DOOM_COLUMN_PAIR
++ /* Low detail writes the same pixel to two adjacent bytes. When they form one aligned
++  * 16-bit unit, one store replaces two bus writes. Other cases keep the byte path. */
++ if(dst2==dst+1&&!((unsigned long)dst&1u)){
++  if(length>0){PAIR(1);}else {PAIR(0);}
++  return;
++ }
++#endif
++ if(length>0){if(dst2)LOOP(1,1);else LOOP(1,0);}
++ else {if(dst2)LOOP(0,1);else LOOP(0,0);}
++}
++#ifdef DOOM_COLUMN_REGARGS
++/* Same loops with the job passed in registers (the i960 passes up to 12 words in g0-g11),
++ * which avoids building and re-reading a structure on the stack for every column. */
++void doom_column_reg(unsigned char *dst,unsigned char *dst2,const unsigned char *source,
++ const unsigned char *map,unsigned frac,unsigned step,unsigned n,int length) {
++#ifdef DOOM_COLUMN_PAIR
++ if(dst2==dst+1&&!((unsigned long)dst&1u)){
++  if(length>0){PAIR(1);}else {PAIR(0);}
++  return;
++ }
++#endif
+  if(length>0){if(dst2)LOOP(1,1);else LOOP(1,0);}
+  else {if(dst2)LOOP(0,1);else LOOP(0,0);}
+ }
++#endif
+ #ifndef __i960__
+ /* Native sanitizer builds exercise C; real assembly is tested on the card. */
+ void doom_column_asm(const struct doom_column_job*j){doom_column_c(j);}
+--- a/game/doom/columns/column.h	2026-11-28 20:37:43.403680983 +0000
++++ b/game/doom/columns/column.h	2026-11-29 05:28:17.525868112 +0000
+@@ -9,6 +9,7 @@
+ };
+ void doom_column_c(const struct doom_column_job *);
+ void doom_column_asm(const struct doom_column_job *);
++void doom_column_reg(unsigned char *,unsigned char *,const unsigned char *,const unsigned char *,unsigned,unsigned,unsigned,int);
+ extern unsigned doom_column_mode, doom_column_cases;
+ void doom_column_begin(unsigned);
+ int doom_column_selftest(void);
+--- a/game/doom/columns/patch.py	2026-11-28 20:37:43.403680983 +0000
++++ b/game/doom/columns/patch.py	2026-11-29 05:28:17.526134595 +0000
+@@ -20,4 +20,11 @@
+ '''.replace('DEST2','dest2' if low else '0')
+   if fixed:
+    code=code.replace('if (doom_column_mode)', 'if (1)').replace('if(doom_column_mode==1)doom_column_c(&j);else doom_column_asm(&j);','doom_column_c(&j);')
++  import os
++  if fixed and os.environ.get('DOOM_COLUMN_REGARGS'):
++   code='''    if (1) {
++        doom_column_reg(dest,DEST2,dc_source,dc_colormap,(unsigned)frac,(unsigned)fracstep,(unsigned)count+1,dc_postlength);
++        return;
++    }
++'''.replace('DEST2','dest2' if low else '0')
+   patch('r_draw.c',body,body.replace(marker,code+marker))
