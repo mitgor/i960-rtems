@@ -49,6 +49,15 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
      call is a full 8-byte `callx`, and each of the 192 leaf procedures pays three extra
      instructions for an entry it never uses.
 
+7. **The compiler bug changes gameplay, not only four pixels.** On a second, 400-frame
+   walk with firing and door use, every patched build still equals host-native on all
+   400 frames. The stock build matches on 24 frames; from about frame 109 the views
+   differ by tens of thousands of pixels.
+8. **Real profile-guided optimization works with this GCC but gains little.** The
+   interpreter collects GCC's arc counters and writes its `.da` files; a second build
+   with `-fbranch-probabilities` renders identical frames. Instructions are unchanged
+   and taken branches fall by 10–29%.
+
 Nothing above has been measured on a card. Section 8 lists what the model cannot tell.
 
 ## 2. The offline profiler
@@ -82,6 +91,9 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/host_call_tracer.c`](tools/host_call_tracer.c), [`tools/host_call_analyze.py`](tools/host_call_analyze.py) | Host call trace and register-cache model. |
 | [`tools/intram_scan.py`](tools/intram_scan.py) | Finds firmware instructions that address the on-chip data RAM. |
 | [`tools/column-pair-store.patch`](tools/column-pair-store.patch) | Prototype of the paired 16-bit column store (section 6.6). |
+| [`tools/segloop_locals.py`](tools/segloop_locals.py) | Prototype that keeps the wall loop's globals in locals (section 6.7). Enabled by `DOOM_SEGLOOP_LOCALS=1` after the overrides patch. |
+| [`tools/pgo.sh`](tools/pgo.sh) | Two-pass profile-guided build (section 6.8). |
+| [`tools/keys2.txt`](tools/keys2.txt) | Key script of the second walk (turning, firing, door use). |
 
 ### 2.3 Reproducing
 
@@ -136,6 +148,29 @@ Evidence: [`results/pixel-difference-proof.json`](results/pixel-difference-proof
 - Removing the `-O0` workaround with the **stock** compiler breaks rendering badly
   (1.55 million instructions per frame instead of 0.85 million, no frame identical).
   With the **patched** compiler, `R_PointOnSide` at `-Os` or `-O2` gives identical frames.
+
+### 3.1 A second walk: the divergence grows
+
+Evidence: [`results/walk2-results.json`](results/walk2-results.json). 400 frames with
+turning, firing (key 163) and door use (key 162); 393 distinct frames.
+
+| Build | Frames identical to host-native (of 400) |
+| --- | ---: |
+| Stock compiler, current flags | 24 |
+| Patched compiler, current flags | 400 |
+| Patched, flags-only best (v15) | 400 |
+| Patched, flags-only best without leaf procedures (v16) | 400 |
+| Patched, paired stores + unroll + `-O2` + fast memory (v14) | 400 |
+| Patched, wall loop with locals (v17) | 400 |
+
+For the stock build the median number of differing pixels per 50-frame block is
+4, 116, then 41,000–47,000 from the third block on. A difference that large means the
+view itself has moved, so player or world state has diverged. The miscompiled
+`P_PointOnLineSide`, `P_PointOnDivlineSide` and `P_DivlineSide` are the likely cause,
+but which one was not isolated.
+
+Consequence: a card built with the stock compiler cannot be expected to track a native
+reference once gameplay involves collisions and line-of-sight tests.
 
 Not shown: that a card built with the patched compiler behaves the same. The WAD used
 here is also not the pinned one.
@@ -405,7 +440,60 @@ destinations are adjacent and even, and keeps the byte path otherwise.
   may be larger.
 - The span kernel already packs two samples into one word store.
 
-### 6.7 Facts about the i960 backend options
+### 6.7 Wall loop with globals kept in locals
+
+`R_RenderSegLoop` reads and writes about 30 globals in every column, and the compiler
+must reload them after each store because of `-fno-strict-aliasing`.
+[`tools/segloop_locals.py`](tools/segloop_locals.py) rewrites the function so the six
+loop-carried values and 24 loop-invariant values live in locals, with the carried
+values written back when the loop ends. The loop body is otherwise unchanged.
+
+| Per frame | Baseline | With locals |
+| --- | ---: | ---: |
+| `R_RenderSegLoop` instructions | 55,152 | 49,679 |
+| `R_RenderSegLoop` loads | 23,012 | 15,885 |
+| `R_RenderSegLoop` stores | 7,549 | 6,476 |
+| `R_RenderSegLoop` read misses | 2,254 | 2,931 |
+| Whole-frame loads | 170,844 | 163,717 |
+
+- Frames: identical on both walks.
+- Loads in the function fall by 31%, but misses rise because spilled locals live on
+  the stack and are evicted like any other data.
+- Model: about 0.4 ms per frame. Source: [`results/segloop-locals.json`](results/segloop-locals.json).
+- Not valid together with patches that read `rw_*` inside the loop (for example the wall
+  profile).
+
+### 6.8 Profile-guided optimization with GCC 3.3.6
+
+GCC 3.3.6 supports `-fprofile-arcs` and `-fbranch-probabilities` for i960. Its runtime
+normally writes the profile with `fopen` at exit, which the card image cannot do.
+Instead:
+
+1. Build with `-fprofile-arcs` and a stub `__bb_init_func`.
+2. Run in the interpreter. At the end `doomrun.py --dump-da` finds every object's
+   `struct bb` (symbol `LPBX0`), reads the counters from guest memory and writes the
+   `.da` files in GCC 3.3's format.
+3. Rebuild in the same directory with `-fbranch-probabilities`.
+
+GCC accepted all 77 profile files without a mismatch warning (9,561 arcs, 34.4 million
+counted transitions). Source: [`results/pgo-results.json`](results/pgo-results.json).
+
+| Build | Frames identical | Instructions | Taken branches | Not taken | Calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Current flags | 168 | 848,277 | 76,589 | 40,232 | 11,478 |
+| Current flags + PGO | 168 | 849,809 | 68,871 | 47,788 | 12,634 |
+| Flags-only best (v15) | 168 | 787,632 | 63,208 | 43,926 | 11,549 |
+| Flags-only best + PGO | 168 | 787,823 | 44,832 | 61,137 | 12,633 |
+
+- PGO reorders blocks so that fewer branches are taken (−10% and −29%). It does not
+  reduce instructions, loads or stores.
+- Calls rise by about 1,100 per frame. The cause was not investigated; a lost tail call
+  is one possibility.
+- The benefit depends on what a taken branch costs on this core, which is unknown.
+  At one extra cycle it is under 0.2 ms per frame.
+- The profile here comes from the same walk it is measured on.
+
+### 6.9 Facts about the i960 backend options
 
 Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
 
@@ -419,8 +507,8 @@ Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
   branch-prediction flag is marked "not used currently".
 - The scheduling description models two ALUs with a 2-cycle load, a 5-cycle multiply
   and a 35-cycle divide for every processor. It is not a Jx model.
-- `-fprofile-arcs` compiles and references `__bb_init_func`. Using it needs a way to
-  write profile files from the target, which was not built.
+- `-fprofile-arcs` compiles and references `__bb_init_func`. Section 6.8 shows a way to
+  collect its profile without target file I/O.
 
 ## 7. Applying the handbook ideas to this card
 
@@ -433,9 +521,9 @@ its ideas using what was measured here.
 | Logical memory templates and cache control | Already used by the project's private cache map. The model confirms the map is essential: an uncached load is about 35 cycles. |
 | Register-frame cache | Not a bottleneck: 60 spills per frame (section 6.3). No work needed. |
 | Timers and interrupt handling | Not examined in this cycle. |
-| Profile-guided optimization | GCC 3.3.6 gains little from flags (section 5). The profile itself is now available offline, with exact counts per function and per instruction address. |
+| Profile-guided optimization | Done with GCC's own two-pass mechanism (section 6.8): fewer taken branches, no fewer instructions, small modelled gain. The profile is also available directly, with exact counts per function and instruction address. |
 | Hot-path layout | Worth doing: link order alone changes I-misses threefold (section 6.5). 90% of execution is in 9.9 KB of code, which fits the 16 KB cache if kept together. |
-| Instruction scheduling | The backend has no Jx scheduling model (section 6.7), and frame time is memory-bound, so little is expected. |
+| Instruction scheduling | The backend has no Jx scheduling model (section 6.9), and frame time is memory-bound, so little is expected. |
 | Frequently used data in faster memory | The largest modelled gain: 44 scalars take 28% of loads and 17% of stores (section 6.4). Needs an ownership check of the on-chip RAM first. |
 | MON960 as a debug-monitor model | Not examined. The offline interpreter now covers much of what a monitor would be used for when studying engine behaviour. |
 
@@ -450,11 +538,14 @@ cache and from search results for the instruction cache.
   addressing modes, branch direction, byte from word stores, or call cost. It ignores
   instruction-cache misses entirely because their cost is unknown.
 - **The per-word data-cache behaviour is inferred** from two timings, not read in a
-  manual. Store behaviour on a cache hit is not modelled.
+  manual. With 16-byte line fills instead, the model gives 25,023 misses per frame and
+  34.3–43.7 ms. Letting stores validate cached words changes misses by about 1%
+  ([`results/cache-model-sensitivity.json`](results/cache-model-sensitivity.json)).
 - **The WAD is not the pinned file.** Absolute counts will differ slightly with the
   pinned WAD.
-- **One workload.** A 160-frame walk in E1M1. Identical frames across variants do not
-  prove the variants are correct elsewhere.
+- **Two workloads, one level.** A 160-frame walk for the counts and a 400-frame walk with
+  firing for frame equality, both in E1M1. Identical frames across variants do not prove
+  the variants are correct elsewhere.
 - **The interpreter keeps register frames in a host list**, so `longjmp` across frames
   would fail. The run stops before the engine exits, so this path is not exercised.
 - **Search-only facts:** the eight-frame register cache, the 16 KB two-way instruction
@@ -493,6 +584,7 @@ builder and has not run on a card.
    Then decide whether hot globals can go there in exclusive mode.
 6. **Add `always_inline` to `R_ColumnIndex`** for builds that do not use
    `--fast-columns`.
-7. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
+7. **Try the wall-loop locals change** on the card after item 2 shows what loads cost.
+8. **Flags**: after item 1, `-funroll-loops` on the hot files, `-O2` for the platform,
    `--fast-memory`, and `-mno-leaf-procedures`. Each is a small gain.
-8. **Rerun this analysis with the pinned WAD** and with the high-detail build.
+9. **Rerun this analysis with the pinned WAD** and with the high-detail build.

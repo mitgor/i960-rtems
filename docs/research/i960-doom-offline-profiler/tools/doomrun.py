@@ -19,6 +19,9 @@ p.add_argument('--wad', required=True); p.add_argument('--out', required=True)
 p.add_argument('--frames', type=int, default=40); p.add_argument('--warm', type=int, default=8)
 p.add_argument('--cache', action='store_true'); p.add_argument('--keys', default='')
 p.add_argument('--dump-frame', default=None); p.add_argument('--max-steps', type=int, default=20_000_000_000)
+p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc profiles from the instrumented image')
+p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
+p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
 p.add_argument('--pin', default=None, help='file listing data symbols modelled as on-chip data RAM')
 p.add_argument('--dcache-lines', type=int, default=256); p.add_argument('--icache-sets', type=int, default=512)
 a = p.parse_args()
@@ -61,7 +64,7 @@ def h_one(c): ret(c, 1)
 def h_zero(c): ret(c, 0)
 def h_wait(c): state['ms'] += c.r[16]; ret(c, 0)
 def snapshot(c):
-    return dict(steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
+    return dict(taken=c.taken, nottaken=c.nottaken, steps=c.steps, calls=c.calls, rets=c.rets, loads=c.loads, stores=c.stores, imiss=c.imiss, dmiss_rd=c.dmiss_rd,
                 dmiss_wr=c.dmiss_wr, rc_spill=c.rc_spill, rc_fill=c.rc_fill)
 def h_mark(c):
     stage = c.r[16]
@@ -110,6 +113,7 @@ owned = [0x3252444f, 0x00020001, 144, 15, H(4), H(5), H(6), 0]
 chk = [H(7), 0, 0, 0]
 for i, v in enumerate(io + owned + chk): cpu.wr32(API + 4 * i, v)
 cpu.dc_lines = a.dcache_lines; cpu.ic_sets = a.icache_sets
+cpu.word_valid = not a.line_fill; cpu.store_valid = a.store_valid
 cpu.mmio = lambda addr: 0
 cpu.r[16] = API; cpu.r[1] = STACK; cpu.r[31] = STACK - 64
 dsyms = sorted((v, n) for v, t, n in syms if t in 'dDbBcCrR' and not n.startswith(('L', '.')))
@@ -127,6 +131,35 @@ try:
 except Stop: status = 'stopped at frame limit'
 except Trap as e: status = 'trap: %s (ip %08x, %d frames)' % (e, cpu.ip, state['frames'])
 
+if a.dump_da:
+    def enc(v, n):
+        neg = v < 0; v = abs(v); b = bytearray(n)
+        for i in range(n): b[i] = v & (127 if i == n - 1 else 255); v >>= 8
+        if neg: b[n - 1] |= 128
+        return bytes(b)
+    def gstr(sv):
+        t = sv + b'\0'; pad = (4 - (len(t) & 3)) & 3
+        return enc(-1, 4) + enc(len(sv), 4) + t + b'\0' * pad + enc(-1, 4)
+    objs = []
+    for v, t, n in syms:
+        if not n.endswith('LPBX0'): continue
+        fname = cpu.cstr(cpu.rd32(v + 4)).decode(); cp = cpu.rd32(v + 8); nc = cpu.rd32(v + 12); fi = cpu.rd32(v + 24)
+        counts = [cpu.rd32(cp + 8 * i) | (cpu.rd32(cp + 8 * i + 4) << 32) for i in range(nc)]
+        fns = []
+        while cpu.rd32(fi + 4) != M32:
+            fns.append((cpu.rd32(fi), cpu.rd32(fi + 4), cpu.cstr(cpu.rd32(fi + 8)))); fi += 12
+        objs.append((fname, counts, fns))
+    parcs = sum(len(c) for f, c, x in objs); psum = sum(sum(c) for f, c, x in objs); pmax = max([max(c) for f, c, x in objs if c] or [0])
+    for fname, counts, fns in objs:
+        out_b = enc(-123, 4) + enc(len(fns), 4) + enc(40, 4) + enc(parcs, 4) + enc(psum, 8) + enc(pmax, 8) + enc(len(counts), 4) + enc(sum(counts), 8) + enc(max(counts or [0]), 8)
+        k = 0
+        for chk, arcs, name in fns:
+            if chk & 0x80000000: chk -= 1 << 32
+            out_b += gstr(name) + enc(chk, 4) + enc(arcs, 4)
+            for i in range(arcs): out_b += enc(counts[k], 8); k += 1
+        if '//' in fname: fname = fname[fname.index('//') + 1:]   # GCC 3.3 prefixes the compile directory even to absolute paths
+        open(fname, 'wb').write(out_b)
+    print('wrote %d .da files, %d arcs, %d counted transitions' % (len(objs), parcs, psum))
 # attribute counters to functions
 import re
 LOCAL = re.compile(r'^(_doom_nl)?(L|Li960R|LC|LP)\d+$')
@@ -163,7 +196,7 @@ out = dict(status=status, frames=state['frames'], warm=a.warm, window_frames=nfr
            per_frame_window={k: v / nfr for k, v in win.items()}, max_depth=cpu.maxdepth,
            startup_steps=state['per_frame'][0]['steps'] if state['per_frame'] else None,
            wad_reads=state['reads'], wad_bytes=state['read_bytes'], guest_heap=state['heap'] - HEAP, allocs=len(state['allocs']),
-           cache_model=dict(enabled=a.cache, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
+           cache_model=dict(enabled=a.cache, line_fill=a.line_fill, store_valid=a.store_valid, dcache_bytes=a.dcache_lines * 16, icache_bytes=a.icache_sets * 32),
            per_frame=state['per_frame'], functions=res[:120], host_seconds=time.time() - state['t0'],
            image_sha256=hashlib.sha256(open(a.image, 'rb').read()).hexdigest(), wad_sha256=hashlib.sha256(wad).hexdigest())
 # attribute data-cache read misses to data symbols and regions

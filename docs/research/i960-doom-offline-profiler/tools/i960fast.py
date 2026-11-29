@@ -48,6 +48,8 @@ class CPU:
         self.dmiss_rd = 0
         self.dmiss_wr = 0
         self.loads = 0
+        self.taken = 0
+        self.nottaken = 0
         self.stores = 0
         self.calls = 0
         self.rets = 0
@@ -348,7 +350,7 @@ class CPU:
                 if op < 0x20:                                     # CTRL
                     disp = w & 0xfffffc
                     if disp & 0x800000: disp -= 0x1000000
-                    if op == 0x08: ip = (ip + disp) & M32
+                    if op == 0x08: ip = (ip + disp) & M32; self.taken += 1
                     elif op == 0x09:
                         r[2] = nxt
                         frames.append(r[0:16])
@@ -374,8 +376,8 @@ class CPU:
                         r[30] = nxt; ip = (ip + disp) & M32
                     elif op >= 0x10 and op <= 0x17:
                         mask = op & 7
-                        if (mask & cc) if mask else cc == 0: ip = (ip + disp) & M32
-                        else: ip = nxt
+                        if (mask & cc) if mask else cc == 0: ip = (ip + disp) & M32; self.taken += 1
+                        else: ip = nxt; self.nottaken += 1
                     else:
                         raise Trap('CTRL op %02x at %08x' % (op, ip))
                     continue
@@ -404,6 +406,7 @@ class CPU:
                     mask = op & 7
                     taken = (mask & cc) if mask else False
                     if op == 0x3f: taken = True
-                ip = ((ip + disp) & M32) if taken else nxt
+                if taken: ip = (ip + disp) & M32; self.taken += 1
+                else: ip = nxt; self.nottaken += 1
         finally:
             self.cc = cc; self.ip = ip; self.steps = steps
