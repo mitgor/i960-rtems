@@ -25,6 +25,7 @@ p.add_argument('--dump-da', action='store_true', help='write GCC 3.3 .da arc pro
 p.add_argument('--line-fill', action='store_true', help='data-cache miss validates the whole 16-byte line')
 p.add_argument('--store-valid', action='store_true', help='a store to a line already in the cache validates its word')
 p.add_argument('--phase-functions', action='store_true', help='attribute instruction and miss counts to functions separately per render phase (slower)')
+p.add_argument('--trailers', default=None, help='write the 512-byte frame trailer (offset 65024) of every frame to this JSON file')
 p.add_argument('--callers', default='', help='comma list of functions whose callers (and first three arguments) are tallied')
 p.add_argument('--insn-profile', default='', help='comma list of functions whose per-instruction counts and read misses are written to the result')
 p.add_argument('--pin', default=None, help='file listing data symbols modelled as on-chip data RAM')
@@ -91,6 +92,7 @@ def h_mark(c):
         state['frames'] += 1; f = state['frames']; frame = c.r[17]
         h = hashlib.sha256(bytes(c.mem[frame:frame + 64000])).hexdigest()[:16]
         state['per_frame'].append(dict(frame=f, steps=c.steps - state['last_steps'], hash=h)); state['last_steps'] = c.steps
+        if a.trailers: state.setdefault('trailers', []).append([cpu.rd32(frame + 65024 + 4 * q) for q in range(24)])
         pending.extend(keys.get(f, []))
         if a.dump_frame:
             os.makedirs(a.dump_frame, exist_ok=True)
@@ -302,6 +304,7 @@ if a.phase_functions and 'pc' in phase:
 out['callers'] = {k: sorted(([fn, v[0] / nfr, v[1] / nfr] for fn, v in d.items()), key=lambda z: -z[2]) for k, d in callers.items()}
 out['phases_per_frame'] = ph; out['cost_model'] = COST
 out['est_ms_per_frame'] = [sum(x['cycles_lo'] for x in res) / nfr / 1e5, sum(x['cycles_hi'] for x in res) / nfr / 1e5]
+if a.trailers: json.dump(state.get('trailers', []), open(a.trailers, 'w'))
 json.dump(out, open(a.out, 'w'), indent=1)
 print(status, '| frames', state['frames'], '| steps %.3e' % cpu.steps, '| %.1f s' % out['host_seconds'], '| %.1f MIPS' % (cpu.steps / out['host_seconds'] / 1e6))
 print('per frame in window:', {k: round(v, 1) for k, v in out['per_frame_window'].items()})

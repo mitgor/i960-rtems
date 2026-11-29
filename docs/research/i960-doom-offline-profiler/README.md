@@ -105,6 +105,7 @@ Nothing above has been measured on a card. Section 8 lists what the model cannot
 | [`tools/native_dump.py`](tools/native_dump.py) | Runs the host32 build of the same engine with the same key script and dumps its frames. Derived from `play/test_native.py`. |
 | [`tools/callgraph.py`](tools/callgraph.py) | Static call graph of the engine object from `objdump -dr`. |
 | [`tools/calib.py`](tools/calib.py), [`tools/cb.c`](tools/cb.c) | Counts instructions and misses for the card's existing `cache_bench` kernels. |
+| [`tools/calib2_record.h`](tools/calib2_record.h), [`tools/calib2_decode.py`](tools/calib2_decode.py) | Frame-trailer recorder for the calibration kernels and its decoder (section 9). |
 | [`tools/calib2.h`](tools/calib2.h), [`tools/c2.c`](tools/c2.c), [`tools/run2.py`](tools/run2.py) | A proposed second calibration kernel set (section 9). |
 | [`tools/host_call_tracer.c`](tools/host_call_tracer.c), [`tools/host_call_analyze.py`](tools/host_call_analyze.py) | Host call trace and register-cache model. |
 | [`tools/intram_scan.py`](tools/intram_scan.py) | Finds firmware instructions that address the on-chip data RAM. |
@@ -140,7 +141,7 @@ directory. A symlink to the binutils `size` is enough.
 ### 2.4 Applying the prototypes
 
 [`tools/all-prototypes.patch`](tools/all-prototypes.patch) is every source and builder
-change in one patch against `game/doom` (eight files). It applies to a clean
+change in one patch against `game/doom` (eleven files). It applies to a clean
 checkout with `patch -p1`. With no option set, the patched builders produce
 byte-identical `.text` and `.data` to the unmodified builders, so it is opt-in.
 Options are environment variables read by `game/doom/build.py`:
@@ -158,6 +159,7 @@ Options are environment variables read by `game/doom/build.py`:
 | `DOOM_STNUM_SKIP=1` | Status-bar numbers redrawn only on change (section 6.11). |
 | `DOOM_PGO=gen` / `use` | Profile-guided two-pass build (section 6.8). |
 | `PLAT_OPT` (platform builder) | Optimization level for the platform and private newlib. |
+| `PLAT_DEFS=-DDOOM_CALIB2` (platform builder) | Calibration kernels, one case per frame (section 9). |
 
 The patch is a research vehicle. A real integration would turn these into builder
 options and add them to the build record and admission hashes.
@@ -871,12 +873,29 @@ cache and from search results for the instruction cache.
 ## 9. Proposed card measurements
 
 [`tools/calib2.h`](tools/calib2.h) is a second kernel set in the style of
-`cache_bench/bench.h`: 26 cases of 1,048,576 iterations, written in assembly so the
-addressing mode is fixed. Each case differs from its baseline by one operation. It
-compiles with the project toolchain and runs in the interpreter; the expected
-instruction, load and store counts are in
-[`results/calib2-counts.json`](results/calib2-counts.json). It is not wired into any
-builder and has not run on a card.
+`cache_bench/bench.h`: 26 cases, written in assembly so the addressing mode is fixed.
+Each case differs from its baseline by one operation.
+
+It is packaged to run on the card with little work, but **has not run on a card**:
+
+- [`tools/all-prototypes.patch`](tools/all-prototypes.patch) adds
+  `runtime/cache_bench/calib2.h` and `record2.h` and a two-line hook in
+  `runtime/platform/port.c`. Building the platform with `PLAT_DEFS=-DDOOM_CALIB2` runs
+  one case per frame, cycling through all 26, and writes a record (`C2B1`) in the
+  512-byte frame trailer at offset 65024, like the existing benchmark. Add
+  `-DC2_STEPS=4194304u` for a card with a 10 ms clock, and `-DC2_READ_ECC_CONTROL` to
+  also record the ECC control register (a read of `0x1534`).
+- It was tested end to end in the interpreter inside the real platform image: 27
+  frames, every record valid, guards intact, all result words equal to the standalone
+  run.
+- [`tools/calib2_decode.py`](tools/calib2_decode.py) reads frames or trailers, checks
+  the result words against [`results/calib2-counts.json`](results/calib2-counts.json),
+  and prints cycles per iteration and the derived cost of each operation. With
+  `--predict` it prints what the current model expects, for comparison.
+- The recorder allocates 128 KiB from the engine's allocator for the test buffer and
+  frees it, checks 16-byte guards on both sides, and makes no cache-control or
+  memory-controller writes. It uses the trailer area, so it cannot be combined with
+  the other trailer users (wall profile, input trace, cache bench).
 
 | Cases | Question answered |
 | --- | --- |

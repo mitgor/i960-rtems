@@ -320,6 +320,10 @@ class CPU:
                         else: r[d] = (a % b) & M32
                     elif o == 0x66d or o == 0x66c:
                         pass                                      # flushreg / syncf
+                    elif o == 0x65c:                              # dcctl: report a 4 KB direct-mapped cache, enabled
+                        r[d] = 0x8221
+                    elif o == 0x65b or o == 0x658 or o == 0x659 or o == 0x65a:   # icctl / intctl / sysctl / intdis-class: no effect modelled
+                        pass
                     elif 0x780 <= o <= 0x7ff:
                         mask = (o >> 4) & 7; lo = o & 0xf
                         take = (mask & cc) if mask else cc == 0

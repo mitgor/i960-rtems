@@ -13,7 +13,7 @@ Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optim
 - **Open ECC question:** the boot block writes 14 to the ECC control register `0x1534` for one module type. If ECC is on, byte and 16-bit stores may be read-modify-write cycles. Read `0x1534` once on the card and run calibration cases 22–25.
 - **Start-up:** 74.1 M instructions and 5,045 WAD reads before the first frame; 55% of modelled time is the WAD cache word copy.
 - **GCC 3.3 quirks:** with `-std=gnu99`, `R_ColumnIndex` is not inlined unless `always_inline`; a cast of an unsigned bit-field to `unsigned` is dropped, so such expressions evaluate as signed on the card.
-- **Next card measurement:** `tools/calib2.h` (26 fixed loops) would replace the model's guesses with measured costs. It is not wired into any builder.
+- **Next card measurement:** `tools/calib2.h` (26 fixed loops) would replace the model's guesses with measured costs. `tools/all-prototypes.patch` wires it in as `PLAT_DEFS=-DDOOM_CALIB2` (one case per frame, record in the frame trailer); it ran end to end in the interpreter, never on a card. Decode with `tools/calib2_decode.py`.
 
 ## GCC i960 CONDITION-CODE BUG: ROOT CAUSE AND PATCH — 2026-11-29 (offline only)
 

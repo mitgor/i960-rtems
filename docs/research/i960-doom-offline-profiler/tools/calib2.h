@@ -2,7 +2,7 @@
  *
  * Purpose: separate the cost of one operation class per case, so that
  *     cycles(op) = (case_ms - baseline_ms) * f_core / iterations.
- * Every case does C2_STEPS iterations of a fixed loop that differs from its baseline case
+ * Every case does `steps` iterations (C2_STEPS by default) of a fixed loop that differs from its baseline case
  * by exactly the operation under test. The loops are written in assembly because GCC's
  * choice of addressing mode would otherwise differ between compiler versions.
  *
@@ -19,18 +19,20 @@
  */
 #ifndef I960_CALIB2_H
 #define I960_CALIB2_H
-#define C2_STEPS 1048576u
+#ifndef C2_STEPS
+#define C2_STEPS 1048576u   /* iterations per case; use 4194304u on a card with a 10 ms clock */
+#endif
 #define C2_BYTES 131072u
 #define C2_CASES 26u
 #ifdef __i960__
 #define C2_LOOP(body) __asm__ volatile( \
-    "mov 0,r4\n mov %1,r5\n mov 0,r6\n mov 0,r7\n lda 1048576,r14\n lda 255,r12\n lda 65535,r13\n" \
+    "mov 0,r4\n mov %1,r5\n mov 0,r6\n mov 0,r7\n mov %2,r14\n lda 255,r12\n lda 65535,r13\n" \
     "0:\n" body "\n addo 1,r4,r4\n cmpobl r4,r14,0b\n mov r7,%0" \
-    : "=&d"(h) : "d"(buf) : "r4","r5","r6","r7","r8","r9","r10","r11","r12","r13","r14","g13","cc","memory")
+    : "=&d"(h) : "d"(buf), "d"(steps) : "r4","r5","r6","r7","r8","r9","r10","r11","r12","r13","r14","g13","cc","memory")
 /* r4 counter, r5 buffer base, r6 byte offset within 64 KiB (wrapped with mask r13), r7 sum,
  * r8-r11 quad-word scratch, r12 = 255, r14 = iteration bound. */
 __asm__(".text\n.align 4\nc2_leaf:\n ret\n.align 4\nc2_bal:\n bx (g13)\n");
-static unsigned c2_run(unsigned kind, unsigned char *buf)
+static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps)
 {
     unsigned h = 0;
     switch (kind) {
@@ -63,5 +65,8 @@ static unsigned c2_run(unsigned kind, unsigned char *buf)
     }
     return h;
 }
+#else
+/* Host builds: the kernels are i960 assembly; return 0 so native tests still link. */
+static unsigned c2_run(unsigned kind, unsigned char *buf, unsigned steps){(void)kind;(void)buf;(void)steps;return 0;}
 #endif
 #endif
