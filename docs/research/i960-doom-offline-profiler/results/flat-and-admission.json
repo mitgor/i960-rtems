@@ -1,0 +1,34 @@
+{
+ "flat_planes": {
+  "keys": "3:+192,4:-192,90:+192,91:-192, then keys.txt",
+  "frames_identical": "168/168",
+  "baseline_flat": {
+   "instr": 725643,
+   "loads": 150850,
+   "stores": 86479,
+   "model_ms": [
+    35.2,
+    43.9
+   ]
+  },
+  "all_prototypes_flat": {
+   "instr": 562416,
+   "loads": 124304,
+   "stores": 48025,
+   "model_ms": [
+    28.7,
+    33.5
+   ]
+  }
+ },
+ "admission": {
+  "image": "v36 with bal rewrite",
+  "relocations": 13013,
+  "memory_bytes": 837984,
+  "file_bytes": 452792,
+  "admission_bytes": 890036,
+  "linker_match": true,
+  "executed_on_card": false,
+  "command": "game/doom/runtime/engine/admit.py PACKDIR --build PLATDIR --out OUT --play --cross <patched toolchain prefix>"
+ }
+}

@@ -793,7 +793,16 @@ image.
 - `bal_rewrite.py` removes the relocation entries of the rewritten displacement words.
   The project's `runtime/platform/pack_engine.py` accepts the rewritten object
   unchanged: 13,013 relocations instead of 13,408, with its three-address cross-check
-  passing. The unrewritten prototype image packs as well. Admission was not run.
+  passing. The unrewritten prototype image packs as well.
+- The project's `runtime/engine/admit.py --play` also completes on the rewritten image
+  and writes `engine_identity.h`, the manifest, the template and the relocation table
+  (memory 837,984 bytes, admission storage 890,036 bytes). This is offline packaging
+  only; the manifest says `executed_on_card: false`.
+- The prototypes work with optional flat planes. A `--runtime-flat` build with every
+  prototype gives the same 168 frames as the baseline `--runtime-flat` build on a walk
+  that toggles F6 twice. Per frame it runs 562,416 instructions, 124,304 loads and
+  48,025 stores instead of 725,643, 150,850 and 86,479; the model gives 28.7–33.5 ms
+  instead of 35.2–43.9 ms ([`results/flat-and-admission.json`](results/flat-and-admission.json)).
 
 ### 6.12 Do narrow stores cost more? An ECC question
 
