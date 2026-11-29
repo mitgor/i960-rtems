@@ -1,3 +1,10 @@
+## Opt-in kernel experiments — 2026-11-29 (offline only, untested on emulator and card)
+
+See [accele160/doom_dma/EXPERIMENTS.md](accele160/doom_dma/EXPERIMENTS.md): arena stack for the engine,
+kernel-grant data cache, instruction prefetch, word `memset`/`memcpy` in `accele160/libc.c`, and a
+condition-code hazard scan in `doom_dma/build.sh`. All default off; default binaries are byte-identical.
+`app.c` fatal codes embed `__LINE__`: keep the `#line 618` after the experiment include.
+
 ## Accele160 P3j — core inventory and QLogic firmware dependencies qualified
 
 Opt-in profile 14 passed two fresh-boot 64-frame runs, each with 5045 WAD reads

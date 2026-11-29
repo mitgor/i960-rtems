@@ -51,6 +51,7 @@ class CPU:
         self.loads = 0
         self.stores_far = 0
         self.stores_sub = 0
+        self.maxfp = 0                     # highest frame pointer reached (the i960 stack grows upward)
         self.store_alloc = False           # Jx write-allocate: a word or multi-word store that misses takes the line
         self.sdram = False; self.sd_tab = None; self.sd_open = {}   # sd_tab: leaf id per 1 KiB page (1 KiB pages: 32-bit data bus)
         self.pg_rd = 0; self.pg_wr = 0; self.pg_if = 0; self.bus_rd = 0; self.bus_wr = 0; self.bus_if = 0
@@ -66,6 +67,7 @@ class CPU:
         self.rc_cached = 0
         self.rc_spill = 0
         self.rc_fill = 0
+        self.mmio_write = None             # callable(addr, value) for word stores outside RAM
         self.mmio = None                   # callable(addr) for reads outside RAM
 
     def rd32(self, a):
@@ -163,6 +165,7 @@ class CPU:
                         r[0] = r[31]
                         for k in range(3, 16): r[k] = 0
                         r[31] = fp; r[1] = fp + 64
+                        if fp > self.maxfp: self.maxfp = fp
                         ip = addr
                         self.calls += 1; self.depth += 1
                         if self.depth > self.maxdepth: self.maxdepth = self.depth
@@ -173,6 +176,9 @@ class CPU:
                         continue
                     else:
                         if addr + 16 > msize:
+                            if op & 2 and self.mmio_write is not None:
+                                self.steps = steps; self.mmio_write(addr, r[reg] & M32)
+                                ip = nxt; continue
                             if op & 2 or self.mmio is None:
                                 raise Trap('access outside memory %08x at %08x' % (addr, ip))
                             r[reg] = self.mmio(addr) & M32
@@ -391,6 +397,7 @@ class CPU:
                         r[0] = r[31]
                         for k in range(3, 16): r[k] = 0
                         r[31] = fp; r[1] = fp + 64
+                        if fp > self.maxfp: self.maxfp = fp
                         ip = (ip + disp) & M32
                         self.calls += 1; self.depth += 1
                         if self.depth > self.maxdepth: self.maxdepth = self.depth

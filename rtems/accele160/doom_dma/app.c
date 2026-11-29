@@ -615,6 +615,14 @@ static void engine_api_bind(void){unsigned int i;
  doom_api.base.owner=engine_owner;doom_api.base.wait_ms=engine_wait;
  doom_api.base.stopping=engine_stopping;doom_api.mark=engine_mark;
 }
+/* Opt-in experiments; all off by default. The #line keeps every later __LINE__ (used in
+ * fatal codes) and therefore the default binary unchanged. See EXPERIMENTS.md. */
+#define EXP_DCACHE_INVALIDATE() do{unsigned int exp_scratch;__asm__ volatile("dcctl 2,0,%0":"=r"(exp_scratch)::"memory");}while(0)
+/* Sets the processor priority field from `level` (already shifted to bits 16-20) and
+ * yields the previous process-controls word, like mask31()/priority0() above. */
+#define EXP_SWAP_PRIORITY(level) __extension__({unsigned int exp_level=(level);__asm__ volatile("lda 0x1f0000,g0; modpc 0,g0,%0":"+r"(exp_level)::"g0","memory");exp_level;})
+#include "experiments.h"
+#line 618
 static unsigned int engine_first_frame(unsigned int *value){
  unsigned int i,post_text,ret;
  volatile unsigned int *r=(volatile unsigned int *)(image_base+ENGINE_RESULT);
@@ -658,10 +666,10 @@ static unsigned int engine_first_frame(unsigned int *value){
  if(REG(0xff008110u)!=0xc0800002u||REG(0xff008114u)!=0xff800001u)
   bounded_fatal(0x77022u);
 #endif
- dma_init();engine_api_bind();engine_running=1u;
- ret=((unsigned int(*)(const struct doom_runtime_owned *))
-      (image_base+ENGINE_ENTRY))(&doom_api.base);
- dma_drain();engine_running=0u;
+ EXP_ENGINE_ENTER();dma_init();engine_api_bind();engine_running=1u;
+ ret=EXP_ENGINE_CALL((unsigned int(*)(const struct doom_runtime_owned *))
+      (image_base+ENGINE_ENTRY),&doom_api.base);
+ dma_drain();engine_running=0u;EXP_ENGINE_LEAVE();
 #if DOOM_PRIVATE_CACHE_MAP
  /* The engine and DMA source are quiescent. Preserve all incoming logical
   * attributes for the subsequent full audits; reset is still the only stock

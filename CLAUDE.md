@@ -1,3 +1,17 @@
+## OPT-IN KERNEL EXPERIMENTS FOR EXCLUSIVE ACCELERAID DOOM — 2026-11-29 (offline only)
+
+Read `rtems/accele160/doom_dma/EXPERIMENTS.md` before building or testing these. **None has run in the emulator or on a card.** All are off by default; with every switch off the kernel (`483ccbb4…`) and engine image are byte-identical to before the change.
+- **Switches** (environment variables for `rtems/accele160/doom_dma/build.sh`, passed through and recorded by `game/doom/play/accele160/build.py`):
+  - `DOOM_EXP_ARENA_STACK=1`: the engine runs on a 64 KiB stack from the data-cached arena (`experiments.h`, `exp_stack.S`). The task's interrupt-lifetime bounds are moved with interrupts masked.
+  - `DOOM_EXP_KERNEL_CACHE=1`: while the engine runs, logical memory template 0 moves from `c0000000`/4 MiB to `c0700000`/512 KiB so the kernel grant is data-cached; stock value restored on exit. Refused with service/runtime profiles.
+  - `DOOM_EXP_BIU_PREFETCH=1`: sets bit 0 of `0x1640` while the engine runs, restores it after.
+  - `ACCELE_EXP_DEFS=-DACCELE_EXP_WORD_MEM` for `rtems/build.py`: word `memset`/`memcpy` in `rtems/accele160/libc.c` (needs its own RTEMS tree).
+  - `ACCELE_EXP_HAZARD_SCAN=1` fails the kernel build on a condition-code hazard; `ACCELE_EXP_CFLAGS` adds compiler flags.
+- **`app.c` line numbers must not shift:** its fatal codes embed `__LINE__`. The experiment include is followed by `#line 618`; keep that if you edit above it.
+- **Offline tests that pass:** native sanitizer tests (`test_experiments.sh`, `rtems/accele160/test_libc.sh`); real i960 code in the interpreter (`docs/research/i960-doom-offline-profiler/tools/kernel_exp_target_tests.sh`, `kernel_exp_regs_test.py`); real Doom through the real trampoline for 2,000 frames, identical to host-native, using under 3 KB of stack; full builds with stock and patched compilers.
+- **Not tested:** timer interrupts and task switches while on the arena stack (the interpreter has no interrupts), and cache coherence of the kernel grant. Fatal codes `77e10–77e33` belong to the experiments.
+- **Now buildable offline:** `rtems/build.py --profile accele160` and the complete `game/doom/play/accele160/build.py` (engine, admission and kernel) run in a sandbox from the sources in `artifacts/rtems-20261011/sources`. The 21 kernel ELF files under `artifacts/current` and the current stock-compiler kernel have no condition-code hazard.
+
 ## OFFLINE DOOM PROFILER AND COMPILER/MEMORY FINDINGS — 2026-11-29 (offline only)
 
 Read `docs/research/i960-doom-offline-profiler/README.md` before more Doom optimization or compiler work. `CARD-SESSION-PLAN.md` beside it proposes the card sessions that would test these findings. **Nothing here has run on a card.**

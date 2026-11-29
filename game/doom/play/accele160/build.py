@@ -46,8 +46,15 @@ src=project/'rtems/accele160/doom_dma'
 shutil.copyfile(w/'admission/engine_identity.h',src/'engine_identity.h')
 import os
 env=dict(os.environ,DOOM_REUSABLE=str(int(a.reusable)),DOOM_KEY_FIFO_SUPPORT=str(int(a.keyboard_fifo)),DOOM_PERSISTENT='1',DOOM_FPS_FRAMES='32',CARD_PROFILE='accele160')
+if env.get('ACCELE_EXP_HAZARD_SCAN')=='1':env['ACCELE_EXP_HAZARD_SCAN']=str(root/'docs/research/gcc-i960-cc-clobber/tools/cc_hazard_scan.py')  # the project copy has no docs/
 run(['bash',src/'build.sh',a.rtems_build,Path(a.cross).parent,w/'kernel'],'kernel',env)
 (w/'persistent-build.json').write_text(json.dumps(dict(card_profile='accele160',
     kernel_persistent=True,reusable=a.reusable,keyboard_fifo_schema=int(a.keyboard_fifo),runtime_flat=a.runtime_flat,private_cache_map=True,low_detail=True,card_fnv=False,
     archive=str(a.archive),newlib=str(a.newlib),rtems_build=str(a.rtems_build)),indent=2)+'\n')
+# Opt-in kernel experiments (rtems/accele160/doom_dma/EXPERIMENTS.md) are selected by
+# environment variables that build.sh reads; record them so a bundle cannot hide them.
+experiments={k:v for k,v in sorted(os.environ.items()) if k.startswith(('DOOM_EXP_','ACCELE_EXP_'))}
+if experiments:
+    record=json.loads((w/'persistent-build.json').read_text());record.update(experiments=experiments,experiment_tested_on_card=False)
+    (w/'persistent-build.json').write_text(json.dumps(record,indent=2)+'\n')
 print('Persistent engine and kernel built:',w)

@@ -64,6 +64,10 @@ start=s.index('#define _CPU_Fatal_halt');end=s.index('/* end of Fatal Error Mana
 s=s[:start]+'void bounded_fatal(unsigned int code);\n#define _CPU_Fatal_halt(code) bounded_fatal(code)\n\n'+s[end:];f.write_text(s)
 profile_dir=here/('irq' if a.profile in ('auto','mu','muctl','irqctx','muctx') else 'net' if a.profile=='autonet' else 'switch' if a.profile in ('defer','mustop','stopcases','contain','containcases') else a.profile)
 flags=['-DI960_TARGET','-mrp','-Os','-fno-builtin','-ffreestanding','-D__rtems__','-DUSE_INLINES','-I'+str(inc),'-I'+str(newlib/'newlib/libc/include')]
+# Opt-in experiments (rtems/accele160/doom_dma/EXPERIMENTS.md); unset means unchanged commands.
+import os
+experiment_flags=os.environ.get('ACCELE_EXP_DEFS','').split()+os.environ.get('ACCELE_EXP_CFLAGS','').split();flags+=experiment_flags
+if experiment_flags:(out/'experiments.json').write_text(json.dumps(dict(experiment=True,tested_on_card=False,flags=experiment_flags),indent=2)+'\n')
 if a.profile in ('net','autonet','residentnet'):
  lwip=work/'lwip-STABLE-2_1_3_RELEASE'
  if not lwip.exists():subprocess.run(['tar','-xzf',str(work/'sources/lwip-2.1.3.tar.gz'),'-C',str(work)],check=True)
