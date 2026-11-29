@@ -1,5 +1,7 @@
 # Offline profiling of the i960 Doom engine: compiler options, caches and memory
 
+[RC1 follow-up using the Intel and RTEMS source library](RC1-LIBRARY-FOLLOWUP.md) covers wall-column load scheduling, frame staging, interrupt-stack guards and the heap-placement replay.
+
 Date: 2026-11-29. Everything here was done offline in a sandbox. No card was accessed,
 nothing was flashed, and no builder in the repository was changed. The tools, patches
 and result files are in [`tools/`](tools/) and [`results/`](results/).

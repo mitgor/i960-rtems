@@ -1,0 +1,118 @@
+{
+  "image_sha256": "da64d262e03baf343e3d9c28009d488da5a507902a1674de30b2395b3b91d2da",
+  "wad_sha256": "10d67824b11025ddd9198e8cfc87ca335ee6e2d3e63af4180fa9b8a471893255",
+  "warm": 8,
+  "max_read": 4096,
+  "cache_model": {
+    "enabled": true,
+    "line_fill": false,
+    "store_valid": false,
+    "multi_valid": true,
+    "store_alloc": true,
+    "sdram": false,
+    "dcache_bytes": 4096,
+    "icache_bytes": 16384
+  },
+  "runs": [
+    {
+      "frames": 168,
+      "offset_bytes": 0,
+      "read_misses_per_frame": 14370.04375,
+      "modeled_ms_per_frame": [
+        17.09758475,
+        20.754075375
+      ],
+      "pixel_hash_stream_sha256": "d1c98bc448da95b6bba07ce502e80314f1cc6fed1c06e1e8fab444f7d84e772a"
+    },
+    {
+      "frames": 168,
+      "offset_bytes": 16,
+      "read_misses_per_frame": 14902.2875,
+      "modeled_ms_per_frame": [
+        17.241290562499998,
+        20.897781187499998
+      ],
+      "pixel_hash_stream_sha256": "d1c98bc448da95b6bba07ce502e80314f1cc6fed1c06e1e8fab444f7d84e772a"
+    },
+    {
+      "frames": 168,
+      "offset_bytes": 256,
+      "read_misses_per_frame": 14284.4125,
+      "modeled_ms_per_frame": [
+        17.074464312499998,
+        20.730954937499998
+      ],
+      "pixel_hash_stream_sha256": "d1c98bc448da95b6bba07ce502e80314f1cc6fed1c06e1e8fab444f7d84e772a"
+    },
+    {
+      "frames": 168,
+      "offset_bytes": 1024,
+      "read_misses_per_frame": 14190.8125,
+      "modeled_ms_per_frame": [
+        17.0491923125,
+        20.7056829375
+      ],
+      "pixel_hash_stream_sha256": "d1c98bc448da95b6bba07ce502e80314f1cc6fed1c06e1e8fab444f7d84e772a"
+    },
+    {
+      "frames": 168,
+      "offset_bytes": 2048,
+      "read_misses_per_frame": 15023.38125,
+      "modeled_ms_per_frame": [
+        17.273985874999997,
+        20.930476499999997
+      ],
+      "pixel_hash_stream_sha256": "d1c98bc448da95b6bba07ce502e80314f1cc6fed1c06e1e8fab444f7d84e772a"
+    },
+    {
+      "frames": 400,
+      "offset_bytes": 0,
+      "read_misses_per_frame": 13558.525510204081,
+      "modeled_ms_per_frame": [
+        16.11096375,
+        19.63207650510204
+      ],
+      "pixel_hash_stream_sha256": "fd00653c7378d8bd39d7c4886dca929b74fb2cb6318b157a315e9c359ae0e42d"
+    },
+    {
+      "frames": 400,
+      "offset_bytes": 16,
+      "read_misses_per_frame": 13659.704081632653,
+      "modeled_ms_per_frame": [
+        16.138281964285714,
+        19.659394719387755
+      ],
+      "pixel_hash_stream_sha256": "fd00653c7378d8bd39d7c4886dca929b74fb2cb6318b157a315e9c359ae0e42d"
+    },
+    {
+      "frames": 400,
+      "offset_bytes": 256,
+      "read_misses_per_frame": 13463.56887755102,
+      "modeled_ms_per_frame": [
+        16.08532545918367,
+        19.606438214285713
+      ],
+      "pixel_hash_stream_sha256": "fd00653c7378d8bd39d7c4886dca929b74fb2cb6318b157a315e9c359ae0e42d"
+    },
+    {
+      "frames": 400,
+      "offset_bytes": 1024,
+      "read_misses_per_frame": 13516.242346938776,
+      "modeled_ms_per_frame": [
+        16.099547295918367,
+        19.62066005102041
+      ],
+      "pixel_hash_stream_sha256": "fd00653c7378d8bd39d7c4886dca929b74fb2cb6318b157a315e9c359ae0e42d"
+    },
+    {
+      "frames": 400,
+      "offset_bytes": 2048,
+      "read_misses_per_frame": 14169.420918367347,
+      "modeled_ms_per_frame": [
+        16.27590551020408,
+        19.79701826530612
+      ],
+      "pixel_hash_stream_sha256": "fd00653c7378d8bd39d7c4886dca929b74fb2cb6318b157a315e9c359ae0e42d"
+    }
+  ]
+}
