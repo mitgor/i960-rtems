@@ -1,0 +1,36 @@
+{
+ "frames": 168,
+ "identical_to_host_native": {
+  "stock compiler": 74,
+  "patched compiler": 168,
+  "patched compiler, all prototypes": 168
+ },
+ "stock_first_frame_differing_pixels": 7,
+ "stock_max_differing_pixels": 242,
+ "rows": [
+  {
+   "variant": "h1-high",
+   "insns": 1234110,
+   "loads": 279690,
+   "stores": 123499,
+   "calls": 15270,
+   "read_misses": 62362,
+   "est_ms": [
+    58.3,
+    70.7
+   ]
+  },
+  {
+   "variant": "h2-high-all",
+   "insns": 1013090,
+   "loads": 242957,
+   "stores": 98527,
+   "calls": 9590,
+   "read_misses": 61794,
+   "est_ms": [
+    51.4,
+    61.3
+   ]
+  }
+ ]
+}

@@ -23,7 +23,8 @@ Related: [GCC i960 compiler bugs](../gcc-i960-cc-clobber/README.md),
    with exactly four pixels at (140–141, 91–92). Replacing only `r_main.o` with the
    patched compiler's object removes every difference. `r_main.c` holds
    `R_PointOnSegSide`. This was a hypothesis in the earlier report; it is now reproduced
-   offline, but not yet on a card.
+   offline, but not yet on a card. In high detail the stock build differs in seven
+   pixels, again the number the repository records, and the patched build matches.
 3. **Frame time is dominated by memory access, not by instruction count.** A cost model
    fitted to the card's own `cache_bench` timings puts a plain instruction at about 1.2
    cycles, a cached load at about 8, an uncached load at about 35 and a store at 7 to 17
@@ -205,6 +206,24 @@ So three objects matter, and they are the ones the static scan flagged:
 
 Consequence: a card built with the stock compiler cannot be expected to track a native
 reference once gameplay involves collisions and line-of-sight tests.
+
+### 3.2 High detail
+
+The same comparison with the platform built without `--low-detail`
+([`results/high-detail.json`](results/high-detail.json)), 168 frames of the first walk:
+
+| Build | Frames identical to host-native |
+| --- | ---: |
+| Stock compiler | 74 |
+| Patched compiler | 168 |
+| Patched compiler, all prototypes of section 6.11 | 168 |
+
+The stock build's first frame differs in seven pixels. The repository records seven
+(6–8) differing pixels for high-detail card frames.
+
+In high detail the all-prototype build executes 1,013,090 instructions per frame
+against 1,234,110 (−18%), with 20% fewer stores and 37% fewer calls; the model gives
+51.4–61.3 ms against 58.3–70.7 ms.
 
 Not shown: that a card built with the patched compiler behaves the same. The WAD used
 here is also not the pinned one.
