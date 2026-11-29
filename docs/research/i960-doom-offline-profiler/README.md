@@ -151,6 +151,7 @@ Options are environment variables read by `game/doom/build.py`:
 | `DOOM_BASE_OPT`, `DOOM_HOT_OPT`, `DOOM_PS_OPT`, `DOOM_MFLAGS`, `DOOM_DEFS` | Optimization level for the engine, for the hot files, for `r_point_side.c`; extra `-m` flags; extra `-D` flags. |
 | `DOOM_DEFS=-DDOOM_COLUMN_PAIR` | Paired 16-bit column stores (section 6.6). |
 | `DOOM_DEFS=-DDOOM_SPAN_ALIGN -DDOOM_SPAN_LOWLOOP` | Span alignment and the dedicated low-detail span loop (section 6.11). |
+| `DOOM_DEFS=-DDOOM_SCREEN_QUAD`, `-DDOOM_COLUMN_PREFETCH` | Four-word screen copy and column source prefetch (section 6.14). Not part of v37. |
 | `DOOM_COLUMN_REGARGS=1` with `-DDOOM_COLUMN_REGARGS` | Column arguments in registers (section 6.7). |
 | `DOOM_SEGLOOP_LOCALS=1` | Wall-loop locals (section 6.7). |
 | `DOOM_DIRECT_ARGS=1` (needs the two above) | Wall and span parameters as arguments (section 6.11). |
@@ -871,6 +872,59 @@ Read from `gcc-3.3.6/gcc/config/i960/i960.h` and `i960.c`:
 - `-fprofile-arcs` compiles and references `__bb_init_func`. Section 6.8 shows a way to
   collect its profile without target file I/O.
 
+### 6.14 Multi-word loads: card evidence and two prototypes
+
+The card has already timed two screen copies that differ only in access width
+(`artifacts/current/wide-screen-copy-20261018`). Both copy 64,000 bytes between two
+buffers far larger than the data cache:
+
+| Copy | Loop body | Card time | Cycles per load and store pair |
+| --- | --- | ---: | ---: |
+| `copy.h` | 4 × (`ld`, `st`) + 4 instructions, 4,000 times | 6.5 ms | 39.4 for 4 bytes |
+| `wide.h` | 4 × (`ldl`, `stl`) + 4 instructions, 2,000 times | 3.0 ms | 36.3 for 8 bytes |
+
+- **A two-word load and store costs about the same as a one-word load and store.** The
+  card figures are averages on a 10 ms clock; with ±0.25 ms the ranges are 37.8–40.9
+  and 33.1–39.4 cycles. So the second word of a bus access costs at most a few cycles.
+- This is a second, independent check of the model. It predicts 3.5–4.3 ms for
+  `wide.h` (card 3.0) and 6.9–8.5 ms for `copy.h` (card 6.5). Both favour the low store
+  cost (7 cycles or less).
+- The `cache_bench` word copy (case 5) costs 52 cycles per pair, 13 more than `copy.h`.
+  The two differ in addressing mode (scaled index against register plus offset) and
+  in loop overhead per pair. Calibration cases 2–5 and 30 would separate these.
+
+**Four-word screen copy** (`-DDOOM_SCREEN_QUAD`, in
+[`tools/all-prototypes.patch`](tools/all-prototypes.patch)). An assembly loop with
+`ldq`/`stq`, used when both buffers are 16-byte aligned, otherwise the existing code
+runs. GCC never emits these instructions. All frames are unchanged. The copy falls
+from 8,000 to 4,000 bus accesses each way; if a four-word access also costs about the
+same as a one-word access, the copy takes about 1.5–1.8 ms instead of 3.0 ms. With
+everything else in v37 the model gives 30.7–35.1 ms per frame (v37: 32.4–37.3). Whether
+the card's two buffers are 16-byte aligned was not checked.
+
+**Column source prefetch** (`-DDOOM_COLUMN_PREFETCH`). Before drawing a column that
+spans at least eight source bytes, read those bytes with `ldq`. A byte load validates
+one word of a cache line; if `ldq` validates all four, one bus access replaces up to
+four misses. All frames are unchanged. The result depends on a card fact that is not
+known:
+
+| Assumption | Column read misses per frame | Model, whole frame |
+| --- | ---: | ---: |
+| No prefetch (v37 + quad copy) | 6,059 | 30.7–35.1 ms |
+| Prefetch, `ldq` validates four words | 2,763 | 29.9–34.4 ms |
+| Prefetch, `ldq` validates one word | 6,438 | 31.1–35.5 ms |
+
+So it gains about 0.7 ms or loses about 0.4 ms. Calibration cases 26–28 (section 9)
+decide which. If every miss filled a whole line the frame would have 25,023 misses
+instead of 46,495 (section 8), so `ldq` prefetch of other sequentially read data is the
+only known lever on read misses; the column case is the easiest and is small.
+
+Start-up could use the same instructions: `doom_nl_cache_copy`, the WAD cache word
+copy, runs 45 of the 74 million start-up instructions at six per word (section 6.9).
+
+Source: [`results/multiword.json`](results/multiword.json). The interpreter option
+`--multi-valid` selects the four-word assumption.
+
 ## 7. Applying the handbook ideas to this card
 
 The January 1995 handbook *i960 Processors and Related Products* (order 272084) is
@@ -917,7 +971,7 @@ cache and from search results for the instruction cache.
 ## 9. Proposed card measurements
 
 [`tools/calib2.h`](tools/calib2.h) is a second kernel set in the style of
-`cache_bench/bench.h`: 26 cases, written in assembly so the addressing mode is fixed.
+`cache_bench/bench.h`: 31 cases, written in assembly so the addressing mode is fixed.
 Each case differs from its baseline by one operation.
 
 It is packaged to run on the card with little work, but **has not run on a card**:
@@ -925,11 +979,11 @@ It is packaged to run on the card with little work, but **has not run on a card*
 - [`tools/all-prototypes.patch`](tools/all-prototypes.patch) adds
   `runtime/cache_bench/calib2.h` and `record2.h` and a two-line hook in
   `runtime/platform/port.c`. Building the platform with `PLAT_DEFS=-DDOOM_CALIB2` runs
-  one case per frame, cycling through all 26, and writes a record (`C2B1`) in the
+  one case per frame, cycling through all 31, and writes a record (`C2B1`) in the
   512-byte frame trailer at offset 65024, like the existing benchmark. Add
   `-DC2_STEPS=4194304u` for a card with a 10 ms clock, and `-DC2_READ_ECC_CONTROL` to
   also record the ECC control register (a read of `0x1534`).
-- It was tested end to end in the interpreter inside the real platform image: 27
+- It was tested end to end in the interpreter inside the real platform image: 33
   frames, every record valid, guards intact, all result words equal to the standalone
   run.
 - [`tools/calib2_decode.py`](tools/calib2_decode.py) reads frames or trailers, checks
@@ -953,6 +1007,8 @@ It is packaged to run on the card with little work, but **has not run on a card*
 | 19 | Alternating forward branch. |
 | 20, 21, 22, 23 | Single-word loads and stores against the four-word `ldq`/`stq` forms over 64 KiB. If the bus bursts them, copies and clears should use them; GCC never emits them. |
 | 24, 25 | Two-word (`stl`) and byte stores over the same 64 KiB. With 22 and 23 these show whether narrow stores cost more (section 6.12). |
+| 26, 27, 28 | `ldq` followed by loads of the other three words of its line, the same with a one-word first load, and `ldl` followed by its second word. Shows whether multi-word loads validate all their words in the data cache (section 6.14). |
+| 29, 30 | A 64 KiB copy with `ldq`/`stq` and with `ld`/`st`, same addressing mode. |
 
 ## 10. Follow-ups, in order
 

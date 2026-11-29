@@ -13,7 +13,8 @@ counts = {r['case']: r for r in json.load(open(args[0]))}
 NAMES = ['baseline: 1 register op', '4 register ops', 'load (reg)', 'load off(reg)', 'load scaled index, 1 KiB', 'load, address in registers', 'byte load',
          'word store', 'byte store', '16-bit store', 'byte store, 320 stride', 'two byte stores, 320 stride', '16-bit store, 320 stride', 'on-chip RAM load',
          'call + ret', 'branch-and-return via register', 'mulo', 'emul', 'divo', 'alternating branch', 'word loads over 64 KiB', 'ldq over 64 KiB',
-         'word stores over 64 KiB', 'stq over 64 KiB', 'stl over 64 KiB', 'byte stores over 64 KiB']
+         'word stores over 64 KiB', 'stq over 64 KiB', 'stl over 64 KiB', 'byte stores over 64 KiB',
+         'ldq + 3 word loads of the same line', '4 word loads of one line', 'ldl + load of its second word', 'ldq/stq copy', 'word copy']
 cyc = {}
 if '--predict' in sys.argv:
     for k, r in counts.items():
@@ -43,5 +44,7 @@ for name, v in [('plain register instruction', plain), ('loop overhead (incremen
                 ('byte store at 320 stride', d(10, 0) - plain), ('second adjacent byte store', d(11, 10)), ('16-bit store at 320 stride', d(12, 0) - plain),
                 ('uncached word load', d(20, 0) - 2 * plain), ('ldq, per word', (d(21, 0) - 2 * plain) / 4),
                 ('sequential word store', d(22, 0) - plain), ('stq, per word', (d(23, 0) - plain) / 4), ('stl, per word', (d(24, 0) - plain) / 2), ('sequential byte store', d(25, 0) - plain),
+                ('word load after ldq of its line (cached if about 8)', d(26, 21) / 3 - plain), ('word load after ld of another word of the line', d(27, 20) / 3 - plain),
+                ('second word after ldl (cached if about 8)', d(28, 20) - plain), ('ldq/stq copy, per word', (d(29, 0) - 3 * plain) / 4), ('word copy, per word', d(30, 0) - 3 * plain),
                 ('call + ret', d(14, 0) + plain), ('lda + b + bx', d(15, 0) + plain), ('mulo', d(16, 0)), ('emul', d(17, 0)), ('divo', d(18, 0) - plain)]:
     print('  %-44s %7.2f' % (name, v))
