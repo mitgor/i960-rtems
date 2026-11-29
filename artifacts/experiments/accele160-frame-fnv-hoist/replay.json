@@ -1,0 +1,30 @@
+{
+  "full_slots": 170,
+  "inputs_sha256": "a0fa5d53bd5ea81433b663c72466124c4906e9e173db33efd0eff9d4dc42e611",
+  "original": {
+    "sha256": "afbe5a28507de84cfa89bf6b0d8f1aa03500ed11f6bc607b065a89e90240c6dd",
+    "per_frame": {
+      "instructions": 327779,
+      "word_reads": 16384,
+      "word_writes": 16384,
+      "prime_loads": 16384,
+      "mask_loads": 16384,
+      "multiplies": 65536
+    },
+    "checksum_stream_sha256": "ef7faf854b3148f78f7d4f92989021a2e6933a24aa250a415b7721a88a7c204c"
+  },
+  "hoisted": {
+    "sha256": "d500c5ebeef3bf69944b60b7294e953b2938850e97c28b752c188f1750fa6b4e",
+    "per_frame": {
+      "instructions": 295013,
+      "word_reads": 16384,
+      "word_writes": 16384,
+      "prime_loads": 1,
+      "mask_loads": 1,
+      "multiplies": 65536
+    },
+    "checksum_stream_sha256": "ef7faf854b3148f78f7d4f92989021a2e6933a24aa250a415b7721a88a7c204c"
+  },
+  "saved_per_frame": 32766,
+  "percent_saved": 9.996369505062862
+}

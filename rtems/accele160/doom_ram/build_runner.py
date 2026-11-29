@@ -26,6 +26,8 @@ def main():
                         help="uncached control run using the same lower app exchange pages")
     parser.add_argument("--engine-cached", action="store_true",
                         help="place relocated engine at c0810000 inside cached upper bank")
+    parser.add_argument("--hoist-frame-fnv", action="store_true",
+                        help="load frame FNV constants once before staging")
     args = parser.parse_args()
     if args.cache_upper and args.lower_app_pages:
         raise ValueError("choose cache-upper or lower-app-pages, not both")
@@ -77,6 +79,7 @@ def main():
                          ("heap", ROOT / "game/doom/runtime/heap.c"),
                          ("engine_blob", out / "engine_blob.S")):
         run(tool / "i960-coff-gcc", "-mrp", "-Os", "-fno-builtin", "-ffreestanding",
+            *(["-DDOOM_HOIST_FRAME_FNV"] if args.hoist_frame_fnv else []),
             *(["-DDOOM_CONTINUOUS"] if args.continuous else []),
             *(["-DDOOM_CACHE_UPPER"] if args.cache_upper else []),
             *(["-DDOOM_LOWER_APP_PAGES"] if args.lower_app_pages else []),
@@ -100,6 +103,7 @@ def main():
     (out / "runner-page.bin").write_bytes(image)
     (out / "runner-manifest.json").write_text(json.dumps(describe(image, 0), indent=2) + "\n")
     (out / "runner-mode.json").write_text(json.dumps({"continuous": args.continuous,
+        **({"hoist_frame_fnv": True} if args.hoist_frame_fnv else {}),
         "cache_upper": args.cache_upper,
         "engine_cached": args.engine_cached,
         "lower_app_pages": args.lower_app_pages or args.cache_upper,

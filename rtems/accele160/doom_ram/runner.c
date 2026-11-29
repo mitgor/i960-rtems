@@ -176,6 +176,15 @@ static int mark(unsigned int stage, unsigned int x, unsigned int y, unsigned int
         return -1;
     }
     frames = z;
+#ifdef DOOM_HOIST_FRAME_FNV
+    unsigned int prime = 16777619u, byte_mask = 255u;
+    /* GCC 3.3.6 otherwise materializes both constants on every word.
+     * Tied register operands keep their values opaque across this point. */
+    __asm__ volatile("" : "+r"(prime), "+r"(byte_mask));
+#else
+#define prime 16777619u
+#define byte_mask 255u
+#endif
     /* PIATVR exposes only odd 4 KiB pages. Copy to 16 odd pages in the
      * unused tail of the RAM1 window before publishing the frame. */
     for (i = 0u; i < 16u; ++i) {
@@ -185,12 +194,16 @@ static int mark(unsigned int stage, unsigned int x, unsigned int y, unsigned int
         for (j = 0u; j < 1024u; ++j) {
             unsigned int value = from[j];
             to[j] = value;
-            frame_hash = (frame_hash ^ (value & 255u)) * 16777619u;
-            frame_hash = (frame_hash ^ ((value >> 8) & 255u)) * 16777619u;
-            frame_hash = (frame_hash ^ ((value >> 16) & 255u)) * 16777619u;
-            frame_hash = (frame_hash ^ (value >> 24)) * 16777619u;
+            frame_hash = (frame_hash ^ (value & byte_mask)) * prime;
+            frame_hash = (frame_hash ^ ((value >> 8) & byte_mask)) * prime;
+            frame_hash = (frame_hash ^ ((value >> 16) & byte_mask)) * prime;
+            frame_hash = (frame_hash ^ (value >> 24)) * prime;
         }
     }
+#ifndef DOOM_HOIST_FRAME_FNV
+#undef prime
+#undef byte_mask
+#endif
     sync();
     eng[ENG1_W_FRAME_ADDRESS] = ENG1_STAGE_ADDRESS;
     eng[ENG1_W_FRAME_FNV] = frame_hash;

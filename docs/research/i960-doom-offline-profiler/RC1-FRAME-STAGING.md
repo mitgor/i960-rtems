@@ -29,3 +29,5 @@ python3 docs/research/i960-doom-offline-profiler/tools/frame_stage_cost.py
 ```
 
 The first optimization worth testing is to hoist the FNV prime and byte mask out of the inner loop. RC1 loads both constants on every word, costing 32,768 instructions per frame. Loading each once instead would save 32,766 instructions if the compiler keeps both in registers without spills. Verify disassembly, staged bytes, checksums and register pressure before timing it. Keep the original RC1 binary for the first real-card run.
+
+The [constant-hoisting experiment](../../../artifacts/experiments/accele160-frame-fnv-hoist/README.md) measured the predicted 32,766-instruction saving with exact frame and checksum matches.

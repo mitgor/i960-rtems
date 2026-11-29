@@ -55,8 +55,7 @@ def fnv(frame):
     return h
 
 
-def run(image, frame, slot, mode):
-    code, mapping = program(image, mode)
+def execute(code, frame, slot, mode):
     # Fetch at a low alias; all original data addresses go through checked callbacks.
     entry = 0x1000
     cpu = CPU(0x2000, entry, len(code))
@@ -99,6 +98,12 @@ def run(image, frame, slot, mode):
     else:
         assert cpu.r[5] == 2166136261
 
+    return cpu, reads, writes
+
+
+def run(image, frame, slot, mode):
+    code, mapping = program(image, mode)
+    cpu, reads, writes = execute(code, frame, slot, mode)
     tally = Counter()
     for pc, at in mapping.items():
         group = ('multiply' if pc in MULTIPLY else 'other_hash' if pc in HASH
