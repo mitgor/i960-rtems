@@ -202,6 +202,18 @@ class CPU:
                 elif op == 0x9a:
                     self.wr(addr, 4, r[reg])
                     self.wr(addr + 4, 4, r[reg + 1])
+                elif op == 0xa0:
+                    for k in range(3):
+                        r[reg + k] = self.rd(addr + 4 * k, 4)
+                elif op == 0xa2:
+                    for k in range(3):
+                        self.wr(addr + 4 * k, 4, r[reg + k])
+                elif op == 0xb0:
+                    for k in range(4):
+                        r[reg + k] = self.rd(addr + 4 * k, 4)
+                elif op == 0xb2:
+                    for k in range(4):
+                        self.wr(addr + 4 * k, 4, r[reg + k])
                 elif op == 0x84:
                     self.ip = addr
                     continue
@@ -233,6 +245,70 @@ class CPU:
             elif o == 0x5dc:
                 r[d] = s1 & M32
                 r[d + 1] = (0 if (w >> 11) & 1 else r[f1 + 1])
+            elif o == 0x5ec or o == 0x5fc:
+                n = 3 if o == 0x5ec else 4
+                vals = [s1 & M32] + [0] * (n - 1) if (w >> 11) & 1 else [r[f1 + k] for k in range(n)]
+                for k in range(n):
+                    r[d + k] = vals[k]
+            elif o == 0x59d:
+                k = s1 & 31
+                res = ((s2 << k) | ((s2 & M32) >> (32 - k))) if k else s2
+            elif o == 0x59a:
+                a = s32(s2)
+                k = min(s1, 31)
+                res = -((-a) >> k) if a < 0 else a >> k
+            elif o == 0x5b0:
+                t = (s2 & M32) + (s1 & M32) + ((self.cc >> 1) & 1)
+                ov = (~(s2 ^ s1) & (s2 ^ t)) >> 31 & 1
+                self.cc = (((t >> 32) & 1) << 1) | ov
+                res = t
+            elif o == 0x5b2:
+                t = (s2 & M32) + ((~s1) & M32) + ((self.cc >> 1) & 1)
+                ov = ((s2 ^ s1) & (s2 ^ t)) >> 31 & 1
+                self.cc = (((t >> 32) & 1) << 1) | ov
+                res = t
+            elif o in (0x5a4, 0x5a5):
+                self.cc = self.cmp(s1 & M32, s2 & M32) if o == 0x5a4 else self.cmp(s32(s1), s32(s2))
+                res = s2 + 1
+            elif o in (0x5a6, 0x5a7):
+                self.cc = self.cmp(s1 & M32, s2 & M32) if o == 0x5a6 else self.cmp(s32(s1), s32(s2))
+                res = s2 - 1
+            elif o in (0x5a2, 0x5a3):
+                if not self.cc & 4:
+                    a, b = (s1 & M32, s2 & M32) if o == 0x5a2 else (s32(s1), s32(s2))
+                    self.cc = 2 if a <= b else 1
+            elif o == 0x58f:
+                res = s2 | (1 << (s1 & 31)) if self.cc & 2 else s2 & ~(1 << (s1 & 31))
+            elif o == 0x641 or o == 0x640:
+                v = (s1 & M32) if o == 0x641 else (~s1 & M32)
+                if v:
+                    res = v.bit_length() - 1
+                    self.cc = 2
+                else:
+                    res = M32
+                    self.cc = 0
+            elif o == 0x671:
+                n = ((r[f2 + 1] << 32) | (r[f2] & M32)) if not (w >> 12) & 1 else f2
+                dv = s1 & M32
+                if dv == 0:
+                    raise Trap('ediv by zero at %08x' % ip)
+                r[d] = (n % dv) & M32
+                r[d + 1] = (n // dv) & M32
+            elif o == 0x708:
+                res = (s2 & M32) % (s1 & M32)
+            elif o == 0x748:
+                a, b = s32(s2), s32(s1)
+                q = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1)
+                res = a - q * b
+            elif o == 0x749:
+                a, b = s32(s2), s32(s1)
+                res = a % b
+            elif o == 0x66d:
+                pass
+            elif 0x780 <= o <= 0x7ff and (o & 0xf) in (0, 1, 2, 3):
+                mask = (o >> 4) & 7
+                if (mask & self.cc) if mask else self.cc == 0:
+                    res = s2 + s1 if (o & 0xf) < 2 else s2 - s1
             elif o == 0x581:
                 res = s2 & s1
             elif o == 0x582:
@@ -280,9 +356,13 @@ class CPU:
             elif o == 0x701 or o == 0x741:
                 res = s32(s2) * s32(s1)
             elif o == 0x70b:
+                if not s1 & M32:
+                    raise Trap('divo by zero at %08x' % ip)
                 res = (s2 & M32) // (s1 & M32)
             elif o == 0x74b:
                 a, b = s32(s2), s32(s1)
+                if not b:
+                    raise Trap('divi by zero at %08x' % ip)
                 res = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1)
             elif 0x780 <= o <= 0x7ff and (o & 0xf) == 4:      # sel<cc>
                 mask = (o >> 4) & 7
