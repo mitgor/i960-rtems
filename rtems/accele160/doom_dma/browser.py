@@ -5,7 +5,7 @@ from collections import deque
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 
-ALLOWED={196,192,173,175,172,174,163,162,182,13,27,9,121,110,*range(49,56)}
+ALLOWED={160,161,196,192,173,175,172,174,163,162,182,13,27,9,121,110,*range(49,56)}
 class BrowserSession:
     def __init__(self,port=8087,runtime_flat=False,keyboard_mode='mailbox',keyboard_fifo=False,keyboard_test=False):
         assert keyboard_mode in ('mailbox','fifo') and (keyboard_mode=='mailbox' or keyboard_fifo)

@@ -1,19 +1,66 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Doom on AcceleRAID 160</title>
 <style>body{background:#141414;color:#eee;font:16px system-ui;max-width:960px;margin:28px auto;padding:0 16px}canvas{width:100%;height:auto;image-rendering:pixelated;background:black;outline:1px solid #555}button{font:inherit;padding:10px 18px;background:#333;color:white;border:1px solid #777;cursor:pointer}p{line-height:1.5}#status{color:#edc36e}</style>
-<h1>Doom on AcceleRAID 160</h1><p>Rendered by DoomGeneric under RTEMS on the i960 card. Click the picture to focus. Startup can take a few minutes. Refreshing reconnects to the current game.</p>
+<h1>Doom on AcceleRAID 160</h1><p>Rendered by DoomGeneric under RTEMS on the i960 card. Click the picture to capture the mouse. Press Esc to release it. Startup can take a few minutes. Refreshing reconnects to the current game.</p>
 <canvas id="screen" width="320" height="200" tabindex="0" aria-label="Interactive Doom framebuffer"></canvas>
-<p id="status">Connecting…</p><p><b>W / ↑</b> forward · <b>S / ↓</b> back · <b>A / D</b> turn · <b>← / →</b> turn · <b>Ctrl / Space</b> fire · <b>E</b> use/open · <b>Shift</b> run · <b>Enter</b> confirm · <b>Escape</b> menu</p>
+<p id="status">Connecting…</p><p><b>W / ↑</b> forward · <b>S / ↓</b> back · <b>A / D</b> strafe left / right · <b>Mouse left / right</b> turn · <b>Left click</b> fire · <b>← / →</b> turn · <b>Ctrl / Space</b> fire · <b>E</b> use/open · <b>Shift</b> run · <b>Enter</b> confirm · <b>Escape</b> menu</p>
 <button id="flat">Toggle flat planes (F6)</button> <button id="restart" disabled>Start new game</button> <button id="stop">Stop Doom</button><p>Keys release when focus is lost. Stop or menu Quit parks the game; Start new game reloads Doom while RTEMS keeps ownership. No sound yet.</p>
 <script>
-const token='__TOKEN__',screen=document.getElementById('screen'),ctx=screen.getContext('2d'),held=new Set();let chain=Promise.resolve(),last='',busy=false,runId=1;
-const keys={F6:192,F10:196,KeyW:173,ArrowUp:173,KeyS:175,ArrowDown:175,KeyA:172,ArrowLeft:172,KeyD:174,ArrowRight:174,ControlLeft:163,ControlRight:163,Space:163,KeyE:162,ShiftLeft:182,ShiftRight:182,Enter:13,Escape:27,Tab:9,KeyY:121,KeyN:110,Digit1:49,Digit2:50,Digit3:51,Digit4:52,Digit5:53,Digit6:54,Digit7:55};
+const token='__TOKEN__',screen=document.getElementById('screen'),ctx=screen.getContext('2d'),held=new Map();let chain=Promise.resolve(),last='',busy=false,runId=1;
+const keys={F6:192,F10:196,KeyW:173,ArrowUp:173,KeyS:175,ArrowDown:175,KeyA:160,ArrowLeft:172,KeyD:161,ArrowRight:174,ControlLeft:163,ControlRight:163,Space:163,KeyE:162,ShiftLeft:182,ShiftRight:182,Enter:13,Escape:27,Tab:9,KeyY:121,KeyN:110,Digit1:49,Digit2:50,Digit3:51,Digit4:52,Digit5:53,Digit6:54,Digit7:55};
 function post(path,data){const message={...data,run_id:runId};chain=chain.then(async()=>{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':token},body:JSON.stringify(message)});if(!r.ok)throw Error(await r.text())}).catch(e=>document.getElementById('status').textContent=e.message);return chain}
-screen.onclick=()=>screen.focus();screen.onkeydown=e=>{const k=keys[e.code];if(k===undefined)return;e.preventDefault();if(!held.has(k)){held.add(k);post('/key',{key:k,down:1})}};
-screen.onkeyup=e=>{const k=keys[e.code];if(k===undefined)return;e.preventDefault();if(held.delete(k))post('/key',{key:k,down:0})};
-function release(){for(const k of held)post('/key',{key:k,down:0});held.clear()}
+// The card consumes key transitions. Merge physical sources that share a Doom key.
+function setInput(source, key) {
+  const previous = held.get(source);
+  if (previous === key) return;
+  if (previous !== undefined) {
+    held.delete(source);
+    if (![...held.values()].includes(previous)) post('/key', {key:previous, down:0});
+  }
+  if (key !== undefined) {
+    const alreadyDown = [...held.values()].includes(key);
+    held.set(source, key);
+    if (!alreadyDown) post('/key', {key, down:1});
+  }
+}
+screen.onkeydown = screen.onkeyup = e => {
+  if (keys[e.code] === undefined) return;
+  e.preventDefault();
+  setInput(e.code, e.type === 'keydown' ? keys[e.code] : undefined);
+};
+let turnTimer;
+function release() {
+  clearTimeout(turnTimer);
+  for (const source of [...held.keys()]) setInput(source, undefined);
+}
+screen.onmousedown = e => {
+  if (e.button !== 0) return;
+  screen.focus();
+  if (document.pointerLockElement === screen) setInput('mouse-fire', 163);
+  else if (screen.requestPointerLock) {
+    const request = screen.requestPointerLock();
+    if (request) request.catch(() => {});
+  }
+};
+window.addEventListener('mouseup', e => {
+  if (e.button === 0) setInput('mouse-fire', undefined);
+});
+document.addEventListener('mousemove', e => {
+  if (document.pointerLockElement !== screen || !e.movementX) return;
+  setInput('mouse-turn', e.movementX < 0 ? 172 : 174);
+  clearTimeout(turnTimer);
+  // A short hold lets Doom sample movement between browser events.
+  turnTimer = setTimeout(() => setInput('mouse-turn', undefined),
+                         Math.min(150, 60 + Math.abs(e.movementX) * 2));
+});
+document.addEventListener('pointerlockchange', () => {
+  if (document.pointerLockElement !== screen) release();
+});
+document.addEventListener('pointerlockerror', () => {
+  document.getElementById('status').textContent = 'Mouse capture unavailable. Use the arrow keys to turn.';
+});
 screen.onblur=release;window.onblur=release;document.getElementById('stop').onclick=()=>{release();post('/stop',{})};
 document.getElementById('restart').onclick=()=>post('/restart',{});
 const flat=document.getElementById('flat');if(flat)flat.onclick=()=>{post('/key',{key:192,down:1});post('/key',{key:192,down:0})};
-async function refresh(){if(busy)return;busy=true;try{const s=await(await fetch('/status',{cache:'no-store'})).json();if(runId!==s.run_id){held.clear();runId=s.run_id}if(flat&&s.flat_planes!==null)flat.textContent=s.flat_planes?'Planes: flat — switch to textures':'Planes: textured — switch to flat';document.getElementById('restart').disabled=s.state!=='idle';document.getElementById('status').textContent=s.message;if(s.frame&&s.frame!==last){const r=await fetch('/frame.bin?v='+s.frame,{cache:'no-store'});if(!r.ok)throw Error('Frame unavailable');const b=await r.arrayBuffer(),v=new DataView(b);if(b.byteLength!==65568||v.getUint32(0,true)!==0x31424644||v.getUint32(4,true)!==1||v.getUint32(16,true)!==320||v.getUint32(20,true)!==200||v.getUint32(24,true)!==65536||v.getUint32(28,true)!==0)throw Error('Invalid binary frame');const raw=new Uint8Array(b,32),im=ctx.createImageData(320,200);for(let i=0;i<64000;i++){const p=64000+raw[i]*3;im.data[i*4]=raw[p];im.data[i*4+1]=raw[p+1];im.data[i*4+2]=raw[p+2];im.data[i*4+3]=255}ctx.putImageData(im,0,0);last=s.frame}}catch(e){document.getElementById('status').textContent=e.message}finally{busy=false}}
+async function refresh(){if(busy)return;busy=true;try{const s=await(await fetch('/status',{cache:'no-store'})).json();if(s.run_id!==undefined&&runId!==s.run_id){clearTimeout(turnTimer);held.clear();runId=s.run_id}if(flat&&s.flat_planes!==null)flat.textContent=s.flat_planes?'Planes: flat — switch to textures':'Planes: textured — switch to flat';document.getElementById('restart').disabled=s.state!=='idle';document.getElementById('status').textContent=s.message;if(s.frame&&s.frame!==last){const r=await fetch('/frame.bin?v='+s.frame,{cache:'no-store'});if(!r.ok)throw Error('Frame unavailable');const b=await r.arrayBuffer(),v=new DataView(b);if(b.byteLength!==65568||v.getUint32(0,true)!==0x31424644||v.getUint32(4,true)!==1||v.getUint32(16,true)!==320||v.getUint32(20,true)!==200||v.getUint32(24,true)!==65536||v.getUint32(28,true)!==0)throw Error('Invalid binary frame');const raw=new Uint8Array(b,32),im=ctx.createImageData(320,200);for(let i=0;i<64000;i++){const p=64000+raw[i]*3;im.data[i*4]=raw[p];im.data[i*4+1]=raw[p+1];im.data[i*4+2]=raw[p+2];im.data[i*4+3]=255}ctx.putImageData(im,0,0);last=s.frame}}catch(e){document.getElementById('status').textContent=e.message}finally{busy=false}}
 setInterval(()=>post('/heartbeat',{}),1000);post('/heartbeat',{});setInterval(refresh,50);refresh();
 </script></html>

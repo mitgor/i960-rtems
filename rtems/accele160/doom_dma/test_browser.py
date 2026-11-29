@@ -21,10 +21,11 @@ try:
     assert len(packet)==65568 and struct.unpack_from('<8I',packet)==(
         0x31424644,1,s.epoch,1,320,200,65536,0)
     assert packet[32:]==data
-    assert post('/key',{'key':173,'down':1})==200
-    assert s.next_key()==(173|0x100)
-    assert post('/key',{'key':173,'down':0})==200
-    assert s.next_key()==173
+    for key in (173,175,160,161,172,174,163):
+        assert post('/key',{'key':key,'down':1})==200
+        assert s.next_key()==(key|0x100)
+        assert post('/key',{'key':key,'down':0})==200
+        assert s.next_key()==key
     assert not s.disconnected(60)
     s.client_seen=time.monotonic()-61
     assert s.disconnected(60)
