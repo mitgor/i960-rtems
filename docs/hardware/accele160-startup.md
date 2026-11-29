@@ -1,5 +1,7 @@
 # AcceleRAID 160 startup and bounded execution design
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 **Later result:** the [bounded RAM-call helper](../../artifacts/current/accele160-ramprobe-20261016/README.md)
 is programmed on the new card, verified by paired persistent full-flash reads,
 and has executed the exact 80-byte RAM payload twice with normal return and
@@ -73,7 +75,7 @@ are not proof of corrupt code. Add `0xc0010000` to runtime disassembly offsets.
 | `0xe0600000`, `+5` | Boot serial data/status access | Do not poll/write as part of this proof |
 | `0x1310`, `0x1320`, `0x1324` | Recovery mailbox/doorbell accesses | Local register addresses, not Linux physical addresses |
 | `0xff008100` and nearby | Reset configuration stores | Register names/semantics need primary-manual confirmation |
-| host BAR0 `0xee002000..0xee003fff` | 80303 primary inbound ATU: first 4 KiB Messaging Unit, second 4 KiB translated local memory | A real movable 4 KiB aperture, not a 16 MiB RAM BAR |
+| host BAR0 `0xee002000..0xee003fff` | 80960RS primary inbound ATU: first 4 KiB Messaging Unit, second 4 KiB translated local memory | A real movable 4 KiB aperture, not a 16 MiB RAM BAR |
 
 Controller information reports 16 MiB RAM and 8 MiB cache. A contiguous
 `0xc0000000..0xc1000000` RAM extent is a hypothesis, not a tested ownership map.
@@ -82,7 +84,8 @@ register definitions or assert an exact core variant from clock alone.
 
 ## Proven inbound RAM aperture
 
-The Intel 80303 Developer's Manual sections 15.2.1.1 and 15.7 define the live
+The Intel 80303 Developer's Manual sections 15.2.1.1 and 15.7 (a sibling part; the
+same registers appear in the RM/RN manual 273158 and RTEMS `i960RP.h`) define the live
 configuration exactly. PCI function `37:09.1` reports:
 
 | Register | PCI offset | Live value | Meaning |
@@ -147,7 +150,7 @@ Serial wiring alone will not activate the current running firmware console.
    no accepted host-command path. Its only verified runtime `sysctl` uses
    `0x300`, Intel's reinitialize message.
 2. Do not post a synthetic software interrupt by writing pending bits through
-   PCI. The 80303's internal software-priority state needs a core-side `sysctl`
+   PCI. The JT core's internal software-priority state needs a core-side `sysctl`
    check, and vector caching can hide a host-written handler. A doorbell uses
    existing firmware-owned hardware-interrupt routing. A software-interrupt
    route needs a verified core-side trigger and complete return/restoration ABI.

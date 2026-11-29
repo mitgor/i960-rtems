@@ -1,5 +1,7 @@
 # Controller emulator run record, 2026-10-25
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](../../../docs/hardware/PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 All runs used the x86-64 Linux host at `192.168.2.80`, g++ 11.4 with
 `-std=gnu++20`, and the locally vendored sim5 adaptation. Only saved local
 images were read; no PCI or flash operation was performed.
@@ -12,7 +14,7 @@ images were read; no PCI or flash operation was performed.
 | Failed spare native-ROM candidate | `6f16d71310d75937b5f3961b1faae81eab3258a29371c8505d788c50c545e3bd` |
 
 Default strict comparison: stock and candidate stop at cycle 56 on the first
-unmodeled read, `0xe0400000`. The preceding writes to the documented 80303
+unmodeled read, `0xe0400000`. The preceding writes to the documented (80303-manual)
 core and flash-bank configuration registers are recognized at their observed
 reset values. The register side effects and SDRAM controller are not complete.
 
@@ -118,7 +120,7 @@ hardware-mailbox bridge event now latches the guest DMA pointer; bounded
 test-only CPU stepping and register inspection verify that the event remains
 pending and that firmware-side clear writes affect the modeled bits. Both
 saved spare images pass this register gate, the QEMU submission gate still
-passes, and stock/candidate boot regressions pass. The 80303 Jx/Rx PRCB
+passes, and stock/candidate boot regressions pass. The Jx/Rx PRCB
 interrupt-table and interrupt-stack offsets were corrected in the vendored
 core. Stock's bounded state still points at the ROM PRCB/table and has
 priority 30 with core interrupts enabled, but its MU inbound mask remains
@@ -166,7 +168,7 @@ adds a read-only bridge diagnostic for inbound `IISR & ~IIMR`. The MU latch
 test confirms that a pending doorbell is blocked at reset, appears when mask
 bit 2 is cleared, and disappears after a doorbell clear. A coupled stock
 replay reports status `7`, mask `0xffffffff`, and zero unmasked sources after
-20 million post-submission instructions. It still has no 80303 interrupt
+20 million post-submission instructions. It still has no 80960RS interrupt
 routing, CPU interrupt entry, guest DMA read, or completion.
 
 The [priority and timer diagnosis](../../../artifacts/current/accele160-timer-priority-20261025/README.md)
@@ -250,7 +252,7 @@ Disassembly confirms that stock stores the returned MB2 in per-channel state;
 therefore the response cannot be reduced to a completion code. An explicitly
 fabricated zero-status experiment reaches `0x0030` SET INIT SCSI ID (`7`), and
 an exact ACK reaches `0x0018` BUS RESET (`1`). No ISP RISC firmware, SCSI bus,
-or 80303 MU completion is modeled, so this replay neither explains the spare's
+or 80960RS MU completion is modeled, so this replay neither explains the spare's
 pre-beep POST failure nor changes the flash gate.
 
 The [offline no-option-ROM POST probe](../../../artifacts/current/accele160-romless-post-20261025/README.md)

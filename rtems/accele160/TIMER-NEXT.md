@@ -1,5 +1,7 @@
 # Next AcceleRAID clock and STOP gates
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](../../docs/hardware/PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 **Post-return two-task drain accepted, 2026-10-17:** The
 [resident-workers gate](residentworkers/README.md) created a separate worker
 after operation 13 returned, ran it with hardware timer ticks, and proved it

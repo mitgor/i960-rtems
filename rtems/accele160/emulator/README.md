@@ -1,7 +1,9 @@
 # AcceleRAID 160 controller emulator, first executable slice
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](../../../docs/hardware/PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 This runs the actual 1 MiB stock or candidate flash image in a bounded i960
-interpreter. It is a diagnostic harness, **not yet a validated 80303 emulator or
+interpreter. It is a diagnostic harness, **not yet a validated 80960RS emulator or
 a clearance to flash**. The [QEMU PCI probe](qemu/README.md) presents the
 measured host identity and BAR and can forward the first host mailbox to the
 i960 interpreter. Its interrupt routing and command completion remain open.
@@ -75,7 +77,7 @@ the exact 64-byte request but does not yet execute or complete it; see the
 [mailbox transport record](../../../artifacts/current/accele160-qemu-mailbox-20261025/README.md).
 
 Current evidence on the remote Linux x86-64 host: both images perform the same
-documented 80303 core and flash-bank configuration writes, then strict mode
+documented (80303-manual) core and flash-bank configuration writes, then strict mode
 stops at cycle 56 on an unmodeled read from `0xe0400000`. The later post-boot
 capture establishes `0x0b` on the original card, but not its power-on value.
 
@@ -98,7 +100,8 @@ to core memory-control and interrupt registers and flash-bank registers are
 stored, but their side effects have not been fully modeled. Other registers
 are plain storage in exploratory mode. The 16 MiB RAM execution range is a
 documented hardware hypothesis.
-The optional `--explore-timer-clock` models one 80303 bus clock per executed
+The optional `--explore-timer-clock` models one bus clock (an 80303-manual assumption; the 80960RS
+internal bus is 66 MHz) per executed
 instruction, including timer-0 divide, countdown, auto-reload, and TINT0's
 pending bit in IPND. This clock ratio is an explicit simulation assumption,
 not a measured board timing. `test_timer0.py` checks the register behavior.
@@ -113,7 +116,7 @@ mailbox remains pending. See the [interrupt gate](EVIDENCE.md) for the bounded
 result and the exact-runtime disassembly correction.
 The bridge's diagnostic `Q` command reads `IISR & ~IIMR`, the inbound MU
 status sources currently exposed past the local mask. It does not assert an
-80303 XINT input or enter an i960 interrupt handler. A pending doorbell with
+80960RS XINT input or enter an i960 interrupt handler. A pending doorbell with
 `IIMR=0xffffffff` reports zero unmasked sources in the stock replay.
 
 The optional `--explore-qlogic-pci` exposes the five secondary-PCI dwords
@@ -167,7 +170,7 @@ advances to scan state 3 after a billion instructions. MU setup/receive and
 the host mailbox completion remain absent.
 
 We must validate register-frame/context-switch semantics more broadly, model
-the 80303 devices, and make stock firmware consume the submitted mailbox
+the 80960RS devices, and make stock firmware consume the submitted mailbox
 before treating candidate behavior as a boot result. The identical reset
 prefix does not explain the candidate's physical POST failure.
 
@@ -179,7 +182,7 @@ names the reset register addresses used in the write audit.
 
 ## PCI configuration-retry model (experiment, 2026-11-17)
 
-Background: [experiment document](../../../docs/ACCELE160-EBCR-RELEASE-EXPERIMENT.md). Intel's 80303 in initialization mode 3 answers every host configuration cycle with Retry until firmware clears EBCR, local `0x1040`, bit 2. Stock firmware clears it at `c0052df4`. Until this section the model had no such behaviour, so no gate could notice an image that never releases the host.
+Background: [experiment document](../../../docs/ACCELE160-EBCR-RELEASE-EXPERIMENT.md). The 80960RS, like Intel's 80303, in initialization mode 3 answers every host configuration cycle with Retry until firmware clears EBCR, local `0x1040`, bit 2. Stock firmware clears it at `c0052df4`. Until this section the model had no such behaviour, so no gate could notice an image that never releases the host.
 
 Two opt-in interpreter flags:
 

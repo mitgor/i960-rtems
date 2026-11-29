@@ -1,5 +1,7 @@
 # AcceleRAID 160 upper-bank arena and reboot-only ownership
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](../../docs/hardware/PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 The [2026-10-17 Doom WAD-service test](../../artifacts/current/accele160-doom-wad-service-20261017/README.md)
 extended the arena claim to arbitrary stable residual upper-bank contents.
 It saves each of 2,048 marker preimages and each complete page into the
@@ -33,7 +35,7 @@ record the progression:
    accessible through BAR0 were zero. These are observed boot patterns; their
    firmware purpose is not fully established.
 3. `arena_full/` saved those two pages in owned scratch, refused any unexpected
-   bank content or active 80303 DMA channel, then put distinct markers into
+   bank content or active 80960RS DMA channel, then put distinct markers into
    all 2,048 pages at once. It read every marker back, compared a full lower
    8 MiB guard hash, restored the markers, and filled/read/restored every
    4 KiB page. STOP and no-host timeout both passed, including ISR/task drain,

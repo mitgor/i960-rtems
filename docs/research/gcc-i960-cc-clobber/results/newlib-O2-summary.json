@@ -1,0 +1,88 @@
+{
+ "stock_dir": "work/newlib-O2-stock",
+ "patched_dir": "work/newlib-O2-patched",
+ "objects": 327,
+ "stock_hazards": 3,
+ "patched_hazards": 3,
+ "objects_with_different_text": [
+  "search_hash.o"
+ ],
+ "total_text_stock": 117931,
+ "total_text_patched": 117931,
+ "rows": [
+  {
+   "object": "search_hash.o",
+   "stock_hazards": 0,
+   "patched_hazards": 0,
+   "stock_functions": [],
+   "text_bytes_stock": 5664,
+   "text_bytes_patched": 5664,
+   "text_differs": true,
+   "stock_hits": [],
+   "patched_hits": []
+  },
+  {
+   "object": "stdlib_mprec.o",
+   "stock_hazards": 3,
+   "patched_hazards": 3,
+   "stock_functions": [
+    "___mprec_tens"
+   ],
+   "text_bytes_stock": 3520,
+   "text_bytes_patched": 3520,
+   "text_differs": false,
+   "stock_hits": [
+    {
+     "function": "___mprec_tens",
+     "consumer": "c98: testno pfp",
+     "clobber": "c4c: cmpibo g14,pfp,c4c <___mprec_tens+0x4>",
+     "edge": "fallthrough",
+     "label": "___mprec_tens",
+     "likely_data": false
+    },
+    {
+     "function": "___mprec_tens",
+     "consumer": "cb8: faultle ",
+     "clobber": "c4c: cmpibo g14,pfp,c4c <___mprec_tens+0x4>",
+     "edge": "fallthrough",
+     "label": "___mprec_tens",
+     "likely_data": false
+    },
+    {
+     "function": "___mprec_tens",
+     "consumer": "cc0: testle r6",
+     "clobber": "c4c: cmpibo g14,pfp,c4c <___mprec_tens+0x4>",
+     "edge": "fallthrough",
+     "label": "___mprec_tens",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": [
+    {
+     "function": "___mprec_tens",
+     "consumer": "c98: testno pfp",
+     "clobber": "c4c: cmpibo g14,pfp,c4c <___mprec_tens+0x4>",
+     "edge": "fallthrough",
+     "label": "___mprec_tens",
+     "likely_data": false
+    },
+    {
+     "function": "___mprec_tens",
+     "consumer": "cb8: faultle ",
+     "clobber": "c4c: cmpibo g14,pfp,c4c <___mprec_tens+0x4>",
+     "edge": "fallthrough",
+     "label": "___mprec_tens",
+     "likely_data": false
+    },
+    {
+     "function": "___mprec_tens",
+     "consumer": "cc0: testle r6",
+     "clobber": "c4c: cmpibo g14,pfp,c4c <___mprec_tens+0x4>",
+     "edge": "fallthrough",
+     "label": "___mprec_tens",
+     "likely_data": false
+    }
+   ]
+  }
+ ]
+}

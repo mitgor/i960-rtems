@@ -1,5 +1,7 @@
 # Bounded RTEMS gate on the AcceleRAID 160
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](../../docs/hardware/PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 **Current upper-bank status, 2026-10-17:** [ARENA.md](ARENA.md) and the [card captures](../../artifacts/current/accele160-fullbank-20261017/README.md) prove a distinct 8 MiB extent, a retained reboot-only RTEMS claim, exact STOP quiescence, and post-power-cycle full-flash recovery. The older finite-gate text below is historical. Doom's new-board allocator and WAD/frame transport remain open.
 
 
@@ -183,7 +185,7 @@ The next gate is a single bounded DMA transaction with explicit host-buffer
 and card ownership, then full completion/timeout drain before grant release.
 
 The first [DMA inventory attempt](dma_inventory/README.md) used
-`0xff001400` rather than the 80303's correct local `0x00001400` block.
+`0xff001400` rather than the 80960RS's correct local `0x00001400` block.
 Its all-zero samples do not identify idle channels. The RTEMS HALT/expiry,
 flash and RAM ownership audits remain valid, but the DMA conclusion is
 withdrawn. A transfer using the same wrong address timed out without a

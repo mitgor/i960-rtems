@@ -1,0 +1,230 @@
+[
+ {
+  "file": "artifacts/stockhook-20261010/stockhook.elf",
+  "instructions": 15,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/final-session/kernel.elf",
+  "instructions": 4014,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/net-guarded/kernel.elf",
+  "instructions": 14346,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/final-bounded/kernel.elf",
+  "instructions": 4522,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/final-net/kernel.elf",
+  "instructions": 14346,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/net-first-success/kernel.elf",
+  "instructions": 14282,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/session/kernel.elf",
+  "instructions": 4017,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/bounded-initial/kernel.elf",
+  "instructions": 2476,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-20261011/bounded-tests/kernel.elf",
+  "instructions": 4523,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/postinit-preflight-20261010/loader.elf",
+  "instructions": 148,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/postinit-preflight-20261010/hello.elf",
+  "instructions": 3,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/romhook-20261010/romhook.elf",
+  "instructions": 8,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/chip8-20261011/kernel.elf",
+  "instructions": 4469,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/raycaster-20261011/kernel.elf",
+  "instructions": 4626,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-inventory-corrected-20261017/image/kernel.elf",
+  "instructions": 3623,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-suspend-20261017/accepted/image/kernel.elf",
+  "instructions": 3939,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-stop-20261017/build/handler.elf",
+  "instructions": 577,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-stop-20261017/build/handler.o",
+  "instructions": 577,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-residentworkers-20261017/image/kernel.elf",
+  "instructions": 3606,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-chain-stop-20261017/accepted/image/kernel.elf",
+  "instructions": 3855,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-timeout-20261017/accepted/image/kernel.elf",
+  "instructions": 3942,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-ramprobe-20261016/handler.elf",
+  "instructions": 81,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-rtems-20261017/build/handler.elf",
+  "instructions": 497,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-rtems-20261017/build/kernel.elf",
+  "instructions": 4555,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-residenttask-20261017/image/kernel.elf",
+  "instructions": 3243,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-doom-first-frame-20261017/attempt-2/build/kernel.elf",
+  "instructions": 5906,
+  "hazards": 0,
+  "ignored_data_like": 7
+ },
+ {
+  "file": "artifacts/current/accele160-doom-first-frame-20261017/attempt-1/build/kernel.elf",
+  "instructions": 5874,
+  "hazards": 0,
+  "ignored_data_like": 7
+ },
+ {
+  "file": "artifacts/current/accele160-doom-first-frame-20261017/accepted/build/kernel.elf",
+  "instructions": 5912,
+  "hazards": 0,
+  "ignored_data_like": 7
+ },
+ {
+  "file": "artifacts/current/accele160-residentclock-20261017/image/kernel.elf",
+  "instructions": 3115,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-inventory-20261017/image/kernel.elf",
+  "instructions": 3623,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-inventory-20261017/build/handler.elf",
+  "instructions": 531,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-process-death-20261017/accepted/image/kernel.elf",
+  "instructions": 3942,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-vector-20261017/build/handler.elf",
+  "instructions": 665,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-vector-20261017/build/handler.o",
+  "instructions": 665,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-doom-wad-service-20261017/build/kernel.elf",
+  "instructions": 5445,
+  "hazards": 0,
+  "ignored_data_like": 7
+ },
+ {
+  "file": "artifacts/current/accele160-dma-transfer-attempt-20261017/failed/image/kernel.elf",
+  "instructions": 3795,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/current/accele160-dma-transfer-attempt-20261017/accepted/image/kernel.elf",
+  "instructions": 3813,
+  "hazards": 0,
+  "ignored_data_like": 0
+ },
+ {
+  "file": "artifacts/rtems-ipv6-20261011/target/kernel.elf",
+  "instructions": 20326,
+  "hazards": 0,
+  "ignored_data_like": 0
+ }
+]

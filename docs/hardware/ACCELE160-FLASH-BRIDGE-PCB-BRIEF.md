@@ -1,5 +1,7 @@
 # AcceleRAID 160 flash bridge: PCB design brief
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 **Status:** design input, 2026-11-11. No schematic, PCB, or replacement-memory boot has been validated. This document is intended to be copied into a separate hardware-design project together with the cited evidence. Treat all unmeasured electrical details as questions to resolve before fabrication.
 
 ## 1. Objective and success criterion
@@ -14,14 +16,14 @@ The intended split is: the SBC stores images, selects modes, loads memory, verif
 
 | Item | Evidence / value |
 | --- | --- |
-| Card | Mylex AcceleRAID 160, PCI `1069:0050`, subsystem `1069:0054`, revision `02`; Intel 80303/i960-family controller, 16 MiB reported DRAM. This is distinct from the older DAC960PG/i960RP card in the repository. |
+| Card | Mylex AcceleRAID 160, PCI `1069:0050`, subsystem `1069:0054`, revision `02`; Intel 80960RS (GC80960RS100, i960 JT core) controller, 16 MiB reported DRAM. This is distinct from the older DAC960PG/i960RP card in the repository. |
 | Flash | Marking read from the photographed failed spare: **Intel E28F008S3-120**, 8 Mbit = 1 MiB, ×8 parallel flash, nominal 3.3 V, 40-lead TSOP, 120 ns read access. Confirm exact package orientation and pinout against the *S3* datasheet and the actual card before layout. |
 | First spare stock image | `artifacts/current/accele160-spare-rom-20261025/restore-first-spare-stock-1MiB.bin`; SHA-256 `fadd2b0f6ed9bb88d7c846edd235e5e222cbe3a990b694115c5fa66170e7a816`. It contains that spare's unique descriptor at offsets `0xe0000..0xeffff`. |
 | Failed image | `artifacts/current/accele160-spare-rom-20261025/native-rom-spare-prototype.bin`; SHA-256 `6f16d71310d75937b5f3961b1faae81eab3258a29371c8505d788c50c545e3bd`. |
 | Programmer read | `/Users/mit/Downloads/E28F008S3.BIN`, archived as `artifacts/current/accele160-spare-rom-20261025/programmer-read-0.bin`, is exactly 1 MiB and byte-identical to the failed image. The original FLASHIMAGE command wrote the requested bytes; a partial write is not the explanation for the failure. |
 | Second spare | Its own stock image has SHA-256 `0ca0f4b6dd08d2f71102c6dbb174dfd1b151bce53f943bc571f66a85c9d6e943`; 18 bytes differ from the first spare inside the unique descriptor. Never cross-program these board-specific stock images without explicit analysis. |
 | Physical failure | The programmed first spare hangs the HP Z400 **before the usual POST beep**. Removing it restores the boot. Disabling HP Slot 6 option-ROM download, both Mylex BIOS boot procedures, and SATA RAID option ROM did not make the failed spare boot. The cause remains unknown. |
-| Existing software model | The exact failed image reaches an RTEMS PASS marker in the exploratory i960 interpreter, but the physical 80303/PCI/BIOS behavior is incompletely modeled. This does not qualify a new flash candidate. |
+| Existing software model | The exact failed image reaches an RTEMS PASS marker in the exploratory i960 interpreter, but the physical 80960RS/PCI/BIOS behavior is incompletely modeled. This does not qualify a new flash candidate. |
 
 The relevant repository records are [first spare evidence](../../artifacts/current/accele160-spare-rom-20261025/README.md), [second spare and slot-ROM experiment](../../artifacts/current/accele160-second-spare-20261026/README.md), [startup analysis](accele160-startup.md), and [emulation limits](../../rtems/accele160/native_rom/EMULATION.md).
 
