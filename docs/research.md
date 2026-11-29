@@ -5,6 +5,16 @@ Read each report's observed result and limitations; “next” in an old report 
 not today's backlog. [Current findings](../CURRENT-FINDINGS.md) and dated
 acceptance reports take precedence.
 
+The [Intel i960 document library](reference/intel-i960/README.md) contains verified
+downloaded manuals and their hashes. [Source acquisition and toolchain assessment](research/I960-SOURCE-ACQUISITION-20261129.md)
+records what was obtained and what remains unproven.
+
+## i960 toolchain, CPU identity and source research (2026-11-29)
+
+- [GCC 3.3.6 i960 compiler bugs: reproduction, patches and affected code](research/gcc-i960-cc-clobber/README.md): stock GCC 3.3.6 reproduces the `R_PointOnSide` hardware failure offline; a 13-line `i960.md` patch fixes it and five more miscompiled Doom functions. A second bug drops the high word of some 64-bit constants on 64-bit build hosts. Not yet built into the toolchain or run on a card.
+- [i960 external sources](research/I960-EXTERNAL-SOURCES.md): catalogue of external repositories, Intel and Mylex documents, mailing-list threads, patents and archive sites found during the 2026-11 research, with order numbers, mirrors and an access status for each link. Most links were seen in search results only and were not opened.
+- [Complete i960/AcceleRAID research report](research/I960-RESEARCH-20261129.md): the AcceleRAID 160 is an 80960RS (package marked 960RS100; firmware register format agrees), not an 80303; the GCC i960.md missing condition-code clobbers behind the `R_PointOnSide` miscompile; toolchain, RTEMS and document sources with links. Offline firmware tools: [i960-cpu-type-tools](research/i960-cpu-type-tools/). Per-card identity and register provenance: [PROCESSOR-IDENTITY](hardware/PROCESSOR-IDENTITY.md). Search-only claims are marked; no hardware was accessed.
+
 ## Stock firmware and our code together
 
 - [Reset mode 0 investigation](firmware/MODE0.md): original ambition and actual boot constraints.

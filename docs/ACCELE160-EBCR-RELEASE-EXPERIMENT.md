@@ -1,12 +1,14 @@
 # AcceleRAID 160: PCI configuration-retry release experiment
 
+> **Processor identity (2026-11-29):** the AcceleRAID 160 uses an Intel **80960RS** (package marked 960RS100), not an 80303. 80303 manuals cited here describe a sibling part; see [processor identity and register provenance](hardware/PROCESSOR-IDENTITY.md) for which facts are cross-checked.
+
 Branch `experiment/accele160-ebcr-release`, written 2026-11-17. This is a parallel experiment. It lives in its own git worktree and changes nothing in the main checkout. Everything here is offline: no card, PCI device or flash was touched, and no image is cleared for flashing.
 
 ## Summary
 
 The first spare, flashed with the native RTEMS image on 2026-10-25, stopped the HP Z400 before its POST beep. The flash contents were later proven byte-exact, and disabling the Slot 6 option ROM did not help. This experiment tests one explanation and builds the fix for it:
 
-- **Hypothesis.** The 80303 on this board starts in Intel initialization mode 3, where the primary PCI interface answers every host configuration cycle with Retry until firmware clears one bit. Stock firmware clears it in its runtime. Every native image so far replaces that runtime and never clears it, so the host BIOS never gets a completed configuration cycle from the card. How the HP firmware reacts to that has not been observed; a freeze before the beep is consistent with it.
+- **Hypothesis.** The 80960RS on this board (written as "80303" before 2026-11-29) starts in Intel initialization mode 3, where the primary PCI interface answers every host configuration cycle with Retry until firmware clears one bit. Stock firmware clears it in its runtime. Every native image so far replaces that runtime and never clears it, so the host BIOS never gets a completed configuration cycle from the card. How the HP firmware reacts to that has not been observed; a freeze before the beep is consistent with it.
 - **Result in the offline model.** With retry modeled, the exact image that froze the PC stalls the emulated host on its first configuration read. So do the two 2026-11-16 diagnostic images and the staged second-spare no-ROM image. Stock boots. New images that release retry at stage-two entry boot.
 - **Not established.** The board's actual RETRY strap has not been measured. The hypothesis rests on Intel documentation plus stock firmware behaviour, and the model encodes it as an assumption. A physical confirmation is cheap and read-only; see [Physical confirmation](#physical-confirmation-and-next-test).
 
@@ -23,6 +25,14 @@ The first spare, flashed with the native RTEMS image on 2026-10-25, stopped the 
 | 80303 data sheet, order 273358-009, RETRY pin | If RETRY is high at primary reset, configuration cycles are retried until the bit is cleared in EBCR. |
 
 The documents are on bitsavers under `components/intel/i960/` and `components/intel/i960/80303/`. They are not copied into the repository.
+
+**Bit provenance (2026-11-29).** The card is an 80960RS.
+- **Cross-checked for the RM/RN/RS family:**
+  - EBCR at `0x1040` and bit 2 = Configuration Cycle Retry. RTEMS 4.6.6 `i960RP.h` defines `EBCR_ADDR 0x1040` and `EBCR_CCR_MASK 0x4`.
+  - The mode-3 RETRY behaviour. The 80960RM datasheet and IQ80960RM manual 273160 describe it.
+- **Still 80303-only, recheck against RM/RN manual 273158:** bits 0, 1, 3, 5 and 6. In particular, bit 5 as "reset internal bus" (stock's `0x20` doorbell handler) and bit 6 as "secondary DAC medium decode" (part of stock's `0x48`).
+
+The release logic itself only needs bit 2.
 
 ### Stock firmware 6.00-05
 

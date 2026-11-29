@@ -1,6 +1,6 @@
 # Intel i960 source documents
 
-Downloaded 2026-11-29 from the listed public mirrors. Each file opens with Poppler. These are source references, not proof of AcceleRAID register behavior. Check the exact part and stepping before applying a procedure.
+Downloaded 2026-11-29 from the listed public mirrors. Each local file opens with Poppler; source mirror links are included in the table. These are reference documents, not proof of AcceleRAID register behavior. Check the exact part and stepping before applying a procedure.
 
 | File | Pages | SHA-256 | Source |
 | --- | ---: | --- | --- |
@@ -15,7 +15,6 @@ Downloaded 2026-11-29 from the listed public mirrors. Each file opens with Poppl
 | [273396001-rm-rn-to-80303.pdf](273396001-rm-rn-to-80303.pdf) | 10 | `009396f682aa2e7c7707660e78776097ee28e87f058c5c60970928159562c072` | [original mirror](https://bitsavers.mirrorservice.org/components/intel/i960/80303/273396-001_Design_Considerations_Migrating_from_80960rm_rn_to_80303_200006.pdf) |
 | [48527706-i960-utilities.pdf](48527706-i960-utilities.pdf) | 390 | `4dcfdde0d07daff84149da9890ced840d3b34e7ed84dbe80f35a8842b5b783c9` | [original mirror](https://datasheets.chipdb.org/Intel/80960/manuals/48527706.PDF) |
 | [65123004-compiler-users-manual.pdf](65123004-compiler-users-manual.pdf) | 366 | `19d45e8a949616ca798800698cb81da7726f6f8813c64dbc2f5f4b7955dbab5b` | [original mirror](https://datasheets.chipdb.org/Intel/80960/manuals/65123004.pdf) |
-
 | [484290006-mon960.pdf](484290006-mon960.pdf) | 256 | `7365c5591542000ad5510fe3d9013d2b88113a6bf5b662cfa71bf3dd0f904973` | [original mirror](https://datasheets.chipdb.org/Intel/80960/manuals/48429006.PDF) |
 | [485276007-i960-assembler.pdf](485276007-i960-assembler.pdf) | 243 | `2d72b7c34d57be7d820058726fd34250fbac267d4fbad779a2a54bf569ba79bb` | [original mirror](https://www.nj7p.info/Manuals/PDFs/Intel/485276-007.pdf) |
 | [485544006-tools-getting-started.pdf](485544006-tools-getting-started.pdf) | 36 | `40332e572b324c9094eeee1b519c83a6a92072c7bd91abfbd1515e942dd1add8` | [original mirror](https://mark-ogden.uk/files/intel/publications/485544-006%20Getting%20Started%20with%20the%20i960%20Processor%20Development%20Tools-Dec98.pdf) |

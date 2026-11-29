@@ -1,0 +1,2025 @@
+{
+ "stock_dir": "work/doom-Os-stock",
+ "patched_dir": "work/doom-Os-patched",
+ "objects": 80,
+ "stock_hazards": 123,
+ "patched_hazards": 117,
+ "objects_with_different_text": [
+  "p_maputl.o",
+  "p_sight.o",
+  "r_main.o",
+  "wi_stuff.o"
+ ],
+ "total_text_stock": 311208,
+ "total_text_patched": 311208,
+ "rows": [
+  {
+   "object": "i_input.o",
+   "stock_hazards": 1,
+   "patched_hazards": 1,
+   "stock_functions": [
+    "_shiftxform"
+   ],
+   "text_bytes_stock": 672,
+   "text_bytes_patched": 672,
+   "text_differs": false,
+   "stock_hits": [
+    {
+     "function": "_shiftxform",
+     "consumer": "d8: subc 24,9,r11",
+     "clobber": "bc: cmpibo 7,g8,bf8 <Li960R5+0x968>",
+     "edge": "fallthrough",
+     "label": "_shiftxform",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": [
+    {
+     "function": "_shiftxform",
+     "consumer": "d8: subc 24,9,r11",
+     "clobber": "bc: cmpibo 7,g8,bf8 <Li960R5+0x968>",
+     "edge": "fallthrough",
+     "label": "_shiftxform",
+     "likely_data": false
+    }
+   ]
+  },
+  {
+   "object": "p_maputl.o",
+   "stock_hazards": 2,
+   "patched_hazards": 0,
+   "stock_functions": [
+    "_P_PointOnDivlineSide",
+    "_P_PointOnLineSide"
+   ],
+   "text_bytes_stock": 3568,
+   "text_bytes_patched": 3568,
+   "text_differs": true,
+   "stock_hits": [
+    {
+     "function": "_P_PointOnLineSide",
+     "consumer": "90: testg g6",
+     "clobber": "68: cmpibl g4,g0,cc <L3>",
+     "edge": "fallthrough",
+     "label": "L9",
+     "likely_data": false
+    },
+    {
+     "function": "_P_PointOnDivlineSide",
+     "consumer": "218: testg g6",
+     "clobber": "1f0: cmpibl g5,g0,26c <L24>",
+     "edge": "fallthrough",
+     "label": "L32",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": []
+  },
+  {
+   "object": "p_sight.o",
+   "stock_hazards": 1,
+   "patched_hazards": 0,
+   "stock_functions": [
+    "_P_DivlineSide"
+   ],
+   "text_bytes_stock": 1472,
+   "text_bytes_patched": 1472,
+   "text_differs": true,
+   "stock_hits": [
+    {
+     "function": "_P_DivlineSide",
+     "consumer": "50: testg g0",
+     "clobber": "28: cmpibge g4,g3,50 <L10>",
+     "edge": "taken",
+     "label": "L10",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": []
+  },
+  {
+   "object": "r_main.o",
+   "stock_hazards": 2,
+   "patched_hazards": 0,
+   "stock_functions": [
+    "_R_PointOnSegSide",
+    "_R_PointOnSide"
+   ],
+   "text_bytes_stock": 3296,
+   "text_bytes_patched": 3296,
+   "text_differs": true,
+   "stock_hits": [
+    {
+     "function": "_R_PointOnSide",
+     "consumer": "98: testg g6",
+     "clobber": "70: cmpibl g5,g0,e8 <L6>",
+     "edge": "fallthrough",
+     "label": "L14",
+     "likely_data": false
+    },
+    {
+     "function": "_R_PointOnSegSide",
+     "consumer": "148: testg g5",
+     "clobber": "11c: cmpibl g7,g0,18c <L15>",
+     "edge": "fallthrough",
+     "label": "L23",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": []
+  },
+  {
+   "object": "tables.o",
+   "stock_hazards": 116,
+   "patched_hazards": 116,
+   "stock_functions": [
+    "_tantoangle"
+   ],
+   "text_bytes_stock": 66896,
+   "text_bytes_patched": 66896,
+   "text_differs": false,
+   "stock_hits": [
+    {
+     "function": "_tantoangle",
+     "consumer": "f67c: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f680: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f684: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f688: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f68c: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f690: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f694: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f698: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f69c: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f6a0: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f6a4: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f6a8: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "faa8: faultl ",
+     "clobber": "10170: cmpibge 7,r8,faa8 <_tantoangle+0x1a68>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "faac: faultl ",
+     "clobber": "10170: cmpibge 7,r8,faa8 <_tantoangle+0x1a68>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fab0: faultl ",
+     "clobber": "10170: cmpibge 7,r8,faa8 <_tantoangle+0x1a68>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feb0: faultle ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feb4: faultle ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feb8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "febc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fec0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fec4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fec8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fecc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fed0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fed4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fed8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fedc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fee0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fee4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fee8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feec: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fef0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fef4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fef8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fefc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff00: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff04: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff08: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff0c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff10: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff14: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff18: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff1c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff20: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff24: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff28: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff2c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff30: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff34: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff38: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff3c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff40: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff44: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff48: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff4c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff50: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff54: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff58: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff5c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff60: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff64: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff68: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff6c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff70: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff74: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff78: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff7c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff80: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff84: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff88: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff8c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff90: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff94: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff98: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff9c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffa0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffa4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffa8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffac: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffb0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffb4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffb8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffbc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffc0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffc4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffc8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffcc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffd0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffd4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffd8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffdc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffe0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffe4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffe8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffec: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fff0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fff4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fff8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fffc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10000: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10004: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10008: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1000c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10010: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10014: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10018: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1001c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10020: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10024: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10028: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1002c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10030: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10034: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10038: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1003c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10040: testno pfp",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": [
+    {
+     "function": "_tantoangle",
+     "consumer": "f67c: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f680: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f684: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f688: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f68c: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f690: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f694: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f698: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f69c: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f6a0: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f6a4: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "f6a8: faultno ",
+     "clobber": "1044c: bbs 6,g4,f67c <_tantoangle+0x163c>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "faa8: faultl ",
+     "clobber": "10170: cmpibge 7,r8,faa8 <_tantoangle+0x1a68>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "faac: faultl ",
+     "clobber": "10170: cmpibge 7,r8,faa8 <_tantoangle+0x1a68>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fab0: faultl ",
+     "clobber": "10170: cmpibge 7,r8,faa8 <_tantoangle+0x1a68>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feb0: faultle ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feb4: faultle ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feb8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "febc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fec0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fec4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fec8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fecc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fed0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fed4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fed8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fedc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fee0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fee4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fee8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "feec: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fef0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fef4: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fef8: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fefc: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff00: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff04: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff08: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff0c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff10: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff14: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff18: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff1c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff20: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff24: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff28: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff2c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff30: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff34: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff38: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff3c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff40: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff44: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff48: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff4c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff50: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff54: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff58: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff5c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff60: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff64: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff68: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff6c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff70: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff74: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff78: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff7c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff80: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff84: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff88: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff8c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff90: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff94: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff98: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ff9c: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffa0: faulto ",
+     "clobber": "10174: cmpibo 7,g8,feb0 <_tantoangle+0x1e70>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffa4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffa8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffac: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffb0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffb4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffb8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffbc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffc0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffc4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffc8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffcc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffd0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffd4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffd8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffdc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffe0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffe4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffe8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "ffec: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fff0: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fff4: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fff8: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "fffc: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10000: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10004: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10008: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1000c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10010: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10014: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10018: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1001c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10020: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10024: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10028: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1002c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10030: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10034: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10038: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "1003c: faulto ",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    },
+    {
+     "function": "_tantoangle",
+     "consumer": "10040: testno pfp",
+     "clobber": "10268: cmpibo 7,g8,ffa4 <_tantoangle+0x1f64>",
+     "edge": "taken",
+     "label": "_tantoangle",
+     "likely_data": false
+    }
+   ]
+  },
+  {
+   "object": "wi_stuff.o",
+   "stock_hazards": 1,
+   "patched_hazards": 0,
+   "stock_functions": [
+    "_WI_updateShowNextLoc"
+   ],
+   "text_bytes_stock": 10128,
+   "text_bytes_patched": 10128,
+   "text_differs": true,
+   "stock_hits": [
+    {
+     "function": "_WI_updateShowNextLoc",
+     "consumer": "8ec: testle g4",
+     "clobber": "8e0: cmpobe 0,g4,8ec <L108>",
+     "edge": "taken",
+     "label": "L108",
+     "likely_data": false
+    }
+   ],
+   "patched_hits": []
+  }
+ ]
+}

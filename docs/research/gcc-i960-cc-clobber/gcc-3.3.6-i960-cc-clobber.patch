@@ -1,0 +1,62 @@
+--- a/gcc/config/i960/i960.md
++++ b/gcc/config/i960/i960.md
+@@ -169,7 +169,8 @@
+ 			      (match_operand:SI 1 "arith_operand" "dI"))
+ 	     (const_int 0))
+ 	 (label_ref (match_operand 2 "" ""))
+-	 (pc)))]
++	 (pc)))
++   (clobber (reg:CC 36))]
+   ""
+   "bbs%+	%1,%0,%l2"
+   [(set_attr "type" "branch")])
+@@ -182,7 +183,8 @@
+ 			      (match_operand:SI 1 "arith_operand" "dI"))
+ 	     (const_int 0))
+ 	 (label_ref (match_operand 2 "" ""))
+-	 (pc)))]
++	 (pc)))
++   (clobber (reg:CC 36))]
+   ""
+   "bbc%+	%1,%0,%l2"
+   [(set_attr "type" "branch")])
+@@ -195,7 +197,8 @@
+ 			      (match_operand:SI 1 "arith_operand" "dI"))
+ 	     (const_int 0))
+ 	 (label_ref (match_operand 2 "" ""))
+-	 (pc)))]
++	 (pc)))
++   (clobber (reg:CC 36))]
+   ""
+   "bbs%+	%1,%0,%l2"
+   [(set_attr "type" "branch")])
+@@ -208,7 +211,8 @@
+ 			      (match_operand:SI 1 "arith_operand" "dI"))
+ 	     (const_int 0))
+ 	 (label_ref (match_operand 2 "" ""))
+-	 (pc)))]
++	 (pc)))
++   (clobber (reg:CC 36))]
+   ""
+   "bbc%+	%1,%0,%l2"
+   [(set_attr "type" "branch")])
+@@ -523,7 +527,8 @@
+ 			 [(match_operand:SI 1 "arith_operand" "d")
+ 			  (match_operand:SI 2 "arith_operand" "dI")])
+ 	 (label_ref (match_operand 3 "" ""))
+-	 (pc)))]
++	 (pc)))
++   (clobber (reg:CC 36))]
+   ""
+   "cmp%S0%B0%R0%+	%2,%1,%l3"
+   [(set_attr "type" "branch")])
+@@ -535,7 +540,8 @@
+ 			 [(match_operand:SI 1 "arith_operand" "d")
+ 			  (match_operand:SI 2 "arith_operand" "dI")])
+ 	 (pc)
+-	 (label_ref (match_operand 3 "" ""))))]
++	 (label_ref (match_operand 3 "" ""))))
++   (clobber (reg:CC 36))]
+   ""
+   "cmp%S0%B0%X0%+	%2,%1,%l3"
+   [(set_attr "type" "branch")])
