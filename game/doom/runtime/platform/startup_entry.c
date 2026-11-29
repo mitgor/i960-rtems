@@ -8,7 +8,11 @@ volatile unsigned doom_engine_result[12];
 extern void doom_platform_mark(unsigned,unsigned,unsigned,unsigned);
 static void start(void){
 #ifdef DOOM_PLAY
+#ifdef DOOM2_IWAD
+ char *argv[]={"doom","-iwad","/iwad.wad","-mb","6","-nosound","-warp","1","-skill","3","-config","/no-config","-extraconfig","/no-extra"};
+#else
  char *argv[]={"doom","-iwad","/iwad.wad","-mb","6","-nosound","-warp","1","1","-skill","3","-config","/no-config","-extraconfig","/no-extra"};
+#endif
 #else
  char *argv[]={"doom","-iwad","/iwad.wad","-mb","6","-nosound","-timedemo","demo1","-config","/no-config","-extraconfig","/no-extra"};
 #endif

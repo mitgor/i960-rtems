@@ -7,10 +7,18 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_ram_payload import DEFAULT, MAGIC, Ram1, VERSION
+from run_ram_payload import DEFAULT, MAGIC, Ram1, VERSION, decode_engine_stage
 
 
 class Ram1HostTest(unittest.TestCase):
+    def test_engine_stage_requires_success_marker_and_geometry(self):
+        self.assertEqual(decode_engine_stage(0x9601A101,
+                         [0x31475453, 0x12345678, 435656, 819856])["file_bytes"],
+                         435656)
+        with self.assertRaisesRegex(RuntimeError, "staging proof"):
+            decode_engine_stage(0x9601A102,
+                                [0x31475453, 0x12345678, 435656, 819856])
+
     def backing(self, service=True):
         config = tempfile.TemporaryFile()
         config.truncate(256)
@@ -64,6 +72,26 @@ class Ram1HostTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "not idle"):
                 with Ram1():
                     self.fail("pending session must not be resumed")
+
+    def test_persistent_run_is_pending_until_payload_returns(self):
+        config, resource = self.backing()
+        with config, resource, mock.patch.object(os, "open",
+                                                 side_effect=self.fake_open(config, resource)):
+            with Ram1() as link:
+                with self.assertRaisesRegex(RuntimeError, "not sealed"):
+                    link.start_run()
+                link.write_word(8, 2)  # Emulate successful SEAL.
+                self.assertEqual(link.start_run(), 1)
+                self.assertEqual(link.word(3), 4)
+                self.assertIsNone(link.poll_run_return())
+                with self.assertRaisesRegex(RuntimeError, "already pending"):
+                    link.start_run()
+                link.write_word(12, 0x9601ABCD)
+                link.write_word(8, 3)
+                link.write_word(2, 1)  # Resident service ACKs only on return.
+                self.assertEqual(link.poll_run_return(), 0x9601ABCD)
+            self.assertEqual(struct.unpack("<I", os.pread(config.fileno(), 4, 0x44))[0],
+                             DEFAULT)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # DoomGeneric milestone 1: i960 compile and host memory profile
 
+**Next native-card test — [Accele160-Doom-v43-RC1](../../artifacts/current/accele160-doom-v43-rc1/README.md).** The release contains a RAM1 Doom II benchmark for the current native firmware and a separate optimized RTEMS build for the firmware-injection setup.
+
 **AcceleRAID 160 persistent play:** run `./doom` from the repository on the
 Mac and open http://192.168.2.75:8087/. The [single-command play guide](play/accele160/README.md)
 covers startup, controls, STOP, reset boundaries and reproducible provisioning.

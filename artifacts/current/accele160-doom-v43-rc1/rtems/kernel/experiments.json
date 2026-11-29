@@ -1,0 +1,14 @@
+{
+  "experiment": true,
+  "tested_on_card": false,
+  "defines": [
+    "-DDOOM_EXP_ARENA_STACK=1",
+    "-DDOOM_EXP_KERNEL_CACHE=1",
+    "-DDOOM_EXP_BIU_PREFETCH=1"
+  ],
+  "extra_cflags": [],
+  "hazard_scan": {
+    "hazards": 0,
+    "functions": []
+  }
+}

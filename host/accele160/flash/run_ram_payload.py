@@ -26,6 +26,7 @@ DATA = 0xC0806000
 MAGIC = 0x314D4152
 VERSION = 1
 SID1 = 0x31444953
+STG1 = 0x31475453
 
 
 def decode_flash_identification(words):
@@ -39,6 +40,15 @@ def decode_flash_identification(words):
             == (0x89, 0xa6, 0, 0)}
 
 
+def decode_engine_stage(return_word, words):
+    if (return_word != 0x9601A101 or len(words) != 4 or words[0] != STG1 or
+            not 0 < words[1] < 0x100000000 or
+            not 0 < words[2] <= words[3] <= 0x100000):
+        raise RuntimeError("RAM1 engine staging proof absent or malformed")
+    return {"magic": "STG1", "file_fnv32": f"0x{words[1]:08x}",
+            "file_bytes": words[2], "memory_bytes": words[3]}
+
+
 class Ram1:
     def __init__(self):
         self.config = None
@@ -46,6 +56,7 @@ class Ram1:
         self.bar = None
         self.mapping = None
         self.sequence = None
+        self.pending_run = None
 
     def config_word(self):
         return struct.unpack("<I", os.pread(self.config, 4, 0x44))[0]
@@ -121,7 +132,44 @@ class Ram1:
             time.sleep(0.05)
         raise TimeoutError(f"RAM1 opcode {opcode} acknowledgement uncertain")
 
-    def upload(self, image, manifest, run, identify_flash=False):
+    def start_run(self):
+        """Issue RUN without waiting: a persistent payload may not return soon."""
+        self.map_page(CONTROL)
+        if self.pending_run is not None:
+            raise RuntimeError("RAM1 RUN already pending")
+        if (self.sequence is None or self.sequence >= 0xFFFFFFFF or
+                self.word(1) != self.sequence or self.word(2) != self.sequence or
+                self.word(8) != 2):
+            raise RuntimeError("RAM1 image is not sealed and idle for RUN")
+        for offset, value in ((3, 4), (4, 0), (5, 0), (6, 0)):
+            self.write_word(offset, value)
+        self.pending_run = self.sequence + 1
+        self.write_word(1, self.pending_run)
+        return self.pending_run
+
+    def poll_run_return(self):
+        """Return the payload word after RUN ACK, or None while it runs."""
+        self.map_page(CONTROL)
+        if self.pending_run is None:
+            raise RuntimeError("RAM1 RUN was not started by this owner")
+        ack = self.word(2)
+        if ack == self.sequence:
+            if self.word(1) != self.pending_run:
+                raise RuntimeError("RAM1 RUN sequence changed unexpectedly")
+            return None
+        if ack != self.pending_run:
+            raise RuntimeError("RAM1 RUN ACK sequence changed unexpectedly")
+        status = self.word(7)
+        state = self.word(8)
+        result = self.word(12)
+        self.sequence = ack
+        self.pending_run = None
+        if status or state != 3:
+            raise RuntimeError(f"RAM1 RUN failed: status={status}, state={state}")
+        return result
+
+    def upload(self, image, manifest, run, identify_flash=False,
+               capture_engine_stage=False):
         self.map_page(CONTROL)
         digest = bytes.fromhex(manifest["sha256"])
         for pos in range(0, 32, 4):
@@ -150,6 +198,9 @@ class Ram1:
             if identify_flash:
                 result["flash_identification"] = decode_flash_identification(
                     [self.word(index) for index in range(13, 18)])
+            if capture_engine_stage:
+                result["engine_stage"] = decode_engine_stage(
+                    self.word(12), [self.word(index) for index in range(13, 17)])
         return result
 
 
@@ -162,9 +213,13 @@ def main():
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--identify-flash", action="store_true",
                         help="capture SID1 ID and lock record from the identification payload")
+    parser.add_argument("--capture-engine-stage", action="store_true",
+                        help="require STG1 engine staging proof from a short RUN")
     args = parser.parse_args()
     if (args.receipt.exists() or (args.run and not args.live) or
-            (args.identify_flash and not args.run)):
+            (args.identify_flash and not args.run) or
+            (args.capture_engine_stage and not args.run) or
+            (args.identify_flash and args.capture_engine_stage)):
         raise ValueError("receipt exists, RUN requires --live, or ID requires RUN")
     image = args.image.read_bytes()
     manifest = json.loads(args.manifest.read_text())
@@ -183,7 +238,8 @@ def main():
                 raise RuntimeError("card exposes storage")
             with Ram1() as transport:
                 result = transport.upload(image, manifest, args.run,
-                                          args.identify_flash)
+                                          args.identify_flash,
+                                          args.capture_engine_stage)
             receipt.update(result)
             receipt["mode"] = "live-ram1"
             receipt["boot_id"] = Path("/proc/sys/kernel/random/boot_id").read_text().strip()

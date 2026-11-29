@@ -1,0 +1,13 @@
+kernel cache enter: writes disable, address, mask in order ok
+kernel cache leave: restores the stock template            ok
+kernel_cache_enter refuses c0400002/ffc00001 with 77e20 before any write ok
+kernel_cache_enter refuses c0000002/ffe00001 with 77e20 before any write ok
+kernel_cache_leave refuses c0800002/fff80001 with 77e22 before any write ok
+kernel cache enter: readback mismatch is fatal 77e21       ok
+two dcctl invalidations in enter and in leave              ok
+prefetch: BIUCR 2 -> 3 while running -> 2                  ok
+prefetch: BIUCR 3 -> 3 while running -> 3                  ok
+prefetch: BIUCR 0 -> 1 while running -> 0                  ok
+prefetch: reserved bits set is fatal 77e30, register untouched ok
+prefetch: register changed underneath is fatal 77e32       ok
+ALL REGISTER TESTS PASSED

@@ -1,0 +1,13 @@
+{
+  "format": "accele160-native-ram-engine-v1",
+  "source_template_sha256": "9d8b49cc2ecd44d4dcb298ea036d22438dba63f2c231c9841516c2c126d131bf",
+  "source_relocations_sha256": "f4b8a681b1aa47981b9807325cecf67a7278beb4a633150447d57ab716e02d2a",
+  "destination": "0xc0810000",
+  "entry_address": "0xc086c180",
+  "file_bytes": 453484,
+  "memory_bytes": 841904,
+  "relocation_count": 13041,
+  "relocated_sha256": "abf41d35973fe121ef8b57c020e46bbebaf1766418ae8b6dc2cd6257cb7b58f9",
+  "source_wad_profile": "doom2",
+  "flash_writes": 0
+}
