@@ -5,6 +5,10 @@ Read each report's observed result and limitations; “next” in an old report 
 not today's backlog. [Current findings](../CURRENT-FINDINGS.md) and dated
 acceptance reports take precedence.
 
+## i960 toolchain, CPU identity and source research (2026-11-29)
+
+- [Complete i960/AcceleRAID research report](research/I960-RESEARCH-20261129.md): evidence that the AcceleRAID 160 is an 80960RS (RM/RN/RS family), not an 80303; the GCC i960.md missing condition-code clobbers behind the `R_PointOnSide` miscompile; toolchain, RTEMS and document sources with links. Offline firmware tools: [i960-cpu-type-tools](research/i960-cpu-type-tools/). Search-only claims are marked; no hardware was accessed.
+
 ## Stock firmware and our code together
 
 - [Reset mode 0 investigation](firmware/MODE0.md): original ambition and actual boot constraints.
