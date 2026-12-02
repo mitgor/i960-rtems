@@ -464,6 +464,9 @@ Core::doDispatchInternal() noexcept {
                 case 0: dataCacheEnabled_ = false; break;
                 case 1: dataCacheEnabled_ = true; break;
                 case 2: break; // Global invalidate D-cache (80303 manual, 6.2.23).
+                case 4: // Status. The card returned 0x8221 (4 KiB, enabled) to the Doom runner.
+                    getGPR(_regInstruction.getSrcDest()).setValue<Ordinal>(0x8220u | (dataCacheEnabled_ ? 1u : 0u));
+                    break;
                 default: return unimplementedFault();
             }
             break;

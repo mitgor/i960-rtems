@@ -279,6 +279,32 @@ static void serveBridge(Core& core, const std::string& path,
             } else {
                 std::fputs("ERR\n", stream);
             }
+        } else if (line[0] == 'T' && std::sscanf(line, "T %u", &size) == 1) {
+            // Offline play: step like S without its probes, checkpoints or
+            // timer model. Replies the next IP, or ERR after a CPU fault.
+            Address at = core.currentIP();
+            for (unsigned i = 0; i < size && core.lastFault() == NoFault; ++i) {
+                at = core.currentIP();
+                core.cycle();
+            }
+            if (core.lastFault() != NoFault) {
+                std::cout << std::hex << std::setfill('0')
+                          << "checkpoint fault-origin ip=" << std::setw(8) << at
+                          << " insn=" << std::setw(8) << core.read32(at)
+                          << " word2=" << std::setw(8) << core.read32(at + 4)
+                          << " next=" << std::setw(8) << core.currentIP()
+                          << " code=" << std::setw(8) << core.lastFault()
+                          << "\n" << std::flush;
+                std::fputs("ERR\n", stream);
+            } else std::fprintf(stream, "%08x\n", core.currentIP());
+        } else if (line[0] == 'X' && std::sscanf(line, "X %x %u", &addr, &size) == 2 &&
+                   !(addr & 3u) && !(size & 3u) && size >= 4 && size <= 4096 &&
+                   addr >= 0xc0000000u && addr <= 0xc1000000u - size) {
+            // Offline play: one reply line with SIZE bytes of controller DRAM
+            // as hex words, the bulk form of R.
+            for (unsigned i = 0; i < size; i += 4)
+                std::fprintf(stream, "%08x", core.read32(addr + i));
+            std::fputc('\n', stream);
         } else if (line[0] == 'S' && std::sscanf(line, "S %u", &size) == 1 &&
                    size <= 1000000) {
             if (exploratory_isp_no_device_auto) {
